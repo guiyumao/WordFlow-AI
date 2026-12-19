@@ -29,14 +29,14 @@ public class ScenePhotoCatalogTest {
     @Test public void packagedPicturesHaveCreditsAndExactSceneLinks() throws Exception {
         var gson=new Gson();
         var map=new HashMap<String,MemoryLesson>();
-        for(String file:new String[]{"memory_lessons","learn_phrases","scene_photo_lessons"}){
+        for(String file:new String[]{"memory_lessons","learn_phrases","scene_photo_lessons","scene_cloud_lessons"}){
             var lessons=gson.fromJson(Files.readString(source("res/raw/"+file+".json")),MemoryLesson[].class);
-            for(var lesson:lessons)map.put(lesson.phrase,lesson);
+            for(var lesson:lessons)if (lesson.validFor(lesson.target)) map.putIfAbsent(lesson.phrase,lesson);
         }
         var input=Files.readString(source("assets/"+ScenePhotoCatalog.MANIFEST));
         var rows=gson.fromJson(input,ScenePhotoCatalog.Photo[].class);
         var catalog=new ScenePhotoCatalog(new java.io.StringReader(input));
-        assertEquals(46, rows.length);
+        assertEquals(58, rows.length);
         var keys=new HashSet<String>();
         for(var photo:rows){
             assertTrue(keys.add(photo.phrase()+"/"+photo.stage()));
@@ -50,6 +50,24 @@ public class ScenePhotoCatalogTest {
         try(var entries=Files.list(source("assets/"+ScenePhotoCatalog.DIRECTORY))){
             assertEquals(rows.length,entries.filter(file -> file.toString().endsWith(".jpg")).count());
         }
+        var distinctFiles=new HashSet<String>();
+        var newHeadwords=new HashSet<String>();
+        for (var photo:rows) {
+            assertTrue(photo.file(), distinctFiles.add(photo.file()));
+            if (photo.file().startsWith("p8_")) newHeadwords.add(map.get(photo.phrase()).target);
+        }
+        assertEquals(10, newHeadwords.size());
+        assertEquals(50, java.util.Arrays.stream(rows).map(p -> map.get(p.phrase()).target).distinct().count());
+
+        var generation=map.get("generate electricity");
+        assertEquals("p8_solar_close.jpg",catalog.find(generation,false).file());
+        assertEquals("p8_hydro_turbines.jpg",catalog.find(generation,true).file());
+        assertEquals("p8_exit_arrow.jpg",catalog.find(map.get("indicate the direction"),false).file());
+        assertEquals("p8_compass_rose.jpg",catalog.find(map.get("indicate the direction"),true).file());
+        assertNull(catalog.find(map.get("link the two"),true)); // Linking database tables is not a physical bridge.
+        generation.first="Wind turbines can generate electricity.";
+        assertNull(catalog.find(generation,false)); // A different source of power must not inherit the roof photo.
+        assertNotNull(catalog.find(generation,true));
         var telescope=map.get("the telescope");
         assertTrue(telescope.hasLicensedText());
         assertEquals("hubble_orbit.jpg",catalog.find(telescope,false).file());
