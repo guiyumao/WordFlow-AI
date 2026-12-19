@@ -32,24 +32,36 @@ token = call("/auth/login", {"username": username, "password": password, "device
 with sync_playwright() as p:
     browser = p.chromium.launch(executable_path=os.environ["P2_CHROMIUM"],
                                 args=["--no-sandbox","--disable-dev-shm-usage"])
-    context = browser.new_context(viewport={"width":1440,"height":900})
+    context = browser.new_context(viewport={"width":1440,"height":900},timezone_id="Asia/Shanghai")
     page = context.new_page()
     page.goto(web + "/login")
     page.get_by_label("用户名").fill(username)
     page.get_by_label("密码").fill(password)
     page.get_by_role("button",name="登录 WordFlow").click()
     page.wait_for_url("**/learn")
-    expect(page.get_by_role("heading",name="今天遇见一个新场景。")).to_be_visible()
+    expect(page.get_by_role("heading",name="今天的学习")).to_be_visible()
+    expect(page.get_by_role("button",name="签到",exact=True)).to_be_enabled()
+    page.get_by_role("button",name="签到",exact=True).click()
+    expect(page.get_by_role("button",name="今日已签到",exact=False)).to_be_disabled()
+    assert call("/checkins?tz=Asia%2FShanghai",token=token)["checked_today"] is True
+    nav = page.get_by_role("navigation",name="学习导航")
+    page.screenshot(path=folder/"00-home-checkin.png",full_page=True)
+    nav.get_by_role("button",name="仪表盘").click()
+    expect(page.get_by_role("heading",name="近 7 天签到")).to_be_visible()
+    assert page.locator(".dashboard-days li.checked").count() == 1
+    page.screenshot(path=folder/"07-dashboard.png",full_page=True)
+    nav.get_by_role("button",name="首页").click()
+    expect(page.get_by_text("第一条学习足迹")).to_be_visible()
+    page.screenshot(path=folder/"01-new-home.png",full_page=True)
+    page.get_by_role("button",name="Learn · 学新场景",exact=False).click()
     cta = page.locator(".discovery-card").first
     expect(cta).to_be_enabled()
     expect(page.get_by_role("button",name="开始一个场景")).to_have_count(0)
     page.get_by_role("button",name="后台发布",exact=True).click()
     expect(page.get_by_text("还没有已发布的场景")).to_be_visible()
     page.get_by_role("button",name="场景精选",exact=True).click()
-    expect(page.get_by_text("第一条学习足迹")).to_be_visible()
-    page.screenshot(path=folder/"01-new-home.png",full_page=True)
-    nav = page.get_by_role("navigation",name="学习导航")
-
+    page.screenshot(path=folder/"08-academy.png",full_page=True)
+    nav.get_by_role("button",name="首页").click()
     page.get_by_label("搜索场景").fill("wind")
     page.get_by_role("button",name="搜索",exact=True).click()
     expect(page.get_by_role("heading",name="语境练习库")).to_be_visible()
@@ -57,6 +69,7 @@ with sync_playwright() as p:
     expect(page.locator(".lesson").filter(has_text="wind the usb cable").first).to_be_visible()
     nav.get_by_role("button",name="首页").click()
 
+    nav.get_by_role("button",name="学堂").click()
     pick = page.locator(".discovery-card").first
     phrase = pick.locator(".discovery-phrase").inner_text().strip()
     batch = page.request.get(web + "/baseline/scenes.json").json()["items"]
@@ -72,6 +85,7 @@ with sync_playwright() as p:
     page.get_by_role("button",name="进入第二个场景").click()
     nav.get_by_role("button",name="首页").click()
     expect(page.get_by_text("第 2 轮")).to_be_visible()
+    page.get_by_role("button",name="Learn · 学新场景",exact=False).click()
     page.locator(".discovery-card").nth(1).click()
     expect(page.get_by_role("heading",name="要换一个场景吗？")).to_be_visible()
     page.get_by_role("button",name="继续当前练习",exact=True).click()
@@ -91,11 +105,11 @@ with sync_playwright() as p:
 
     backend_read = "**/api/v1/scene-practice?limit=*"
     page.route(backend_read,lambda r:r.abort())
-    nav.get_by_role("button",name="记录").click()
+    nav.get_by_role("button",name="我的内容").click()
     page.get_by_role("button",name="刷新记录").click()
     expect(page.get_by_role("alert")).to_contain_text("暂未完成同步")
     nav.get_by_role("button",name="首页").click()
-    expect(page.locator(".discovery-card").first).to_be_visible()
+    expect(page.get_by_role("button",name="Learn · 学新场景",exact=False)).to_be_visible()
     expect(page.locator(".practice-history")).to_contain_text(phrase)
     page.screenshot(path=folder/"04-home-outage.png",full_page=True)
     page.unroute(backend_read)
@@ -105,13 +119,26 @@ with sync_playwright() as p:
     page.set_viewport_size({"width":390,"height":844})
     page.evaluate("window.scrollTo(0,0)")
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
-    assert cta.bounding_box()["y"] < 650
-    assert page.get_by_label("搜索场景").bounding_box()["y"] < cta.bounding_box()["y"]
+    assert page.get_by_role("button",name="Learn · 学新场景",exact=False).bounding_box()["y"] < 650
+    assert page.get_by_label("搜索场景").bounding_box()["y"] < 350
     page.screenshot(path=folder/"05-mobile-home.png")
     page.get_by_role("button",name="打开助手").click()
     expect(page.get_by_label("问问助手")).to_be_focused()
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     page.screenshot(path=folder/"06-mobile-coach.png",full_page=True)
+    nav.get_by_role("button",name="学堂").click()
+    expect(page.get_by_role("heading",name="WordFlow 学堂")).to_be_visible()
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.screenshot(path=folder/"10-mobile-academy.png",full_page=True)
+    nav.get_by_role("button",name="仪表盘").click()
+    expect(page.get_by_role("heading",name="近 7 天签到")).to_be_visible()
+    assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
+    page.screenshot(path=folder/"11-mobile-dashboard.png",full_page=True)
+    nav.get_by_role("button",name="我的内容").click()
+    expect(page.get_by_role("button",name="再练 "+phrase)).to_be_visible()
+    page.screenshot(path=folder/"09-my-content.png",full_page=True)
+    page.get_by_role("button",name="再练 "+phrase).click()
+    expect(page.get_by_role("heading",name=picked["scene"],exact=True)).to_be_visible()
     browser.close()
 
-print("PASS: actual P2 login → empty home → search → practice and resume → sync → return home; Android GET, outage retry and mobile width")
+print("PASS: home check-in, academy search, resume guard, sync, account records/replay, dashboard, outage retry and mobile layout")

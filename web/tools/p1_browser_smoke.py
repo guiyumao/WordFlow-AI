@@ -108,7 +108,7 @@ with sync_playwright() as p:
     assert events["total"] == 2 and events["items"][0]["platform"] == "web"
     assert events["items"][0]["first_independent"] is False  # coach help
     assert events["items"][0]["second_independent"] is True
-    page.get_by_role("navigation", name="学习导航").get_by_role("button", name="记录").click()
+    page.get_by_role("navigation", name="学习导航").get_by_role("button", name="我的内容").click()
     page.get_by_role("button", name="刷新记录", exact=True).click()
     expect(page.get_by_role("button", name="刷新记录", exact=True)).to_be_enabled()
     assert api("/scene-practice", token=android)["total"] == 2

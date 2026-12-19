@@ -1,7 +1,7 @@
 <script setup lang="ts">
-import type {PracticePage} from './practice-sync';
+import type {PracticeEvent,PracticePage} from './practice-sync';
 const props=withDefaults(defineProps<{recent:PracticePage|null;pending:number;historyError:string;sending:boolean;compact?:boolean}>(),{compact:false});
-const emit=defineEmits<{refresh:[];start:[];showAll:[]}>();
+const emit=defineEmits<{refresh:[];start:[];showAll:[];replay:[entry:PracticeEvent]}>();
 const stamp=(ms:number)=>new Date(ms).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
 const platform=(kind:string)=>kind==='android'?'安卓':kind==='web'?'网页':'其他设备';
 </script>
@@ -23,6 +23,7 @@ const platform=(kind:string)=>kind==='android'?'安卓':kind==='web'?'网页':'�
    <li v-for="entry in recent.items.slice(0,props.compact?3:12)" :key="entry.id">
     <div><b>{{entry.phrase}}</b><span class="muted study-history-meta">{{platform(entry.platform)}} · {{stamp(entry.completed_at)}}</span></div>
     <span class="chip">独立完成 {{Number(entry.first_independent)+Number(entry.second_independent)}}/2</span>
+    <button v-if="!compact" type="button" :aria-label="'再练 '+entry.phrase" @click="emit('replay',entry)">再练</button>
    </li>
   </ul>
   <p v-if="!compact && recent?.items.length" class="muted">显示最近 {{recent.items.length}} 条，同账号的网页与安卓练习记录合在这里。</p>

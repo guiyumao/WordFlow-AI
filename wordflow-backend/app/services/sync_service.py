@@ -170,11 +170,11 @@ def apply_batch(db: Session, user_id: str, device_id: str, batch: SyncBatchReque
             user_id=user_id, checkin_date=checkin.checkin_date,
             created_at=checkin.created_at or _now_ms(), source_device=device_id,
         ).on_conflict_do_nothing(index_elements=["user_id", "checkin_date"])
-        db.execute(statement)
-        db.flush()
+        inserted = db.execute(statement.returning(CheckinRecordModel.checkin_date)).scalar_one_or_none()
         synced_checkins.append(checkin.checkin_date)
-        row = db.get(CheckinRecordModel, (user_id, checkin.checkin_date))
-        last_seq = max(last_seq, _append_change(db, user_id, "checkin", checkin.checkin_date, _snapshot(row)))
+        if inserted is not None:
+            row = db.get(CheckinRecordModel, (user_id, checkin.checkin_date))
+            last_seq = max(last_seq, _append_change(db, user_id, "checkin", checkin.checkin_date, _snapshot(row)))
 
     db.commit()
     return {
