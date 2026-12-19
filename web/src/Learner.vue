@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import {ref,computed,watch,onMounted,onUnmounted} from 'vue';
-import {api,why} from './api';
+import {api,why,identity} from './api';
+import {studyBuddy,STUDY_BUDDY_LABEL,STUDY_BUDDY_PROMPTS} from './study-buddy.mjs';
+import {practiceKey,listPending,putPending,clearPending} from './practice-sync';
+import type {PracticeDraft,PracticeEvent,PracticePage} from './practice-sync';
 import {matching,creditPhoto,checkAnswer,hiddenLine,answerFor,linkURL} from './scene-utils.mjs';
 import type {Baseline,Content,Scene,Photo,Stage} from './types';
 const q=ref(''),base=ref<Baseline|null>(null),photos=ref<Photo[]>([]),remote=ref<Scene[]>([]),total=ref(0),page=ref(0),source=ref('all');
@@ -8,7 +11,62 @@ const fetching=ref(false),baselineLoading=ref(false),baseError=ref(''),remoteErr
 type Sync={cursor:number;counts:{progress:number;review_logs:number;checkins:number};last_change_at:number};
 const stats=ref<{tracked:number;mastered:number;total_reviews:number}|null>(null),sync=ref<Sync|null>(null);
 const selected=ref<Scene|null>(null),stage=ref<Stage>('first'),answer=ref(''),revealed=ref(false),verdict=ref(''),completed=ref(false);
-let clock=0,alive=true,timer:ReturnType<typeof setTimeout>;
+const buddyOpen=ref(false),buddyQuestion=ref(''),buddyAnswer=ref('');
+const firstIndependent=ref(false),secondIndependent=ref(false),usedHint=ref(false);
+const recent=ref<PracticePage|null>(null),pending=ref(0),historyError=ref(''),sending=ref(false);
+const receipt=ref<'saved'|'queued'|'volatile'|null>(null);
+const volatile=new Map<string,PracticeDraft>();
+let currentId='',clock=0,alive=true,timer:ReturnType<typeof setTimeout>,poll:ReturnType<typeof setInterval>;
+const stamp=(ms:number)=>new Date(ms).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
+function askBuddy(question=buddyQuestion.value){
+ if(!question.trim())return;
+ const response=studyBuddy({question,scene:selected.value?.content,stage:stage.value,attempted:revealed.value,stats:stats.value});
+ buddyAnswer.value=response.text;
+ if(selected.value&&!revealed.value&&(response.intent==='hint'||response.intent==='explain'))usedHint.value=true;
+}
+watch([selected,stage],()=>{buddyAnswer.value='';buddyQuestion.value=''});
+async function syncHistory(){
+ const user=identity.value?.id;
+ if(!alive||!user||sending.value)return;
+ sending.value=true;historyError.value='';
+ try {
+  let queued:PracticeDraft[]=[];
+  try {queued=listPending(user)} catch { /* This browser may block localStorage. */ }
+  const drafts=new Map([...queued,...volatile.values()].map(d=>[d.id,d]));
+  pending.value=drafts.size;
+  for(const draft of drafts.values()){
+   if(!alive||identity.value?.id!==user)return;
+   await api<PracticeEvent>('/scene-practice','POST',draft);
+   if(!alive||identity.value?.id!==user)return;
+   volatile.delete(draft.id);
+   try {clearPending(user,draft.id)} catch { /* Identical retries stay idempotent. */ }
+   pending.value--;
+   if(draft.id===currentId)receipt.value='saved';
+  }
+ }catch(e){if(alive)historyError.value=why(e)}
+ finally{
+  if(alive&&identity.value?.id===user){
+   try{recent.value=await api<PracticePage>('/scene-practice?limit=12')}
+   catch(e){if(alive&&!historyError.value)historyError.value=why(e)}
+  }
+  sending.value=false;
+ }
+}
+function resume(){if(document.visibilityState==='visible'){void syncHistory()}}
+async function finish(){
+ const s=selected.value,u=identity.value?.id;
+ if(!s||!u||completed.value)return;
+ const c=s.content;
+ const draft={id:crypto.randomUUID(),scene_key:practiceKey(c.target,c.phrase),target:c.target,phrase:c.phrase,
+  first_independent:firstIndependent.value,second_independent:secondIndependent.value,completed_at:Date.now()};
+ currentId=draft.id;
+ try{putPending(u,draft);receipt.value='queued'}catch{volatile.set(draft.id,draft);receipt.value='volatile'}
+ completed.value=true;
+ // An existing background read may be in flight; its completion must not drop a new write.
+ if(sending.value){
+  const stop=watch(sending,active=>{if(!active){stop();void syncHistory()}});
+ }else await syncHistory();
+}
 const found=computed<Scene[]>(()=>matching(base.value?.items||[],q.value));
 const all=computed(()=>[...(source.value==='remote'?[]:found.value),...(source.value==='base'?[]:remote.value)]);
 const pages=computed(()=>Math.max(1,Math.ceil(all.value.length/12)));
@@ -39,21 +97,41 @@ async function dashboard(){
 }
 watch(q,()=>{page.value=0;clock++;remote.value=[];total.value=0;clearTimeout(timer);timer=setTimeout(()=>searchServer(),250)});
 watch(source,()=>{page.value=0});
-onMounted(()=>{loadBase();searchServer();dashboard()});onUnmounted(()=>{alive=false;clock++;clearTimeout(timer)});
-function start(s:Scene){selected.value=s;stage.value='first';reset();}
-function reset(){answer.value='';verdict.value='';revealed.value=false;completed.value=false;}
+onMounted(()=>{
+ loadBase();searchServer();dashboard();syncHistory();
+ window.addEventListener('online',resume);document.addEventListener('visibilitychange',resume);
+ poll=setInterval(resume,30000);
+});
+onUnmounted(()=>{
+ alive=false;clock++;clearTimeout(timer);clearInterval(poll);
+ window.removeEventListener('online',resume);document.removeEventListener('visibilitychange',resume);
+});
+function start(s:Scene){selected.value=s;stage.value='first';firstIndependent.value=false;secondIndependent.value=false;currentId='';receipt.value=null;reset();}
+function reset(){answer.value='';verdict.value='';revealed.value=false;usedHint.value=false;completed.value=false;}
 function grade(){if(!selected.value||!answer.value.trim())return;
  const pass=checkAnswer(answer.value,selected.value.content,stage.value);
- verdict.value=pass?'答对了。':'还差一点，试试完整拼写。';if(pass)revealed.value=true;}
-function progress(){if(stage.value==='first'){stage.value='second';reset()}else{completed.value=true;}}
+ verdict.value=pass?'答对了。':'还差一点，试试完整拼写。';
+ if(pass){(stage.value==='first'?firstIndependent:secondIndependent).value=!usedHint.value;revealed.value=true;}
+ else usedHint.value=true;}
+
+function progress(){if(stage.value==='first'){stage.value='second';reset()}else{void finish();}}
 function creditRows(c:Content,s:Stage){return (c.textCredits||[]).filter(r=>r.side===s)}
 function altRows(c:Content,s:Stage){return (c.altCredits||[]).filter(r=>r.side===s)}
 </script>
 <template>
 <main class="workspace">
 <div class="page-kicker">学习端 <span>/</span> 学习工作台</div>
-<section class="welcome"><p class="eyebrow">LEARNING STUDIO</p><h1>今天，从一个场景开始。</h1><p>由词到句，练习在不同语境中找回同一个表达。</p></section>
+<section class="welcome study-welcome"><p class="eyebrow">WORDFLOW · 学习角</p><h1>今天，学一点就好。</h1><p>从一个生活场景开始，把认识的单词慢慢用起来。</p><p class="muted">登录同一账号，手机和网页的场景练习会汇在同一份记录里。</p></section>
 <div class="metrics"><div><small>内置场景词头</small><strong>{{base?.headwords??'—'}}</strong></div><div><small>双语搭配练习</small><strong>{{base?.exercises??'—'}}</strong></div><div><small>授权配图</small><strong>{{base?.photos??'—'}}</strong></div></div>
+<aside class="box study-buddy" aria-label="学习助手">
+ <div class="row between"><div><p class="eyebrow">随时来聊两句</p><h2>{{STUDY_BUDDY_LABEL}}</h2></div><button type="button" class="study-buddy-toggle" :aria-expanded="buddyOpen" aria-controls="study-buddy-panel" @click="buddyOpen=!buddyOpen">{{buddyOpen?'收起助手':'打开助手'}}</button></div>
+ <div v-if="buddyOpen" id="study-buddy-panel">
+  <p class="muted">根据当前练习和学习记录给你提示。离线规则运行，不调用外部模型。</p>
+  <div class="row study-buddy-actions"><button v-for="preset in STUDY_BUDDY_PROMPTS" :key="preset.label" type="button" @click="askBuddy(preset.question)">{{preset.label}}</button></div>
+  <form class="answer-box" @submit.prevent="askBuddy()"><label>问问助手<input v-model="buddyQuestion" maxlength="160" placeholder="例如：给我一个提示"></label><button class="primary" :disabled="!buddyQuestion.trim()">发送</button></form>
+  <p v-if="buddyAnswer" class="study-buddy-answer" role="status">{{buddyAnswer}}</p>
+ </div>
+</aside>
 <section v-if="selected" class="box" aria-live="polite">
   <div class="row between"><p class="eyebrow">SCENE PRACTICE / {{stage==='first'?'01':'02'}}</p><button @click="selected=null">返回场景列表</button></div>
   <h2>{{selected.content.scene}}</h2>
@@ -71,7 +149,10 @@ function altRows(c:Content,s:Stage){return (c.altCredits||[]).filter(r=>r.side==
     <button class="primary" @click="progress">{{stage==='first'?'进入第二个场景':'结束本次练习'}}</button>
    </template>
   </template>
-  <template v-else><h3>两轮练习已完成</h3><p>这是本次网页会话内的场景练习，不会改写 Android 的 FSRS 评分或复习安排。</p><button @click="selected=null">继续找场景</button></template>
+  <template v-else><h3>两轮练习已完成</h3>
+  <p class="practice-save" role="status">{{receipt==='saved'?'练习已同步。可在安卓的云端场景记录查看。':receipt==='volatile'?'浏览器未能保存离线队列，请保持页面打开并重试同步。':'练习已保存在此浏览器，联网登录后可重试同步。'}}</p>
+  <p class="muted">场景练习不改变单词复习排程。答错后重试、查看答案或借助提示，不计为独立完成。</p>
+  <div class="row"><button @click="selected=null">继续找场景</button><button v-if="receipt!=='saved'" :disabled="sending" @click="syncHistory">重试同步</button></div></template>
 </section>
 <section v-else class="box">
   <div class="row between"><div><p class="eyebrow">EXPLORE</p><h2>语境练习库</h2></div><span class="chip">{{all.length}} 条已载入</span></div>
@@ -83,8 +164,13 @@ function altRows(c:Content,s:Stage){return (c.altCredits||[]).filter(r=>r.side==
   <div class="scene-grid"><button v-for="s in results" :key="s.id" class="lesson" @click="start(s)"><small>{{String(s.id).startsWith('base:')?'内置课程':'已发布 v'+s.version}}　/　{{s.content.target}}</small><strong>{{s.content.phrase}}</strong><span>{{s.content.meaning}}</span><i>{{s.content.scene}} →</i></button></div>
   <div class="pagebar"><button :disabled="page===0" @click="page--">上一页</button><span>{{page+1}} / {{pages}}</span><button :disabled="page+1>=pages" @click="page++">下一页</button><button v-if="remote.length<total" :disabled="fetching" @click="searchServer(true)">更多已发布</button></div>
 </section>
-<section class="box"><div class="row between"><h2>我的云端记录</h2><button @click="dashboard">刷新</button></div>
+<section class="box"><div class="row between"><h2>我的云端记录</h2><button :disabled="sending" @click="dashboard();syncHistory()">刷新</button></div>
  <p v-if="statError" role="alert" class="alert">{{statError}}</p><p v-else-if="stats">已跟踪 {{stats.tracked}} 词　已掌握 {{stats.mastered}} 词　累计 {{stats.total_reviews}} 次复习</p><p v-else class="muted">正在读取记录…</p>
- <p class="muted">{{syncError?'同步状态暂不可用：'+syncError:sync?'已同步 '+sync.counts.progress+' 条词汇进度、'+sync.counts.review_logs+' 条复习记录、'+sync.counts.checkins+' 次签到。':'正在读取同步状态…'}} 网页仅查看服务端记录；网页情景练习不会写入手机复习排程。</p>
+ <p class="muted">{{syncError?'同步状态暂不可用：'+syncError:sync?'已同步 '+sync.counts.progress+' 条词汇进度、'+sync.counts.review_logs+' 条复习记录、'+sync.counts.checkins+' 次签到。':'正在读取同步状态…'}}</p>
+ <h3>最近场景练习</h3>
+ <p v-if="pending" class="muted" role="status">{{pending}} 条待同步</p>
+ <p v-if="historyError" class="alert" role="alert">暂未完成同步：{{historyError}}</p>
+ <p v-if="recent&&recent.total===0" class="empty">还没有场景练习。挑一个喜欢的场景开始吧。</p>
+ <ul v-else-if="recent?.items.length" class="practice-history"><li v-for="item in recent.items" :key="item.id"><b>{{item.phrase}}</b> <span class="muted">{{item.platform==='android'?'安卓':item.platform==='web'?'网页':'其他设备'}} · {{stamp(item.completed_at)}} · 独立完成 {{Number(item.first_independent)+Number(item.second_independent)}}/2</span></li></ul>
 </section></main>
 </template>

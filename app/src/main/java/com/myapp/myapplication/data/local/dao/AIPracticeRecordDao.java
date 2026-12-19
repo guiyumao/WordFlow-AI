@@ -15,6 +15,12 @@ public interface AIPracticeRecordDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     void put(AIPracticeRecordEntity record);
 
+    @Query("SELECT * FROM ai_practice_record WHERE module = 'scene_practice_pending' AND source_text = :scope ORDER BY created_at, id LIMIT :limit")
+    List<AIPracticeRecordEntity> sceneOutbox(String scope, int limit);
+
+    @Query("DELETE FROM ai_practice_record WHERE id = :id AND module = 'scene_practice_pending'")
+    void removeSceneOutbox(String id);
+
     @Query("SELECT result FROM ai_practice_record WHERE module = 'memory_saved' AND title = :phrase ORDER BY created_at DESC LIMIT 1")
     String savedPhrase(String phrase);
 

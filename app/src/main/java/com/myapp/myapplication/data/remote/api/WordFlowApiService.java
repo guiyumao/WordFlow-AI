@@ -5,6 +5,7 @@ import com.myapp.myapplication.data.remote.dto.AiDtos;
 import com.myapp.myapplication.data.remote.dto.CoachDtos;
 import com.myapp.myapplication.data.remote.dto.ExamDtos;
 import com.myapp.myapplication.data.remote.dto.SceneImageDtos;
+import com.myapp.myapplication.data.remote.dto.ScenePracticeDtos;
 import com.myapp.myapplication.data.remote.dto.SyncDtos;
 
 import java.util.Map;
@@ -23,6 +24,13 @@ import retrofit2.http.Streaming;
 import retrofit2.http.Path;
 
 public interface WordFlowApiService {
+
+    @POST("api/v1/scene-practice")
+    Call<ApiResponse<ScenePracticeDtos.Event>> saveScenePractice(@Body ScenePracticeDtos.Completion event);
+
+    @GET("api/v1/scene-practice")
+    Call<ApiResponse<ScenePracticeDtos.History>> scenePracticeHistory(@Query("limit") int limit,
+                                                                      @Query("offset") int offset);
 
     @POST("api/v1/sync/push")
     Call<ApiResponse<SyncDtos.SyncBatchResponse>> pushCheckins(@Body SyncDtos.CheckinBatch batch);

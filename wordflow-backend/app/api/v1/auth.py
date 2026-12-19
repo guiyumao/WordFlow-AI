@@ -39,6 +39,7 @@ from app.models.all_models import (
     UserWordProgressModel,
     WrongQuestionModel,
 )
+from app.models.scene_practice import ScenePracticeModel
 from app.schemas.auth_schemas import (
     ChangePasswordRequest,
     ClaimLegacyRequest,
@@ -429,6 +430,7 @@ def delete_account(purge_data: bool = False, user: UserModel = Depends(get_curre
         for model in (UserWordProgressModel, ReviewLogModel, ExamAttemptModel, WrongQuestionModel,
                       AIStoryModel, AIConversationModel, CheckinRecordModel):
             db.query(model).filter(model.user_id == user.id).delete(synchronize_session=False)
+        db.query(ScenePracticeModel).filter(ScenePracticeModel.user_id == user.id).delete(synchronize_session=False)
     db.add(LoginLogModel(user_id=user.id, device_id="", action="account_deleted",
                          detail="purge" if purge_data else "soft", created_at=now_ms()))
     db.commit()

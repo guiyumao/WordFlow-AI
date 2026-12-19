@@ -102,6 +102,14 @@ async def lifespan(_app: FastAPI):
                                 if actual != expected:
                                     raise RuntimeError(f"Incomplete unversioned WordFlow scene schema in {table}")
                             recovered = "0008"
+                            if "scene_practice_events" in tables:
+                                actual = {c["name"] for c in inspector.get_columns("scene_practice_events")}
+                                expected = {c.name for c in Base.metadata.tables["scene_practice_events"].columns}
+                                if actual != expected:
+                                    raise RuntimeError("Incomplete unversioned WordFlow scene practice schema")
+                                recovered = "0009"
+                        elif "scene_practice_events" in tables:
+                            raise RuntimeError("Unversioned scene practice history is missing its prerequisite schema")
                         elif role_audit:
                             recovered = "0007"
                         elif "mastery_evidence" in tables:

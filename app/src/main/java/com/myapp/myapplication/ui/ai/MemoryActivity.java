@@ -46,7 +46,7 @@ public class MemoryActivity extends AppCompatActivity {
     private AIRepository repo;
     private TtsHelper tts;
     private final Gson gson = new Gson();
-    private int stage, score;
+    private int stage, score, independentMask;
     private boolean helped, checked, kept, pending;
     private String target, pack;
 
@@ -74,13 +74,11 @@ public class MemoryActivity extends AppCompatActivity {
         library = BundledSceneLibrary.merge(com.myapp.myapplication.core.learn.LearnContent.library(this),
                 readScenes(R.raw.scene_photo_lessons), readScenes(R.raw.scene_cloud_lessons));
         b.back.setOnClickListener(v -> finish());
-        b.history.setOnClickListener(v -> PracticeHistoryDialog.show(this,repo.observePracticeHistory("memory"), row -> {
-            try {
-                var lesson = gson.fromJson(row.result,MemoryLesson.class);
-                if (lesson != null && lesson.validFor(lesson.target)) start(lesson);
-                else message("这条记录无法读取");
-            } catch (RuntimeException ex) { message("这条记录无法读取"); }
-        }));
+        b.history.setOnClickListener(v -> new AlertDialog.Builder(this).setTitle("场景练习记录")
+                .setItems(new String[]{"本地记录", "云端记录（Web 与安卓）"}, (dialog, choice) -> {
+                    if (choice == 0) showLocalHistory(); else showCloudHistory();
+                }).setNegativeButton("关闭", null).show());
+        repo.retryScenePractice(getApplicationContext());
         b.library.setOnClickListener(v -> choose());
         b.custom.setOnClickListener(v -> customize());
         b.audio.setOnClickListener(v -> narrate(false));
@@ -126,6 +124,7 @@ public class MemoryActivity extends AppCompatActivity {
             target = card.target;
             stage = state.getInt("stage");
             score = state.getInt("score");
+            independentMask = state.getInt("independentMask");
             checked = state.getBoolean("checked");
             helped = state.getBoolean("helped");
             kept = state.getBoolean("kept");
@@ -336,7 +335,7 @@ public class MemoryActivity extends AppCompatActivity {
     private void start(MemoryLesson lesson) {
         target = lesson.target;
         card = lesson;
-        stage = score = 0;
+        stage = score = independentMask = 0;
         kept = false;
         artVariant = 0;
         artWord = null;
@@ -618,14 +617,61 @@ public class MemoryActivity extends AppCompatActivity {
             String error = card.feedback(text,stage);
             if (!error.isEmpty()) { helped = true; feedback(error); return; }
             checked = true;
-            if (!helped) score++;
+            if (!helped) {
+                score++;
+                independentMask |= 1 << (stage - 1);
+            }
             render();
             feedback(helped ? "答对了 · 本轮用过提示或重试" : "独立答对了！");
             return;
         }
         stage++;
-        if (stage == 3) repo.saveMemoryPractice(card,score);
+        if (stage == 3) {
+            // Dictionary recall/dictation is not a genuine scene. Keep it local.
+            // A rotation from an older app build may have a total without per-stage outcomes.
+            repo.saveMemoryPractice(card, score, getApplicationContext(),
+                    !wordOnly() && score == Integer.bitCount(independentMask),
+                    (independentMask & 1) != 0, (independentMask & 2) != 0);
+        }
         reset();
+    }
+
+    private void showLocalHistory() {
+        PracticeHistoryDialog.show(this, repo.observePracticeHistory("memory"), row -> {
+            try {
+                var lesson = gson.fromJson(row.result, MemoryLesson.class);
+                if (lesson != null && lesson.validFor(lesson.target)) start(lesson);
+                else message("这条记录无法读取");
+            } catch (RuntimeException ex) {
+                message("这条记录无法读取");
+            }
+        });
+    }
+
+    private void showCloudHistory() {
+        ArrayAdapter<String> labels = new ArrayAdapter<>(this, android.R.layout.simple_list_item_1);
+        labels.add("正在加载云端记录…");
+        AlertDialog dialog = new AlertDialog.Builder(this).setTitle("云端场景记录")
+                .setAdapter(labels, null).setPositiveButton("关闭", null).show();
+        repo.cloudSceneHistory(getApplicationContext(), (result, error) -> {
+            if (isDestroyed() || isFinishing() || !dialog.isShowing()) return;
+            labels.clear();
+            if (error != null) {
+                labels.add(error);
+                return;
+            }
+            if (result.items.isEmpty()) labels.add("暂无已同步的记录");
+            var format = java.text.DateFormat.getDateTimeInstance(java.text.DateFormat.SHORT,
+                    java.text.DateFormat.SHORT);
+            for (var row : result.items) {
+                String source = "web".equals(row.platform) ? "Web" : "android".equals(row.platform) ? "安卓" : "其他设备";
+                labels.add(row.phrase + " · 独立答对 " + row.independentCount() + "/2\n"
+                        + source + " · " + format.format(new java.util.Date(row.completedAt)));
+            }
+            if (result.total > result.items.size())
+                labels.add("显示最近 " + result.items.size() + " 条，共 " + result.total + " 条");
+            labels.add("刚完成的练习会在联网后同步，稍后可再查看。");
+        });
     }
 
     private boolean wordOnly() {
@@ -709,6 +755,7 @@ public class MemoryActivity extends AppCompatActivity {
         out.putString("card",gson.toJson(card));
         out.putInt("stage",stage);
         out.putInt("score",score);
+        out.putInt("independentMask", independentMask);
         out.putBoolean("checked",checked);
         out.putBoolean("helped",helped);
         out.putBoolean("kept",kept);

@@ -50,6 +50,8 @@ public final class LearningBackupRepository {
     private static final int FORMAT_VERSION = 2;
     private static final String APPEARANCE = "appearance";
     private static final String SAFE_SETTINGS = "setting_key = 'theme_mode'";
+    private static final String LOCAL_PRACTICE_ONLY =
+            "module <> '" + com.myapp.myapplication.worker.ScenePracticeSync.OUTBOX + "'";
 
     /** Tables added in v14. A format-1 backup legitimately lacks them. */
     private static final List<String> PLANNING_TABLES = Arrays.asList(
@@ -85,7 +87,8 @@ public final class LearningBackupRepository {
             SupportSQLiteDatabase db = appDatabase.getOpenHelper().getReadableDatabase();
             JsonObject tables = new JsonObject();
             for (String table : TABLES) {
-                String filter = "user_settings".equals(table) ? " WHERE " + SAFE_SETTINGS : "";
+                String where = backupWhere(table);
+                String filter = where == null ? "" : " WHERE " + where;
                 tables.add(table, readRows(db, table, filter));
             }
             JsonObject result = new JsonObject();
@@ -120,7 +123,7 @@ public final class LearningBackupRepository {
             for (int i = TABLES.size() - 1; i >= 0; i--) {
                 String table = TABLES.get(i);
                 if (!tables.has(table)) continue;
-                db.delete(table, "user_settings".equals(table) ? SAFE_SETTINGS : null, null);
+                db.delete(table, backupWhere(table), null);
             }
             for (String table : TABLES) {
                 if (!tables.has(table) || !tables.get(table).isJsonArray()) continue;
@@ -321,6 +324,12 @@ public final class LearningBackupRepository {
         }
     }
 
+    private static String backupWhere(String table) {
+        if ("user_settings".equals(table)) return SAFE_SETTINGS;
+        if ("ai_practice_record".equals(table)) return LOCAL_PRACTICE_ONLY;
+        return null;
+    }
+
     private static JsonObject requireTables(JsonObject backup, int version, String message) {
         if (!backup.has("tables") || !backup.get("tables").isJsonObject()) {
             throw new IllegalArgumentException(message);
@@ -338,6 +347,22 @@ public final class LearningBackupRepository {
             if (!entry.isJsonObject() || !entry.getAsJsonObject().has("setting_key")
                     || !"theme_mode".equals(entry.getAsJsonObject().get("setting_key").getAsString()))
                 throw new IllegalArgumentException("备份内含不支持的设置项");
+        }
+        // An outbox belongs to the current login and device database. It is not portable,
+        // even if an older or hand-edited backup happened to contain those rows.
+        if (tables.has("ai_practice_record") && tables.get("ai_practice_record").isJsonArray()) {
+            var practice = new JsonArray();
+            for (var row : tables.getAsJsonArray("ai_practice_record")) {
+                if (row.isJsonObject()) {
+                    var module = row.getAsJsonObject().get("module");
+                    if (module != null && module.isJsonPrimitive()
+                            && com.myapp.myapplication.worker.ScenePracticeSync.OUTBOX.equals(module.getAsString())) {
+                        continue;
+                    }
+                }
+                practice.add(row);
+            }
+            tables.add("ai_practice_record", practice);
         }
         return tables;
     }

@@ -17,13 +17,13 @@ async function submit(){busy.value=true;error.value='';try{
  await authenticate(mode.value,username.value.trim(),password.value);
  const keep=route.value==='/admin'&&identity.value?.role==='student';nav(keep?'/admin':zone.value,true);password.value='';
 }catch(e){error.value=why(e)}finally{busy.value=false}}
-async function out(){error.value='';try{await signout()}catch{error.value='本页已退出，但服务器未确认会话撤销。'}username.value='';password.value='';mode.value='login';nav('/login',true)}
+async function out(){error.value='';username.value='';password.value='';mode.value='login';nav('/login',true);try{await signout()}catch{if(!identity.value)error.value='本页已退出，但服务器未确认会话撤销。'}}
 </script>
 <template>
 <main v-if="!identity" class="entrance">
-  <section class="brand-panel"><div class="mark">W<span>/</span>F</div><p class="eyebrow">WORDFLOW &nbsp; / &nbsp; LANGUAGE LAB</p><h1>让单词<br>回到语境。</h1><p class="lead">从一次相遇，到真正记住。<br>词汇、例句和复习记录，都从这里开始。</p><div class="indexline">01 / 语境记忆　02 / 学习档案</div></section>
+  <section class="brand-panel"><div class="mark">W<span>/</span>F</div><p class="eyebrow">WORDFLOW &nbsp; / &nbsp; 学习手账</p><h1>让单词<br>回到语境。</h1><p class="lead">从一次相遇，到真正记住。<br>词汇、例句和复习记录，都从这里开始。</p><div class="indexline">01 / 语境记忆　02 / 学习档案</div></section>
   <form class="login-card" @submit.prevent="submit">
-    <p class="eyebrow">ACCOUNT ACCESS</p><h2>{{mode==='login'?'欢迎回来':'创建学习账号'}}</h2><p class="muted">学习者和管理员使用各自的账号登录。</p>
+    <p class="eyebrow">开始一小课</p><h2>{{mode==='login'?'欢迎回来':'创建学习账号'}}</h2><p class="muted">学习者和管理员使用各自的账号登录。</p>
     <label>用户名<input v-model="username" name="username" required autocomplete="username" maxlength="64"></label>
     <label>密码<input v-model="password" :autocomplete="mode==='login'?'current-password':'new-password'" type="password" required maxlength="128"></label>
     <p v-if="error||expired" class="alert" role="alert">{{error||'会话已到期，请重新登录。'}}</p>

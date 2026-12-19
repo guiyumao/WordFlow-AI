@@ -1,5 +1,7 @@
 package com.myapp.myapplication.data.repository;
 
+import android.content.Context;
+
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
@@ -20,6 +22,8 @@ import com.myapp.myapplication.data.local.entity.WordEntity;
 import com.myapp.myapplication.data.local.entity.WordSenseEntity;
 import com.myapp.myapplication.data.remote.api.WordFlowApiService;
 import com.myapp.myapplication.data.remote.dto.AiDtos;
+import com.myapp.myapplication.data.remote.dto.ScenePracticeDtos;
+import com.myapp.myapplication.worker.ScenePracticeSync;
 
 import java.util.List;
 import java.util.ArrayList;
@@ -63,9 +67,69 @@ public class AIRepository {
     }
 
     public void saveMemoryPractice(com.myapp.myapplication.core.ai.MemoryLesson lesson, int independent) {
-        executors.diskIO().execute(() -> database.aiPracticeRecordDao().put(new AIPracticeRecordEntity(
-                UUID.randomUUID().toString(), "memory", lesson.phrase + " · 独立答对 " + independent + "/2",
-                lesson.scene, gson.toJson(lesson), System.currentTimeMillis())));
+        saveMemoryPractice(lesson, independent, null, false, false, false);
+    }
+
+    public void saveMemoryPractice(com.myapp.myapplication.core.ai.MemoryLesson lesson, int independent,
+                                   Context context, boolean share, boolean first, boolean second) {
+        // Take the account snapshot at completion, not when a queued lambda eventually runs.
+        String epoch = context == null ? "" : ScenePracticeSync.activeEpoch(context, database);
+        long now = System.currentTimeMillis();
+        var event = share && !epoch.isEmpty()
+                ? ScenePracticeDtos.Completion.create(lesson.target, lesson.phrase, first, second, now) : null;
+        String id = event == null ? UUID.randomUUID().toString() : event.id;
+        executors.diskIO().execute(() -> {
+            var dao = database.aiPracticeRecordDao();
+            database.runInTransaction(() -> {
+                dao.put(new AIPracticeRecordEntity(id, "memory", lesson.phrase + " · 独立答对 " + independent + "/2",
+                        lesson.scene, gson.toJson(lesson), now));
+                if (event != null) {
+                    dao.put(new AIPracticeRecordEntity("scene-outbox:" + id, ScenePracticeSync.OUTBOX,
+                            "", database.getOpenHelper().getDatabaseName(), gson.toJson(event), now));
+                }
+            });
+            if (event != null) ScenePracticeSync.enqueue(context, database, epoch);
+        });
+    }
+
+    public void retryScenePractice(Context context) {
+        String epoch = ScenePracticeSync.activeEpoch(context, database);
+        ScenePracticeSync.enqueue(context, database, epoch);
+    }
+
+    public void cloudSceneHistory(Context context,
+            java.util.function.BiConsumer<ScenePracticeDtos.History, String> done) {
+        String epoch = ScenePracticeSync.activeEpoch(context, database);
+        if (epoch.isEmpty()) {
+            done.accept(null, "登录同一账号后，可查看 Web 和安卓的场景练习记录。");
+            return;
+        }
+        ScenePracticeSync.enqueue(context, database, epoch);
+        executors.networkIO().execute(() -> {
+            ScenePracticeDtos.History history = null;
+            String error = "暂时无法加载云端记录，仍可查看本地练习。";
+            try {
+                var api = ScenePracticeSync.connection(context, database, epoch);
+                if (api != null) {
+                    var response = api.scenePracticeHistory(20, 0).execute();
+                    if (response.isSuccessful() && response.body() != null && response.body().code == 0
+                            && response.body().data != null && response.body().data.items != null) {
+                        history = response.body().data;
+                    } else if (response.code() == 404) {
+                        error = "当前服务器尚未启用场景记录同步。";
+                    }
+                }
+            } catch (java.io.IOException | RuntimeException ignored) {
+                // Offline uses the original Room-backed local history.
+            }
+            final var result = history;
+            final var detail = error;
+            executors.mainThread().execute(() -> {
+                if (!epoch.equals(ScenePracticeSync.activeEpoch(context, database))) {
+                    done.accept(null, "账号已变更，请重新打开记录。");
+                } else done.accept(result, result == null ? detail : null);
+            });
+        });
     }
 
     public void readSavedPhrase(String phrase, java.util.function.Consumer<com.myapp.myapplication.core.ai.MemoryLesson> done) {

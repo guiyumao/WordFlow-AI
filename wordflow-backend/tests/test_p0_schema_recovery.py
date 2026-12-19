@@ -22,20 +22,24 @@ with engine.begin() as c:
     config.attributes["connection"] = c
     command.upgrade(config, revision)
     c.execute(text("DELETE FROM alembic_version"))
-    if partial == "yes":
+    if partial == "editorial":
         c.execute(text("DROP TABLE editorial_scene_audit"))
+    if partial == "practice":
+        c.execute(text("ALTER TABLE scene_practice_events DROP COLUMN second_independent"))
 
 try:
     with TestClient(app) as client:
-        assert partial != "yes", "partial editorial database must be rejected"
+        assert partial == "no", "partial database must be rejected"
         assert client.get("/api/v1/health").status_code == 200
 except RuntimeError as error:
-    if partial != "yes" or "Incomplete unversioned WordFlow scene schema" not in str(error):
+    expected = {"editorial": "Incomplete unversioned WordFlow scene schema",
+                "practice": "Incomplete unversioned WordFlow scene practice schema"}
+    if partial not in expected or expected[partial] not in str(error):
         raise
 else:
     with engine.connect() as c:
-        assert c.execute(text("SELECT version_num FROM alembic_version")).scalar_one() == "0008"
-        assert {"editorial_scenes", "editorial_releases", "editorial_scene_audit"} <= set(inspect(c).get_table_names())
+        assert c.execute(text("SELECT version_num FROM alembic_version")).scalar_one() == "0009"
+        assert {"editorial_scenes", "editorial_releases", "editorial_scene_audit", "scene_practice_events"} <= set(inspect(c).get_table_names())
 """
 
 
@@ -58,4 +62,10 @@ class TestSchemaRecovery(unittest.TestCase):
         self.run_case("0008")
 
     def test_reject_partial_scene_schema(self):
-        self.run_case("0008", "yes")
+        self.run_case("0008", "editorial")
+
+    def test_recover_complete_practice_schema(self):
+        self.run_case("0009")
+
+    def test_reject_partial_practice_schema(self):
+        self.run_case("0009", "practice")
