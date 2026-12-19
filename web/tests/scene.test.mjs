@@ -1,0 +1,11 @@
+import test from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import {matching,hiddenLine,creditPhoto,checkAnswer,linkURL} from '../src/scene-utils.mjs';
+const read=(n)=>JSON.parse(fs.readFileSync(new URL('../public/baseline/'+n,import.meta.url)));
+const {items,headwords,exercises,photos:count}=read('scenes.json'),photos=read('photos.json');
+test('pinned Android baseline with unique exercise ids',()=>{assert.deepEqual([headwords,exercises,count],[819,846,46]);assert.equal(items.length,846);assert.equal(new Set(items.map(s=>s.id)).size,846)});
+test('Chinese/English search and matching stage answer',()=>{const dog=matching(items,' 遛狗 ')[0].content;assert.equal(dog.phrase,'walk the dog');assert.ok(checkAnswer('Dog',dog,'first'));assert.ok(!checkAnswer('dog',dog,'second'));assert.ok(checkAnswer(' WALK   THE Dog ',dog,'second'))});
+test('each baseline exercise obscures both stage answers',()=>{for(const {content:c} of items){for(const s of ['first','second']){assert.ok(hiddenLine(c,s).includes('________'),c.phrase+':'+s)}}});
+test('wind sense, stage, and literal sentence must match the image',()=>{const w=matching(items,'wind').filter(x=>x.content.target==='wind');const m=w.find(x=>x.content.phrase==='strong wind').content;const v=w.find(x=>x.content.phrase==='wind the usb cable').content;assert.equal(creditPhoto(photos,m,'first').file,'wind_windsock.jpg');assert.equal(creditPhoto(photos,v,'first').file,'wind_coil_usb.jpg');assert.equal(creditPhoto(photos,{...m,first:'Different sentence'},'first'),undefined);assert.equal(creditPhoto(photos,v,'second'),undefined)});
+test('external attributions are https only',()=>{assert.equal(linkURL('javascript:alert(1)'),undefined);assert.equal(linkURL('https://example.org/'), 'https://example.org/')});

@@ -1,4 +1,7 @@
-from pydantic import BaseModel, Field
+from pydantic import BaseModel, ConfigDict, Field, StringConstraints
+from typing import Annotated
+
+from app.core.roles import AccountRole
 
 
 class DeviceInfo(BaseModel):
@@ -8,7 +11,14 @@ class DeviceInfo(BaseModel):
     app_version: str = Field(default="", max_length=32)
 
 
+class RoleUpdateRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
+    role: AccountRole
+    reason: Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=200)]
+
+
 class RegisterRequest(BaseModel):
+    model_config = ConfigDict(extra="forbid")
     username: str = Field(min_length=3, max_length=32, pattern=r"^[A-Za-z0-9_\-]+$")
     password: str = Field(min_length=8, max_length=128)
     email: str | None = Field(default=None, max_length=128)

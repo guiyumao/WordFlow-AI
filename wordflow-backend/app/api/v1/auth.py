@@ -1,11 +1,12 @@
 import time
 
 from fastapi import APIRouter, Depends
-from sqlalchemy import delete, func, text
+from sqlalchemy import delete, func, select, text
 from sqlalchemy.exc import IntegrityError
 from sqlalchemy.orm import Session
 
 from app.api.deps import get_current_device, get_current_user, require_admin
+from app.services.account_roles import assign_role
 from app.core.config import settings
 from app.core.exceptions import AppBusinessError
 from app.core.security import (
@@ -46,6 +47,7 @@ from app.schemas.auth_schemas import (
     ProfileUpdateRequest,
     RefreshRequest,
     RegisterRequest,
+    RoleUpdateRequest,
 )
 
 router = APIRouter(prefix="/auth", tags=["Authentication"])
@@ -62,7 +64,8 @@ def public_user(user: UserModel, profile: UserProfileModel | None) -> dict:
         "id": user.id,
         "username": user.username,
         "email": user.email,
-        "is_admin": user.is_admin,
+        "role": user.role,
+        "is_admin": user.role == "admin",
         "nickname": (profile.nickname if profile else "") or user.username,
         "avatar": profile.avatar if profile else "",
         "english_level": profile.english_level if profile else "B2",
@@ -137,7 +140,7 @@ def register(req: RegisterRequest, db: Session = Depends(get_db)):
 
     user = UserModel(
         id=new_id(), username=req.username, email=(req.email.lower() if req.email else None),
-        password_hash=hash_password(req.password), status="active", is_admin=False,
+        password_hash=hash_password(req.password), status="active", role="student", is_admin=False,
     )
     profile = UserProfileModel(user_id=user.id, nickname=req.nickname or req.username)
     settings_row = UserSettingsModel(user_id=user.id, updated_at=now_ms())
@@ -209,7 +212,8 @@ def refresh(req: RefreshRequest, db: Session = Depends(get_db)):
     except InvalidToken as exc:
         raise AppBusinessError(40105, "登录状态已失效，请重新登录。", 401) from exc
     session = db.get(AuthSessionModel, claims.get("sid"))
-    if session is None or session.revoked_at > 0 or session.expires_at < now_ms():
+    if (session is None or session.revoked_at or session.expires_at <= now_ms()
+            or session.user_id != claims.get("sub") or session.device_id != claims.get("dev")):
         raise AppBusinessError(40105, "登录状态已失效，请重新登录。", 401)
     if session.refresh_token_hash != hash_token(req.refresh_token):
         # Reuse of a rotated refresh token: revoke the whole session family.
@@ -220,7 +224,9 @@ def refresh(req: RefreshRequest, db: Session = Depends(get_db)):
     if user is None or user.status != "active" or user.deleted_at is not None:
         raise AppBusinessError(40103, "账号不可用，请重新登录。", 401)
 
-    device = req.device
+    # Legacy clients may send a regenerated device ID on refresh. Keep the
+    # existing session bound to its original device; never reassign credentials.
+    device = req.device if req.device and req.device.device_id == session.device_id else None
     if device is not None:
         _touch_device(db, user.id, device)
     else:
@@ -239,7 +245,8 @@ def refresh(req: RefreshRequest, db: Session = Depends(get_db)):
 
 
 @router.post("/logout")
-def logout(req: LogoutRequest, user: UserModel = Depends(get_current_user), db: Session = Depends(get_db)):
+def logout(req: LogoutRequest, user: UserModel = Depends(get_current_user),
+           device_id: str = Depends(get_current_device), db: Session = Depends(get_db)):
     if req.all_devices:
         db.query(AuthSessionModel).filter(
             AuthSessionModel.user_id == user.id, AuthSessionModel.revoked_at == 0
@@ -256,7 +263,6 @@ def logout(req: LogoutRequest, user: UserModel = Depends(get_current_user), db: 
                 UserDeviceModel.user_id == user.id, UserDeviceModel.device_id == session.device_id
             ).update({UserDeviceModel.status: "logged_out"})
     else:
-        device_id = get_current_device()
         db.query(AuthSessionModel).filter(
             AuthSessionModel.user_id == user.id,
             AuthSessionModel.device_id == device_id,
@@ -411,6 +417,8 @@ def claim_legacy(req: ClaimLegacyRequest, user: UserModel = Depends(get_current_
 @router.delete("/account")
 def delete_account(purge_data: bool = False, user: UserModel = Depends(get_current_user),
                    db: Session = Depends(get_db)):
+    if user.role == "admin":
+        raise AppBusinessError(40910, "请先由另一位管理员移交角色，再注销账号。", 409)
     user.status = "deleted"
     from datetime import UTC, datetime
     user.deleted_at = datetime.now(UTC).replace(tzinfo=None)
@@ -462,6 +470,7 @@ def admin_users(_: UserModel = Depends(require_admin), db: Session = Depends(get
         "code": 0, "message": "ok",
         "data": [
             {"id": u.id, "username": u.username, "status": u.status,
+             "role": u.role, "is_admin": u.role == "admin",
              "created_at": u.created_at.isoformat() if u.created_at else None,
              "last_login": None}
             for u in users
@@ -469,11 +478,35 @@ def admin_users(_: UserModel = Depends(require_admin), db: Session = Depends(get
     }
 
 
+@admin_router.patch("/users/{user_id}/role")
+def update_role(user_id: str, req: RoleUpdateRequest, actor: UserModel = Depends(require_admin),
+                db: Session = Depends(get_db)):
+    if user_id == actor.id:
+        raise AppBusinessError(40910, "不能更改自己的角色。", 409)
+    # Lock both accounts in a consistent order and recheck the actor after waiting.
+    locked = {u.id: u for u in db.scalars(select(UserModel).where(UserModel.id.in_([actor.id, user_id]))
+        .order_by(UserModel.id).with_for_update().execution_options(populate_existing=True))}
+    operator = locked.get(actor.id)
+    target = locked.get(user_id)
+    if operator is None or operator.role != "admin" or operator.status != "active" or operator.deleted_at:
+        raise AppBusinessError(40301, "需要管理员权限。", 403)
+    if target is None:
+        raise AppBusinessError(40401, "用户不存在。", 404)
+    if target.status != "active" or target.deleted_at is not None:
+        raise AppBusinessError(40910, "不能为非活动账号分配角色。", 409)
+    changed = assign_role(db, target, req.role, req.reason, actor_id=actor.id, source="admin_api")
+    db.commit()
+    return {"code": 0, "message": "ok", "data": {"id": target.id, "role": target.role,
+            "is_admin": target.role == "admin", "changed": changed}}
+
+
 @admin_router.post("/users/{user_id}/disable")
 def admin_disable(user_id: str, _: UserModel = Depends(require_admin), db: Session = Depends(get_db)):
     target = db.get(UserModel, user_id)
     if target is None:
         raise AppBusinessError(40401, "用户不存在。", 404)
+    if target.role == "admin":
+        raise AppBusinessError(40910, "请先移交管理员角色，再停用账号。", 409)
     target.status = "disabled"
     db.query(AuthSessionModel).filter(AuthSessionModel.user_id == user_id).update(
         {AuthSessionModel.revoked_at: now_ms()}

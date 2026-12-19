@@ -82,7 +82,34 @@ async def lifespan(_app: FastAPI):
                     progress_columns = {c["name"] for c in inspect(connection).get_columns("user_word_progress")}
                     review_columns = {c["name"] for c in inspect(connection).get_columns("review_log")}
                     if "user_id" in progress_columns:
-                        command.stamp(config, head)
+                        # Do not stamp "head" on old multiuser installations. Each
+                        # revision adds data or constraints the next migration expects.
+                        inspector = inspect(connection)
+                        role_column = "users" in tables and "role" in {
+                            c["name"] for c in inspector.get_columns("users")
+                        }
+                        role_audit = "account_role_audit" in tables
+                        editorial_tables = {"editorial_scenes", "editorial_releases", "editorial_scene_audit"}
+                        editorial_present = tables & editorial_tables
+                        if role_column != role_audit or (editorial_present and not role_audit):
+                            raise RuntimeError("Unrecognized unversioned WordFlow role schema")
+                        if editorial_present:
+                            if editorial_present != editorial_tables:
+                                raise RuntimeError("Incomplete unversioned WordFlow scene schema")
+                            for table in editorial_tables:
+                                actual = {c["name"] for c in inspector.get_columns(table)}
+                                expected = {c.name for c in Base.metadata.tables[table].columns}
+                                if actual != expected:
+                                    raise RuntimeError(f"Incomplete unversioned WordFlow scene schema in {table}")
+                            recovered = "0008"
+                        elif role_audit:
+                            recovered = "0007"
+                        elif "mastery_evidence" in tables:
+                            evidence = {c["name"] for c in inspect(connection).get_columns("mastery_evidence")}
+                            recovered = "0006" if {"attempt_id", "answered_at"} <= evidence else "0005"
+                        else:
+                            recovered = "0004"
+                        command.stamp(config, recovered)
                     elif "voided_at" in review_columns:
                         command.stamp(config, "0003")
                     else:

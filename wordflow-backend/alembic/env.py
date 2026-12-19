@@ -3,7 +3,7 @@ from alembic import context
 from app.core.config import settings
 from app.database.base import Base
 from app.database.session import engine
-from app.models import all_models  # noqa: F401
+from app.models import all_models, scene_workflow  # noqa: F401
 
 
 if context.is_offline_mode():

@@ -1,0 +1,7 @@
+node_modules/
+dist/
+public/baseline/
+.env
+.env.*
+
+test-output/

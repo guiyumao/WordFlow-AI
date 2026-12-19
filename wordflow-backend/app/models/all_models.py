@@ -2,6 +2,7 @@ from datetime import UTC, datetime
 
 from sqlalchemy import (
     BigInteger,
+    CheckConstraint,
     Boolean,
     DateTime,
     Float,
@@ -34,9 +35,25 @@ class UserModel(Base):
     password_hash: Mapped[str] = mapped_column(Text)
     status: Mapped[str] = mapped_column(String(16), default="active")
     is_admin: Mapped[bool] = mapped_column(Boolean, default=False)
+    role: Mapped[str] = mapped_column(String(20), CheckConstraint(
+        "role IN ('student','content_editor','reviewer','admin')", name="ck_users_role"),
+        default="student", server_default="student")
     created_at: Mapped[datetime] = mapped_column(DateTime, default=utc_timestamp)
     updated_at: Mapped[datetime] = mapped_column(DateTime, default=utc_timestamp)
     deleted_at: Mapped[datetime | None] = mapped_column(DateTime, nullable=True)
+
+
+class AccountRoleAuditModel(Base):
+    """Append-only through the application; keep actor/subject IDs even after deletion."""
+    __tablename__ = "account_role_audit"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True)
+    actor_id: Mapped[str | None] = mapped_column(String(36), nullable=True)
+    subject_id: Mapped[str] = mapped_column(String(36))
+    previous_role: Mapped[str] = mapped_column(String(20))
+    new_role: Mapped[str] = mapped_column(String(20))
+    source: Mapped[str] = mapped_column(String(20))
+    reason: Mapped[str] = mapped_column(String(200))
+    created_at: Mapped[datetime] = mapped_column(DateTime, default=utc_timestamp)
 
 
 class UserProfileModel(Base):

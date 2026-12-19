@@ -9,6 +9,7 @@ from app.api.v1 import (
     exams,
     health,
     scene_image,
+    scene_workflow,
     stats_sync,
     sync,
 )
@@ -20,6 +21,7 @@ api_router.include_router(auth.admin_router)
 api_router.include_router(ai_story.router)
 api_router.include_router(ai_extended.router)
 api_router.include_router(scene_image.router)
+api_router.include_router(scene_workflow.router)
 api_router.include_router(exams.router)
 api_router.include_router(ai_exam.router)
 api_router.include_router(stats_sync.router)
