@@ -127,6 +127,8 @@ with sync_playwright() as p:
     logout()
 
     login(student, "learn")
+    page.get_by_role("button", name="后台发布", exact=True).click()
+    expect(page.get_by_text("还没有已发布的场景")).to_be_visible()
     page.get_by_role("navigation", name="学习导航").get_by_role("button", name="记录").click()
     expect(page.get_by_text("累计 1 次复习", exact=False)).to_be_visible()
     page.get_by_role("navigation", name="学习导航").get_by_role("button", name="首页").click()
@@ -175,6 +177,10 @@ with sync_playwright() as p:
     logout()
 
     login(other, "learn")
+    page.get_by_role("button", name="后台发布", exact=True).click()
+    expect(page.locator(".discovery-card")).to_contain_text(ORIGINAL_TITLE)
+    expect(page.locator(".discovery-card")).to_contain_text("后台已发布 · v3")
+    page.screenshot(path=screens / "05-online-published-home.png", full_page=True)
     page.get_by_role("navigation", name="学习导航").get_by_role("button", name="记录").click()
     expect(page.get_by_text("累计 0 次复习", exact=False)).to_be_visible()
     page.get_by_role("navigation", name="学习导航").get_by_role("button", name="场景").click()

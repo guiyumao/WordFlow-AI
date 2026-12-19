@@ -1,6 +1,8 @@
 <script setup lang="ts">
 import {ref,computed,watch,onMounted,onUnmounted,nextTick} from 'vue';
 import PracticeHistory from './PracticeHistory.vue';
+import SceneVignette from './SceneVignette.vue';
+import './scene-first.css';
 import {homePicks} from './home-picks.mjs';
 import './study-home.css';
 import {api,why,identity} from './api';
@@ -24,11 +26,32 @@ type View = 'home'|'library'|'records'|'practice';
 const view=ref<View>('home'),heading=ref<HTMLElement|null>(null),homeQuery=ref(''),buddyInput=ref<HTMLInputElement|null>(null);
 const tabs = [{id:'home',title:'首页',index:'01'},{id:'library',title:'场景',index:'02'},{id:'records',title:'记录',index:'03'}] as const;
 const recommended=computed<Scene[]>(()=>homePicks(base.value?.items??[]));
+const homeFeed=ref<'featured'|'published'>('featured'),published=ref<Scene[]>([]),feedLoading=ref(false),feedError=ref('');
+const homeCards=computed(()=>homeFeed.value==='featured'?recommended.value:published.value);
+const replacementScene=ref<Scene|null>(null);
+function vignette(s:Scene):'park'|'desk'|'city'|'notebook'{
+ const k=s.content.phrase.toLowerCase();
+ return k==='walk the dog'?'park':k==='wind the usb cable'?'desk':k==='take the bus'?'city':'notebook';
+}
+async function loadPublished(){
+ if(feedLoading.value)return;
+ feedLoading.value=true;feedError.value='';
+ try{const r=await api<{items:Scene[]}>('/scenes?limit=3&offset=0');
+  if(alive)published.value=r.items;
+ }catch(e){if(alive)feedError.value=why(e)}finally{if(alive)feedLoading.value=false}
+}
+function selectFeed(feed:'featured'|'published'){
+ homeFeed.value=feed;
+ if(feed==='published')void loadPublished();
+}
+function browseFeed(){
+ q.value='';source.value=homeFeed.value==='published'?'remote':'all';page.value=0;go('library');
+}
 const resumable=computed(()=>!!selected.value&&!completed.value);
 const buddyScene=computed(()=>view.value==='practice'?selected.value:null);
 function go(next:View){
  if(view.value===next)return;
- view.value=next;buddyOpen.value=false;buddyQuestion.value='';buddyAnswer.value='';
+ view.value=next;replacementScene.value=null;buddyOpen.value=false;buddyQuestion.value='';buddyAnswer.value='';
  nextTick(()=>{heading.value?.focus({preventScroll:true});window.scrollTo(0,0)});
 }
 function homeSearch(){
@@ -37,7 +60,7 @@ function homeSearch(){
 }
 function begin(){
  if(resumable.value){go('practice');return}
- if(recommended.value[0])start(recommended.value[0]);else go('library');
+ go('library');
 }
 function toggleBuddy(){
  buddyOpen.value=!buddyOpen.value;
@@ -131,7 +154,16 @@ onUnmounted(()=>{
  alive=false;clock++;clearTimeout(timer);clearInterval(poll);
  window.removeEventListener('online',resume);document.removeEventListener('visibilitychange',resume);
 });
-function start(s:Scene){selected.value=s;stage.value='first';firstIndependent.value=false;secondIndependent.value=false;currentId='';receipt.value=null;reset();go('practice');}
+function start(s:Scene){
+ if(resumable.value){
+  if(selected.value?.id===s.id&&selected.value?.version===s.version){go('practice');return}
+  replacementScene.value=s;
+  nextTick(()=>{const a=document.getElementById('study-replace-choice');a?.focus();a?.scrollIntoView({block:'nearest'})});
+  return;
+ }
+ openScene(s);
+}
+function openScene(s:Scene){replacementScene.value=null;selected.value=s;stage.value='first';firstIndependent.value=false;secondIndependent.value=false;currentId='';receipt.value=null;reset();go('practice');}
 function reset(){answer.value='';verdict.value='';revealed.value=false;usedHint.value=false;completed.value=false;}
 function grade(){if(!selected.value||!answer.value.trim())return;
  const pass=checkAnswer(answer.value,selected.value.content,stage.value);
@@ -144,7 +176,7 @@ function creditRows(c:Content,s:Stage){return (c.textCredits||[]).filter(r=>r.si
 function altRows(c:Content,s:Stage){return (c.altCredits||[]).filter(r=>r.side===s)}
 </script>
 <template>
-<main class="workspace study-layout">
+<main class="workspace study-layout scene-first" :class="{'scene-first-home':view==='home'}">
  <nav class="study-nav" aria-label="学习导航">
   <div class="study-nav-caption"><p class="eyebrow">WORDFLOW</p><b>学习手账</b></div>
   <button v-for="entry in tabs" :key="entry.id" type="button"
@@ -156,28 +188,27 @@ function altRows(c:Content,s:Stage){return (c.altCredits||[]).filter(r=>r.side==
   <p class="eyebrow">学习手账</p>
   <h1 ref="heading" tabindex="-1">{{view==='library'?'场景练习':view==='records'?'我的记录':'专心练一会儿'}}</h1>
  </header>
- <section v-if="view==='home'" class="study-hero">
-  <div class="study-hero-copy">
-   <p class="eyebrow">WORD FLOW JOURNAL / 学习手账</p>
-   <h1 ref="heading" tabindex="-1">今天，学一点就好。</h1>
-   <p>从一个生活场景开始，把认识的单词慢慢用起来。</p>
-   <p v-if="resumable" class="muted study-resume-note">当前练习：{{selected?.content.scene}}，第 {{stage==='first'?'1':'2'}} 轮</p>
-   <button type="button" class="primary study-start" @click="begin">{{resumable?'继续练习':recommended.length?'开始一个场景':'打开场景库'}} <span aria-hidden="true">→</span></button>
-  </div>
-  <div class="study-journal-art" aria-hidden="true">
-   <span class="study-art-tab">01 / 每日一小步</span><span class="study-art-main">word<br>in context<span>.</span></span>
-   <span class="study-art-note">读一句，再想一想。</span>
-  </div>
- </section>
- <div v-if="view==='home'" class="study-quick">
-  <form class="box study-home-search" role="search" @submit.prevent="homeSearch">
-   <label for="study-home-q">搜索场景</label>
-   <div><input id="study-home-q" v-model="homeQuery" placeholder="输入单词、搭配或中文释义"><button type="submit">搜索</button></div>
-  </form>
-  <section class="box study-quick-coach"><div><strong>学习助手</strong><p class="muted">卡住了？先找一条线索。</p></div>
+ <section v-if="view==='home'" class="discovery-head">
+  <div class="discovery-intro">
+   <div><p class="eyebrow">WORDFLOW / 场景英语</p><h1 ref="heading" tabindex="-1">今天遇见一个新场景。</h1>
+    <p>从感兴趣的生活场景开始，练会一句真正用得上的英语。</p></div>
    <button type="button" :aria-expanded="buddyOpen" aria-controls="study-buddy-panel" @click="toggleBuddy">{{buddyOpen?'收起助手':'打开助手'}}</button>
-  </section>
- </div>
+  </div>
+  <form class="discovery-search" role="search" @submit.prevent="homeSearch">
+   <label class="discovery-visually-hidden" for="study-home-q">搜索场景</label>
+   <input id="study-home-q" v-model="homeQuery" type="search" placeholder="搜索单词、搭配或中文释义">
+   <button type="submit">搜索</button>
+  </form>
+ </section>
+ <section v-if="view==='home'&&resumable" class="discovery-resume">
+  <div><strong>接着练上次的场景</strong><p>{{selected?.content.scene}} · 第 {{stage==='first'?'1':'2'}} 轮</p></div>
+  <button type="button" @click="begin">继续练习</button>
+ </section>
+ <section v-if="replacementScene" class="box discovery-confirm" aria-labelledby="study-replace-title">
+  <h2 id="study-replace-title">要换一个场景吗？</h2>
+  <p>你还没做完「{{selected?.content.scene}}」。开始「{{replacementScene.content.scene}}」会结束未完成的这次练习，不影响已经同步的记录。</p>
+  <div class="row"><button id="study-replace-choice" type="button" @click="go('practice')">继续当前练习</button><button type="button" class="primary" @click="openScene(replacementScene!)">开始新场景</button><button type="button" @click="replacementScene=null">取消</button></div>
+ </section>
  <div v-if="view==='practice'&&!completed" class="study-practice-help"><button class="study-buddy-toggle" type="button" :aria-expanded="buddyOpen" aria-controls="study-buddy-panel" @click="toggleBuddy">{{buddyOpen?'收起助手':'打开助手'}}</button></div>
 <aside v-if="buddyOpen" class="box study-buddy" aria-label="学习助手" id="study-buddy-panel">
  <div class="row between"><div><p class="eyebrow">随时来聊两句</p><h2>{{STUDY_BUDDY_LABEL}}</h2></div></div>
@@ -221,13 +252,26 @@ function altRows(c:Content,s:Stage){return (c.altCredits||[]).filter(r=>r.side==
   <div class="pagebar"><button :disabled="page===0" @click="page--">上一页</button><span>{{page+1}} / {{pages}}</span><button :disabled="page+1>=pages" @click="page++">下一页</button><button v-if="remote.length<total" :disabled="fetching" @click="searchServer(true)">更多已发布</button></div>
 </section>
  <template v-if="view==='home'">
-  <section class="box study-recommend">
-   <div class="row between study-section-heading"><div><p class="eyebrow">从哪里开始</p><h2>今日推荐</h2></div><button class="study-text-control" type="button" @click="go('library')">浏览场景库 <span aria-hidden="true">→</span></button></div>
-   <p v-if="baseError" class="alert" role="alert">内置场景暂不可用。<button type="button" @click="loadBase">重新加载</button></p>
-   <p v-else-if="!recommended.length" class="muted" role="status">正在准备内置场景…</p>
-   <div v-else class="study-recommend-grid">
-    <button class="lesson study-recommend-card" v-for="(s,i) in recommended" :key="s.id" type="button" @click="start(s)">
-      <small>场景 {{String(i+1).padStart(2,'0')}}</small><strong>{{s.content.scene}}</strong><span>{{s.content.phrase}}</span><i>{{s.content.meaning}} <span aria-hidden="true">→</span></i>
+  <section class="discovery-feed" aria-labelledby="discovery-feed-title">
+   <div class="discovery-feed-heading"><div><p class="eyebrow">选你感兴趣的</p><h2 id="discovery-feed-title">场景发现</h2></div>
+    <button class="study-text-control" type="button" @click="browseFeed">浏览全部 <span aria-hidden="true">→</span></button></div>
+   <div class="discovery-sources" aria-label="场景来源">
+    <button type="button" :aria-pressed="homeFeed==='featured'" @click="selectFeed('featured')">场景精选</button>
+    <button type="button" :aria-pressed="homeFeed==='published'" @click="selectFeed('published')">后台发布</button>
+   </div>
+   <p v-if="homeFeed==='published'&&feedError" class="alert" role="alert">发布库暂时无法读取。<button type="button" @click="loadPublished">重试发布库</button></p>
+   <p v-if="homeFeed==='published'&&feedLoading" class="muted" role="status">正在读取后台发布…</p>
+   <p v-if="homeFeed==='published'&&!feedLoading&&!feedError&&!homeCards.length" class="empty">还没有已发布的场景，可以先看看场景精选。</p>
+   <p v-if="homeFeed==='featured'&&baseError" class="alert" role="alert">内置场景暂不可用。<button type="button" @click="loadBase">重新加载</button></p>
+   <p v-if="homeFeed==='featured'&&!baseError&&!homeCards.length" class="muted" role="status">正在准备场景精选…</p>
+   <div v-if="homeCards.length" class="discovery-grid" :class="{'single-scene':homeCards.length===1}">
+    <button class="discovery-card" v-for="(s,i) in homeCards" :key="s.id" type="button" @click="start(s)">
+      <SceneVignette :kind="vignette(s)" />
+      <div class="discovery-card-copy">
+       <small>{{homeFeed==='published'?'后台已发布 · v'+s.version:'精选 '+String(i+1).padStart(2,'0')}}</small>
+       <strong>{{s.content.scene}}</strong><span class="discovery-phrase">{{s.content.phrase}}</span><span class="discovery-meaning">{{s.content.meaning}}</span>
+       <span class="discovery-card-action">进入场景 <span aria-hidden="true">→</span></span>
+      </div>
     </button>
    </div>
   </section>

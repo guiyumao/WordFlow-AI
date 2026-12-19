@@ -1,4 +1,4 @@
-"""Use local loopback services with a newly created WordFlow P2 test database."""
+"""Use loopback services with a disposable DB; checks the scene-first Web home."""
 import json
 import os
 import secrets
@@ -39,9 +39,13 @@ with sync_playwright() as p:
     page.get_by_label("密码").fill(password)
     page.get_by_role("button",name="登录 WordFlow").click()
     page.wait_for_url("**/learn")
-    expect(page.get_by_role("heading",name="今天，学一点就好。")).to_be_visible()
-    cta = page.get_by_role("button",name="开始一个场景")
+    expect(page.get_by_role("heading",name="今天遇见一个新场景。")).to_be_visible()
+    cta = page.locator(".discovery-card").first
     expect(cta).to_be_enabled()
+    expect(page.get_by_role("button",name="开始一个场景")).to_have_count(0)
+    page.get_by_role("button",name="后台发布",exact=True).click()
+    expect(page.get_by_text("还没有已发布的场景")).to_be_visible()
+    page.get_by_role("button",name="场景精选",exact=True).click()
     expect(page.get_by_text("第一条学习足迹")).to_be_visible()
     page.screenshot(path=folder/"01-new-home.png",full_page=True)
     nav = page.get_by_role("navigation",name="学习导航")
@@ -53,8 +57,8 @@ with sync_playwright() as p:
     expect(page.locator(".lesson").filter(has_text="wind the usb cable").first).to_be_visible()
     nav.get_by_role("button",name="首页").click()
 
-    pick = page.locator(".study-recommend-card").first
-    phrase = pick.locator(":scope > span").inner_text().strip()
+    pick = page.locator(".discovery-card").first
+    phrase = pick.locator(".discovery-phrase").inner_text().strip()
     batch = page.request.get(web + "/baseline/scenes.json").json()["items"]
     picked = next(row["content"] for row in batch if row["content"]["phrase"]==phrase)
     cta.click()
@@ -68,7 +72,9 @@ with sync_playwright() as p:
     page.get_by_role("button",name="进入第二个场景").click()
     nav.get_by_role("button",name="首页").click()
     expect(page.get_by_text("第 2 轮")).to_be_visible()
-    page.get_by_role("button",name="继续练习").click()
+    page.locator(".discovery-card").nth(1).click()
+    expect(page.get_by_role("heading",name="要换一个场景吗？")).to_be_visible()
+    page.get_by_role("button",name="继续当前练习",exact=True).click()
     expect(page.get_by_text("第二轮 · 回忆搭配")).to_be_visible()
     page.get_by_label("填写空缺的英文").fill(picked["phrase"])
     page.get_by_role("button",name="检查答案").click()
@@ -89,7 +95,7 @@ with sync_playwright() as p:
     page.get_by_role("button",name="刷新记录").click()
     expect(page.get_by_role("alert")).to_contain_text("暂未完成同步")
     nav.get_by_role("button",name="首页").click()
-    expect(page.locator(".study-recommend-card").first).to_be_visible()
+    expect(page.locator(".discovery-card").first).to_be_visible()
     expect(page.locator(".practice-history")).to_contain_text(phrase)
     page.screenshot(path=folder/"04-home-outage.png",full_page=True)
     page.unroute(backend_read)
@@ -100,6 +106,7 @@ with sync_playwright() as p:
     page.evaluate("window.scrollTo(0,0)")
     assert page.evaluate("document.documentElement.scrollWidth <= innerWidth")
     assert cta.bounding_box()["y"] < 650
+    assert page.get_by_label("搜索场景").bounding_box()["y"] < cta.bounding_box()["y"]
     page.screenshot(path=folder/"05-mobile-home.png")
     page.get_by_role("button",name="打开助手").click()
     expect(page.get_by_label("问问助手")).to_be_focused()
