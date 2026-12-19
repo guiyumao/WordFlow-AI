@@ -43,6 +43,9 @@ public class AILearningFragment extends Fragment {
         binding.cardAiDialogue.setOnClickListener(v ->
                 startActivity(new Intent(requireContext(), AIDialogueActivity.class))
         );
+        binding.cardAiSpeakingCoach.setOnClickListener(v ->
+                startActivity(new Intent(requireContext(), AISpeakingCoachActivity.class))
+        );
         binding.cardAiSpeaking.setOnClickListener(v ->
                 startActivity(new Intent(requireContext(), AISpeakingActivity.class))
         );

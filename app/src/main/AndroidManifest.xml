@@ -80,6 +80,10 @@
             android:name=".ui.ai.AISpeakingActivity"
             android:exported="false" />
         <activity
+            android:name=".ui.ai.AISpeakingCoachActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
             android:name=".ui.ai.OcrActivity"
             android:exported="false" />
         <activity

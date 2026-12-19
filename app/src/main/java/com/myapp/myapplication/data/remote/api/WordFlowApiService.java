@@ -54,6 +54,9 @@ public interface WordFlowApiService {
     @POST("api/v1/ai/context")
     Call<ApiResponse<AiDtos.ContextResponse>> analyzeContext(@Body AiDtos.ContextRequest request);
 
+    @GET("api/v1/ai/conversations")
+    Call<ApiResponse<AiDtos.ConversationListResponse>> listConversations(@Query("limit") int limit);
+
     @POST("api/v1/ai/conversations")
     Call<ApiResponse<AiDtos.DialogueStartResponse>> startDialogue(@Body AiDtos.DialogueStartRequest request);
 
@@ -64,6 +67,12 @@ public interface WordFlowApiService {
     Call<ApiResponse<AiDtos.DialogueMessageResponse>> sendDialogueMessage(
             @Path("id") String conversationId,
             @Body AiDtos.DialogueMessageRequest request
+    );
+
+    @POST("api/v1/ai/conversations/{id}/speaking-turn")
+    Call<ApiResponse<AiDtos.SpeakingCoachTurnResponse>> sendSpeakingCoachTurn(
+            @Path("id") String conversationId,
+            @Body AiDtos.SpeakingCoachTurnRequest request
     );
 
     @POST("api/v1/ai/speaking/analyze")

@@ -13,6 +13,13 @@ class DialogueMessageRequest(BaseModel):
     is_voice: bool = False
 
 
+class SpeakingCoachTurnRequest(BaseModel):
+    request_id: str = Field(..., min_length=6, max_length=64)
+    content: str = Field(..., min_length=1, max_length=2000)
+    is_voice: bool = False
+    skip_feedback: bool = False
+
+
 class SpeakingAnalyzeRequest(BaseModel):
     mode: str = "FREE_SPEAKING"
     reference_text: str = ""

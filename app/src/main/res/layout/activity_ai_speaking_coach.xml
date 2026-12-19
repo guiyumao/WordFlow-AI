@@ -1,0 +1,444 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/rootSpeakingCoach"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:background="?android:attr/colorBackground">
+
+    <!-- Top bar -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:gravity="center_vertical"
+        android:paddingHorizontal="12dp"
+        android:paddingVertical="10dp">
+
+        <Button
+            android:id="@+id/btnBack"
+            style="@style/WfListLink"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minWidth="48dp"
+            android:text="‹ 返回" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical"
+            android:paddingHorizontal="6dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="AI 口语陪练"
+                android:textColor="?attr/wfTextPrimary"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tvSessionMeta"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="选一个场景，说一句就能开始"
+                android:textColor="?attr/wfTextSecondary"
+                android:textSize="12sp" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btnNewSession"
+            style="@style/WfTonalButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minHeight="40dp"
+            android:text="新会话"
+            android:textAllCaps="false"
+            android:textSize="13sp" />
+    </LinearLayout>
+
+    <!-- Main scroll area -->
+    <ScrollView
+        android:id="@+id/scrollConversation"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:fillViewport="true">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingHorizontal="16dp"
+            android:paddingBottom="16dp">
+
+            <!-- Scenario picker -->
+            <LinearLayout
+                android:id="@+id/panelScenarioPicker"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp"
+                android:layout_marginTop="4dp"
+                android:background="@drawable/bg_glass_card">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="选择陪练场景"
+                    android:textColor="?attr/wfTextPrimary"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="每说一句会先给出练习参考分和中文纠错，点击「继续对话」后 AI 再接话。"
+                    android:textColor="?attr/wfTextSecondary"
+                    android:textSize="12sp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="12dp">
+
+                    <Spinner
+                        android:id="@+id/spScenario"
+                        android:layout_width="0dp"
+                        android:layout_height="44dp"
+                        android:layout_weight="1" />
+
+                    <Spinner
+                        android:id="@+id/spLevel"
+                        android:layout_width="96dp"
+                        android:layout_height="44dp"
+                        android:layout_marginStart="8dp" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tvRolePreview"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:text="AI 角色：咖啡店店员（Barista）"
+                    android:textColor="?attr/wfTextSecondary"
+                    android:textSize="12sp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="12dp">
+
+                    <Button
+                        android:id="@+id/btnStartSession"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:minHeight="48dp"
+                        android:background="@drawable/bg_gradient_primary"
+                        android:text="开始陪练"
+                        android:textAllCaps="false"
+                        android:textColor="?attr/wfOnPrimary"
+                        android:textSize="15sp" />
+
+                    <Button
+                        android:id="@+id/btnResumeLast"
+                        style="@style/WfTonalButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:minHeight="48dp"
+                        android:text="恢复上次"
+                        android:textAllCaps="false"
+                        android:textSize="13sp"
+                        android:visibility="gone" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Conversation history list -->
+            <LinearLayout
+                android:id="@+id/containerMessages"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:layout_marginTop="10dp" />
+
+            <!-- Pending feedback gate card (AI reply stays hidden until user taps 继续对话) -->
+            <LinearLayout
+                android:id="@+id/panelPendingFeedback"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_glass_card"
+                android:visibility="gone">
+
+                <TextView
+                    android:id="@+id/tvFeedbackScore"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="本轮参考分：-- / 100"
+                    android:textColor="?attr/wfTextPrimary"
+                    android:textSize="18sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvFeedbackSubScores"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:text="切题 --/35 · 语法 --/25 · 用词 --/25 · 清晰 --/15"
+                    android:textColor="?attr/wfTextSecondary"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/tvFeedbackFragment"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:textColor="?attr/wfAccent"
+                    android:textSize="13sp"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/tvFeedbackIssues"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:textColor="?attr/wfTextPrimary"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:id="@+id/tvFeedbackRewrite"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:textColor="?attr/wfTextPrimary"
+                    android:textSize="14sp"
+                    android:textStyle="bold"
+                    android:visibility="gone" />
+
+                <TextView
+                    android:id="@+id/tvFeedbackNote"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="分数仅为口语表达练习参考（非四六级/雅思成绩），仅基于转写文本评价，不包含发音、重音或语速评估。"
+                    android:textColor="?attr/wfTextSecondary"
+                    android:textSize="11sp" />
+
+                <Button
+                    android:id="@+id/btnContinueConversation"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:minHeight="48dp"
+                    android:background="@drawable/bg_gradient_primary"
+                    android:text="继续对话（听 AI 接话）"
+                    android:textAllCaps="false"
+                    android:textColor="?attr/wfOnPrimary"
+                    android:textSize="15sp" />
+            </LinearLayout>
+
+            <!-- Scoring error recovery panel -->
+            <LinearLayout
+                android:id="@+id/panelScoringError"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_glass_card"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="这轮暂未评分"
+                    android:textColor="?attr/wfTextPrimary"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tvScoringErrorDetail"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="4dp"
+                    android:textColor="?attr/wfTextSecondary"
+                    android:textSize="13sp" />
+
+                <TextView
+                    android:id="@+id/tvSavedTurnText"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:textColor="?attr/wfTextPrimary"
+                    android:textSize="14sp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="10dp">
+
+                    <Button
+                        android:id="@+id/btnRetryScoring"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:minHeight="44dp"
+                        android:background="@drawable/bg_gradient_primary"
+                        android:text="重试评分"
+                        android:textAllCaps="false"
+                        android:textColor="?attr/wfOnPrimary" />
+
+                    <Button
+                        android:id="@+id/btnSkipFeedback"
+                        style="@style/WfTonalButton"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:layout_marginStart="8dp"
+                        android:minHeight="44dp"
+                        android:text="跳过本轮反馈"
+                        android:textAllCaps="false" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Transcript confirmation panel -->
+            <LinearLayout
+                android:id="@+id/panelConfirmTranscript"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp"
+                android:layout_marginTop="10dp"
+                android:background="@drawable/bg_glass_card"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="确认转写（未确认不会发送）"
+                    android:textColor="?attr/wfTextPrimary"
+                    android:textSize="14sp"
+                    android:textStyle="bold" />
+
+                <EditText
+                    android:id="@+id/etTranscriptConfirm"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:minLines="2"
+                    android:gravity="top|start"
+                    android:hint="在这里检查或修改你的英文句子…"
+                    android:inputType="textCapSentences|textMultiLine"
+                    android:textColor="?attr/wfTextPrimary"
+                    android:textSize="15sp" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_marginTop="8dp">
+
+                    <Button
+                        android:id="@+id/btnConfirmSend"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1.3"
+                        android:minHeight="44dp"
+                        android:background="@drawable/bg_gradient_primary"
+                        android:text="确认发送"
+                        android:textAllCaps="false"
+                        android:textColor="?attr/wfOnPrimary" />
+
+                    <Button
+                        android:id="@+id/btnRerecord"
+                        style="@style/WfTonalButton"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="0.9"
+                        android:layout_marginStart="6dp"
+                        android:minHeight="44dp"
+                        android:text="重录"
+                        android:textAllCaps="false" />
+
+                    <Button
+                        android:id="@+id/btnCancelTranscript"
+                        style="@style/WfListLink"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:minHeight="44dp"
+                        android:text="取消" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Live TTS control notice -->
+            <TextView
+                android:id="@+id/tvTtsHint"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:textColor="?attr/wfTextSecondary"
+                android:textSize="12sp"
+                android:visibility="gone" />
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Bottom state & action bar -->
+    <LinearLayout
+        android:id="@+id/panelBottomControls"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="16dp"
+        android:paddingVertical="10dp"
+        android:background="@drawable/bg_glass_card"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/tvStateLabel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="准备好了，点击开始说话"
+            android:textColor="?attr/wfTextSecondary"
+            android:textSize="12sp"
+            android:gravity="center" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:layout_marginTop="8dp">
+
+            <Button
+                android:id="@+id/btnMic"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:minHeight="48dp"
+                android:background="@drawable/bg_gradient_primary"
+                android:text="开始说话"
+                android:textAllCaps="false"
+                android:textColor="?attr/wfOnPrimary"
+                android:textSize="15sp" />
+
+            <Button
+                android:id="@+id/btnUseText"
+                style="@style/WfTonalButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:minHeight="48dp"
+                android:text="改用文字"
+                android:textAllCaps="false"
+                android:textSize="13sp" />
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>

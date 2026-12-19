@@ -261,6 +261,17 @@ public class AIRepository {
         return executeApi(() -> getApiServiceSync().getDialogue(id));
     }
 
+    public LiveData<Resource<AiDtos.ConversationListResponse>> listConversations(int limit) {
+        return executeApi(() -> getApiServiceSync().listConversations(limit));
+    }
+
+    public LiveData<Resource<AiDtos.SpeakingCoachTurnResponse>> sendSpeakingCoachTurn(
+            String convId, String requestId, String content, boolean isVoice, boolean skipFeedback) {
+        return executeApi(() -> getApiServiceSync().sendSpeakingCoachTurn(
+                convId, new AiDtos.SpeakingCoachTurnRequest(requestId, content, isVoice, skipFeedback)
+        ));
+    }
+
     public LiveData<Resource<AiDtos.SpeakingAnalyzeResponse>> analyzeSpeaking(String mode, String refText, String transcript) {
         return executeApi(() -> getApiServiceSync().analyzeSpeaking(
                 new AiDtos.SpeakingAnalyzeRequest(mode, refText, transcript)
