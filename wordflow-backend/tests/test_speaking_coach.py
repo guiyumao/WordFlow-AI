@@ -289,3 +289,32 @@ def test_provider_whitespace_finish_stop_is_retryable_not_a_score(monkeypatch):
     else:
         raise AssertionError("Whitespace-only model response was accepted.")
     assert len(requests_seen) == 2
+
+
+def test_interrupted_turn_recovery_reuses_id_without_duplicate_history(monkeypatch):
+    # HTTP simulation of a client losing a response and reopening the app.
+    with TestClient(app) as client:
+        a, b = register(client), register(client)
+        start = a.post("/api/v1/ai/conversations", json={
+            "scenario": "点咖啡", "role_name": "Barista", "cefr_level": "A2"
+        })
+        assert start.status_code == 200
+        path = "/api/v1/ai/conversations/" + start.json()["data"]["conversation_id"]
+        request = {"request_id": "resume-qa-001", "content": "I want one coffee big.", "is_voice": False}
+        monkeypatch.setattr("app.api.v1.ai_extended.get_llm_provider", lambda: None)
+        assert a.post(path + "/speaking-turn", json=request).status_code == 503
+        assert len(a.get(path).json()["data"]["messages"]) == 1
+        assert b.get(path).status_code == 404
+
+        fake = FakeSpeakingProvider([_turn_payload()])
+        monkeypatch.setattr("app.api.v1.ai_extended.get_llm_provider", lambda: fake)
+        success = a.post(path + "/speaking-turn", json=request)
+        assert success.status_code == 200
+        history = a.get(path).json()["data"]["messages"]
+        assert len(history) == 3
+        assert history[-1]["request_id"] == request["request_id"]
+        assert history[-1]["score"] == success.json()["data"]["score"]
+        again = a.post(path + "/speaking-turn", json=request)
+        assert again.status_code == 200 and again.json()["data"]["deduplicated"]
+        assert fake.calls == 1
+        assert a.get(path).json()["data"]["messages"] == history

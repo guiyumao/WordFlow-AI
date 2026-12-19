@@ -427,6 +427,7 @@ def reconcile_slots() -> dict:
                "pruned": pruned,
                "queue_pruned": len(parked),
                "queue_pruned_by_status": dict(Counter(item["status"] for item in parked))}
+    WORK.mkdir(parents=True, exist_ok=True)
     (WORK / "reconcile.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1),
                                          encoding="utf-8")
     print(json.dumps({k: summary[k] for k in ("checked_approved", "already", "replanted",
@@ -732,6 +733,7 @@ def run_review(overrides_file: Path) -> dict:
                "accepted": len(accepts),
                "promoted": sum(1 for item in promoted if item["result"] not in kept),
                "promote_skipped": [item for item in promoted if item["result"] in kept][:40]}
+    WORK.mkdir(parents=True, exist_ok=True)
     (WORK / "review-applied.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1),
                                               encoding="utf-8")
     print(json.dumps(summary, ensure_ascii=False))
@@ -896,6 +898,7 @@ async def run_refetch(words: list[str], force: bool = False, dry_run: bool = Fal
     summary = {"requested": len(words), "force": force,
                "counts": dict(Counter(item["result"] for item in results)),
                "quarantine": str(trash), "results": results}
+    WORK.mkdir(parents=True, exist_ok=True)
     (WORK / "refetch.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1),
                                        encoding="utf-8")
     print(json.dumps({k: summary[k] for k in ("requested", "force", "counts")},
@@ -947,6 +950,7 @@ def run_tighten(apply: bool = False) -> dict:
         for key in sorted(touched_keys):
             scene.persist_slots(key)
     summary = {"apply": apply, "demoted": len(hits), "hits": hits}
+    WORK.mkdir(parents=True, exist_ok=True)
     (WORK / "tighten.json").write_text(json.dumps(summary, ensure_ascii=False, indent=1),
                                        encoding="utf-8")
     print(json.dumps({"apply": apply, "demoted": len(hits),

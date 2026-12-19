@@ -1,0 +1,13 @@
+{
+  "target": "look forward to",
+  "scene": "校园社团",
+  "model_output": {
+    "phrase": "look forward to",
+    "meaning": "期待",
+    "first": "We look forward to meeting the new members at the club fair on Friday.",
+    "firstZh": "我们期待周五在社团招新会上见到新成员。",
+    "second": "I look forward to hearing my grandmother’s stories when I visit her this weekend.",
+    "secondZh": "我期待这个周末去看奶奶时听她讲故事。",
+    "tip": "这里的 to 是介词，后面接名词或动词的 ing 形式。"
+  }
+}

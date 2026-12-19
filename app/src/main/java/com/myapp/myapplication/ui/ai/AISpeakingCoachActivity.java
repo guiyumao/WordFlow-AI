@@ -15,22 +15,28 @@ import android.widget.Toast;
 
 import androidx.activity.result.ActivityResultLauncher;
 import androidx.activity.result.contract.ActivityResultContracts;
+import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.core.content.ContextCompat;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowCompat;
 import androidx.core.view.WindowInsetsCompat;
+import androidx.lifecycle.Lifecycle;
 
 import com.myapp.myapplication.WordFlowApp;
 import com.myapp.myapplication.core.audio.SpeechRecognizerGateway;
 import com.myapp.myapplication.core.concurrency.Resource;
+import com.myapp.myapplication.core.session.AccountStore;
 import com.myapp.myapplication.core.theme.ThemeManager;
 import com.myapp.myapplication.core.utils.TtsHelper;
 import com.myapp.myapplication.data.remote.dto.AiDtos;
 import com.myapp.myapplication.data.repository.AIRepository;
 import com.myapp.myapplication.databinding.ActivityAiSpeakingCoachBinding;
 import com.myapp.myapplication.worker.ScenePracticeSync;
+
+import org.json.JSONException;
+import org.json.JSONObject;
 
 import java.util.Collections;
 import java.util.List;
@@ -72,12 +78,15 @@ public class AISpeakingCoachActivity extends AppCompatActivity {
     private SpeechRecognizerGateway speechGateway;
     private TtsHelper ttsHelper;
     private SharedPreferences prefs;
+    private AccountStore accountStore;
 
     private String accountEpoch = "";
     private String conversationId = "";
     private String pendingRequestId = "";
     private String pendingUserText = "";
     private boolean pendingIsVoice = false;
+    private boolean pendingSkip = false;
+    private boolean historyLoaded;
     private AiDtos.SpeakingCoachTurnResponse pendingTurnResponse;
 
     private TurnState state = TurnState.PICKING;
@@ -113,6 +122,7 @@ public class AISpeakingCoachActivity extends AppCompatActivity {
         speechGateway = new SpeechRecognizerGateway();
         ttsHelper = new TtsHelper(this);
         prefs = getSharedPreferences(PREFS_NAME, MODE_PRIVATE);
+        accountStore = AccountStore.get(this);
         accountEpoch = safeAccountEpoch(app);
 
         setupScenarioPickers();
@@ -123,9 +133,39 @@ public class AISpeakingCoachActivity extends AppCompatActivity {
     private String safeAccountEpoch(WordFlowApp app) {
         try {
             String ep = ScenePracticeSync.activeEpoch(this, app.getDatabase());
-            return ep == null ? "guest" : ep;
+            return ep == null ? "" : ep;
         } catch (RuntimeException ignored) {
-            return "guest";
+            return "";
+        }
+    }
+
+    private boolean sameAccount() {
+        return !accountEpoch.isEmpty() && accountEpoch.equals(
+                safeAccountEpoch((WordFlowApp) getApplication()));
+    }
+
+    private SpeakingTurnRecovery.Draft readDraft(String id) {
+        String raw = accountStore.readSpeakingDraft(accountEpoch);
+        if (raw.isEmpty()) return null;
+        try {
+            JSONObject json = new JSONObject(raw);
+            var draft = new SpeakingTurnRecovery.Draft(json.getString("conversation"),
+                    json.getString("request"), json.getString("text"),
+                    json.getBoolean("voice"), json.getBoolean("skip"));
+            return draft.validFor(id) ? draft : null;
+        } catch (JSONException ignored) {
+            return null;
+        }
+    }
+
+    private boolean writeDraft(SpeakingTurnRecovery.Draft draft) {
+        try {
+            JSONObject json = new JSONObject()
+                    .put("conversation", draft.conversationId).put("request", draft.requestId)
+                    .put("text", draft.text).put("voice", draft.voice).put("skip", draft.skip);
+            return accountStore.saveSpeakingDraft(accountEpoch, json.toString());
+        } catch (JSONException ignored) {
+            return false;
         }
     }
 
@@ -159,7 +199,18 @@ public class AISpeakingCoachActivity extends AppCompatActivity {
     private void setupButtons() {
         binding.btnBack.setOnClickListener(v -> finish());
         binding.btnNewSession.setOnClickListener(v -> resetToPicker());
-        binding.btnStartSession.setOnClickListener(v -> startNewSession());
+        binding.btnStartSession.setOnClickListener(v -> {
+            String lastId = prefs.getString(lastConvKey(), "");
+            if (readDraft(lastId) == null) {
+                startNewSession();
+            } else {
+                new AlertDialog.Builder(this)
+                        .setMessage("开始新会话会放弃上一轮保留的草稿。服务器已保存的历史不会被删除。")
+                        .setNegativeButton("取消", null)
+                        .setPositiveButton("开始新会话", (dialog, which) -> startNewSession())
+                        .show();
+            }
+        });
         binding.btnResumeLast.setOnClickListener(v -> resumeLastSession());
 
         binding.btnMic.setOnClickListener(v -> onMicButtonClick());
@@ -177,8 +228,34 @@ public class AISpeakingCoachActivity extends AppCompatActivity {
         });
 
         binding.btnContinueConversation.setOnClickListener(v -> revealPendingAiReply());
-        binding.btnRetryScoring.setOnClickListener(v -> submitTurn(false));
+        binding.btnRetryScoring.setOnClickListener(v -> {
+            if (historyLoaded) submitTurn(pendingSkip);
+            else resumeLastSession();
+        });
+        binding.btnDiscardTurn.setOnClickListener(v -> new AlertDialog.Builder(this)
+                .setMessage("本机将不再保留此句。服务器已保存的轮次不会被删除。")
+                .setNegativeButton("取消", null)
+                .setPositiveButton("放弃草稿", (dialog, which) -> discardDraft())
+                .show());
         binding.btnSkipFeedback.setOnClickListener(v -> submitTurn(true));
+    }
+
+    private void discardDraft() {
+        if (!sameAccount()) return;
+        accountStore.clearSpeakingDraft(accountEpoch);
+        resetToPicker();
+        // Keep the old gate until the server confirms whether the sentence was committed.
+        // This prevents a lost response from revealing a scored reply before Continue.
+        resumeLastSession();
+    }
+
+    private void showSavedDraft(String message) {
+        binding.tvScoringErrorDetail.setText(message);
+        binding.tvSavedTurnText.setText("本轮英文：" + pendingUserText);
+        binding.btnRetryScoring.setText(!historyLoaded ? "重新连接" : pendingSkip ? "重试接话" : "重试评分");
+        binding.btnSkipFeedback.setVisibility(!historyLoaded || pendingSkip ? View.GONE : View.VISIBLE);
+        setState(TurnState.SCORING_ERROR, "这轮暂未完成");
+        scrollToBottom();
     }
 
     private void checkResumableSession() {
@@ -197,7 +274,11 @@ public class AISpeakingCoachActivity extends AppCompatActivity {
         pendingRequestId = "";
         pendingUserText = "";
         pendingTurnResponse = null;
+        pendingSkip = false;
+        historyLoaded = false;
         binding.containerMessages.removeAllViews();
+        binding.btnStartSession.setEnabled(true);
+        binding.btnResumeLast.setEnabled(true);
         binding.tvTtsHint.setVisibility(View.GONE);
         binding.tvSessionMeta.setText("选一个场景，说一句就能开始");
         checkResumableSession();
@@ -205,6 +286,10 @@ public class AISpeakingCoachActivity extends AppCompatActivity {
     }
 
     private void startNewSession() {
+        if (!sameAccount()) {
+            Toast.makeText(this, "请先登录，再开始口语陪练。", Toast.LENGTH_LONG).show();
+            return;
+        }
         stopAudioAndMic();
         int idx = Math.max(0, Math.min(binding.spScenario.getSelectedItemPosition(), SCENARIOS.length - 1));
         String scenario = SCENARIOS[idx];
@@ -213,14 +298,19 @@ public class AISpeakingCoachActivity extends AppCompatActivity {
 
         final int epoch = ++sessionEpoch;
         binding.btnStartSession.setEnabled(false);
+        binding.btnResumeLast.setEnabled(false);
         binding.tvSessionMeta.setText("正在创建场景会话…");
 
         aiRepository.startDialogue(scenario, role, level, Collections.emptyList()).observe(this, res -> {
-            if (epoch != sessionEpoch || res == null || res.status == Resource.Status.LOADING) return;
+            if (epoch != sessionEpoch || !sameAccount() || res == null || res.status == Resource.Status.LOADING) return;
             binding.btnStartSession.setEnabled(true);
+            binding.btnResumeLast.setEnabled(true);
             if (res.status == Resource.Status.SUCCESS && res.data != null && !TextUtils.isEmpty(res.data.conversationId)) {
+                accountStore.clearSpeakingDraft(accountEpoch);
+                String previousId = prefs.getString(lastConvKey(), "");
                 conversationId = res.data.conversationId;
-                prefs.edit().putString(lastConvKey(), conversationId).apply();
+                historyLoaded = true;
+                prefs.edit().remove(gateKey(previousId)).putString(lastConvKey(), conversationId).apply();
                 binding.containerMessages.removeAllViews();
                 binding.tvSessionMeta.setText(scenario + " · " + role + " · " + level);
                 appendAiMessageCard(res.data.openingMessage, res.data.openingZh, true);
@@ -237,20 +327,27 @@ public class AISpeakingCoachActivity extends AppCompatActivity {
 
     private void resumeLastSession() {
         String savedId = prefs.getString(lastConvKey(), "");
-        if (TextUtils.isEmpty(savedId)) {
+        if (!sameAccount() || TextUtils.isEmpty(savedId)) {
             Toast.makeText(this, "没有可恢复的会话", Toast.LENGTH_SHORT).show();
             return;
         }
         stopAudioAndMic();
         final int epoch = ++sessionEpoch;
         binding.btnResumeLast.setEnabled(false);
+        binding.btnStartSession.setEnabled(false);
+        binding.btnRetryScoring.setEnabled(false);
+        binding.btnDiscardTurn.setEnabled(false);
         binding.tvSessionMeta.setText("正在恢复上次会话…");
 
         aiRepository.loadDialogue(savedId).observe(this, res -> {
-            if (epoch != sessionEpoch || res == null || res.status == Resource.Status.LOADING) return;
+            if (epoch != sessionEpoch || !sameAccount() || res == null || res.status == Resource.Status.LOADING) return;
             binding.btnResumeLast.setEnabled(true);
+            binding.btnStartSession.setEnabled(true);
+            binding.btnRetryScoring.setEnabled(true);
+            binding.btnDiscardTurn.setEnabled(true);
             if (res.status == Resource.Status.SUCCESS && res.data != null && res.data.messages != null) {
                 conversationId = savedId;
+                historyLoaded = true;
                 binding.containerMessages.removeAllViews();
                 String meta = (res.data.scenario != null ? res.data.scenario : "口语陪练")
                         + " · " + (res.data.role != null ? res.data.role : "AI")
@@ -260,9 +357,22 @@ public class AISpeakingCoachActivity extends AppCompatActivity {
                 List<AiDtos.DialogueHistoryMessage> msgs = res.data.messages;
                 String heldId = prefs.getString(gateKey(savedId), "");
                 AiDtos.DialogueHistoryMessage last = msgs.isEmpty() ? null : msgs.get(msgs.size() - 1);
-                boolean holdLast = last != null && last.score != null
-                        && "AI".equalsIgnoreCase(last.sender) && !TextUtils.isEmpty(heldId)
-                        && heldId.equals(last.requestId);
+                boolean lastIsAi = last != null && "AI".equalsIgnoreCase(last.sender);
+                SpeakingTurnRecovery.Draft draft = readDraft(savedId);
+                boolean draftCommitted = false;
+                if (draft != null) {
+                    for (AiDtos.DialogueHistoryMessage m : msgs) {
+                        if ("AI".equalsIgnoreCase(m.sender) && draft.requestId.equals(m.requestId)) {
+                            draftCommitted = true;
+                            break;
+                        }
+                    }
+                }
+                var recovery = SpeakingTurnRecovery.resolve(savedId, heldId,
+                        lastIsAi ? last.requestId : null, lastIsAi && last.score != null,
+                        draftCommitted, draft);
+                boolean holdLast = recovery == SpeakingTurnRecovery.Next.FEEDBACK_FIRST;
+                if (draftCommitted) accountStore.clearSpeakingDraft(accountEpoch);
                 for (AiDtos.DialogueHistoryMessage m : msgs) {
                     if ("USER".equalsIgnoreCase(m.sender)) {
                         appendUserMessageCard(m.content);
@@ -291,14 +401,33 @@ public class AISpeakingCoachActivity extends AppCompatActivity {
                     pendingRequestId = heldId;
                     renderPendingFeedbackGate(pendingTurnResponse);
                     setState(TurnState.FEEDBACK_GATE, "已恢复本轮反馈，点「继续对话」再听 AI 接话。");
+                } else if (recovery == SpeakingTurnRecovery.Next.RETRY_DRAFT) {
+                    pendingRequestId = draft.requestId;
+                    pendingUserText = draft.text;
+                    pendingIsVoice = draft.voice;
+                    pendingSkip = draft.skip;
+                    showSavedDraft("已恢复上次的英文句子。重试会沿用原来的请求，不会重新计一轮。");
                 } else {
+                    prefs.edit().remove(gateKey(savedId)).apply();
                     setState(TurnState.IDLE, "已恢复历史对话，可以继续下一轮。");
                 }
                 scrollToBottom();
             } else {
                 String msg = res.message != null ? res.message : "会话无法恢复，可能已过期或属于其他账号。";
                 Toast.makeText(this, msg, Toast.LENGTH_LONG).show();
-                binding.tvSessionMeta.setText("恢复失败，可开始新会话");
+                SpeakingTurnRecovery.Draft draft = readDraft(savedId);
+                if (draft != null) {
+                    conversationId = savedId;
+                    historyLoaded = false;
+                    pendingRequestId = draft.requestId;
+                    pendingUserText = draft.text;
+                    pendingIsVoice = draft.voice;
+                    pendingSkip = draft.skip;
+                    binding.tvSessionMeta.setText("无法同步上次会话");
+                    showSavedDraft("原句仍保存在本机。重新连接后再核对服务器记录。");
+                } else {
+                    binding.tvSessionMeta.setText("恢复失败，可重试或开始新会话");
+                }
             }
         });
     }
@@ -412,23 +541,34 @@ public class AISpeakingCoachActivity extends AppCompatActivity {
     }
 
     private void submitTurn(boolean skipFeedback) {
-        if (TextUtils.isEmpty(conversationId) || TextUtils.isEmpty(pendingUserText)) return;
+        if (!sameAccount() || !historyLoaded || TextUtils.isEmpty(conversationId) || TextUtils.isEmpty(pendingUserText)) return;
         stopAudioAndMic();
         final int epoch = sessionEpoch;
         final String reqId = pendingRequestId;
-        // Persist only the pending round identifier; never store the recording here.
-        prefs.edit().putString(gateKey(conversationId), reqId).apply();
+        final String submittedConversation = conversationId;
+        pendingSkip = skipFeedback;
+        var draft = new SpeakingTurnRecovery.Draft(
+                submittedConversation, reqId, pendingUserText, pendingIsVoice, skipFeedback);
+        // A request is not dispatched until both the encrypted text and unrevealed marker are durable.
+        // No recording is kept, and the encrypted draft is in the already-excluded account preferences.
+        if (!draft.validFor(submittedConversation) || !writeDraft(draft)
+                || !prefs.edit().putString(gateKey(submittedConversation), reqId).commit()) {
+            showSavedDraft("无法保存此句，未发送。请保留当前页面并重试。");
+            return;
+        }
         setState(TurnState.SCORING, skipFeedback ? "正在请求 AI 接话…" : "正在评分…");
 
         aiRepository.sendSpeakingCoachTurn(conversationId, reqId, pendingUserText, pendingIsVoice, skipFeedback)
                 .observe(this, res -> {
-                    if (epoch != sessionEpoch || !reqId.equals(pendingRequestId) || res == null
+                    if (epoch != sessionEpoch || !sameAccount() || !submittedConversation.equals(conversationId)
+                            || !reqId.equals(pendingRequestId) || res == null
                             || res.status == Resource.Status.LOADING) {
                         return;
                     }
                     if (res.status == Resource.Status.SUCCESS && res.data != null) {
+                        accountStore.clearSpeakingDraft(accountEpoch);
                         pendingTurnResponse = res.data;
-                        appendUserMessageCard(pendingUserText);
+                        appendUserMessageCard(draft.text);
                         if (res.data.feedbackSkipped || res.data.score == null) {
                             appendSkippedNoticeCard();
                             revealPendingAiReply();
@@ -440,10 +580,7 @@ public class AISpeakingCoachActivity extends AppCompatActivity {
                     } else {
                         // Never fabricate fake scores on error!
                         String err = res.message != null ? res.message : "网络连接异常或 AI 服务未配置。";
-                        binding.tvScoringErrorDetail.setText(err);
-                        binding.tvSavedTurnText.setText("已保留你的句子：" + pendingUserText);
-                        setState(TurnState.SCORING_ERROR, "这轮暂未评分，可重试或明确跳过");
-                        scrollToBottom();
+                        showSavedDraft(err);
                     }
                 });
     }
@@ -487,7 +624,7 @@ public class AISpeakingCoachActivity extends AppCompatActivity {
     }
 
     private void revealPendingAiReply() {
-        if (pendingTurnResponse == null) return;
+        if (!sameAccount() || pendingTurnResponse == null) return;
         AiDtos.SpeakingCoachTurnResponse turn = pendingTurnResponse;
         if (!turn.feedbackSkipped && turn.score != null) {
             appendScoreSummaryCard(turn.score, turn.highlightedFragment, turn.issuesZh, turn.naturalRewrite);
@@ -506,7 +643,8 @@ public class AISpeakingCoachActivity extends AppCompatActivity {
     }
 
     private void speakWithFeedback(String englishText) {
-        if (TextUtils.isEmpty(englishText)) return;
+        if (!sameAccount() || TextUtils.isEmpty(englishText)
+                || !getLifecycle().getCurrentState().isAtLeast(Lifecycle.State.RESUMED)) return;
         if (isCaptureActive()) {
             Toast.makeText(this, "请完成录音后再播放英文。", Toast.LENGTH_SHORT).show();
             return;
@@ -666,6 +804,16 @@ public class AISpeakingCoachActivity extends AppCompatActivity {
 
     private void scrollToBottom() {
         binding.scrollConversation.post(() -> binding.scrollConversation.fullScroll(View.FOCUS_DOWN));
+    }
+
+    @Override
+    protected void onStart() {
+        super.onStart();
+        if (!accountEpoch.isEmpty() && !sameAccount()) {
+            sessionEpoch++;
+            stopAudioAndMic();
+            finish();
+        }
     }
 
     @Override

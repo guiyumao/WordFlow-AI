@@ -32,6 +32,7 @@ public final class AccountStore {
     private static final String KEY_USERNAME = "username";
     private static final String KEY_DEVICE = "device_id";
     private static final String KEY_SCOPE = "db_name";
+    private static final String KEY_SPEAKING_DRAFT = "speaking_draft";
 
     private static volatile AccountStore instance;
 
@@ -150,6 +151,7 @@ public final class AccountStore {
                 .putString(KEY_USER_ID, userId)
                 .putString(KEY_USERNAME, username)
                 .putString(KEY_SCOPE, scopeName)
+                .remove(KEY_SPEAKING_DRAFT)
                 .putString("endpoint", endpoint)
                 .putString("session_epoch", UUID.randomUUID().toString())
                 .apply();
@@ -188,6 +190,27 @@ public final class AccountStore {
         return true;
     }
 
+    /** One encrypted, unconfirmed speaking turn per signed-in session; no audio is stored. */
+    public synchronized boolean saveSpeakingDraft(String expectedEpoch, String json) {
+        if (expectedEpoch.isEmpty() || !expectedEpoch.equals(epoch())) return false;
+        try {
+            return preferences.edit().putString(KEY_SPEAKING_DRAFT, encrypt(json)).commit();
+        } catch (IllegalStateException e) {
+            return false;
+        }
+    }
+
+    public synchronized String readSpeakingDraft(String expectedEpoch) {
+        if (expectedEpoch.isEmpty() || !expectedEpoch.equals(epoch())) return "";
+        return decrypt(preferences.getString(KEY_SPEAKING_DRAFT, ""));
+    }
+
+    public synchronized void clearSpeakingDraft(String expectedEpoch) {
+        if (!expectedEpoch.isEmpty() && expectedEpoch.equals(epoch())) {
+            preferences.edit().remove(KEY_SPEAKING_DRAFT).apply();
+        }
+    }
+
     public synchronized void clear() {
         preferences.edit()
                 .remove(KEY_ACCESS)
@@ -195,6 +218,7 @@ public final class AccountStore {
                 .remove(KEY_USER_ID)
                 .remove(KEY_USERNAME)
                 .remove(KEY_SCOPE).remove("endpoint").remove("session_epoch")
+                .remove(KEY_SPEAKING_DRAFT)
                 .apply();
     }
 }

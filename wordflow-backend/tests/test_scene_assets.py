@@ -365,18 +365,20 @@ def test_http_exposes_the_semantic_ids_and_audit_fields(media, monkeypatch):
 
 
 # ---------------------------------------------------------------- human review
-def scene_build_module():
+def scene_build_module(tmp_path, monkeypatch):
     """tools/scene_build.py is a script, so it is loaded by path and cached once."""
     import importlib.util
     from pathlib import Path
     cached = globals().get("_BUILD_MODULE")
     if cached is not None:
+        monkeypatch.setattr(cached, "WORK", tmp_path / "not-yet-created" / "reports")
         return cached
     path = Path(__file__).resolve().parents[1] / "tools" / "scene_build.py"
     spec = importlib.util.spec_from_file_location("wf_scene_build", path)
     module = importlib.util.module_from_spec(spec)
     spec.loader.exec_module(module)
     globals()["_BUILD_MODULE"] = module
+    monkeypatch.setattr(module, "WORK", tmp_path / "not-yet-created" / "reports")
     return module
 
 
@@ -427,7 +429,7 @@ def test_a_human_verdict_accepts_a_queued_picture(media, tmp_path, monkeypatch):
     """REVIEW_REQUIRED had no way back into the library: queued pictures stayed unusable."""
     import json
     monkeypatch.setattr(settings, "scene_audit_dir", str(media / "_audit"))
-    build = scene_build_module()
+    build = scene_build_module(tmp_path, monkeypatch)
     scene._slots = None
     picture = _review_picture(media, "abcdef0123456789")
     picture.with_suffix(".json").write_text(json.dumps({
@@ -466,7 +468,7 @@ def test_a_human_verdict_accepts_a_queued_picture(media, tmp_path, monkeypatch):
 def test_a_human_verdict_refuses_a_queued_picture(media, tmp_path, monkeypatch):
     """The other half of the queue: a wrong picture must leave the queue for quarantine."""
     monkeypatch.setattr(settings, "scene_audit_dir", str(media / "_audit"))
-    build = scene_build_module()
+    build = scene_build_module(tmp_path, monkeypatch)
     scene._slots = None
     picture = _review_picture(media, "fedcba9876543210", colour=(20, 20, 200))
     picture.with_suffix(".json").write_text('{"word": "algorithm", "license": "CC0"}',
@@ -539,11 +541,11 @@ def test_a_free_slot_is_not_protected(media, monkeypatch):
     scene.guard_overwrite(free)  # must not raise
 
 
-def test_refetch_refuses_an_approved_word_and_leaves_it_alone(media, monkeypatch):
+def test_refetch_refuses_an_approved_word_and_leaves_it_alone(media, tmp_path, monkeypatch):
     """The safe restore path: named words only, and an approved slot is off limits."""
     import json
     monkeypatch.setattr(settings, "scene_audit_dir", str(media / "_audit"))
-    build = scene_build_module()
+    build = scene_build_module(tmp_path, monkeypatch)
     scene._slots = None
     approved = _approved_picture(media, "burger")
     review = asset_id("address", 0, 0)
@@ -569,11 +571,11 @@ def test_refetch_refuses_an_approved_word_and_leaves_it_alone(media, monkeypatch
     assert scene.slot_book()["burger#s0"][0]["asset"] == approved
 
 
-def test_reconcile_prunes_dead_slots_and_keeps_queued_and_approved(media, monkeypatch):
+def test_reconcile_prunes_dead_slots_and_keeps_queued_and_approved(media, tmp_path, monkeypatch):
     """Ghost slots from refetch/promote must go, but a queued REVIEW can still be promoted."""
     import json
     monkeypatch.setattr(settings, "scene_audit_dir", str(media / "_audit"))
-    build = scene_build_module()
+    build = scene_build_module(tmp_path, monkeypatch)
     scene._slots = None
     media.mkdir(parents=True, exist_ok=True)
     approved = asset_id("burger", 0, 0)
@@ -616,7 +618,7 @@ def test_withdrawing_an_approved_picture_quarantines_it_from_the_queue(media, tm
     """A wrong approved picture must not fall back into the review queue as a ghost REVIEW."""
     import json
     monkeypatch.setattr(settings, "scene_audit_dir", str(media / "_audit"))
-    build = scene_build_module()
+    build = scene_build_module(tmp_path, monkeypatch)
     scene._slots = None
     media.mkdir(parents=True, exist_ok=True)
     asset = asset_id("analysis", 0, 0)
@@ -650,11 +652,11 @@ def test_withdrawing_an_approved_picture_quarantines_it_from_the_queue(media, tm
     assert index[asset]["status"] == audit.REJECTED_SEMANTIC
 
 
-def test_reconcile_parks_dead_queue_files_but_keeps_live_candidates(media, monkeypatch):
+def test_reconcile_parks_dead_queue_files_but_keeps_live_candidates(media, tmp_path, monkeypatch):
     """Refused and orphan queue pictures are parked; promotable ones and licence sidecars stay."""
     import json
     monkeypatch.setattr(settings, "scene_audit_dir", str(media / "_audit"))
-    build = scene_build_module()
+    build = scene_build_module(tmp_path, monkeypatch)
     scene._slots = None
     media.mkdir(parents=True, exist_ok=True)
     queue = media / "_audit" / "review"

@@ -308,6 +308,16 @@
                         android:text="跳过本轮反馈"
                         android:textAllCaps="false" />
                 </LinearLayout>
+
+                <Button
+                    android:id="@+id/btnDiscardTurn"
+                    style="@style/WfTonalButton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:minHeight="44dp"
+                    android:text="放弃未确认的草稿"
+                    android:textAllCaps="false" />
             </LinearLayout>
 
             <!-- Transcript confirmation panel -->
@@ -331,6 +341,7 @@
 
                 <EditText
                     android:id="@+id/etTranscriptConfirm"
+                    android:maxLength="2000"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="8dp"

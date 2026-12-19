@@ -47,16 +47,18 @@ def test_memory_auth_source_cache_and_validation(monkeypatch):
         assert a.post(route,json=dict(request,target="put off")).status_code == 502
         assert a.post(route,json=dict(request,target="*")).status_code == 422
 
-def test_deepseek_lesson_replay(monkeypatch):
-    path = Path(__file__).resolve().parents[2] / "docs/development/v1.4/test-results/deepseek-lesson.json"
-    card = json.loads(path.read_text(encoding="utf8"))
+def test_synthetic_lesson_replay(monkeypatch):
+    # Authored fixture, not a captured response from a live provider.
+    path = Path(__file__).parent / "fixtures" / "memory-look-forward-to.json"
+    fixture = json.loads(path.read_text(encoding="utf-8"))
+    card = dict(fixture["model_output"], target=fixture["target"], scene=fixture["scene"], source="ai")
 
     class Replay:
         calls = 0
 
         async def generate_json(self, system, user):
             self.calls += 1
-            return LLMResponse(card)
+            return LLMResponse(fixture["model_output"])
 
     provider = Replay()
     monkeypatch.setattr(memory, "get_llm_provider", lambda: provider)
@@ -64,7 +66,7 @@ def test_deepseek_lesson_replay(monkeypatch):
         account = register(client)
         for _ in range(2):
             response = account.post("/api/v1/ai/memory", json={
-                "target": "look forward to", "scene": card["scene"]
+                "target": fixture["target"], "scene": fixture["scene"]
             })
             assert response.status_code == 200
             assert response.json()["data"] == card
