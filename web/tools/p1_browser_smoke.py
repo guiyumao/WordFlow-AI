@@ -65,13 +65,14 @@ with sync_playwright() as p:
     expect(page.locator(".practice-history")).to_contain_text("slice an apple")
     expect(page.locator(".practice-history")).to_contain_text("安卓")
     page.get_by_label("搜索场景").fill("wind the usb cable")
+    page.get_by_role("button", name="搜索", exact=True).click()
     home = next((x for x in page.request.get(web + "/baseline/scenes.json").json()["items"]
                  if x["content"]["phrase"] == "wind the usb cable"), None)
     assert home
+    page.locator(".lesson").filter(has_text=home["content"]["phrase"]).first.click()
     page.get_by_role("button", name="打开助手").click()
     page.get_by_role("button", name="给个提示", exact=True).click()
     page.screenshot(path=screens / "02-study.png")
-    page.locator(".lesson").filter(has_text=home["content"]["phrase"]).first.click()
     page.get_by_label("问问助手").fill("直接告诉我答案")
     page.get_by_role("button", name="发送", exact=True).click()
     coaching = page.locator(".study-buddy-answer")
@@ -91,11 +92,12 @@ with sync_playwright() as p:
     page.route(pattern, lambda route: route.abort() if route.request.method == "POST" else route.continue_())
     page.get_by_role("button", name="结束本次练习").click()
     expect(page.locator(".practice-save")).to_contain_text("保存在此浏览器")
+    page.get_by_role("button", name="查看记录", exact=True).click()
     expect(page.get_by_role("alert")).to_contain_text("暂未完成同步")
     assert api("/scene-practice", token=android)["total"] == 1
     logout()
     login(other)
-    expect(page.get_by_text("还没有场景练习")).to_be_visible()
+    expect(page.get_by_text("第一条学习足迹")).to_be_visible()
     assert api("/scene-practice", token=unrelated)["total"] == 0
     logout()
     page.reload()  # In-memory Web login ends, but same-account outbox remains.
@@ -106,8 +108,9 @@ with sync_playwright() as p:
     assert events["total"] == 2 and events["items"][0]["platform"] == "web"
     assert events["items"][0]["first_independent"] is False  # coach help
     assert events["items"][0]["second_independent"] is True
-    page.get_by_role("button", name="刷新", exact=True).click()
-    expect(page.get_by_role("button", name="刷新", exact=True)).to_be_enabled()
+    page.get_by_role("navigation", name="学习导航").get_by_role("button", name="记录").click()
+    page.get_by_role("button", name="刷新记录", exact=True).click()
+    expect(page.get_by_role("button", name="刷新记录", exact=True)).to_be_enabled()
     assert api("/scene-practice", token=android)["total"] == 2
     assert api("/scene-practice", token=unrelated)["total"] == 0
     page.locator(".practice-history").scroll_into_view_if_needed()

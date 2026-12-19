@@ -1,5 +1,8 @@
 <script setup lang="ts">
-import {ref,computed,watch,onMounted,onUnmounted} from 'vue';
+import {ref,computed,watch,onMounted,onUnmounted,nextTick} from 'vue';
+import PracticeHistory from './PracticeHistory.vue';
+import {homePicks} from './home-picks.mjs';
+import './study-home.css';
 import {api,why,identity} from './api';
 import {studyBuddy,STUDY_BUDDY_LABEL,STUDY_BUDDY_PROMPTS} from './study-buddy.mjs';
 import {practiceKey,listPending,putPending,clearPending} from './practice-sync';
@@ -17,12 +20,34 @@ const recent=ref<PracticePage|null>(null),pending=ref(0),historyError=ref(''),se
 const receipt=ref<'saved'|'queued'|'volatile'|null>(null);
 const volatile=new Map<string,PracticeDraft>();
 let currentId='',clock=0,alive=true,timer:ReturnType<typeof setTimeout>,poll:ReturnType<typeof setInterval>;
-const stamp=(ms:number)=>new Date(ms).toLocaleString('zh-CN',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
+type View = 'home'|'library'|'records'|'practice';
+const view=ref<View>('home'),heading=ref<HTMLElement|null>(null),homeQuery=ref(''),buddyInput=ref<HTMLInputElement|null>(null);
+const tabs = [{id:'home',title:'首页',index:'01'},{id:'library',title:'场景',index:'02'},{id:'records',title:'记录',index:'03'}] as const;
+const recommended=computed<Scene[]>(()=>homePicks(base.value?.items??[]));
+const resumable=computed(()=>!!selected.value&&!completed.value);
+const buddyScene=computed(()=>view.value==='practice'?selected.value:null);
+function go(next:View){
+ if(view.value===next)return;
+ view.value=next;buddyOpen.value=false;buddyQuestion.value='';buddyAnswer.value='';
+ nextTick(()=>{heading.value?.focus({preventScroll:true});window.scrollTo(0,0)});
+}
+function homeSearch(){
+ if(!homeQuery.value.trim()){go('library');return}
+ q.value=homeQuery.value.trim();source.value='all';page.value=0;go('library');
+}
+function begin(){
+ if(resumable.value){go('practice');return}
+ if(recommended.value[0])start(recommended.value[0]);else go('library');
+}
+function toggleBuddy(){
+ buddyOpen.value=!buddyOpen.value;
+ if(buddyOpen.value)nextTick(()=>buddyInput.value?.focus());
+}
 function askBuddy(question=buddyQuestion.value){
  if(!question.trim())return;
- const response=studyBuddy({question,scene:selected.value?.content,stage:stage.value,attempted:revealed.value,stats:stats.value});
+ const response=studyBuddy({question,scene:buddyScene.value?.content,stage:stage.value,attempted:revealed.value,stats:stats.value});
  buddyAnswer.value=response.text;
- if(selected.value&&!revealed.value&&(response.intent==='hint'||response.intent==='explain'))usedHint.value=true;
+ if(buddyScene.value&&!revealed.value&&(response.intent==='hint'||response.intent==='explain'))usedHint.value=true;
 }
 watch([selected,stage],()=>{buddyAnswer.value='';buddyQuestion.value=''});
 async function syncHistory(){
@@ -106,7 +131,7 @@ onUnmounted(()=>{
  alive=false;clock++;clearTimeout(timer);clearInterval(poll);
  window.removeEventListener('online',resume);document.removeEventListener('visibilitychange',resume);
 });
-function start(s:Scene){selected.value=s;stage.value='first';firstIndependent.value=false;secondIndependent.value=false;currentId='';receipt.value=null;reset();}
+function start(s:Scene){selected.value=s;stage.value='first';firstIndependent.value=false;secondIndependent.value=false;currentId='';receipt.value=null;reset();go('practice');}
 function reset(){answer.value='';verdict.value='';revealed.value=false;usedHint.value=false;completed.value=false;}
 function grade(){if(!selected.value||!answer.value.trim())return;
  const pass=checkAnswer(answer.value,selected.value.content,stage.value);
@@ -119,21 +144,52 @@ function creditRows(c:Content,s:Stage){return (c.textCredits||[]).filter(r=>r.si
 function altRows(c:Content,s:Stage){return (c.altCredits||[]).filter(r=>r.side===s)}
 </script>
 <template>
-<main class="workspace">
-<div class="page-kicker">学习端 <span>/</span> 学习工作台</div>
-<section class="welcome study-welcome"><p class="eyebrow">WORDFLOW · 学习角</p><h1>今天，学一点就好。</h1><p>从一个生活场景开始，把认识的单词慢慢用起来。</p><p class="muted">登录同一账号，手机和网页的场景练习会汇在同一份记录里。</p></section>
-<div class="metrics"><div><small>内置场景词头</small><strong>{{base?.headwords??'—'}}</strong></div><div><small>双语搭配练习</small><strong>{{base?.exercises??'—'}}</strong></div><div><small>授权配图</small><strong>{{base?.photos??'—'}}</strong></div></div>
-<aside class="box study-buddy" aria-label="学习助手">
- <div class="row between"><div><p class="eyebrow">随时来聊两句</p><h2>{{STUDY_BUDDY_LABEL}}</h2></div><button type="button" class="study-buddy-toggle" :aria-expanded="buddyOpen" aria-controls="study-buddy-panel" @click="buddyOpen=!buddyOpen">{{buddyOpen?'收起助手':'打开助手'}}</button></div>
- <div v-if="buddyOpen" id="study-buddy-panel">
+<main class="workspace study-layout">
+ <nav class="study-nav" aria-label="学习导航">
+  <div class="study-nav-caption"><p class="eyebrow">WORDFLOW</p><b>学习手账</b></div>
+  <button v-for="entry in tabs" :key="entry.id" type="button"
+    :aria-current="view===entry.id||(view==='practice'&&entry.id==='library')?'page':undefined"
+    @click="go(entry.id)"><span class="study-nav-index" aria-hidden="true">{{entry.index}}</span>{{entry.title}}</button>
+ </nav>
+ <div class="study-content">
+ <header v-if="view!=='home'" class="study-view-heading">
+  <p class="eyebrow">学习手账</p>
+  <h1 ref="heading" tabindex="-1">{{view==='library'?'场景练习':view==='records'?'我的记录':'专心练一会儿'}}</h1>
+ </header>
+ <section v-if="view==='home'" class="study-hero">
+  <div class="study-hero-copy">
+   <p class="eyebrow">WORD FLOW JOURNAL / 学习手账</p>
+   <h1 ref="heading" tabindex="-1">今天，学一点就好。</h1>
+   <p>从一个生活场景开始，把认识的单词慢慢用起来。</p>
+   <p v-if="resumable" class="muted study-resume-note">当前练习：{{selected?.content.scene}}，第 {{stage==='first'?'1':'2'}} 轮</p>
+   <button type="button" class="primary study-start" @click="begin">{{resumable?'继续练习':recommended.length?'开始一个场景':'打开场景库'}} <span aria-hidden="true">→</span></button>
+  </div>
+  <div class="study-journal-art" aria-hidden="true">
+   <span class="study-art-tab">01 / 每日一小步</span><span class="study-art-main">word<br>in context<span>.</span></span>
+   <span class="study-art-note">读一句，再想一想。</span>
+  </div>
+ </section>
+ <div v-if="view==='home'" class="study-quick">
+  <form class="box study-home-search" role="search" @submit.prevent="homeSearch">
+   <label for="study-home-q">搜索场景</label>
+   <div><input id="study-home-q" v-model="homeQuery" placeholder="输入单词、搭配或中文释义"><button type="submit">搜索</button></div>
+  </form>
+  <section class="box study-quick-coach"><div><strong>学习助手</strong><p class="muted">卡住了？先找一条线索。</p></div>
+   <button type="button" :aria-expanded="buddyOpen" aria-controls="study-buddy-panel" @click="toggleBuddy">{{buddyOpen?'收起助手':'打开助手'}}</button>
+  </section>
+ </div>
+ <div v-if="view==='practice'&&!completed" class="study-practice-help"><button class="study-buddy-toggle" type="button" :aria-expanded="buddyOpen" aria-controls="study-buddy-panel" @click="toggleBuddy">{{buddyOpen?'收起助手':'打开助手'}}</button></div>
+<aside v-if="buddyOpen" class="box study-buddy" aria-label="学习助手" id="study-buddy-panel">
+ <div class="row between"><div><p class="eyebrow">随时来聊两句</p><h2>{{STUDY_BUDDY_LABEL}}</h2></div></div>
+ <div>
   <p class="muted">根据当前练习和学习记录给你提示。离线规则运行，不调用外部模型。</p>
   <div class="row study-buddy-actions"><button v-for="preset in STUDY_BUDDY_PROMPTS" :key="preset.label" type="button" @click="askBuddy(preset.question)">{{preset.label}}</button></div>
-  <form class="answer-box" @submit.prevent="askBuddy()"><label>问问助手<input v-model="buddyQuestion" maxlength="160" placeholder="例如：给我一个提示"></label><button class="primary" :disabled="!buddyQuestion.trim()">发送</button></form>
+  <form class="answer-box" @submit.prevent="askBuddy()"><label>问问助手<input ref="buddyInput" v-model="buddyQuestion" maxlength="160" placeholder="例如：给我一个提示"></label><button class="primary" :disabled="!buddyQuestion.trim()">发送</button></form>
   <p v-if="buddyAnswer" class="study-buddy-answer" role="status">{{buddyAnswer}}</p>
  </div>
 </aside>
-<section v-if="selected" class="box" aria-live="polite">
-  <div class="row between"><p class="eyebrow">SCENE PRACTICE / {{stage==='first'?'01':'02'}}</p><button @click="selected=null">返回场景列表</button></div>
+<section v-if="view==='practice'&&selected" class="box study-practice" aria-live="polite">
+  <div class="row between"><p class="eyebrow">SCENE PRACTICE / {{stage==='first'?'01':'02'}}</p><button type="button" @click="go('library')">返回场景列表</button></div>
   <h2>{{selected.content.scene}}</h2>
   <template v-if="!completed">
    <span class="chip">{{stage==='first'?'第一轮 · 回忆词头':'第二轮 · 回忆搭配'}}</span>
@@ -149,12 +205,12 @@ function altRows(c:Content,s:Stage){return (c.altCredits||[]).filter(r=>r.side==
     <button class="primary" @click="progress">{{stage==='first'?'进入第二个场景':'结束本次练习'}}</button>
    </template>
   </template>
-  <template v-else><h3>两轮练习已完成</h3>
+  <template v-else><h3>两轮练习已完成</h3><p class="chip">独立完成 {{Number(firstIndependent)+Number(secondIndependent)}}/2</p>
   <p class="practice-save" role="status">{{receipt==='saved'?'练习已同步。可在安卓的云端场景记录查看。':receipt==='volatile'?'浏览器未能保存离线队列，请保持页面打开并重试同步。':'练习已保存在此浏览器，联网登录后可重试同步。'}}</p>
   <p class="muted">场景练习不改变单词复习排程。答错后重试、查看答案或借助提示，不计为独立完成。</p>
-  <div class="row"><button @click="selected=null">继续找场景</button><button v-if="receipt!=='saved'" :disabled="sending" @click="syncHistory">重试同步</button></div></template>
+  <div class="row"><button class="primary" @click="go('home')">返回首页</button><button @click="go('records')">查看记录</button><button @click="go('library')">继续找场景</button><button v-if="receipt!=='saved'" :disabled="sending" @click="syncHistory">重试同步</button></div></template>
 </section>
-<section v-else class="box">
+<section v-if="view==='library'" class="box">
   <div class="row between"><div><p class="eyebrow">EXPLORE</p><h2>语境练习库</h2></div><span class="chip">{{all.length}} 条已载入</span></div>
   <div class="searchline"><label>搜索场景<input v-model="q" placeholder="输入单词、搭配或中文释义，例如 wind"></label><label>内容来源<select v-model="source"><option value="all">全部来源</option><option value="base">内置课程</option><option value="remote">后台已发布</option></select></label></div>
   <div v-if="baseError" class="alert" role="alert">内置课程未加载：{{baseError}} <button @click="loadBase">重试</button></div>
@@ -164,13 +220,31 @@ function altRows(c:Content,s:Stage){return (c.altCredits||[]).filter(r=>r.side==
   <div class="scene-grid"><button v-for="s in results" :key="s.id" class="lesson" @click="start(s)"><small>{{String(s.id).startsWith('base:')?'内置课程':'已发布 v'+s.version}}　/　{{s.content.target}}</small><strong>{{s.content.phrase}}</strong><span>{{s.content.meaning}}</span><i>{{s.content.scene}} →</i></button></div>
   <div class="pagebar"><button :disabled="page===0" @click="page--">上一页</button><span>{{page+1}} / {{pages}}</span><button :disabled="page+1>=pages" @click="page++">下一页</button><button v-if="remote.length<total" :disabled="fetching" @click="searchServer(true)">更多已发布</button></div>
 </section>
-<section class="box"><div class="row between"><h2>我的云端记录</h2><button :disabled="sending" @click="dashboard();syncHistory()">刷新</button></div>
- <p v-if="statError" role="alert" class="alert">{{statError}}</p><p v-else-if="stats">已跟踪 {{stats.tracked}} 词　已掌握 {{stats.mastered}} 词　累计 {{stats.total_reviews}} 次复习</p><p v-else class="muted">正在读取记录…</p>
- <p class="muted">{{syncError?'同步状态暂不可用：'+syncError:sync?'已同步 '+sync.counts.progress+' 条词汇进度、'+sync.counts.review_logs+' 条复习记录、'+sync.counts.checkins+' 次签到。':'正在读取同步状态…'}}</p>
- <h3>最近场景练习</h3>
- <p v-if="pending" class="muted" role="status">{{pending}} 条待同步</p>
- <p v-if="historyError" class="alert" role="alert">暂未完成同步：{{historyError}}</p>
- <p v-if="recent&&recent.total===0" class="empty">还没有场景练习。挑一个喜欢的场景开始吧。</p>
- <ul v-else-if="recent?.items.length" class="practice-history"><li v-for="item in recent.items" :key="item.id"><b>{{item.phrase}}</b> <span class="muted">{{item.platform==='android'?'安卓':item.platform==='web'?'网页':'其他设备'}} · {{stamp(item.completed_at)}} · 独立完成 {{Number(item.first_independent)+Number(item.second_independent)}}/2</span></li></ul>
-</section></main>
+ <template v-if="view==='home'">
+  <section class="box study-recommend">
+   <div class="row between study-section-heading"><div><p class="eyebrow">从哪里开始</p><h2>今日推荐</h2></div><button class="study-text-control" type="button" @click="go('library')">浏览场景库 <span aria-hidden="true">→</span></button></div>
+   <p v-if="baseError" class="alert" role="alert">内置场景暂不可用。<button type="button" @click="loadBase">重新加载</button></p>
+   <p v-else-if="!recommended.length" class="muted" role="status">正在准备内置场景…</p>
+   <div v-else class="study-recommend-grid">
+    <button class="lesson study-recommend-card" v-for="(s,i) in recommended" :key="s.id" type="button" @click="start(s)">
+      <small>场景 {{String(i+1).padStart(2,'0')}}</small><strong>{{s.content.scene}}</strong><span>{{s.content.phrase}}</span><i>{{s.content.meaning}} <span aria-hidden="true">→</span></i>
+    </button>
+   </div>
+  </section>
+ </template>
+ <PracticeHistory v-if="view==='home'||view==='records'" :compact="view==='home'"
+  :recent="recent" :pending="pending" :history-error="historyError" :sending="sending"
+  @start="begin" @refresh="syncHistory" @show-all="go('records')" />
+ <section v-if="view==='home'" class="study-resources" aria-label="资源概况">
+  <h2>资源概况</h2>
+  <p v-if="base">内置场景覆盖 {{base.headwords}} 个词头，包含 {{base.exercises}} 条双语练习和 {{base.photos}} 张授权配图。</p>
+  <p v-else class="muted">内置资源尚未加载。</p>
+ </section>
+ <section v-if="view==='records'" class="box">
+  <div class="row between"><h2>复习同步概况</h2><button @click="dashboard">刷新概况</button></div>
+  <p v-if="statError" role="alert" class="alert">{{statError}}</p><p v-else-if="stats">已跟踪 {{stats.tracked}} 词，已掌握 {{stats.mastered}} 词，累计 {{stats.total_reviews}} 次复习。</p><p v-else class="muted">正在读取概况…</p>
+  <p class="muted">{{syncError?'同步状态暂不可用：'+syncError:sync?'已同步 '+sync.counts.progress+' 条词汇进度、'+sync.counts.review_logs+' 条复习记录、'+sync.counts.checkins+' 次签到。':''}}</p>
+ </section>
+ </div>
+</main>
 </template>
