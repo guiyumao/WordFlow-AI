@@ -28,7 +28,7 @@
             <Space android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1"/>
             <TextView style="@style/MemoryText" android:textSize="11sp"
                 android:textColor="?attr/wfTextSecondary" android:maxLines="2"
-                android:text="每个词一张图：先用公开授权图片库检索，找不到再生成"/>
+                android:text="优先显示已收录的授权配图；其他配图可联网获取"/>
         </LinearLayout>
         <TextView android:id="@+id/status" style="@style/MemoryText" android:textColor="?attr/wfWarning"
             android:accessibilityLiveRegion="polite" android:visibility="gone"/>
@@ -55,6 +55,8 @@
             <TextView android:id="@+id/line" style="@style/MemoryText" android:layout_marginTop="18dp"
                 android:textSize="20sp" android:fontFamily="serif" android:lineSpacingExtra="5dp"/>
             <TextView android:id="@+id/translation" style="@style/MemoryText" android:textColor="?attr/wfTextSecondary"/>
+            <TextView android:id="@+id/textCredit" style="@style/MemoryAction" android:textSize="12sp"
+                android:text="例句与译文来源" android:visibility="gone"/>
             <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
                 <TextView android:id="@+id/audio" style="@style/MemoryAction" android:text="▷  听整句"/>
                 <TextView android:id="@+id/slowAudio" style="@style/MemoryAction"

@@ -2,6 +2,8 @@ package com.myapp.myapplication.ui.ai;
 
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.Bitmap;
+import android.graphics.BitmapFactory;
 import android.os.Bundle;
 import android.text.SpannableString;
 import android.text.Spanned;
@@ -20,6 +22,7 @@ import com.myapp.myapplication.R;
 import com.myapp.myapplication.WordFlowApp;
 import com.myapp.myapplication.core.ai.MemoryLesson;
 import com.myapp.myapplication.core.ai.OfflineWordPractice;
+import com.myapp.myapplication.core.ai.ScenePhotoCatalog;
 import com.myapp.myapplication.core.concurrency.Resource;
 import com.myapp.myapplication.core.session.AccountSession;
 import com.myapp.myapplication.core.theme.ThemeManager;
@@ -65,6 +68,18 @@ public class MemoryActivity extends AppCompatActivity {
         pack = getIntent().getStringExtra("pack");
         target = MemoryLesson.normalize(getIntent().getStringExtra("target"));
         library = com.myapp.myapplication.core.learn.LearnContent.library(this);
+        // Keep photo-backed exercises in the scene library, not as substitute lexicon examples.
+        try (var reader = new InputStreamReader(getResources().openRawResource(R.raw.scene_photo_lessons),
+                StandardCharsets.UTF_8)) {
+            var more = gson.fromJson(reader, MemoryLesson[].class);
+            if (more != null) {
+                var all = new java.util.ArrayList<>(java.util.Arrays.asList(library));
+                for (var extra : more) if (extra != null && extra.validFor(extra.target)) all.add(extra);
+                library = all.toArray(new MemoryLesson[0]);
+            }
+        } catch (java.io.IOException | RuntimeException error) {
+            android.util.Log.w("MemoryActivity", "Unable to read bundled photo exercises", error);
+        }
         b.back.setOnClickListener(v -> finish());
         b.history.setOnClickListener(v -> PracticeHistoryDialog.show(this,repo.observePracticeHistory("memory"), row -> {
             try {
@@ -289,6 +304,55 @@ public class MemoryActivity extends AppCompatActivity {
             message("语音尚未就绪，请检查英语语音包");
     }
 
+    private ScenePhotoCatalog photoCatalog;
+    private boolean photoCatalogLoaded;
+    private ScenePhotoCatalog.Photo lastPhoto;
+    private Bitmap lastPhotoBitmap;
+
+    private ScenePhotoCatalog.Photo offlinePhoto(boolean second) {
+        if (!photoCatalogLoaded) {
+            photoCatalogLoaded = true;
+            try (var reader = new InputStreamReader(getAssets().open(ScenePhotoCatalog.MANIFEST),
+                    StandardCharsets.UTF_8)) {
+                photoCatalog = new ScenePhotoCatalog(reader);
+            } catch (java.io.IOException | RuntimeException error) {
+                android.util.Log.w("MemoryActivity", "Unable to load photo manifest", error);
+            }
+        }
+        return photoCatalog == null ? null : photoCatalog.find(card, second);
+    }
+
+    private boolean showOfflinePhoto(boolean second) {
+        var photo = offlinePhoto(second);
+        if (photo == null) return false;
+        if (!photo.equals(lastPhoto) || lastPhotoBitmap == null) {
+            try (var stream = getAssets().open(ScenePhotoCatalog.DIRECTORY + photo.file())) {
+                Bitmap bitmap = BitmapFactory.decodeStream(stream);
+                if (bitmap == null) return false;
+                lastPhoto = photo;
+                lastPhotoBitmap = bitmap;
+            } catch (java.io.IOException | RuntimeException error) {
+                android.util.Log.w("MemoryActivity", "Unable to decode licensed photo", error);
+                return false;
+            }
+        }
+        currentFrame = -1;
+        netKey = netPendingKey = null;
+        netArt = null;
+        b.illustration.setImage(lastPhotoBitmap, photo.file().hashCode(),
+                com.myapp.myapplication.core.ai.LessonArt.motionHints(card, second));
+        b.artBar.setVisibility(View.VISIBLE);
+        b.credit.setText(photo.author() + " · " + photo.license() + " · 查看来源");
+        b.credit.setOnClickListener(v -> new AlertDialog.Builder(this).setTitle("配图来源与授权")
+                .setMessage(photo.title() + "\n" + photo.author() + " · " + photo.license()
+                        + "\n" + photo.changes() + "\n\n" + photo.source() + "\n" + photo.licenseUrl())
+                .setPositiveButton(android.R.string.ok, null).show());
+        // The optional online variant command remains available on online photographs;
+        // bundled photographs use exact, individually reviewed context matches.
+        b.shuffle.setVisibility(View.GONE);
+        return true;
+    }
+
     private int currentFrame = -1;
     private boolean motionOn = true;
     private SceneImageRepository sceneImages;
@@ -340,10 +404,13 @@ public class MemoryActivity extends AppCompatActivity {
         // would simply hand over the answer, so it appears once the answer is checked.
         if (wordOnly() && (stage == 1 || stage == 2) && !checked) {
             currentFrame = -1;
+            netPendingKey = null;
+            netArt = null;
             b.illustration.clear();
             renderCredit(null);
             return;
         }
+        if (showOfflinePhoto(second)) return;
         int frame = com.myapp.myapplication.core.ai.LessonArt.frame(card, second);
         if (frame >= 0) {
             if (frame == currentFrame) return;
@@ -402,7 +469,7 @@ public class MemoryActivity extends AppCompatActivity {
             if (card == null || !key.startsWith(card.phrase + "|")) return;
             showArt(stage == 2);
         }, reason -> {
-            if (isDestroyed() || isFinishing()) return;
+            if (isDestroyed() || isFinishing() || !key.equals(netPendingKey)) return;
             noMoreArt = true;
             netPendingKey = null;
             renderCredit(reason);
@@ -411,6 +478,8 @@ public class MemoryActivity extends AppCompatActivity {
 
     /** One line under the picture: who made it, under which licence, or why it is missing. */
     private void renderCredit(String text) {
+        b.credit.setOnClickListener(null);
+        b.credit.setClickable(false);
         String line = text;
         if (line == null && netArt != null) {
             line = netArt.credit == null || netArt.credit.trim().isEmpty()
@@ -527,7 +596,7 @@ public class MemoryActivity extends AppCompatActivity {
         boolean second = stage==2;
         b.options.setVisibility(quiz ? View.GONE : View.VISIBLE);
         b.history.setVisibility(quiz ? View.INVISIBLE : View.VISIBLE);
-        b.phase.setText((wordOnly ? "离线词义练习" : ("ai".equals(card.source) ? "AI 生成" : "本地原创")) +
+        b.phase.setText((wordOnly ? "离线词义练习" : ("ai".equals(card.source) ? "AI 生成" : (card.hasLicensedText() ? "授权语料" : "本地原创"))) +
                 "     /     " + (wordOnly ? new String[]{"01   看义","02   回忆","03   听写","练习完成"}
                         : new String[]{"01   理解","02   回忆","03   迁移","练习完成"})[stage]);
         b.title.setText(stage==3 ? "独立答对  " + score + " / 2" :
@@ -547,6 +616,11 @@ public class MemoryActivity extends AppCompatActivity {
             b.line.setText(text);
         }
         b.translation.setText(second ? card.secondZh : card.firstZh);
+        String textCredit = card.textAttribution(second);
+        b.textCredit.setVisibility(textCredit.isEmpty() ? View.GONE : View.VISIBLE);
+        b.textCredit.setOnClickListener(textCredit.isEmpty() ? null : v -> new AlertDialog.Builder(this)
+                .setTitle("例句与译文来源").setMessage(textCredit)
+                .setPositiveButton(android.R.string.ok, null).show());
         b.phrase.setVisibility(wordOnly ? View.GONE : View.VISIBLE);
         b.phrase.setText(hidden ? card.meaning : card.phrase + "  ·  " + card.meaning);
         b.tip.setText(card.tip);

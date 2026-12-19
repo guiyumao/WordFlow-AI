@@ -1,470 +1,85 @@
-<?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:clipToPadding="false"
-    android:fillViewport="true">
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:paddingHorizontal="@dimen/wf_page"
-        android:paddingTop="@dimen/wf_space_md"
-        android:paddingBottom="@dimen/wf_space_xl">
-
-        <TextView
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/profile_title"
-            android:textColor="?attr/wfTextPrimary"
-            android:textAppearance="@style/WfHeading"
-            android:textStyle="bold" />
-
-        
-
-        <!-- Personal learning snapshot -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/wf_space_lg"
-            android:background="?attr/wfSurfaceGlass"
-            android:orientation="vertical"
-            android:padding="@dimen/wf_space_lg"
-            >
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <FrameLayout
-                    android:layout_width="44dp"
-                    android:layout_height="44dp"
-                    android:background="@drawable/bg_checkin_orb">
-
-                    <ImageView
-                        android:layout_width="24dp"
-                        android:layout_height="24dp"
-                        android:layout_gravity="center"
-                        android:contentDescription="@string/profile_title"
-                        android:src="@drawable/ic_nav_profile"
-                        app:tint="?attr/wfAccent" />
-                </FrameLayout>
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="12dp"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="我的学习档案"
-                        android:textColor="?attr/wfTextPrimary"
-                        android:textSize="15sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:id="@+id/tv_profile_streak"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="连续签到 0 天 · 本月 0 天"
-                        android:textColor="?attr/wfTextSecondary"
-                        android:textSize="11sp" />
-                </LinearLayout>
-
-                <TextView
-                    android:id="@+id/tv_profile_total"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:background="@drawable/bg_badge_cyan"
-                    android:paddingHorizontal="8dp"
-                    android:paddingVertical="4dp"
-                    android:text="总签到 0 天"
-                    android:textColor="?attr/wfAccent"
-                    android:textSize="11sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
-
-            <TextView
-                android:id="@+id/tv_profile_month_words"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="10dp"
-                android:text="本月学习时长 0 分钟"
-                android:textColor="?attr/wfTextSecondary"
-                android:textSize="11sp" />
+<?xml version='1.0' encoding='utf-8'?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:clipToPadding="false" android:fillViewport="true">
+  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingHorizontal="@dimen/wf_page" android:paddingTop="@dimen/wf_space_md" android:paddingBottom="@dimen/wf_space_xl">
+    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/profile_title" android:textColor="?attr/wfTextPrimary" android:textAppearance="@style/WfHeading" android:textStyle="bold"/>
+    <!-- Personal learning snapshot -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/wf_space_lg" android:background="?attr/wfSurfaceGlass" android:orientation="vertical" android:padding="@dimen/wf_space_lg">
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+        <FrameLayout android:layout_width="44dp" android:layout_height="44dp" android:background="@drawable/bg_checkin_orb">
+          <ImageView android:layout_width="24dp" android:layout_height="24dp" android:layout_gravity="center" android:contentDescription="@string/profile_title" android:src="@drawable/ic_nav_profile" app:tint="?attr/wfAccent"/>
+        </FrameLayout>
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:orientation="vertical">
+          <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="我的学习档案" android:textColor="?attr/wfTextPrimary" android:textSize="15sp" android:textStyle="bold"/>
+          <TextView android:id="@+id/tv_profile_streak" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="连续签到 0 天 · 本月 0 天" android:textColor="?attr/wfTextSecondary" android:textSize="11sp"/>
         </LinearLayout>
-
-        <!-- Entries -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/wf_space_md"
-            android:background="?attr/wfSurfaceGlass"
-            android:orientation="vertical"
-            android:paddingVertical="4dp"
-            >
-
-            <LinearLayout
-                android:id="@+id/btn_profile_calendar"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="?attr/selectableItemBackground"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:padding="14dp">
-
-                <ImageView
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
-                    android:contentDescription="@string/checkin_calendar_title"
-                    android:src="@drawable/ic_calendar"
-                    app:tint="?attr/wfAccent" />
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="12dp"
-                    android:layout_weight="1"
-                    android:text="@string/checkin_calendar_title"
-                    android:textColor="?attr/wfTextPrimary"
-                    android:textSize="14sp" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="›"
-                    android:textColor="?attr/wfTextHint"
-                    android:textSize="18sp" />
-            </LinearLayout>
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:layout_marginStart="46dp"
-                android:background="?attr/wfDivider" />
-
-            <LinearLayout
-                android:id="@+id/btn_profile_achievements"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="?attr/selectableItemBackground"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:padding="14dp">
-
-                <ImageView
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
-                    android:contentDescription="@string/checkin_achievements"
-                    android:src="@drawable/ic_flame"
-                    app:tint="?attr/wfAccent" />
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="12dp"
-                    android:layout_weight="1"
-                    android:text="@string/checkin_achievements"
-                    android:textColor="?attr/wfTextPrimary"
-                    android:textSize="14sp" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="›"
-                    android:textColor="?attr/wfTextHint"
-                    android:textSize="18sp" />
-            </LinearLayout>
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:layout_marginStart="46dp"
-                android:background="?attr/wfDivider" />
-
-            <LinearLayout
-                android:id="@+id/btn_open_stats"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="?attr/selectableItemBackground"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:padding="14dp">
-
-                <ImageView
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
-                    android:contentDescription="学习数据中心"
-                    android:src="@drawable/ic_nav_vocab"
-                    app:tint="?attr/wfAccent" />
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="12dp"
-                    android:layout_weight="1"
-                    android:text="学习数据中心"
-                    android:textColor="?attr/wfTextPrimary"
-                    android:textSize="14sp" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="›"
-                    android:textColor="?attr/wfTextHint"
-                    android:textSize="18sp" />
-            </LinearLayout>
-        </LinearLayout>
-
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="16dp" android:layout_marginBottom="8dp" android:text="我的内容"
-            android:textColor="?attr/wfTextPrimary" android:textSize="17sp" android:textStyle="bold"/>
-        <Button android:id="@+id/openWords" style="@style/WfListLink" android:text="词书、收藏与单词本"/>
-        <Button android:id="@+id/openExam" style="@style/WfListLink" android:text="试卷与练习记录"/>
-        <Button android:id="@+id/openAi" style="@style/WfListLink" android:text="AI 学习与历史"/>
-        <!-- Sync & backup -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/wf_space_md"
-            android:background="?attr/wfSurfaceGlass"
-            android:orientation="vertical"
-            android:padding="@dimen/wf_space_lg"
-            >
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="账号与数据"
-                android:textColor="?attr/wfTextPrimary"
-                android:textSize="15sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="2dp"
-                android:text="管理学习记录、设备同步与本地备份"
-                android:textColor="?attr/wfTextSecondary"
-                android:textSize="11sp" />
-
-            <Button
-                android:id="@+id/btn_account_sync"
-                style="@style/Widget.Material3.Button.OutlinedButton"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/wf_space_sm"
-                android:text="@string/account_entry"
-                android:textColor="?attr/wfAccent" />
-
-            <TextView
-                android:id="@+id/tv_account_state"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/account_logged_out"
-                android:textColor="?attr/wfTextSecondary"
-                android:textSize="11sp" />
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/wf_space_sm"
-                android:orientation="horizontal">
-
-                <Button
-                    android:id="@+id/btn_sync_now"
-                    style="@style/Widget.Material3.Button.OutlinedButton"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginEnd="@dimen/wf_space_sm"
-                    android:layout_weight="1"
-                    android:text="增量同步"
-                    android:textColor="?attr/wfAccent"
-                    android:textSize="12sp" />
-
-                <Button
-                    android:id="@+id/btn_export_backup"
-                    style="@style/Widget.Material3.Button.OutlinedButton"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="导出备份"
-                    android:textColor="?attr/wfTextPrimary"
-                    android:textSize="12sp" />
-            </LinearLayout>
-
-            <Button
-                android:id="@+id/btn_restore_backup"
-                style="@style/Widget.Material3.Button.OutlinedButton"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:text="从备份恢复"
-                android:textColor="?attr/wfTextPrimary" />
-        </LinearLayout>
-
-        <TextView android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:layout_marginTop="16dp" android:layout_marginBottom="8dp" android:text="个性化设置"
-            android:textColor="?attr/wfTextPrimary" android:textSize="17sp" android:textStyle="bold"/>
-        <!-- Entries -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/wf_space_md"
-            android:background="?attr/wfSurfaceGlass"
-            android:orientation="vertical"
-            android:paddingVertical="4dp"
-            >
-
-            <LinearLayout
-                android:id="@+id/btn_profile_goal"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="?attr/selectableItemBackground"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:padding="14dp">
-
-                <ImageView
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
-                    android:contentDescription="@string/checkin_goal_title"
-                    android:src="@drawable/ic_check_circle"
-                    app:tint="?attr/wfAccent" />
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="12dp"
-                    android:layout_weight="1"
-                    android:text="@string/checkin_goal_title"
-                    android:textColor="?attr/wfTextPrimary"
-                    android:textSize="14sp" />
-
-                <TextView
-                    android:id="@+id/tv_reminder_state"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="提醒未开启"
-                    android:textColor="?attr/wfTextSecondary"
-                    android:textSize="11sp" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="6dp"
-                    android:text="›"
-                    android:textColor="?attr/wfTextHint"
-                    android:textSize="18sp" />
-            </LinearLayout>
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:layout_marginStart="46dp"
-                android:background="?attr/wfDivider" />
-
-            <LinearLayout
-                android:id="@+id/btn_profile_theme"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="?attr/selectableItemBackground"
-                android:gravity="center_vertical"
-                android:orientation="horizontal"
-                android:padding="14dp">
-
-                <ImageView
-                    android:layout_width="20dp"
-                    android:layout_height="20dp"
-                    android:contentDescription="@string/theme_settings_title"
-                    android:src="@drawable/ic_nav_home"
-                    app:tint="?attr/wfAccent" />
-
-                <TextView
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="12dp"
-                    android:layout_weight="1"
-                    android:text="@string/theme_settings_title"
-                    android:textColor="?attr/wfTextPrimary"
-                    android:textSize="14sp" />
-
-                <TextView
-                    android:id="@+id/tv_theme_state"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="深蓝科技"
-                    android:textColor="?attr/wfTextSecondary"
-                    android:textSize="11sp" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="6dp"
-                    android:text="›"
-                    android:textColor="?attr/wfTextHint"
-                    android:textSize="18sp" />
-            </LinearLayout>
-
-        </LinearLayout>
-        <Button android:id="@+id/homeSettings" style="@style/WfListLink" android:text="首页模式与沉浸场景"/>
-        <TextView style="@style/WfGroupLabel" android:text="@string/system_settings"/>
-        <Button android:id="@+id/openServer" style="@style/WfListLink" android:text="服务器设置"/>
-        <!-- Backend -->
-        <LinearLayout android:id="@+id/serverPanel" android:visibility="gone"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/wf_space_md"
-            android:background="?attr/wfSurfaceGlass"
-            android:orientation="vertical"
-            android:padding="@dimen/wf_space_lg"
-            >
-
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="@string/profile_server_label"
-                android:textColor="?attr/wfTextPrimary"
-                android:textSize="15sp"
-                android:textStyle="bold" />
-
-            <EditText
-                android:id="@+id/et_server_url"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/wf_space_xs"
-                android:hint="@string/profile_server_hint"
-                android:inputType="textUri"
-                android:textColor="?attr/wfTextPrimary"
-                android:textColorHint="?attr/wfTextHint"
-                android:textSize="13sp" />
-
-            <EditText
-                android:id="@+id/et_client_token"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:hint="客户端访问令牌（可选）"
-                android:inputType="textPassword"
-                android:saveEnabled="false"
-                android:textColor="?attr/wfTextPrimary"
-                android:textColorHint="?attr/wfTextHint"
-                android:textSize="13sp" />
-
-            <Button
-                android:id="@+id/btn_save_config"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/wf_space_sm"
-                android:background="@drawable/bg_gradient_primary"
-                android:text="@string/profile_save"
-                android:textColor="?attr/wfOnPrimary" />
-        </LinearLayout>
+        <TextView android:id="@+id/tv_profile_total" android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/bg_badge_cyan" android:paddingHorizontal="8dp" android:paddingVertical="4dp" android:text="总签到 0 天" android:textColor="?attr/wfAccent" android:textSize="11sp" android:textStyle="bold"/>
+      </LinearLayout>
+      <TextView android:id="@+id/tv_profile_month_words" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="本月学习时长 0 分钟" android:textColor="?attr/wfTextSecondary" android:textSize="11sp"/>
     </LinearLayout>
+    <!-- Entries -->
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="学习记录" android:textColor="?attr/wfAccent" android:textSize="12sp" android:textStyle="bold" android:layout_marginTop="10dp"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/wf_space_md" android:background="?attr/wfSurfaceGlass" android:orientation="vertical" android:paddingVertical="4dp">
+      <LinearLayout android:id="@+id/btn_profile_calendar" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="?attr/selectableItemBackground" android:gravity="center_vertical" android:orientation="horizontal" android:padding="14dp">
+        <ImageView android:layout_width="20dp" android:layout_height="20dp" android:contentDescription="@string/checkin_calendar_title" android:src="@drawable/ic_calendar" app:tint="?attr/wfAccent"/>
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:text="@string/checkin_calendar_title" android:textColor="?attr/wfTextPrimary" android:textSize="14sp"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="›" android:textColor="?attr/wfTextHint" android:textSize="18sp"/>
+      </LinearLayout>
+      <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginStart="46dp" android:background="?attr/wfDivider"/>
+      <LinearLayout android:id="@+id/btn_profile_achievements" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="?attr/selectableItemBackground" android:gravity="center_vertical" android:orientation="horizontal" android:padding="14dp">
+        <ImageView android:layout_width="20dp" android:layout_height="20dp" android:contentDescription="@string/checkin_achievements" android:src="@drawable/ic_flame" app:tint="?attr/wfAccent"/>
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:text="@string/checkin_achievements" android:textColor="?attr/wfTextPrimary" android:textSize="14sp"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="›" android:textColor="?attr/wfTextHint" android:textSize="18sp"/>
+      </LinearLayout>
+      <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginStart="46dp" android:background="?attr/wfDivider"/>
+      <LinearLayout android:id="@+id/btn_open_stats" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="?attr/selectableItemBackground" android:gravity="center_vertical" android:orientation="horizontal" android:padding="14dp">
+        <ImageView android:layout_width="20dp" android:layout_height="20dp" android:contentDescription="学习数据中心" android:src="@drawable/ic_nav_vocab" app:tint="?attr/wfAccent"/>
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:text="学习数据中心" android:textColor="?attr/wfTextPrimary" android:textSize="14sp"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="›" android:textColor="?attr/wfTextHint" android:textSize="18sp"/>
+      </LinearLayout>
+    </LinearLayout>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:layout_marginBottom="8dp" android:text="我的内容" android:textColor="?attr/wfTextPrimary" android:textSize="17sp" android:textStyle="bold"/>
+    <Button android:id="@+id/openWords" style="@style/WfListLink" android:text="词书、收藏与单词本"/>
+    <Button android:id="@+id/openExam" style="@style/WfListLink" android:text="试卷与练习记录"/>
+    <Button android:id="@+id/openAi" style="@style/WfListLink" android:text="AI 学习与历史"/>
+    <!-- Sync & backup -->
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="账号与数据" android:textColor="?attr/wfAccent" android:textSize="12sp" android:textStyle="bold" android:layout_marginTop="10dp"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/wf_space_md" android:background="?attr/wfSurfaceGlass" android:orientation="vertical" android:padding="@dimen/wf_space_lg">
+      <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="账号与数据" android:textColor="?attr/wfTextPrimary" android:textSize="15sp" android:textStyle="bold"/>
+      <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="管理学习记录、设备同步与本地备份" android:textColor="?attr/wfTextSecondary" android:textSize="11sp"/>
+      <Button android:id="@+id/btn_account_sync" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/wf_space_sm" android:text="@string/account_entry" android:textColor="?attr/wfAccent"/>
+      <TextView android:id="@+id/tv_account_state" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/account_logged_out" android:textColor="?attr/wfTextSecondary" android:textSize="11sp"/>
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/wf_space_sm" android:orientation="horizontal">
+        <Button android:id="@+id/btn_sync_now" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginEnd="@dimen/wf_space_sm" android:layout_weight="1" android:text="增量同步" android:textColor="?attr/wfAccent" android:textSize="12sp"/>
+        <Button android:id="@+id/btn_export_backup" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="导出备份" android:textColor="?attr/wfTextPrimary" android:textSize="12sp"/>
+      </LinearLayout>
+      <Button android:id="@+id/btn_restore_backup" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="从备份恢复" android:textColor="?attr/wfTextPrimary"/>
+    </LinearLayout>
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:layout_marginBottom="8dp" android:text="外观与学习设置" android:textColor="?attr/wfTextPrimary" android:textSize="17sp" android:textStyle="bold"/>
+    <!-- Entries -->
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/wf_space_md" android:background="?attr/wfSurfaceGlass" android:orientation="vertical" android:paddingVertical="4dp">
+      <LinearLayout android:id="@+id/btn_profile_goal" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="?attr/selectableItemBackground" android:gravity="center_vertical" android:orientation="horizontal" android:padding="14dp">
+        <ImageView android:layout_width="20dp" android:layout_height="20dp" android:contentDescription="@string/checkin_goal_title" android:src="@drawable/ic_check_circle" app:tint="?attr/wfAccent"/>
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:text="@string/checkin_goal_title" android:textColor="?attr/wfTextPrimary" android:textSize="14sp"/>
+        <TextView android:id="@+id/tv_reminder_state" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="提醒未开启" android:textColor="?attr/wfTextSecondary" android:textSize="11sp"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:text="›" android:textColor="?attr/wfTextHint" android:textSize="18sp"/>
+      </LinearLayout>
+      <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginStart="46dp" android:background="?attr/wfDivider"/>
+      <LinearLayout android:id="@+id/btn_profile_theme" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="?attr/selectableItemBackground" android:gravity="center_vertical" android:orientation="horizontal" android:padding="14dp">
+        <ImageView android:layout_width="20dp" android:layout_height="20dp" android:contentDescription="@string/theme_settings_title" android:src="@drawable/ic_nav_home" app:tint="?attr/wfAccent"/>
+        <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:layout_weight="1" android:text="@string/theme_settings_title" android:textColor="?attr/wfTextPrimary" android:textSize="14sp"/>
+        <TextView android:id="@+id/tv_theme_state" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="深蓝科技" android:textColor="?attr/wfTextSecondary" android:textSize="11sp"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="6dp" android:text="›" android:textColor="?attr/wfTextHint" android:textSize="18sp"/>
+      </LinearLayout>
+    </LinearLayout>
+    <Button android:id="@+id/homeSettings" style="@style/WfListLink" android:text="首页模式与沉浸场景"/>
+    <TextView style="@style/WfGroupLabel" android:text="@string/system_settings"/>
+    <Button android:id="@+id/openServer" style="@style/WfListLink" android:text="服务器设置"/>
+    <!-- Backend -->
+    <LinearLayout android:id="@+id/serverPanel" android:visibility="gone" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/wf_space_md" android:background="?attr/wfSurfaceGlass" android:orientation="vertical" android:padding="@dimen/wf_space_lg">
+      <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/profile_server_label" android:textColor="?attr/wfTextPrimary" android:textSize="15sp" android:textStyle="bold"/>
+      <EditText android:id="@+id/et_server_url" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/wf_space_xs" android:hint="@string/profile_server_hint" android:inputType="textUri" android:textColor="?attr/wfTextPrimary" android:textColorHint="?attr/wfTextHint" android:textSize="13sp"/>
+      <EditText android:id="@+id/et_client_token" android:layout_width="match_parent" android:layout_height="wrap_content" android:hint="客户端访问令牌（可选）" android:inputType="textPassword" android:saveEnabled="false" android:textColor="?attr/wfTextPrimary" android:textColorHint="?attr/wfTextHint" android:textSize="13sp"/>
+      <Button android:id="@+id/btn_save_config" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/wf_space_sm" android:background="@drawable/bg_gradient_primary" android:text="@string/profile_save" android:textColor="?attr/wfOnPrimary"/>
+    </LinearLayout>
+  </LinearLayout>
 </ScrollView>

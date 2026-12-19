@@ -1,0 +1,85 @@
+package com.myapp.myapplication.core.ai;
+
+import com.google.gson.Gson;
+import org.junit.Test;
+import java.nio.file.Files;
+import java.nio.file.Path;
+import java.util.HashMap;
+import java.util.HashSet;
+import static org.junit.Assert.*;
+
+public class ScenePhotoCatalogTest {
+    private static Path source(String path) {
+        var p=Path.of("src/main",path);
+        return Files.exists(p) ? p : Path.of("app/src/main",path);
+    }
+
+    @Test public void allSupplementalLessonsPassTheOfflineExerciseContract() throws Exception {
+        var data=Files.readString(source("res/raw/learn_phrases.json"));
+        var lessons=new Gson().fromJson(data,MemoryLesson[].class);
+        var phrases=new HashSet<String>();
+        for(var lesson:lessons){
+            assertTrue(lesson.phrase,phrases.add(lesson.phrase));
+            assertTrue(lesson.phrase,lesson.validFor(lesson.target));
+            assertNotEquals(lesson.phrase,lesson.firstZh,lesson.secondZh);
+        }
+        assertFalse(phrases.isEmpty());
+    }
+
+    @Test public void packagedPicturesHaveCreditsAndExactSceneLinks() throws Exception {
+        var gson=new Gson();
+        var map=new HashMap<String,MemoryLesson>();
+        for(String file:new String[]{"memory_lessons","learn_phrases","scene_photo_lessons"}){
+            var lessons=gson.fromJson(Files.readString(source("res/raw/"+file+".json")),MemoryLesson[].class);
+            for(var lesson:lessons)map.put(lesson.phrase,lesson);
+        }
+        var input=Files.readString(source("assets/"+ScenePhotoCatalog.MANIFEST));
+        var rows=gson.fromJson(input,ScenePhotoCatalog.Photo[].class);
+        var catalog=new ScenePhotoCatalog(new java.io.StringReader(input));
+        assertEquals(46, rows.length);
+        var keys=new HashSet<String>();
+        for(var photo:rows){
+            assertTrue(keys.add(photo.phrase()+"/"+photo.stage()));
+            assertNotNull(photo.phrase(),map.get(photo.phrase()));
+            assertEquals(photo,catalog.find(map.get(photo.phrase()),photo.stage().equals("second")));
+            byte[] bytes=Files.readAllBytes(source("assets/"+ScenePhotoCatalog.DIRECTORY+photo.file()));
+            assertTrue(bytes.length>2000 && bytes.length<2500000);
+            assertEquals(0xff,bytes[0]&0xff);
+            assertEquals(0xd8,bytes[1]&0xff);
+        }
+        try(var entries=Files.list(source("assets/"+ScenePhotoCatalog.DIRECTORY))){
+            assertEquals(rows.length,entries.filter(file -> file.toString().endsWith(".jpg")).count());
+        }
+        var telescope=map.get("the telescope");
+        assertTrue(telescope.hasLicensedText());
+        assertEquals("hubble_orbit.jpg",catalog.find(telescope,false).file());
+        assertNull(catalog.find(telescope,true)); // The second scenario is about a different telescope.
+        var digital=map.get("digital camera");
+        assertTrue(digital.hasLicensedText());
+        assertEquals("compact_digital_camera.jpg",catalog.find(digital,false).file());
+        assertNull(catalog.find(digital,true)); // Do not show a standalone camera for a built-in phone camera.
+        var access=map.get("provide access to");
+        assertEquals("library_public_computers.jpg",catalog.find(access,false).file());
+        assertEquals("park_footbridge.jpg",catalog.find(access,true).file());
+        assertEquals("radio_recording_studio.jpg",catalog.find(map.get("record a message"),false).file());
+        var air=map.get("strong wind");
+        var coil=map.get("wind the usb cable");
+        assertTrue(air.validFor("wind"));
+        assertTrue(coil.validFor("wind"));
+        assertEquals("wind_windsock.jpg",catalog.find(air,false).file());
+        assertEquals("wind_coil_usb.jpg",catalog.find(coil,false).file());
+        assertNull(catalog.find(air,true));
+        assertNull(catalog.find(coil,true));
+        assertNull(catalog.find(map.get("raise capital"),false));
+        assertNotNull(catalog.find(map.get("capital city"),false));
+        var apple=map.get("slice an apple");
+        assertNotEquals(catalog.find(apple,false).file(),catalog.find(apple,true).file());
+        apple.source="ai";
+        assertNull(catalog.find(apple,false));
+        apple.source="supplement";
+        apple.first="A different exercise.";
+        assertNull(catalog.find(apple,false));
+        assertNotNull(catalog.find(apple,true));
+        assertNull(catalog.find(map.get("walk the dog"),false)); // Existing dog artwork remains in the original renderer.
+    }
+}

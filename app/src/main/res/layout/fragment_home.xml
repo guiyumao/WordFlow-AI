@@ -1,621 +1,167 @@
-<?xml version="1.0" encoding="utf-8"?>
-<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="match_parent" android:layout_height="match_parent">
-    <FrameLayout android:id="@+id/focusHome" android:layout_width="match_parent" android:layout_height="match_parent">
-        <com.myapp.myapplication.core.ui.SceneView android:id="@+id/scene" android:layout_width="match_parent" android:layout_height="match_parent"/>
-        <View android:layout_width="match_parent" android:layout_height="204dp"
-            android:layout_gravity="bottom" android:background="@drawable/focus_fade"/>
-        <com.myapp.myapplication.ui.home.FocusLayout android:id="@+id/immersiveScroll"
-            android:layout_width="match_parent" android:layout_height="match_parent">
-            <ImageButton android:id="@+id/avatar" style="@style/WfCorner" android:src="@drawable/ic_nav_profile"
-                android:contentDescription="@string/home_account" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent"/>
-            <LinearLayout android:id="@+id/questGate" android:layout_width="0dp" android:layout_height="56dp"
-                android:layout_marginTop="10dp" android:layout_marginEnd="14dp" android:layout_marginStart="16dp"
-                android:paddingHorizontal="14dp" android:gravity="center_vertical" android:orientation="vertical"
-                app:layout_constraintWidth_max="238dp" app:layout_constraintHorizontal_bias="1"
-                app:layout_constraintTop_toTopOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toEndOf="@id/avatar">
-                <TextView android:id="@+id/questLabel" style="@style/WfFocusText" android:layout_height="24dp"
-                    app:autoSizeMaxTextSize="16sp" android:textStyle="bold" android:text="看图闯关  ›"/>
-                <TextView android:id="@+id/questReason" style="@style/WfFocusText" android:layout_height="22dp"
-                    app:autoSizeMaxTextSize="13sp" android:textColor="?attr/wfAccent" android:text="今日推荐"/>
-            </LinearLayout>
-            <LinearLayout android:id="@+id/focusActions" android:layout_width="0dp" android:layout_height="60dp"
-                android:gravity="center_vertical" app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintEnd_toEndOf="parent" app:layout_constraintBottom_toBottomOf="parent">
-                <ImageButton android:id="@+id/openLibrary" style="@style/WfFocusAction"
-                    android:src="@drawable/ic_nav_vocab" android:contentDescription="@string/library_title"/>
-                <ImageButton android:id="@+id/openProgress" style="@style/WfFocusAction"
-                    android:src="@drawable/ic_progress_bars" android:contentDescription="@string/my_progress"/>
-                <ImageButton android:id="@+id/chooseScene" style="@style/WfFocusAction"
-                    android:src="@drawable/ic_customize" android:contentDescription="@string/home_options"/>
-            </LinearLayout>
-            <LinearLayout android:id="@+id/focusCheck" android:layout_width="144dp" android:layout_height="144dp"
-                android:orientation="vertical" android:gravity="center" android:focusable="true"
-                app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent">
-                <ImageView android:id="@+id/checkSymbol" android:layout_width="28dp" android:layout_height="28dp"
-                    android:src="@drawable/ic_focus_date" app:tint="?attr/wfTextPrimary" android:importantForAccessibility="no"/>
-                <TextView android:id="@+id/checkLabel" style="@style/WfFocusText" android:layout_height="30dp"
-                    android:layout_marginTop="10dp" app:autoSizeMaxTextSize="19sp" android:textSize="19sp" android:text="@string/home_check"/>
-                <TextView android:id="@+id/checkDate" style="@style/WfFocusText" android:layout_height="24dp"
-                    app:autoSizeMaxTextSize="15sp" android:textSize="15sp" android:textColor="?attr/wfTextSecondary"/>
-            </LinearLayout>
-            <LinearLayout android:id="@+id/storyCard" android:layout_width="0dp" android:layout_height="108dp"
-                android:layout_marginHorizontal="@dimen/wf_page" android:layout_marginBottom="12dp"
-                android:padding="10dp" android:gravity="center_vertical" android:focusable="true"
-                app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent"
-                app:layout_constraintBottom_toTopOf="@id/learn">
-                <ImageView android:id="@+id/storyImage" android:layout_width="88dp" android:layout_height="match_parent"
-                    android:scaleType="centerCrop" android:importantForAccessibility="no"/>
-                <LinearLayout android:orientation="vertical" android:layout_width="0dp" android:layout_weight="1"
-                    android:layout_height="wrap_content" android:layout_marginStart="14dp">
-                    <TextView android:id="@+id/storyTag" style="@style/WfFocusText" android:layout_height="22dp"
-                        android:gravity="center_vertical" app:autoSizeMaxTextSize="13sp" android:textColor="?attr/wfAccent"/>
-                    <TextView android:id="@+id/storyTitle" style="@style/WfFocusText" android:layout_height="32dp"
-                        android:gravity="center_vertical" android:textStyle="bold" app:autoSizeMaxTextSize="21sp"/>
-                    <TextView android:id="@+id/storyScore" style="@style/WfFocusText" android:layout_height="24dp"
-                        android:gravity="center_vertical" app:autoSizeMaxTextSize="14sp" android:textColor="?attr/wfTextSecondary"/>
-                </LinearLayout>
-                <TextView android:layout_width="22dp" android:layout_height="wrap_content" android:text="›" android:gravity="center"
-                    android:textColor="?attr/wfTextPrimary" android:textSize="26sp"/>
-            </LinearLayout>
-            <LinearLayout android:id="@+id/learn" style="@style/WfStudyGate"
-                android:layout_marginStart="@dimen/wf_page" android:layout_marginEnd="5dp"
-                app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toStartOf="@+id/review"
-                app:layout_constraintBottom_toTopOf="@id/focusActions">
-                <TextView style="@style/WfFocusText" android:gravity="start|center_vertical" android:layout_height="27dp"
-                    android:fontFamily="sans-serif-medium" android:text="@string/home_learn" app:autoSizeMaxTextSize="20sp" android:textSize="20sp"/>
-                <TextView android:id="@+id/learnCount" style="@style/WfFocusText" android:gravity="start|center_vertical"
-                    android:layout_height="24dp" app:autoSizeMaxTextSize="17sp" android:textSize="17sp" android:textColor="?attr/wfAccent"/>
-            </LinearLayout>
-            <LinearLayout android:id="@+id/review" style="@style/WfStudyGate"
-                android:layout_marginEnd="@dimen/wf_page" android:layout_marginStart="5dp"
-                app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toEndOf="@+id/learn"
-                app:layout_constraintBottom_toTopOf="@id/focusActions">
-                <TextView style="@style/WfFocusText" android:gravity="start|center_vertical" android:layout_height="27dp"
-                    android:fontFamily="sans-serif-medium" android:text="@string/home_review" app:autoSizeMaxTextSize="20sp" android:textSize="20sp"/>
-                <TextView android:id="@+id/reviewCount" style="@style/WfFocusText" android:gravity="start|center_vertical"
-                    android:layout_height="24dp" app:autoSizeMaxTextSize="17sp" android:textSize="17sp" android:textColor="?attr/wfAccent"/>
-            </LinearLayout>
-        </com.myapp.myapplication.ui.home.FocusLayout>
-    </FrameLayout>
-<ScrollView android:id="@+id/workbench" android:visibility="gone" xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:clipToPadding="false"
-    android:fillViewport="true"
-    android:paddingBottom="12dp">
-
-    <LinearLayout
-        android:layout_width="match_parent"
-        android:layout_height="wrap_content"
-        android:orientation="vertical"
-        android:paddingHorizontal="@dimen/wf_space_lg"
-        android:paddingTop="@dimen/wf_space_md"
-        android:paddingBottom="@dimen/wf_space_xl">
-
-<LinearLayout android:orientation="vertical" android:gravity="center_horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="16dp">                    <TextView android:id="@+id/focusPack" android:text="" android:maxLines="2" android:ellipsize="end" android:layout_width="match_parent"  android:layout_height="wrap_content" android:textSize="13sp" android:gravity="center" android:textColor="?attr/wfAccent" android:paddingHorizontal="12dp" android:minHeight="48dp" android:background="?attr/selectableItemBackgroundBorderless" />                <TextView android:text="每日单词" android:textColor="?attr/wfAccent" android:letterSpacing="0.23" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="12sp" android:layout_marginBottom="8dp"/>
-                <TextView android:autoSizeTextType="uniform" android:autoSizeMinTextSize="22sp" android:autoSizeMaxTextSize="42sp" android:autoSizeStepGranularity="2sp" android:id="@+id/dailyWord" android:text="" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="40sp" android:gravity="center" android:textColor="?attr/wfTextPrimary" android:fontFamily="serif" android:minHeight="54dp" android:textStyle="bold" android:maxLines="2" android:ellipsize="end"/>
-                <TextView android:id="@+id/phonetic" android:text="" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="16sp" android:gravity="center" android:textColor="?attr/wfTextPrimary" android:paddingHorizontal="12dp" android:minHeight="48dp" android:background="?attr/selectableItemBackgroundBorderless"/>
-                <TextView android:id="@+id/meaning" android:text="" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="18sp" android:gravity="center" android:textColor="?attr/wfTextPrimary" android:maxLines="2" android:ellipsize="end"/>
-                <TextView android:id="@+id/example" android:text="" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="14sp" android:gravity="center" android:textColor="?attr/wfTextPrimary" android:maxLines="2" android:ellipsize="end" android:layout_marginTop="12dp" android:paddingHorizontal="16dp"/>
-                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
-                    <TextView android:id="@+id/favorite" android:text="收藏" android:layout_width="0dp" android:layout_height="wrap_content" android:textSize="14sp" android:gravity="center" android:textColor="?attr/wfTextPrimary" android:layout_weight="1" android:paddingHorizontal="12dp" android:minHeight="48dp" android:background="?attr/selectableItemBackgroundBorderless"/>
-                    <TextView android:id="@+id/memory" android:text="场景记忆" android:layout_width="0dp"
-                    android:layout_weight="1" android:layout_height="wrap_content" android:minHeight="48dp"
-                    android:gravity="center" android:textStyle="bold" android:textColor="?attr/wfTextPrimary"
-                    android:background="?attr/selectableItemBackgroundBorderless"/>
-                <TextView android:id="@+id/book" android:text="加入单词本" android:layout_width="0dp" android:layout_height="wrap_content" android:textSize="14sp" android:gravity="center" android:textColor="?attr/wfTextPrimary" android:layout_weight="1" android:paddingHorizontal="2dp" android:minHeight="48dp" android:background="?attr/selectableItemBackgroundBorderless"/>
-                </LinearLayout>
-                <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
-                    <TextView android:id="@+id/resumeStudy" android:text="继续学习  →" android:layout_width="0dp" android:layout_height="wrap_content" android:textSize="15sp" android:gravity="center" android:textColor="?attr/wfTextPrimary" android:minHeight="48dp" android:layout_weight="1" android:textStyle="bold"/>
-                    <TextView android:id="@+id/syncHint" android:text="同步" android:layout_width="0dp" android:layout_height="wrap_content" android:textSize="13sp" android:gravity="center" android:textColor="?attr/wfTextPrimary" android:minHeight="48dp" android:layout_weight="1"/>
-                </LinearLayout>
-                <ProgressBar android:id="@+id/focusProgress" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="6dp" android:layout_marginTop="14dp" android:progressTint="?attr/wfAccent" android:progressBackgroundTint="#44547691"/>
-                <TextView android:id="@+id/progressText" android:text="" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="14sp" android:gravity="center" android:textColor="?attr/wfTextPrimary" android:paddingHorizontal="12dp" android:minHeight="48dp" android:background="?attr/selectableItemBackgroundBorderless"/></LinearLayout>
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical"><com.myapp.myapplication.core.ui.ProgressRingView android:id="@+id/goalRing" android:layout_width="60dp" android:layout_height="60dp"/>
-<Space android:layout_width="0dp" android:layout_weight="1" android:layout_height="1dp"/>
-                    <TextView android:id="@+id/toFocus" android:text="沉浸学习  ↗" android:layout_width="wrap_content"
-            android:layout_height="wrap_content" android:textSize="15sp" android:gravity="center"
-            android:textColor="?attr/wfAccent" android:paddingHorizontal="12dp" android:minHeight="48dp" android:background="?attr/selectableItemBackgroundBorderless" />
-                </LinearLayout>
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:gravity="center_vertical"
-            android:orientation="horizontal">
-
-            <LinearLayout
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:orientation="vertical">
-
-                <TextView
-                    android:id="@+id/tv_home_greeting"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="@string/home_greeting"
-                    android:textColor="?attr/wfTextPrimary"
-                    android:textSize="22sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/tv_home_date"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:text="@string/home_subtitle"
-                    android:textColor="?attr/wfTextSecondary"
-                    android:textSize="12sp" />
-            </LinearLayout>
-
-            <TextView
-                android:id="@+id/tv_home_today_done"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:background="@drawable/bg_badge_cyan"
-                android:paddingHorizontal="10dp"
-                android:paddingVertical="6dp"
-                android:text="今日评分 0 次 ›"
-                android:textColor="?attr/wfAccent"
-                android:textSize="12sp"
-                android:textStyle="bold" />
+<?xml version='1.0' encoding='utf-8'?>
+<FrameLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent">
+  <FrameLayout android:id="@+id/focusHome" android:layout_width="match_parent" android:layout_height="match_parent" android:visibility="gone">
+    <com.myapp.myapplication.core.ui.SceneView android:id="@+id/scene" android:layout_width="match_parent" android:layout_height="match_parent"/>
+    <View android:layout_width="match_parent" android:layout_height="204dp" android:layout_gravity="bottom" android:background="@drawable/focus_fade"/>
+    <com.myapp.myapplication.ui.home.FocusLayout android:id="@+id/immersiveScroll" android:layout_width="match_parent" android:layout_height="match_parent">
+      <ImageButton android:id="@+id/avatar" style="@style/WfCorner" android:src="@drawable/ic_nav_profile" android:contentDescription="@string/home_account" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent"/>
+      <LinearLayout android:id="@+id/questGate" android:layout_width="0dp" android:layout_height="56dp" android:layout_marginTop="10dp" android:layout_marginEnd="14dp" android:layout_marginStart="16dp" android:paddingHorizontal="14dp" android:gravity="center_vertical" android:orientation="vertical" app:layout_constraintWidth_max="238dp" app:layout_constraintHorizontal_bias="1" app:layout_constraintTop_toTopOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toEndOf="@id/avatar">
+        <TextView android:id="@+id/questLabel" style="@style/WfFocusText" android:layout_height="24dp" app:autoSizeMaxTextSize="16sp" android:textStyle="bold" android:text="看图闯关  ›"/>
+        <TextView android:id="@+id/questReason" style="@style/WfFocusText" android:layout_height="22dp" app:autoSizeMaxTextSize="13sp" android:textColor="?attr/wfAccent" android:text="今日推荐"/>
+      </LinearLayout>
+      <LinearLayout android:id="@+id/focusActions" android:layout_width="0dp" android:layout_height="60dp" android:gravity="center_vertical" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintBottom_toBottomOf="parent">
+        <ImageButton android:id="@+id/openLibrary" style="@style/WfFocusAction" android:src="@drawable/ic_nav_vocab" android:contentDescription="@string/library_title"/>
+        <ImageButton android:id="@+id/openProgress" style="@style/WfFocusAction" android:src="@drawable/ic_progress_bars" android:contentDescription="@string/my_progress"/>
+        <ImageButton android:id="@+id/chooseScene" style="@style/WfFocusAction" android:src="@drawable/ic_customize" android:contentDescription="@string/home_options"/>
+      </LinearLayout>
+      <LinearLayout android:id="@+id/focusCheck" android:layout_width="144dp" android:layout_height="144dp" android:orientation="vertical" android:gravity="center" android:focusable="true" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintTop_toTopOf="parent">
+        <ImageView android:id="@+id/checkSymbol" android:layout_width="28dp" android:layout_height="28dp" android:src="@drawable/ic_focus_date" app:tint="?attr/wfTextPrimary" android:importantForAccessibility="no"/>
+        <TextView android:id="@+id/checkLabel" style="@style/WfFocusText" android:layout_height="30dp" android:layout_marginTop="10dp" app:autoSizeMaxTextSize="19sp" android:textSize="19sp" android:text="@string/home_check"/>
+        <TextView android:id="@+id/checkDate" style="@style/WfFocusText" android:layout_height="24dp" app:autoSizeMaxTextSize="15sp" android:textSize="15sp" android:textColor="?attr/wfTextSecondary"/>
+      </LinearLayout>
+      <LinearLayout android:id="@+id/storyCard" android:layout_width="0dp" android:layout_height="108dp" android:layout_marginHorizontal="@dimen/wf_page" android:layout_marginBottom="12dp" android:padding="10dp" android:gravity="center_vertical" android:focusable="true" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintBottom_toTopOf="@id/learn">
+        <ImageView android:id="@+id/storyImage" android:layout_width="88dp" android:layout_height="match_parent" android:scaleType="centerCrop" android:importantForAccessibility="no"/>
+        <LinearLayout android:orientation="vertical" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginStart="14dp">
+          <TextView android:id="@+id/storyTag" style="@style/WfFocusText" android:layout_height="22dp" android:gravity="center_vertical" app:autoSizeMaxTextSize="13sp" android:textColor="?attr/wfAccent"/>
+          <TextView android:id="@+id/storyTitle" style="@style/WfFocusText" android:layout_height="32dp" android:gravity="center_vertical" android:textStyle="bold" app:autoSizeMaxTextSize="21sp"/>
+          <TextView android:id="@+id/storyScore" style="@style/WfFocusText" android:layout_height="24dp" android:gravity="center_vertical" app:autoSizeMaxTextSize="14sp" android:textColor="?attr/wfTextSecondary"/>
         </LinearLayout>
-
-        <!-- ============ 2. Check-in card ============ -->
-        <LinearLayout
-            android:id="@+id/card_checkin"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/wf_space_lg"
-            android:background="@drawable/bg_glass_card"
-            android:orientation="vertical"
-            android:padding="@dimen/wf_space_lg"
-            android:tag="wf_glass">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <FrameLayout
-                    android:id="@+id/flame_badge"
-                    android:layout_width="42dp"
-                    android:layout_height="42dp"
-                    android:background="@drawable/bg_checkin_orb">
-
-                    <ImageView
-                        android:id="@+id/iv_checkin_icon"
-                        android:layout_width="22dp"
-                        android:layout_height="22dp"
-                        android:layout_gravity="center"
-                        android:contentDescription="@string/checkin_today"
-                        android:src="@drawable/ic_flame"
-                        app:tint="?attr/wfAccent" />
-                </FrameLayout>
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/wf_space_md"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:id="@+id/tv_checkin_title"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/checkin_today"
-                        android:textColor="?attr/wfTextPrimary"
-                        android:textSize="15sp"
-                        android:textStyle="bold" />
-
-                    <LinearLayout
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="2dp"
-                        android:orientation="horizontal">
-
-                        <TextView
-                            android:id="@+id/tv_checkin_streak"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:text="连续学习 0 天"
-                            android:textColor="?attr/wfTextSecondary"
-                            android:textSize="12sp" />
-
-                        <TextView
-                            android:id="@+id/tv_checkin_month"
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="10dp"
-                            android:text="本月 0 天"
-                            android:textColor="?attr/wfAccent"
-                            android:textSize="12sp" />
-                    </LinearLayout>
-                </LinearLayout>
-
-                <TextView
-                    android:id="@+id/btn_checkin"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:background="@drawable/bg_checkin_action"
-                    android:paddingHorizontal="16dp"
-                    android:paddingVertical="9dp"
-                    android:text="@string/checkin_today"
-                    android:textColor="?attr/wfOnPrimary"
-                    android:textSize="13sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
-
-            <!-- dynamic 7-day strip, filled at runtime with real dates -->
-            <LinearLayout
-                android:id="@+id/layout_checkin_week"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/wf_space_md"
-                android:orientation="horizontal" />
-
-            <View
-                android:layout_width="match_parent"
-                android:layout_height="1dp"
-                android:layout_marginTop="@dimen/wf_space_md"
-                android:background="?attr/wfDivider" />
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/wf_space_md"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:id="@+id/tv_checkin_goal"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="今日目标 0 / 0"
-                        android:textColor="?attr/wfTextPrimary"
-                        android:textSize="12sp"
-                        android:textStyle="bold" />
-
-                    <ProgressBar
-                        android:id="@+id/pb_checkin_goal"
-                        style="?android:attr/progressBarStyleHorizontal"
-                        android:layout_width="match_parent"
-                        android:layout_height="4dp"
-                        android:layout_marginTop="6dp"
-                        android:layout_marginEnd="@dimen/wf_space_md"
-                        android:max="100"
-                        android:progress="0"
-                        android:progressDrawable="@drawable/bg_progress_wf" />
-                </LinearLayout>
-
-                <TextView
-                    android:id="@+id/btn_checkin_calendar"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:padding="4dp"
-                    android:text="@string/checkin_open_calendar"
-                    android:textColor="?attr/wfAccent"
-                    android:textSize="12sp"
-                    android:textStyle="bold" />
-            </LinearLayout>
+        <TextView android:layout_width="22dp" android:layout_height="wrap_content" android:text="›" android:gravity="center" android:textColor="?attr/wfTextPrimary" android:textSize="26sp"/>
+      </LinearLayout>
+      <LinearLayout android:id="@+id/learn" style="@style/WfStudyGate" android:layout_marginStart="@dimen/wf_page" android:layout_marginEnd="5dp" app:layout_constraintStart_toStartOf="parent" app:layout_constraintEnd_toStartOf="@+id/review" app:layout_constraintBottom_toTopOf="@id/focusActions">
+        <TextView style="@style/WfFocusText" android:gravity="start|center_vertical" android:layout_height="27dp" android:fontFamily="sans-serif-medium" android:text="@string/home_learn" app:autoSizeMaxTextSize="20sp" android:textSize="20sp"/>
+        <TextView android:id="@+id/learnCount" style="@style/WfFocusText" android:gravity="start|center_vertical" android:layout_height="24dp" app:autoSizeMaxTextSize="17sp" android:textSize="17sp" android:textColor="?attr/wfAccent"/>
+      </LinearLayout>
+      <LinearLayout android:id="@+id/review" style="@style/WfStudyGate" android:layout_marginEnd="@dimen/wf_page" android:layout_marginStart="5dp" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toEndOf="@+id/learn" app:layout_constraintBottom_toTopOf="@id/focusActions">
+        <TextView style="@style/WfFocusText" android:gravity="start|center_vertical" android:layout_height="27dp" android:fontFamily="sans-serif-medium" android:text="@string/home_review" app:autoSizeMaxTextSize="20sp" android:textSize="20sp"/>
+        <TextView android:id="@+id/reviewCount" style="@style/WfFocusText" android:gravity="start|center_vertical" android:layout_height="24dp" app:autoSizeMaxTextSize="17sp" android:textSize="17sp" android:textColor="?attr/wfAccent"/>
+      </LinearLayout>
+    </com.myapp.myapplication.ui.home.FocusLayout>
+  </FrameLayout>
+  <ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/workbench" android:visibility="visible" android:layout_width="match_parent" android:layout_height="match_parent" android:clipToPadding="false" android:fillViewport="true" android:paddingBottom="12dp">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingHorizontal="@dimen/wf_space_lg" android:paddingTop="@dimen/wf_space_md" android:paddingBottom="@dimen/wf_space_xl">
+      <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="WORDFLOW AI  /  今日学习" android:textColor="?attr/wfAccent" android:textSize="12sp" android:textStyle="bold" android:layout_marginTop="10dp"/>
+      <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:text="今天学什么？" android:textColor="?attr/wfTextPrimary" android:textSize="30sp" android:textStyle="bold"/>
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" android:layout_marginTop="5dp">
+        <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+          <TextView android:id="@+id/tv_home_greeting" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/home_greeting" android:textColor="?attr/wfTextSecondary" android:textSize="14sp" android:textStyle="bold"/>
+          <TextView android:id="@+id/tv_home_date" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="@string/home_subtitle" android:textColor="?attr/wfTextSecondary" android:textSize="12sp"/>
         </LinearLayout>
-
-        <!-- ============ 3. Today plan ============ -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/wf_space_md"
-            android:background="@drawable/bg_glass_card"
-            android:orientation="vertical"
-            android:padding="@dimen/wf_space_lg"
-            android:tag="wf_glass">
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:gravity="center_vertical"
-                android:orientation="horizontal">
-
-                <TextView
-                    android:id="@+id/tv_home_pack_title"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:text="今日学习计划"
-                    android:textColor="?attr/wfTextPrimary"
-                    android:textSize="15sp"
-                    android:textStyle="bold" />
-
-                <Button
-                    android:id="@+id/btn_edit_plan"
-                    style="@style/Widget.Material3.Button.TextButton"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:minWidth="0dp"
-                    android:text="调整计划"
-                    android:textColor="?attr/wfAccent"
-                    android:textSize="12sp" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/wf_space_sm"
-                android:orientation="horizontal">
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:id="@+id/tv_home_new_count"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="0"
-                        android:textColor="?attr/wfAccent"
-                        android:textSize="26sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/home_new_words"
-                        android:textColor="?attr/wfTextSecondary"
-                        android:textSize="11sp" />
-                </LinearLayout>
-
-                <View
-                    android:layout_width="1dp"
-                    android:layout_height="match_parent"
-                    android:layout_marginVertical="4dp"
-                    android:background="?attr/wfDivider" />
-
-                <LinearLayout
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginStart="@dimen/wf_space_md"
-                    android:layout_weight="1"
-                    android:orientation="vertical">
-
-                    <TextView
-                        android:id="@+id/tv_home_due_count"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="0"
-                        android:textColor="?attr/wfPrimary"
-                        android:textSize="26sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="@string/home_due_review"
-                        android:textColor="?attr/wfTextSecondary"
-                        android:textSize="11sp" />
-                </LinearLayout>
-            </LinearLayout>
-
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/wf_space_md"
-                android:orientation="horizontal">
-
-                <Button
-                    android:id="@+id/btn_start_learn"
-                    android:layout_width="0dp"
-                    android:layout_height="wrap_content"
-                    android:layout_marginEnd="@dimen/wf_space_sm"
-                    android:layout_weight="1"
-                    android:background="@drawable/bg_gradient_primary"
-                    android:text="开始学习 / 复习"
-                    android:textColor="?attr/wfOnPrimary" />
-
-                <Button
-                    android:id="@+id/btn_start_review_only"
-                    style="@style/Widget.Material3.Button.OutlinedButton"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="仅复习"
-                    android:textColor="?attr/wfAccent"
-                    android:textSize="12sp" />
-            </LinearLayout>
-
-            <!-- 今日任务引擎：与上面的词卡计数相互独立，任务才是"今天要做什么"的答案 -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/wf_space_md"
-                android:background="@drawable/bg_glass_card"
-                android:orientation="vertical"
-                android:padding="@dimen/wf_space_md"
-                android:tag="wf_glass">
-
-                <TextView
-                    android:id="@+id/tv_task_summary"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:text="今日任务加载中…"
-                    android:textColor="?attr/wfTextPrimary"
-                    android:textSize="13sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:id="@+id/tv_task_reason"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:textColor="?attr/wfTextSecondary"
-                    android:textSize="11sp"
-                    android:visibility="gone" />
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/wf_space_sm"
-                    android:orientation="horizontal">
-
-                    <Button
-                        android:id="@+id/btn_open_today_plan"
-                        style="@style/Widget.Material3.Button.TonalButton"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:text="查看今日任务"
-                        android:textSize="12sp" />
-
-                    <Button
-                        android:id="@+id/btn_open_diagnosis"
-                        style="@style/Widget.Material3.Button.TextButton"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="学习诊断"
-                        android:textColor="?attr/wfAccent"
-                        android:textSize="12sp" />
-                </LinearLayout>
-            </LinearLayout>
+        <TextView android:id="@+id/tv_home_today_done" android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/bg_badge_cyan" android:paddingHorizontal="10dp" android:paddingVertical="6dp" android:text="今日评分 0 次 ›" android:textColor="?attr/wfAccent" android:textSize="12sp" android:textStyle="bold"/>
+      </LinearLayout>
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/wf_space_md" android:background="@drawable/bg_glass_card" android:orientation="vertical" android:padding="17dp" android:tag="wf_glass">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+          <TextView android:id="@+id/tv_home_pack_title" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="今日学习计划" android:textColor="?attr/wfTextPrimary" android:textSize="15sp" android:textStyle="bold"/>
+          <Button android:id="@+id/btn_edit_plan" style="@style/Widget.Material3.Button.TextButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minWidth="0dp" android:text="调整计划" android:textColor="?attr/wfAccent" android:textSize="12sp"/>
         </LinearLayout>
-
-        <!-- ============ 4. Quick entries ============ -->
-        <GridLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/wf_space_md"
-            android:columnCount="2"
-            android:useDefaultMargins="false">
-
-            <LinearLayout
-                android:id="@+id/card_home_ai"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_columnWeight="1"
-                android:layout_marginEnd="6dp"
-                android:layout_marginBottom="6dp"
-                android:background="@drawable/bg_glass_card"
-                android:orientation="vertical"
-                android:padding="@dimen/wf_space_md"
-                android:tag="wf_glass">
-
-                <ImageView
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
-                    android:contentDescription="@string/nav_ai"
-                    android:src="@drawable/ic_nav_ai"
-                    app:tint="?attr/wfAccent" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
-                    android:text="@string/home_ai_recommend"
-                    android:textColor="?attr/wfTextPrimary"
-                    android:textSize="13sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:ellipsize="end"
-                    android:maxLines="2"
-                    android:text="@string/home_ai_recommend_desc"
-                    android:textColor="?attr/wfTextSecondary"
-                    android:textSize="11sp" />
-            </LinearLayout>
-
-            <LinearLayout
-                android:id="@+id/card_home_exam"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_columnWeight="1"
-                android:layout_marginStart="6dp"
-                android:layout_marginBottom="6dp"
-                android:background="@drawable/bg_glass_card"
-                android:orientation="vertical"
-                android:padding="@dimen/wf_space_md"
-                android:tag="wf_glass">
-
-                <ImageView
-                    android:layout_width="24dp"
-                    android:layout_height="24dp"
-                    android:contentDescription="@string/nav_exam"
-                    android:src="@drawable/ic_nav_exam"
-                    app:tint="?attr/wfPrimary" />
-
-                <TextView
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="6dp"
-                    android:text="@string/home_quick_exam"
-                    android:textColor="?attr/wfTextPrimary"
-                    android:textSize="13sp"
-                    android:textStyle="bold" />
-
-                <TextView
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="2dp"
-                    android:ellipsize="end"
-                    android:maxLines="2"
-                    android:text="@string/home_quick_exam_desc"
-                    android:textColor="?attr/wfTextSecondary"
-                    android:textSize="11sp" />
-            </LinearLayout>
-        </GridLayout>
-
-        <!-- ============ 5. Weekly stats strip ============ -->
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="@dimen/wf_space_md"
-            android:background="@drawable/bg_glass_card"
-            android:orientation="vertical"
-            android:padding="@dimen/wf_space_lg"
-            android:tag="wf_glass">
-
-            <TextView
-                android:id="@+id/tv_home_stats_title"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:text="本周学习趋势"
-                android:textColor="?attr/wfTextPrimary"
-                android:textSize="14sp"
-                android:textStyle="bold" />
-
-            <TextView
-                android:id="@+id/tv_home_stats_body"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="4dp"
-                android:text="近 7 天暂无学习记录"
-                android:textColor="?attr/wfTextSecondary"
-                android:textSize="12sp" />
-
-            <TextView
-                android:id="@+id/btn_home_stats_more"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="6dp"
-                android:paddingVertical="2dp"
-                android:text="查看学习数据中心 ›"
-                android:textColor="?attr/wfAccent"
-                android:textSize="12sp"
-                android:textStyle="bold" />
+        <TextView android:id="@+id/progressText" android:text="" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="14sp" android:gravity="start|center_vertical" android:textColor="?attr/wfTextPrimary" android:paddingHorizontal="0dp" android:minHeight="30dp" android:background="?attr/selectableItemBackgroundBorderless"/>
+        <ProgressBar android:id="@+id/focusProgress" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="6dp" android:layout_marginTop="8dp" android:progressTint="?attr/wfAccent" android:progressBackgroundTint="#44547691"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/wf_space_sm" android:orientation="horizontal">
+          <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+            <TextView android:id="@+id/tv_home_new_count" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" android:textColor="?attr/wfAccent" android:textSize="26sp" android:textStyle="bold"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/home_new_words" android:textColor="?attr/wfTextSecondary" android:textSize="11sp"/>
+          </LinearLayout>
+          <View android:layout_width="1dp" android:layout_height="match_parent" android:layout_marginVertical="4dp" android:background="?attr/wfDivider"/>
+          <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="@dimen/wf_space_md" android:layout_weight="1" android:orientation="vertical">
+            <TextView android:id="@+id/tv_home_due_count" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" android:textColor="?attr/wfPrimary" android:textSize="26sp" android:textStyle="bold"/>
+            <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/home_due_review" android:textColor="?attr/wfTextSecondary" android:textSize="11sp"/>
+          </LinearLayout>
         </LinearLayout>
-
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/wf_space_md" android:orientation="horizontal">
+          <Button android:id="@+id/btn_start_learn" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginEnd="@dimen/wf_space_sm" android:layout_weight="1" android:background="@drawable/bg_gradient_primary" android:text="开始今日学习" android:textColor="?attr/wfOnPrimary"/>
+          <Button android:id="@+id/btn_start_review_only" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="查看复习" android:textColor="?attr/wfAccent" android:textSize="12sp"/>
+        </LinearLayout>
+        <!-- 今日任务引擎：与上面的词卡计数相互独立，任务才是"今天要做什么"的答案 -->
+      </LinearLayout>
+      <LinearLayout android:id="@+id/card_checkin" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/wf_space_lg" android:background="@drawable/bg_glass_card" android:orientation="vertical" android:padding="@dimen/wf_space_lg" android:tag="wf_glass">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+          <FrameLayout android:id="@+id/flame_badge" android:layout_width="42dp" android:layout_height="42dp" android:background="@drawable/bg_checkin_orb">
+            <ImageView android:id="@+id/iv_checkin_icon" android:layout_width="22dp" android:layout_height="22dp" android:layout_gravity="center" android:contentDescription="@string/checkin_today" android:src="@drawable/ic_flame" app:tint="?attr/wfAccent"/>
+          </FrameLayout>
+          <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginStart="@dimen/wf_space_md" android:layout_weight="1" android:orientation="vertical">
+            <TextView android:id="@+id/tv_checkin_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/checkin_today" android:textColor="?attr/wfTextPrimary" android:textSize="15sp" android:textStyle="bold"/>
+            <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:orientation="horizontal">
+              <TextView android:id="@+id/tv_checkin_streak" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="连续学习 0 天" android:textColor="?attr/wfTextSecondary" android:textSize="12sp"/>
+              <TextView android:id="@+id/tv_checkin_month" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="10dp" android:text="本月 0 天" android:textColor="?attr/wfAccent" android:textSize="12sp"/>
+            </LinearLayout>
+          </LinearLayout>
+          <TextView android:id="@+id/btn_checkin" android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/bg_checkin_action" android:paddingHorizontal="16dp" android:paddingVertical="9dp" android:text="@string/checkin_today" android:textColor="?attr/wfOnPrimary" android:textSize="13sp" android:textStyle="bold"/>
+        </LinearLayout>
+        <!-- dynamic 7-day strip, filled at runtime with real dates -->
+        <LinearLayout android:id="@+id/layout_checkin_week" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/wf_space_md" android:orientation="horizontal"/>
+        <View android:layout_width="match_parent" android:layout_height="1dp" android:layout_marginTop="@dimen/wf_space_md" android:background="?attr/wfDivider"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/wf_space_md" android:gravity="center_vertical" android:orientation="horizontal">
+          <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+            <TextView android:id="@+id/tv_checkin_goal" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="今日目标 0 / 0" android:textColor="?attr/wfTextPrimary" android:textSize="12sp" android:textStyle="bold"/>
+            <ProgressBar android:id="@+id/pb_checkin_goal" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="4dp" android:layout_marginTop="6dp" android:layout_marginEnd="@dimen/wf_space_md" android:max="100" android:progress="0" android:progressDrawable="@drawable/bg_progress_wf"/>
+          </LinearLayout>
+          <TextView android:id="@+id/btn_checkin_calendar" android:layout_width="wrap_content" android:layout_height="wrap_content" android:padding="4dp" android:text="@string/checkin_open_calendar" android:textColor="?attr/wfAccent" android:textSize="12sp" android:textStyle="bold"/>
+        </LinearLayout>
+      </LinearLayout>
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:layout_marginTop="12dp" android:background="@drawable/bg_glass_card" android:padding="14dp">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="每日图文精读" android:textColor="?attr/wfAccent" android:textSize="12sp" android:textStyle="bold" android:layout_marginTop="10dp"/>
+        <TextView android:id="@+id/deskStoryTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:textColor="?attr/wfTextPrimary" android:textSize="18sp" android:textStyle="bold"/>
+        <Button android:id="@+id/deskStoryOpen" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="阅读与原句填空 ›" android:textAllCaps="false" android:textSize="13sp" style="@style/WfTonalButton" android:background="@drawable/bg_gradient_primary" android:textColor="?attr/wfOnPrimary"/>
+      </LinearLayout>
+      <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="继续练习" android:textColor="?attr/wfAccent" android:textSize="12sp" android:textStyle="bold" android:layout_marginTop="10dp"/>
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+        <Button android:id="@+id/deskScene" android:layout_width="0dp" android:layout_height="wrap_content" android:minHeight="48dp" android:text="场景记忆" android:textAllCaps="false" android:textSize="13sp" android:layout_weight="1" style="@style/WfTonalButton" android:layout_marginHorizontal="3dp"/>
+        <Button android:id="@+id/deskQuest" android:layout_width="0dp" android:layout_height="wrap_content" android:minHeight="48dp" android:text="看图闯关" android:textAllCaps="false" android:textSize="13sp" android:layout_weight="1" style="@style/WfTonalButton" android:layout_marginHorizontal="3dp"/>
+        <Button android:id="@+id/deskDictation" android:layout_width="0dp" android:layout_height="wrap_content" android:minHeight="48dp" android:text="听写训练" android:textAllCaps="false" android:textSize="13sp" android:layout_weight="1" style="@style/WfTonalButton" android:layout_marginHorizontal="3dp"/>
+      </LinearLayout>
+      <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="每日单词" android:textColor="?attr/wfAccent" android:textSize="12sp" android:textStyle="bold" android:layout_marginTop="10dp"/>
+      <LinearLayout android:orientation="vertical" android:gravity="center_horizontal" android:layout_width="match_parent" android:layout_height="wrap_content" android:paddingVertical="16dp">
+        <TextView android:id="@+id/focusPack" android:text="" android:maxLines="2" android:ellipsize="end" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="13sp" android:gravity="center" android:textColor="?attr/wfAccent" android:paddingHorizontal="12dp" android:minHeight="48dp" android:background="?attr/selectableItemBackgroundBorderless"/>
+        <TextView android:text="每日单词" android:textColor="?attr/wfAccent" android:letterSpacing="0.23" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="12sp" android:layout_marginBottom="8dp"/>
+        <TextView android:autoSizeTextType="uniform" android:autoSizeMinTextSize="22sp" android:autoSizeMaxTextSize="30sp" android:autoSizeStepGranularity="2sp" android:id="@+id/dailyWord" android:text="" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="28sp" android:gravity="center" android:textColor="?attr/wfTextPrimary" android:fontFamily="serif" android:minHeight="54dp" android:textStyle="bold" android:maxLines="2" android:ellipsize="end"/>
+        <TextView android:id="@+id/phonetic" android:text="" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="16sp" android:gravity="center" android:textColor="?attr/wfTextPrimary" android:paddingHorizontal="12dp" android:minHeight="48dp" android:background="?attr/selectableItemBackgroundBorderless"/>
+        <TextView android:id="@+id/meaning" android:text="" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="18sp" android:gravity="center" android:textColor="?attr/wfTextPrimary" android:maxLines="2" android:ellipsize="end"/>
+        <TextView android:id="@+id/example" android:text="" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="14sp" android:gravity="center" android:textColor="?attr/wfTextPrimary" android:maxLines="2" android:ellipsize="end" android:layout_marginTop="12dp" android:paddingHorizontal="16dp"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+          <TextView android:id="@+id/favorite" android:text="收藏" android:layout_width="0dp" android:layout_height="wrap_content" android:textSize="14sp" android:gravity="center" android:textColor="?attr/wfTextPrimary" android:layout_weight="1" android:paddingHorizontal="12dp" android:minHeight="48dp" android:background="?attr/selectableItemBackgroundBorderless"/>
+          <TextView android:id="@+id/memory" android:text="场景记忆" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:minHeight="48dp" android:gravity="center" android:textStyle="bold" android:textColor="?attr/wfTextPrimary" android:background="?attr/selectableItemBackgroundBorderless"/>
+          <TextView android:id="@+id/book" android:text="加入单词本" android:layout_width="0dp" android:layout_height="wrap_content" android:textSize="14sp" android:gravity="center" android:textColor="?attr/wfTextPrimary" android:layout_weight="1" android:paddingHorizontal="2dp" android:minHeight="48dp" android:background="?attr/selectableItemBackgroundBorderless"/>
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+          <TextView android:id="@+id/resumeStudy" android:text="继续学习  →" android:layout_width="0dp" android:layout_height="wrap_content" android:textSize="15sp" android:gravity="center" android:textColor="?attr/wfTextPrimary" android:minHeight="48dp" android:layout_weight="1" android:textStyle="bold"/>
+          <TextView android:id="@+id/syncHint" android:text="同步" android:layout_width="0dp" android:layout_height="wrap_content" android:textSize="13sp" android:gravity="center" android:textColor="?attr/wfTextPrimary" android:minHeight="48dp" android:layout_weight="1"/>
+        </LinearLayout>
+      </LinearLayout>
+      <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="学习管理" android:textColor="?attr/wfAccent" android:textSize="12sp" android:textStyle="bold" android:layout_marginTop="10dp"/>
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/wf_space_md" android:background="@drawable/bg_glass_card" android:orientation="vertical" android:padding="13dp" android:tag="wf_glass">
+        <TextView android:id="@+id/tv_task_summary" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="今日任务加载中…" android:textColor="?attr/wfTextPrimary" android:textSize="13sp" android:textStyle="bold"/>
+        <TextView android:id="@+id/tv_task_reason" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:textColor="?attr/wfTextSecondary" android:textSize="11sp" android:visibility="gone"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/wf_space_sm" android:orientation="horizontal">
+          <Button android:id="@+id/btn_open_today_plan" style="@style/Widget.Material3.Button.TonalButton" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="查看今日任务" android:textSize="12sp"/>
+          <Button android:id="@+id/btn_open_diagnosis" style="@style/Widget.Material3.Button.TextButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="学习诊断" android:textColor="?attr/wfAccent" android:textSize="12sp"/>
+        </LinearLayout>
+      </LinearLayout>
+      <!-- ============ 2. Check-in card ============ -->
+      <!-- ============ 3. Today plan ============ -->
+      <!-- ============ 4. Quick entries ============ -->
+      <GridLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/wf_space_md" android:columnCount="2" android:useDefaultMargins="false">
+        <LinearLayout android:id="@+id/card_home_ai" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:layout_marginEnd="6dp" android:layout_marginBottom="6dp" android:background="@drawable/bg_glass_card" android:orientation="vertical" android:padding="@dimen/wf_space_md" android:tag="wf_glass">
+          <ImageView android:layout_width="24dp" android:layout_height="24dp" android:contentDescription="@string/nav_ai" android:src="@drawable/ic_nav_ai" app:tint="?attr/wfAccent"/>
+          <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="@string/home_ai_recommend" android:textColor="?attr/wfTextPrimary" android:textSize="13sp" android:textStyle="bold"/>
+          <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:ellipsize="end" android:maxLines="2" android:text="@string/home_ai_recommend_desc" android:textColor="?attr/wfTextSecondary" android:textSize="11sp"/>
+        </LinearLayout>
+        <LinearLayout android:id="@+id/card_home_exam" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_columnWeight="1" android:layout_marginStart="6dp" android:layout_marginBottom="6dp" android:background="@drawable/bg_glass_card" android:orientation="vertical" android:padding="@dimen/wf_space_md" android:tag="wf_glass">
+          <ImageView android:layout_width="24dp" android:layout_height="24dp" android:contentDescription="@string/nav_exam" android:src="@drawable/ic_nav_exam" app:tint="?attr/wfPrimary"/>
+          <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="@string/home_quick_exam" android:textColor="?attr/wfTextPrimary" android:textSize="13sp" android:textStyle="bold"/>
+          <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:ellipsize="end" android:maxLines="2" android:text="@string/home_quick_exam_desc" android:textColor="?attr/wfTextSecondary" android:textSize="11sp"/>
+        </LinearLayout>
+      </GridLayout>
+      <!-- ============ 5. Weekly stats strip ============ -->
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/wf_space_md" android:background="@drawable/bg_glass_card" android:orientation="vertical" android:padding="@dimen/wf_space_lg" android:tag="wf_glass">
+        <TextView android:id="@+id/tv_home_stats_title" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="本周学习趋势" android:textColor="?attr/wfTextPrimary" android:textSize="14sp" android:textStyle="bold"/>
+        <TextView android:id="@+id/tv_home_stats_body" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="近 7 天暂无学习记录" android:textColor="?attr/wfTextSecondary" android:textSize="12sp"/>
+        <TextView android:id="@+id/btn_home_stats_more" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:paddingVertical="2dp" android:text="查看学习数据中心 ›" android:textColor="?attr/wfAccent" android:textSize="12sp" android:textStyle="bold"/>
+      </LinearLayout>
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
+        <com.myapp.myapplication.core.ui.ProgressRingView android:id="@+id/goalRing" android:layout_width="60dp" android:layout_height="60dp"/>
+        <Space android:layout_width="0dp" android:layout_weight="1" android:layout_height="1dp"/>
+        <TextView android:id="@+id/toFocus" android:text="沉浸学习  ↗" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="15sp" android:gravity="center" android:textColor="?attr/wfAccent" android:paddingHorizontal="12dp" android:minHeight="48dp" android:background="?attr/selectableItemBackgroundBorderless"/>
+      </LinearLayout>
     </LinearLayout>
-</ScrollView>
-
+  </ScrollView>
 </FrameLayout>

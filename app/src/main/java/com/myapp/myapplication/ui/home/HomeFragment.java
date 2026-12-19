@@ -115,7 +115,7 @@ public class HomeFragment extends Fragment {
         prefs = requireContext().getSharedPreferences("home_" +
                 com.myapp.myapplication.core.session.AccountScope.activeDatabaseName(requireContext()), 0);
         tts = new com.myapp.myapplication.core.utils.TtsHelper(requireContext());
-        setFocus(prefs.getBoolean("focusLayout", true));
+        setFocus(prefs.getBoolean("focusLayout", false));
         selectScene(prefs.getInt("scene",0));
         boolean loggedIn = com.myapp.myapplication.core.session.AccountSession.isLoggedIn(requireContext());
         binding.avatar.setOnClickListener(v -> {
@@ -195,6 +195,7 @@ public class HomeFragment extends Fragment {
         card.setOnClickListener(v->story());
         binding.storyTag.setText("每日精读   /   "+item.topic);
         binding.storyTitle.setText(item.title);
+        binding.deskStoryTitle.setText(item.title);
         binding.storyScore.setText("4 个重点词   ·   开始阅读");
         com.myapp.myapplication.ui.vocabulary.LearnArt.showFrame(binding.storyImage,item.frame);
         var app=(WordFlowApp)requireActivity().getApplication();
@@ -732,7 +733,7 @@ public class HomeFragment extends Fragment {
         showStory();
         boolean fromWords = requireActivity() instanceof com.myapp.myapplication.MainActivity host && host.consumeDesk();
         deskOpen |= fromWords;
-        setFocus(!deskOpen && prefs.getBoolean("focusLayout",true));
+        setFocus(!deskOpen && prefs.getBoolean("focusLayout",false));
         selectScene(prefs.getInt("scene",0));
         if (prefs.contains("photo")) loadPhoto(android.net.Uri.parse(prefs.getString("photo","")));
         else binding.scene.setPhoto(null);
@@ -749,6 +750,13 @@ public class HomeFragment extends Fragment {
     }
 
     private void setupListeners() {
+        binding.deskStoryOpen.setOnClickListener(v -> story());
+        binding.deskQuest.setOnClickListener(v -> quest());
+        binding.deskScene.setOnClickListener(v -> startActivity(
+                com.myapp.myapplication.ui.ai.MemoryActivity.open(requireContext(), "", activePackId)));
+        binding.deskDictation.setOnClickListener(v -> startActivity(new Intent(requireContext(),
+                com.myapp.myapplication.ui.vocabulary.DictationActivity.class)
+                .putExtra("pack", activePackId).putExtra("title", binding.tvHomePackTitle.getText().toString())));
         binding.btnStartLearn.setOnClickListener(v ->
                 startActivity(WordStudyActivity.newIntent(requireContext(), activePackId, false))
         );

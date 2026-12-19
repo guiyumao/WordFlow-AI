@@ -29,6 +29,8 @@ public class AILearningFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
+        binding.openStudyClips.setOnClickListener(v -> startActivity(
+                com.myapp.myapplication.ui.cinema.ClipCinemaActivity.open(requireContext())));
         binding.planLink.setOnClickListener(v -> startActivity(new Intent(requireContext(),
                 com.myapp.myapplication.ui.plan.TodayPlanActivity.class)));
         binding.diagnosisLink.setOnClickListener(v -> startActivity(new Intent(requireContext(),

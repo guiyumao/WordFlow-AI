@@ -1,0 +1,636 @@
+[
+  {
+    "target": "coffee",
+    "phrase": "a cup of coffee",
+    "meaning": "一杯咖啡",
+    "scene": "边喝边谈与招待客人",
+    "first": "Let's talk over a cup of coffee.",
+    "firstZh": "我们边喝咖啡边聊吧。",
+    "second": "Would you like a cup of coffee?",
+    "secondZh": "你想喝杯咖啡吗？",
+    "tip": "coffee 表示饮品时通常不可数；a cup of 可以计量。",
+    "source": "licensed_corpus",
+    "textCredits": [
+      {
+        "side": "first",
+        "language": "english",
+        "author": "CK",
+        "sentenceId": 62197,
+        "edited": false
+      },
+      {
+        "side": "first",
+        "language": "mandarin",
+        "author": "sadhen",
+        "sentenceId": 2040517,
+        "edited": true
+      },
+      {
+        "side": "second",
+        "language": "english",
+        "author": "CK",
+        "sentenceId": 62204,
+        "edited": false
+      },
+      {
+        "side": "second",
+        "language": "mandarin",
+        "author": "fucongcong",
+        "sentenceId": 414012,
+        "edited": true
+      }
+    ]
+  },
+  {
+    "target": "glacier",
+    "phrase": "a melting glacier",
+    "meaning": "一条正在融化的冰川",
+    "scene": "冰川变化",
+    "first": "Scientists compare photographs taken years apart to study a melting glacier.",
+    "firstZh": "科学家对比相隔数年拍摄的照片，研究一条正在融化的冰川。",
+    "second": "Our guide showed us a stream flowing from a melting glacier.",
+    "secondZh": "向导指给我们看一条从正在融化的冰川流出来的小溪。",
+    "tip": "glacier 是冰川，是陆地上会缓慢流动的大块冰体；不是海上漂浮的 iceberg（冰山）。",
+    "source": "supplement"
+  },
+  {
+    "target": "pharmacy",
+    "phrase": "a nearby pharmacy",
+    "meaning": "附近的一家药房",
+    "scene": "寻找药房",
+    "tip": "pharmacy 指药房，也可指药学；带 a 时这里指一家店。",
+    "first": "A tourist asked the guide if there was a nearby pharmacy.",
+    "firstZh": "一名游客问向导附近有没有药房。",
+    "second": "On her way home, she bought some adhesive bandages at a nearby pharmacy.",
+    "secondZh": "回家的路上，她在附近一家药房买了几片创可贴。",
+    "source": "supplement"
+  },
+  {
+    "target": "passenger",
+    "phrase": "a passenger seat",
+    "meaning": "一个乘客座位",
+    "scene": "乘车",
+    "first": "Please leave a passenger seat free for the next stop.",
+    "firstZh": "请留一个乘客座位，给下一站要上车的人。",
+    "second": "The mechanic removed a passenger seat to repair the carpet underneath.",
+    "secondZh": "维修人员拆下了一个乘客座位，以便修理下面的地毯。",
+    "tip": "passenger 作名词修饰 seat，指供乘客坐的座位。",
+    "source": "supplement"
+  },
+  {
+    "target": "porcelain",
+    "phrase": "a porcelain bowl",
+    "meaning": "一个瓷碗",
+    "scene": "瓷器工艺",
+    "first": "A potter painted a porcelain bowl to display in the studio.",
+    "firstZh": "一位陶艺师给一个瓷碗上了彩，准备把它摆在工作室展示。",
+    "second": "My aunt served soup in a porcelain bowl at dinner.",
+    "secondZh": "晚饭时，姨妈用一个瓷碗盛汤。",
+    "tip": "porcelain 作定语时表示“瓷制的”；作名词时可指瓷器或瓷这种材料。",
+    "source": "supplement"
+  },
+  {
+    "target": "laboratory",
+    "phrase": "a research laboratory",
+    "meaning": "一间研究实验室",
+    "scene": "科研场所",
+    "tip": "laboratory 常缩写作 lab；research 在此交代实验室的用途。",
+    "first": "The new building at the university houses a research laboratory for student projects.",
+    "firstZh": "大学新楼里有一间研究实验室，供学生做项目。",
+    "second": "On his first day as an intern, he toured a research laboratory with his supervisor.",
+    "secondZh": "实习的第一天，他跟着导师参观了一间研究实验室。",
+    "source": "supplement"
+  },
+  {
+    "target": "envelope",
+    "phrase": "a sealed envelope",
+    "meaning": "一个封好的信封",
+    "scene": "信件和文件",
+    "tip": "sealed 表示封口已封好；它并不表示内有保密资料。",
+    "first": "Please leave a sealed envelope with the receptionist before you go upstairs.",
+    "firstZh": "上楼前，请把一个封好的信封交给前台工作人员。",
+    "second": "While sorting old files, I found a sealed envelope dated 1985.",
+    "secondZh": "整理旧文件时，我发现一个封好的信封，上面写着 1985 年。",
+    "source": "supplement"
+  },
+  {
+    "target": "warehouse",
+    "phrase": "a storage warehouse",
+    "meaning": "一座仓库",
+    "scene": "仓储管理",
+    "first": "The shop temporarily uses a storage warehouse to keep extra chairs safe.",
+    "firstZh": "商店暂时使用仓库存放多余的椅子。",
+    "second": "During the renovation, the museum moves boxes to a storage warehouse for safekeeping.",
+    "secondZh": "翻修期间，博物馆把箱子转移到仓库保管。",
+    "tip": "warehouse 通常指用于大量储存货物的仓库；storage room 多指建筑物内较小的储藏室。",
+    "source": "supplement"
+  },
+  {
+    "target": "dormitory",
+    "phrase": "a student dormitory",
+    "meaning": "一栋学生宿舍",
+    "scene": "校园住宿",
+    "first": "The college converted an old building into a student dormitory for incoming freshmen.",
+    "firstZh": "这所大学把一栋旧楼改成了学生宿舍，供新生入住。",
+    "second": "A visitor asked where to leave a package at a student dormitory.",
+    "secondZh": "一位访客来学生宿舍送包裹，问应该放在哪里。",
+    "tip": "dormitory 指宿舍楼，也可指集体寝室，具体含义要看上下文；美国口语中常简称 dorm。",
+    "source": "supplement"
+  },
+  {
+    "target": "keyboard",
+    "phrase": "a wireless keyboard",
+    "meaning": "一把无线键盘",
+    "scene": "电脑输入设备",
+    "tip": "wireless 表示不用连接线；keyboard 在这里是电脑键盘，不是键盘乐器。",
+    "first": "I bought a wireless keyboard to get rid of one more cable on my desk.",
+    "firstZh": "我买了一把无线键盘，好让桌上少一根线。",
+    "second": "There is a wireless keyboard in this meeting room, but it needs fresh batteries.",
+    "secondZh": "这间会议室里有一把无线键盘，不过得换上新电池。",
+    "source": "supplement"
+  },
+  {
+    "target": "pencil",
+    "phrase": "a wooden pencil",
+    "meaning": "一支木杆铅笔",
+    "scene": "文具与绘图",
+    "first": "The teacher left a wooden pencil on the desk for the next student.",
+    "firstZh": "老师把一支木杆铅笔留在桌上，给下一位同学用。",
+    "second": "I shade the leaves with a wooden pencil before adding ink.",
+    "secondZh": "上墨之前，我先用木杆铅笔给叶子画上阴影。",
+    "tip": "wooden 指木头制的；pencil 是单数可数名词。",
+    "source": "supplement"
+  },
+  {
+    "target": "orchestra",
+    "phrase": "a youth orchestra",
+    "meaning": "一个青少年管弦乐团",
+    "scene": "乐团与演出",
+    "tip": "orchestra 指管弦乐团；youth 修饰它的成员群体。",
+    "first": "My sister auditioned for a youth orchestra last month.",
+    "firstZh": "我妹妹上个月去一个青少年管弦乐团试奏了。",
+    "second": "On Sunday, a youth orchestra performed for residents of a nursing home.",
+    "secondZh": "周日，一个青少年管弦乐团为养老院的住户演奏。",
+    "source": "supplement"
+  },
+  {
+    "target": "abstract",
+    "phrase": "abstract art",
+    "meaning": "抽象艺术",
+    "scene": "看展与创作",
+    "first": "We saw several examples of abstract art at the gallery last weekend.",
+    "firstZh": "上周末，我们在画廊看到了几件抽象艺术作品。",
+    "second": "Our teacher asked us to make abstract art using only lines and circles.",
+    "secondZh": "老师让我们只用线条和圆形创作抽象艺术作品。",
+    "tip": "abstract 在这里是形容词；an abstract 在论文语境里指摘要。",
+    "source": "supplement"
+  },
+  {
+    "target": "artificial",
+    "phrase": "artificial light",
+    "meaning": "人工照明",
+    "scene": "照明条件",
+    "first": "The photographer used artificial light to brighten the dark room.",
+    "firstZh": "摄影师用人工光源照亮了暗室。",
+    "second": "Plants in the research lab grow under artificial light rather than direct sunlight.",
+    "secondZh": "研究实验室里的植物在人工光照下生长，而不用直射阳光。",
+    "tip": "artificial light 由人造光源产生，与 sunlight 等 natural light 相对。",
+    "source": "supplement"
+  },
+  {
+    "target": "altitude",
+    "phrase": "at high altitude",
+    "meaning": "在高海拔地区",
+    "scene": "高海拔环境",
+    "first": "The hiker feels short of breath because he is hiking at high altitude.",
+    "firstZh": "徒步者在高海拔地区感到呼吸困难。",
+    "second": "Rice may take longer to cook at high altitude.",
+    "secondZh": "在高海拔地区，米饭可能需要煮更久。",
+    "tip": "at high altitude 表示“在高海拔地方”，不要把 altitude 与物体的长度混为一谈。",
+    "source": "supplement"
+  },
+  {
+    "target": "bridge",
+    "phrase": "bridge was built",
+    "meaning": "桥被建成",
+    "scene": "建桥时间与跨河位置",
+    "first": "This bridge was built two years ago.",
+    "firstZh": "这座桥是两年前建的。",
+    "second": "A bridge was built across the river.",
+    "secondZh": "河上建起了一座桥。",
+    "tip": "was built 是 build 的过去时被动形式；across the river 强调横跨河流。",
+    "source": "licensed_corpus",
+    "textCredits": [
+      {
+        "side": "first",
+        "language": "english",
+        "author": "CK",
+        "sentenceId": 59650,
+        "edited": false
+      },
+      {
+        "side": "first",
+        "language": "mandarin",
+        "author": "Martha",
+        "sentenceId": 905346,
+        "edited": true
+      },
+      {
+        "side": "second",
+        "language": "english",
+        "author": "CK",
+        "sentenceId": 273181,
+        "edited": false
+      },
+      {
+        "side": "second",
+        "language": "mandarin",
+        "author": "Martha",
+        "sentenceId": 801486,
+        "edited": true
+      }
+    ]
+  },
+  {
+    "target": "capital",
+    "phrase": "capital city",
+    "meaning": "首都",
+    "scene": "城市旅行",
+    "first": "Our tour of the capital city starts near Parliament House.",
+    "firstZh": "我们的首都之旅从国会大厦附近开始。",
+    "second": "The first train reaches the capital city before sunrise.",
+    "secondZh": "第一班列车在日出前到达首都。",
+    "tip": "capital city 指首都；capital 也有资金义，不应按首都来理解。",
+    "source": "supplement"
+  },
+  {
+    "target": "digital",
+    "phrase": "digital camera",
+    "meaning": "数码相机",
+    "scene": "借用和选购相机",
+    "first": "Can I borrow your digital camera tonight?",
+    "firstZh": "我今晚能借你的数码相机吗？",
+    "second": "My cell phone has a built-in digital camera.",
+    "secondZh": "我的手机内置了数码相机。",
+    "tip": "digital 修饰 camera，指以数字方式记录照片的相机。",
+    "source": "licensed_corpus",
+    "textCredits": [
+      {
+        "side": "first",
+        "language": "english",
+        "author": "cruzedu73",
+        "sentenceId": 1169630,
+        "edited": false
+      },
+      {
+        "side": "first",
+        "language": "mandarin",
+        "author": "verdastelo9604",
+        "sentenceId": 5698045,
+        "edited": false
+      },
+      {
+        "side": "second",
+        "language": "english",
+        "author": "JSakuragi",
+        "sentenceId": 4008874,
+        "edited": false
+      },
+      {
+        "side": "second",
+        "language": "mandarin",
+        "author": "cienias",
+        "sentenceId": 3763617,
+        "edited": true
+      }
+    ]
+  },
+  {
+    "target": "flower",
+    "phrase": "flower shop",
+    "meaning": "花店",
+    "scene": "酒店里找花店与车站附近的花店",
+    "first": "Is there a flower shop in the hotel?",
+    "firstZh": "这家酒店里有花店吗？",
+    "second": "My uncle has a flower shop near the station.",
+    "secondZh": "我叔叔在车站附近开了一家花店。",
+    "tip": "flower 在这里作名词定语，通常用单数。",
+    "source": "licensed_corpus",
+    "textCredits": [
+      {
+        "side": "first",
+        "language": "english",
+        "author": "CK",
+        "sentenceId": 33369,
+        "edited": false
+      },
+      {
+        "side": "first",
+        "language": "mandarin",
+        "author": "fenfang557",
+        "sentenceId": 2394421,
+        "edited": true
+      },
+      {
+        "side": "second",
+        "language": "english",
+        "author": "CK",
+        "sentenceId": 65070,
+        "edited": false
+      },
+      {
+        "side": "second",
+        "language": "mandarin",
+        "author": "Martha",
+        "sentenceId": 789982,
+        "edited": true
+      }
+    ]
+  },
+  {
+    "target": "fruit",
+    "phrase": "fresh fruit",
+    "meaning": "新鲜水果",
+    "scene": "采购与早餐",
+    "first": "The market sells fresh fruit from farms in the valley.",
+    "firstZh": "市场出售山谷农场出产的新鲜水果。",
+    "second": "Add some fresh fruit to your oatmeal before breakfast.",
+    "secondZh": "吃早餐前，可以往燕麦粥里加一些新鲜水果。",
+    "tip": "泛指作为食物的水果时，fruit 通常可作不可数名词。",
+    "source": "supplement"
+  },
+  {
+    "target": "library",
+    "phrase": "library reading room",
+    "meaning": "图书馆阅览室",
+    "scene": "阅览和自习",
+    "first": "We met in the library reading room to discuss our report.",
+    "firstZh": "我们在图书馆阅览室碰面，讨论报告。",
+    "second": "The exhibition will open in the library reading room on Saturday.",
+    "secondZh": "展览周六将在图书馆阅览室开放。",
+    "tip": "reading room 指读者可以坐下阅览的房间，library 则指整个图书馆。",
+    "source": "supplement"
+  },
+  {
+    "target": "notebook",
+    "phrase": "open a notebook",
+    "meaning": "打开一本笔记本",
+    "scene": "手写记录",
+    "first": "I open a notebook whenever an idea is worth writing down.",
+    "firstZh": "遇到值得记下来的点子，我就打开笔记本。",
+    "second": "Please open a notebook and sketch the route before we leave.",
+    "secondZh": "出发前请打开一本笔记本，把路线画出来。",
+    "tip": "notebook 在这里指纸质笔记本，不是笔记本电脑。",
+    "source": "supplement"
+  },
+  {
+    "target": "suitcase",
+    "phrase": "pack a suitcase",
+    "meaning": "收拾行李箱",
+    "scene": "短途出行",
+    "first": "Can you pack a suitcase for a three-day trip in ten minutes?",
+    "firstZh": "你能在十分钟内收拾好三天旅行的行李吗？",
+    "second": "I need to pack a suitcase before the taxi arrives at noon.",
+    "secondZh": "中午出租车到之前，我得把行李箱收拾好。",
+    "tip": "pack a suitcase 指把物品装进行李箱，不是把箱子打包寄走。",
+    "source": "supplement"
+  },
+  {
+    "target": "bicycle",
+    "phrase": "park a bicycle",
+    "meaning": "停放一辆自行车",
+    "scene": "停放自行车",
+    "first": "You can park a bicycle by the wall while you wait.",
+    "firstZh": "等待时，你可以把自行车停在墙边。",
+    "second": "Please do not park a bicycle in front of the emergency exit.",
+    "secondZh": "请不要把自行车停在紧急出口前面。",
+    "tip": "park 也可以指停放自行车；bicycle 是可数名词。",
+    "source": "supplement"
+  },
+  {
+    "target": "record",
+    "phrase": "record a message",
+    "meaning": "录一条留言",
+    "scene": "校园广播",
+    "first": "Can you record a message for the school radio show?",
+    "firstZh": "你能为校园广播录一条留言吗？",
+    "second": "Please record a message for anyone who calls after closing.",
+    "secondZh": "请为打烊后来电的人录一条留言。",
+    "tip": "动词 record 的重音在第二音节；这里指录制声音。",
+    "source": "supplement"
+  },
+  {
+    "target": "repair",
+    "phrase": "repair my bicycle",
+    "meaning": "修我的自行车",
+    "scene": "请人修车与支付维修费",
+    "first": "I had my brother repair my bicycle.",
+    "firstZh": "我让哥哥修了我的自行车。",
+    "second": "It cost me 5,000 yen to repair my bicycle.",
+    "secondZh": "修我的自行车花了五千日元。",
+    "tip": "repair 可直接接被修理的物品；fix 在口语里也常用。",
+    "source": "licensed_corpus",
+    "textCredits": [
+      {
+        "side": "first",
+        "language": "english",
+        "author": "CK",
+        "sentenceId": 257149,
+        "edited": false
+      },
+      {
+        "side": "first",
+        "language": "mandarin",
+        "author": "Martha",
+        "sentenceId": 876738,
+        "edited": true
+      },
+      {
+        "side": "second",
+        "language": "english",
+        "author": "CK",
+        "sentenceId": 264500,
+        "edited": false
+      },
+      {
+        "side": "second",
+        "language": "mandarin",
+        "author": "EDOBEAR",
+        "sentenceId": 1928604,
+        "edited": true
+      }
+    ]
+  },
+  {
+    "target": "bike",
+    "phrase": "ride a bike",
+    "meaning": "骑自行车",
+    "scene": "通勤与学骑车",
+    "first": "Every day I either ride a bike or get the bus to work.",
+    "firstZh": "我每天要么骑自行车，要么坐公交去上班。",
+    "second": "Tom learned to ride a bike when he was ten.",
+    "secondZh": "汤姆十岁时学会了骑自行车。",
+    "tip": "ride a bike 说的是骑车的动作；by bike 表示出行方式。",
+    "source": "licensed_corpus",
+    "textCredits": [
+      {
+        "side": "first",
+        "language": "english",
+        "author": "CM",
+        "sentenceId": 813444,
+        "edited": false
+      },
+      {
+        "side": "first",
+        "language": "mandarin",
+        "author": "DaoSeng",
+        "sentenceId": 813438,
+        "edited": true
+      },
+      {
+        "side": "second",
+        "language": "english",
+        "author": "Hybrid",
+        "sentenceId": 5085369,
+        "edited": false
+      },
+      {
+        "side": "second",
+        "language": "mandarin",
+        "author": "Jubilee11",
+        "sentenceId": 5085451,
+        "edited": true
+      }
+    ]
+  },
+  {
+    "target": "dentist",
+    "phrase": "see a dentist",
+    "meaning": "去看牙医",
+    "scene": "牙科就诊",
+    "tip": "see a dentist 中 see 表示向牙医就诊，不只是看见对方。",
+    "first": "If the toothache continues, you should see a dentist this week.",
+    "firstZh": "如果牙还疼，你这周应该去看牙医。",
+    "second": "I try to see a dentist every year, even when nothing hurts.",
+    "secondZh": "就算牙不疼，我也尽量每年去看一次牙医。",
+    "source": "supplement"
+  },
+  {
+    "target": "wind",
+    "phrase": "strong wind",
+    "meaning": "大风",
+    "scene": "机场风向",
+    "first": "A strong wind lifted the windsock at the airfield.",
+    "firstZh": "一阵大风把小机场的风向袋吹了起来。",
+    "second": "A strong wind blew my hat into the lake.",
+    "secondZh": "一阵大风把我的帽子吹进了湖里。",
+    "tip": "表示空气流动的名词 wind 读 /wɪnd/，与表示缠绕的动词不同。",
+    "source": "supplement"
+  },
+  {
+    "target": "ferry",
+    "phrase": "take the ferry",
+    "meaning": "乘渡船",
+    "scene": "渡水出行",
+    "tip": "take the ferry 指搭乘渡船，by ferry 则用于说明出行方式。",
+    "first": "We normally take the ferry to visit our relatives on the island.",
+    "firstZh": "我们通常坐渡船去岛上探望亲戚。",
+    "second": "After the bridge closed for repairs, residents had to take the ferry to work.",
+    "secondZh": "大桥关闭维修后，当地居民只好坐渡船去上班。",
+    "source": "supplement"
+  },
+  {
+    "target": "telescope",
+    "phrase": "the telescope",
+    "meaning": "这台望远镜",
+    "scene": "太空观测设备",
+    "first": "NASA said four other systems on the telescope were still working normally.",
+    "firstZh": "美国航天局说，这台望远镜的另外四个系统仍在正常运行。",
+    "second": "The telescope was launched in 2003 and was expected to operate for up to five years.",
+    "secondZh": "这台望远镜于 2003 年发射，预计最长可运行五年。",
+    "tip": "telescope 指用来观测远处物体的望远镜。用于天文观测的太空望远镜叫 space telescope。",
+    "source": "licensed_corpus",
+    "altCredits": [
+      {
+        "side": "first",
+        "corpusId": "SNT.59537.19735",
+        "article": "https://en.wikinews.org/wiki/Primary_camera_on_Hubble_Space_Telescope_shut_down",
+        "englishEdited": true,
+        "mandarinEdited": true
+      },
+      {
+        "side": "second",
+        "corpusId": "SNT.61021.8060",
+        "article": "https://en.wikinews.org/wiki/NASA_detects_dry,_dusty_atmospheres_on_extrasolar_planets",
+        "englishEdited": true,
+        "mandarinEdited": true
+      }
+    ]
+  },
+  {
+    "target": "thus",
+    "phrase": "thus reducing",
+    "meaning": "从而减少",
+    "scene": "节约资源",
+    "first": "We switched to reusable cups, thus reducing waste at each club meeting.",
+    "firstZh": "我们改用可重复使用的杯子，从而减少每次社团开会产生的垃圾。",
+    "second": "The team shared one server, thus reducing the cost of the project.",
+    "secondZh": "团队共用一台服务器，从而降低了项目成本。",
+    "tip": "thus 加动词 -ing 形式可引出前面做法带来的结果。",
+    "source": "supplement"
+  },
+  {
+    "target": "wallet",
+    "phrase": "took out his wallet",
+    "meaning": "拿出了钱包",
+    "scene": "给钱与结账",
+    "first": "My father took out his wallet and gave me ten dollars.",
+    "firstZh": "我爸拿出钱包，给了我十美元。",
+    "second": "Tom took out his wallet and paid the bill.",
+    "secondZh": "汤姆拿出钱包付了账。",
+    "tip": "took out 是 take out 的过去时，指把东西取出来。",
+    "source": "licensed_corpus",
+    "textCredits": [
+      {
+        "side": "first",
+        "language": "english",
+        "author": "CK",
+        "sentenceId": 319144,
+        "edited": false
+      },
+      {
+        "side": "first",
+        "language": "mandarin",
+        "author": "fucongcong",
+        "sentenceId": 345905,
+        "edited": true
+      },
+      {
+        "side": "second",
+        "language": "english",
+        "author": "CK",
+        "sentenceId": 1867841,
+        "edited": false
+      },
+      {
+        "side": "second",
+        "language": "mandarin",
+        "author": "verdastelo9604",
+        "sentenceId": 6065723,
+        "edited": true
+      }
+    ]
+  },
+  {
+    "target": "wind",
+    "phrase": "wind the usb cable",
+    "meaning": "卷起 USB 线",
+    "scene": "收拾设备",
+    "first": "Please wind the USB cable into a loop before you tie it.",
+    "firstZh": "扎起来之前，请先把 USB 线绕成一个圈。",
+    "second": "I wind the USB cable around my fingers to pack it neatly.",
+    "secondZh": "我把 USB 线绕在手指上，好把它整齐地收起来。",
+    "tip": "这里的动词 wind 读 /waɪnd/，指把线缠成圈。",
+    "source": "supplement"
+  }
+]

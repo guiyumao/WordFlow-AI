@@ -1,249 +1,44 @@
-<?xml version="1.0" encoding="utf-8"?>
-<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    xmlns:app="http://schemas.android.com/apk/res-auto"
-    android:id="@+id/root_word_detail"
-    android:layout_width="match_parent"
-    android:layout_height="match_parent"
-    android:background="?attr/wfBg">
-
-    <!-- Top App Bar -->
-    <LinearLayout
-        android:id="@+id/top_bar"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:gravity="center_vertical"
-        android:orientation="horizontal"
-        android:paddingHorizontal="@dimen/wf_space_md"
-        android:paddingVertical="@dimen/wf_space_sm"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent">
-
-        <Button
-            android:id="@+id/btn_back"
-            style="@style/Widget.Material3.Button.TextButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="← 返回"
-            android:textColor="?attr/wfTextPrimary" />
-
-        <TextView
-            android:id="@+id/tv_pack_badge"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_marginStart="@dimen/wf_space_sm"
-            android:background="@drawable/bg_badge_cyan"
-            android:paddingHorizontal="10dp"
-            android:paddingVertical="4dp"
-            android:text="CET4"
-            android:textColor="?attr/wfAccent"
-            android:textSize="12sp"
-            android:textStyle="bold" />
-
-        <View
-            android:layout_width="0dp"
-            android:layout_height="0dp"
-            android:layout_weight="1" />
-
-        <Button
-            android:id="@+id/btn_favorite"
-            style="@style/Widget.Material3.Button.TextButton"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="☆ 收藏"
-            android:textColor="?attr/wfAccent" />
-    </LinearLayout>
-
-    <ScrollView
-        android:layout_width="0dp"
-        android:layout_height="0dp"
-        android:fillViewport="true"
-        app:layout_constraintBottom_toTopOf="@id/bottom_actions"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/top_bar">
-
-        <LinearLayout
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:orientation="vertical"
-            android:padding="@dimen/wf_space_lg">
-
-            <!-- Header Card: Word + Phonetics + Root/Affix -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:background="@drawable/bg_glass_card"
-                android:tag="wf_glass"
-                android:orientation="vertical"
-                android:padding="@dimen/wf_space_lg">
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center_vertical"
-                    android:orientation="horizontal">
-
-                    <TextView
-                        android:id="@+id/tv_word"
-                        android:layout_width="0dp"
-                        android:layout_height="wrap_content"
-                        android:layout_weight="1"
-                        android:textColor="?attr/wfTextPrimary"
-                        android:textSize="30sp"
-                        android:textStyle="bold" />
-
-                    <TextView
-                        android:id="@+id/tv_cefr"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:background="@drawable/bg_badge_cyan"
-                        android:paddingHorizontal="8dp"
-                        android:paddingVertical="4dp"
-                        android:text="B2"
-                        android:textColor="?attr/wfAccent"
-                        android:textSize="12sp"
-                        android:textStyle="bold" />
-                </LinearLayout>
-
-                <LinearLayout
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/wf_space_sm"
-                    android:orientation="horizontal">
-
-                    <Button
-                        android:id="@+id/btn_us_audio"
-                        style="@style/Widget.Material3.Button.OutlinedButton"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:text="美 /.../"
-                        android:textColor="?attr/wfTextPrimary"
-                        android:textSize="12sp" />
-
-                    <Button
-                        android:id="@+id/btn_uk_audio"
-                        style="@style/Widget.Material3.Button.OutlinedButton"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="@dimen/wf_space_sm"
-                        android:text="英 /.../"
-                        android:textColor="?attr/wfTextPrimary"
-                        android:textSize="12sp" />
-                </LinearLayout>
-
-            <Button android:id="@+id/memory" style="@style/WfTonalButton"
-                android:layout_marginTop="10dp" android:text="场景记忆 · 练习短语搭配"/>
-                <Button
-                    android:id="@+id/btn_shadowing"
-                    style="@style/Widget.Material3.Button.TonalButton"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/wf_space_sm"
-                    android:text="@string/shadowing_entry"
-                    android:textSize="13sp" />
-
-                <TextView
-                    android:id="@+id/tv_root_affix"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/wf_space_sm"
-                    android:textColor="?attr/wfTextSecondary"
-                    android:textSize="13sp" />
-            </LinearLayout>
-
-            <!-- Senses Container -->
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/wf_space_lg"
-                android:text="词性与释义（多义项）"
-                android:textColor="?attr/wfTextPrimary"
-                android:textSize="16sp"
-                android:textStyle="bold" />
-
-            <LinearLayout
-                android:id="@+id/container_senses"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/wf_space_sm"
-                android:orientation="vertical" />
-
-            <!-- Examples Container -->
-            <TextView
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/wf_space_lg"
-                android:text="真实例句"
-                android:textColor="?attr/wfTextPrimary"
-                android:textSize="16sp"
-                android:textStyle="bold" />
-
-            <LinearLayout
-                android:id="@+id/container_examples"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/wf_space_sm"
-                android:orientation="vertical" />
-
-            <!-- Mastery & Collection Card -->
-            <LinearLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="@dimen/wf_space_lg"
-                android:background="@drawable/bg_glass_card"
-                android:tag="wf_glass"
-                android:orientation="vertical"
-                android:padding="@dimen/wf_space_lg">
-
-                <TextView
-                    android:id="@+id/tv_mastery_label"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:text="掌握程度：0 / 5"
-                    android:textColor="?attr/wfTextPrimary"
-                    android:textSize="15sp"
-                    android:textStyle="bold" />
-
-                <SeekBar
-                    android:id="@+id/seek_mastery"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/wf_space_sm"
-                    android:max="5" />
-
-                <Button
-                    android:id="@+id/btn_manage_collections"
-                    style="@style/Widget.Material3.Button.OutlinedButton"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/wf_space_md"
-                    android:text="加入自定义词汇分类"
-                    android:textColor="?attr/wfAccent" />
-            </LinearLayout>
-
+<?xml version='1.0' encoding='utf-8'?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/root_word_detail" android:layout_width="match_parent" android:layout_height="match_parent" android:background="?attr/wfBg">
+  <!-- Top App Bar -->
+  <LinearLayout android:id="@+id/top_bar" android:layout_width="0dp" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" android:paddingHorizontal="@dimen/wf_space_md" android:paddingVertical="@dimen/wf_space_sm" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toTopOf="parent">
+    <Button android:id="@+id/btn_back" style="@style/Widget.Material3.Button.TextButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="← 返回" android:textColor="?attr/wfTextPrimary"/>
+    <TextView android:id="@+id/tv_pack_badge" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/wf_space_sm" android:background="@drawable/bg_badge_cyan" android:paddingHorizontal="10dp" android:paddingVertical="4dp" android:text="CET4" android:textColor="?attr/wfAccent" android:textSize="12sp" android:textStyle="bold"/>
+    <View android:layout_width="0dp" android:layout_height="0dp" android:layout_weight="1"/>
+    <Button android:id="@+id/btn_favorite" style="@style/Widget.Material3.Button.TextButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="☆ 收藏" android:textColor="?attr/wfAccent"/>
+  </LinearLayout>
+  <ScrollView android:layout_width="0dp" android:layout_height="0dp" android:fillViewport="true" app:layout_constraintBottom_toTopOf="@id/bottom_actions" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/top_bar">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="@dimen/wf_space_lg">
+      <!-- Header Card: Word + Phonetics + Root/Affix -->
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/bg_glass_card" android:tag="wf_glass" android:orientation="vertical" android:padding="@dimen/wf_space_lg">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
+          <TextView android:id="@+id/tv_word" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:textColor="?attr/wfTextPrimary" android:textSize="30sp" android:textStyle="bold"/>
+          <TextView android:id="@+id/tv_cefr" android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/bg_badge_cyan" android:paddingHorizontal="8dp" android:paddingVertical="4dp" android:text="B2" android:textColor="?attr/wfAccent" android:textSize="12sp" android:textStyle="bold"/>
         </LinearLayout>
-    </ScrollView>
-
-    <!-- Bottom Action Bar -->
-    <LinearLayout
-        android:id="@+id/bottom_actions"
-        android:layout_width="0dp"
-        android:layout_height="wrap_content"
-        android:background="@drawable/bg_bottom_nav"
-        android:orientation="horizontal"
-        android:padding="@dimen/wf_space_md"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent">
-
-        <Button
-            android:id="@+id/btn_toggle_wordbook"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:background="@drawable/bg_gradient_primary"
-            android:text="+ 加入生词本"
-            android:textColor="?attr/wfOnPrimary" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/wf_space_sm" android:orientation="horizontal">
+          <Button android:id="@+id/btn_us_audio" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="美 /.../" android:textColor="?attr/wfTextPrimary" android:textSize="12sp"/>
+          <Button android:id="@+id/btn_uk_audio" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="@dimen/wf_space_sm" android:text="英 /.../" android:textColor="?attr/wfTextPrimary" android:textSize="12sp"/>
+        </LinearLayout>
+        <Button android:id="@+id/btn_shadowing" style="@style/Widget.Material3.Button.TonalButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/wf_space_sm" android:text="@string/shadowing_entry" android:textSize="13sp"/>
+        <TextView android:id="@+id/tv_root_affix" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/wf_space_sm" android:textColor="?attr/wfTextSecondary" android:textSize="13sp"/>
+      </LinearLayout>
+      <!-- Senses Container -->
+      <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/wf_space_lg" android:text="词性与释义（多义项）" android:textColor="?attr/wfTextPrimary" android:textSize="16sp" android:textStyle="bold"/>
+      <LinearLayout android:id="@+id/container_senses" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/wf_space_sm" android:orientation="vertical"/>
+      <Button android:id="@+id/memory" style="@style/WfTonalButton" android:layout_marginTop="10dp" android:text="打开本词场景 · 图片、例句与搭配"/>
+      <!-- Examples Container -->
+      <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/wf_space_lg" android:text="真实例句" android:textColor="?attr/wfTextPrimary" android:textSize="16sp" android:textStyle="bold"/>
+      <LinearLayout android:id="@+id/container_examples" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/wf_space_sm" android:orientation="vertical"/>
+      <!-- Mastery & Collection Card -->
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/wf_space_lg" android:background="@drawable/bg_glass_card" android:tag="wf_glass" android:orientation="vertical" android:padding="@dimen/wf_space_lg">
+        <TextView android:id="@+id/tv_mastery_label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="掌握程度：0 / 5" android:textColor="?attr/wfTextPrimary" android:textSize="15sp" android:textStyle="bold"/>
+        <SeekBar android:id="@+id/seek_mastery" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/wf_space_sm" android:max="5"/>
+        <Button android:id="@+id/btn_manage_collections" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/wf_space_md" android:text="加入自定义词汇分类" android:textColor="?attr/wfAccent"/>
+      </LinearLayout>
     </LinearLayout>
-
+  </ScrollView>
+  <!-- Bottom Action Bar -->
+  <LinearLayout android:id="@+id/bottom_actions" android:layout_width="0dp" android:layout_height="wrap_content" android:background="@drawable/bg_bottom_nav" android:orientation="horizontal" android:padding="@dimen/wf_space_md" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent">
+    <Button android:id="@+id/btn_toggle_wordbook" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/bg_gradient_primary" android:text="+ 加入生词本" android:textColor="?attr/wfOnPrimary"/>
+  </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -92,7 +92,7 @@ public class VocabularyFragment extends Fragment {
                     requireActivity().findViewById(R.id.bottom_nav);
             nav.setSelectedItemId(R.id.homeFragment);
         });
-        binding.etWordSearch.setVisibility(binding.etWordSearch.length() == 0 ? View.GONE : View.VISIBLE);
+        binding.etWordSearch.setVisibility(View.VISIBLE);
         binding.searchToggle.setOnClickListener(v -> {
             boolean open = binding.etWordSearch.getVisibility() != View.VISIBLE;
             binding.etWordSearch.setVisibility(open ? View.VISIBLE : View.GONE);
@@ -335,7 +335,7 @@ public class VocabularyFragment extends Fragment {
             });
             binding.bookName.setText(pack.name + "  ▾");
             binding.bookInfo.setText(getString(R.string.pack_mastered,pack.mastered,pack.total));
-            binding.currentBook.setVisibility(binding.etWordSearch.getVisibility()==View.VISIBLE || getResources().getConfiguration().screenHeightDp<555 ? View.GONE : View.VISIBLE);
+            binding.currentBook.setVisibility(binding.etWordSearch.length()>0 || getResources().getConfiguration().screenHeightDp<555 ? View.GONE : View.VISIBLE);
             break;
         }
     }
