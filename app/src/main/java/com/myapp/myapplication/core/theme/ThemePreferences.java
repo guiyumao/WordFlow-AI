@@ -43,7 +43,7 @@ public final class ThemePreferences {
     }
 
     public ThemeType theme() {
-        return ThemeType.fromId(prefs.getString(KEY_THEME_ID, ThemeType.TECH.id));
+        return ThemeType.fromId(prefs.getString(KEY_THEME_ID, ThemeType.FOREST.id));
     }
 
     public void setTheme(ThemeType type) {
@@ -83,7 +83,7 @@ public final class ThemePreferences {
     }
 
     public boolean dynamicBackground() {
-        return prefs.getBoolean(KEY_DYNAMIC_BG, true);
+        return prefs.getBoolean(KEY_DYNAMIC_BG, theme() != ThemeType.FOREST);
     }
 
     public void setDynamicBackground(boolean value) {

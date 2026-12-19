@@ -49,6 +49,31 @@ public class StatisticsActivity extends AppCompatActivity {
 
         WordFlowApp app = (WordFlowApp) getApplication();
         AppDatabase db = app.getDatabase();
+        binding.dashboardCalendar.setOnClickListener(v -> startActivity(new android.content.Intent(this,
+                com.myapp.myapplication.ui.checkin.CheckInCalendarActivity.class)));
+        app.getCheckInRepository().observeSummary().observe(this, summary -> {
+            if (summary == null) return;
+            var group = binding.dashboardCheckinWeek;
+            group.removeAllViews();
+            var palette = ThemeManager.palette(this);
+            var today = com.myapp.myapplication.core.time.DayKeys.today();
+            for (int offset = 6; offset >= 0; offset--) {
+                var date = today.minusDays(offset);
+                var cell = com.myapp.myapplication.databinding.ItemCheckinDayBinding.inflate(
+                        getLayoutInflater(), group, false);
+                cell.tvDayLabel.setText(com.myapp.myapplication.core.time.DayKeys.weekdayShort(date));
+                cell.tvDayNumber.setText(String.valueOf(date.getDayOfMonth()));
+                boolean checked = summary.checkedDates.contains(date);
+                var shape = new android.graphics.drawable.GradientDrawable();
+                shape.setShape(android.graphics.drawable.GradientDrawable.OVAL);
+                shape.setColor(checked ? palette.primary : palette.surface);
+                cell.dayCircle.setBackground(shape);
+                if (checked) cell.tvDayNumber.setTextColor(palette.onPrimary);
+                cell.getRoot().setContentDescription(date + (checked ? " 已签到" : " 未签到"));
+                group.addView(cell.getRoot());
+            }
+        });
+        app.getCheckInRepository().refreshSummary(null);
 
         db.userWordProgressDao().observeMasteredCount().observe(this, c -> {
             masteredCount = c != null ? c : 0;

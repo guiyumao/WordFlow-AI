@@ -17,6 +17,18 @@
       <TextView android:id="@+id/tv_profile_month_words" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="10dp" android:text="本月学习时长 0 分钟" android:textColor="?attr/wfTextSecondary" android:textSize="11sp"/>
     </LinearLayout>
     <!-- Entries -->
+    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:layout_marginBottom="8dp" android:text="我的内容" android:letterSpacing="0.03" android:textColor="?attr/wfTextPrimary" android:textSize="17sp" android:textStyle="bold"/>
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:layout_marginBottom="7dp" android:background="@drawable/bg_study_hero" android:paddingHorizontal="7dp">
+      <Button android:id="@+id/open_profile_academy" style="@style/WfStudyLink" android:layout_width="0dp"
+          android:layout_height="wrap_content" android:layout_weight="1" android:text="去学堂挑场景"/>
+      <Button android:id="@+id/open_profile_scene_history" style="@style/WfStudyLink" android:layout_width="0dp"
+          android:layout_height="wrap_content" android:layout_weight="1" android:text="场景练习记录"/>
+    </LinearLayout>
+    <Button android:id="@+id/openWords" style="@style/WfListLink" android:text="词书、收藏与单词本"/>
+    <Button android:id="@+id/openExam" style="@style/WfListLink" android:text="试卷与练习记录"/>
+    <Button android:id="@+id/openAi" style="@style/WfListLink" android:text="AI 学习与历史"/>
+
     <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="学习记录" android:textColor="?attr/wfAccent" android:textSize="12sp" android:textStyle="bold" android:layout_marginTop="10dp"/>
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/wf_space_md" android:background="?attr/wfSurfaceGlass" android:orientation="vertical" android:paddingVertical="4dp">
       <LinearLayout android:id="@+id/btn_profile_calendar" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="?attr/selectableItemBackground" android:gravity="center_vertical" android:orientation="horizontal" android:padding="14dp">
@@ -37,10 +49,6 @@
         <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="›" android:textColor="?attr/wfTextHint" android:textSize="18sp"/>
       </LinearLayout>
     </LinearLayout>
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="16dp" android:layout_marginBottom="8dp" android:text="我的内容" android:textColor="?attr/wfTextPrimary" android:textSize="17sp" android:textStyle="bold"/>
-    <Button android:id="@+id/openWords" style="@style/WfListLink" android:text="词书、收藏与单词本"/>
-    <Button android:id="@+id/openExam" style="@style/WfListLink" android:text="试卷与练习记录"/>
-    <Button android:id="@+id/openAi" style="@style/WfListLink" android:text="AI 学习与历史"/>
     <!-- Sync & backup -->
     <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="账号与数据" android:textColor="?attr/wfAccent" android:textSize="12sp" android:textStyle="bold" android:layout_marginTop="10dp"/>
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/wf_space_md" android:background="?attr/wfSurfaceGlass" android:orientation="vertical" android:padding="@dimen/wf_space_lg">

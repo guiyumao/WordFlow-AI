@@ -1,0 +1,35 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true"
+    android:background="?attr/wfBg" android:scrollbars="none">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:paddingHorizontal="20dp" android:paddingBottom="22dp" android:orientation="vertical">
+        <Button android:id="@+id/academy_back" style="@style/WfStudyLink" android:layout_width="wrap_content"
+            android:layout_height="wrap_content" android:text="‹ 返回"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:minHeight="142dp" android:gravity="center_vertical" android:background="@drawable/bg_study_hero" android:padding="17dp">
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
+                <TextView style="@style/WfStudyKicker" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="WORDFLOW  /  学习中心"/>
+                <TextView style="@style/WfStudyTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="WordFlow 学堂"/>
+                <TextView style="@style/WfStudyCopy" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="先挑一个你想练的生活场景。"/>
+            </LinearLayout>
+            <ImageView android:layout_width="88dp" android:layout_height="100dp" android:src="@drawable/ic_study_leaf" android:importantForAccessibility="no"/>
+        </LinearLayout>
+        <EditText android:id="@+id/academy_query" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="52dp"
+            android:layout_marginTop="12dp" android:inputType="text" android:singleLine="true" android:imeOptions="actionSearch"
+            android:hint="搜索场景或搭配，例如 wind" android:paddingHorizontal="13dp"
+            android:textSize="15sp" android:textColor="?attr/wfTextPrimary" android:textColorHint="?attr/wfTextHint" android:background="@drawable/bg_study_paper"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="7dp">
+            <Button android:id="@+id/academy_vocab" style="@style/WfStudyLink" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="查词与词书"/>
+            <Button android:id="@+id/academy_history" style="@style/WfStudyLink" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="场景练习记录"/>
+        </LinearLayout>
+        <TextView style="@style/WfStudyKicker" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="9dp" android:text="内置场景精选"/>
+        <TextView android:id="@+id/academy_empty" style="@style/WfStudyCopy" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:minHeight="58dp" android:gravity="center_vertical"
+            android:visibility="gone" android:accessibilityLiveRegion="polite" android:text="精选里没找到。试试其他关键词，或去完整场景库。"/>
+        <LinearLayout android:id="@+id/academy_cards" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:layout_marginTop="8dp"/>
+        <Button android:id="@+id/academy_all" style="@style/WfStudyLink" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="浏览完整场景库  ›"/>
+    </LinearLayout>
+</ScrollView>

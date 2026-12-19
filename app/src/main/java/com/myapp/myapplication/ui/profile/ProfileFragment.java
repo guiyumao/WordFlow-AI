@@ -146,6 +146,10 @@ public class ProfileFragment extends Fragment {
     }
 
     private void setupListeners() {
+        binding.openProfileAcademy.setOnClickListener(v -> startActivity(
+                com.myapp.myapplication.ui.home.StudyAcademyActivity.open(requireContext(), null, false)));
+        binding.openProfileSceneHistory.setOnClickListener(v -> startActivity(
+                com.myapp.myapplication.ui.ai.MemoryActivity.openHistory(requireContext(), null)));
         binding.openWords.setOnClickListener(v -> openTab(R.id.vocabularyFragment));
         binding.openExam.setOnClickListener(v -> openTab(R.id.examFragment));
         binding.openAi.setOnClickListener(v -> openTab(R.id.aiLearningFragment));

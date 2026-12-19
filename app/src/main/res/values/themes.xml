@@ -430,5 +430,5 @@
     </style>
 
     <!-- Manifest entry; every activity re-applies the stored theme in onCreate. -->
-    <style name="Theme.WordFlowAI" parent="Theme.WordFlowAI.Tech" />
+    <style name="Theme.WordFlowAI" parent="Theme.WordFlowAI.Forest" />
 </resources>

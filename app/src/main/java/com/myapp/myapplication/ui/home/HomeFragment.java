@@ -98,6 +98,7 @@ public class HomeFragment extends Fragment {
                 .getCheckInRepository();
 
         initFocus();
+        wireStudyLanding();
         updateGreeting();
         observeData();
         setupListeners();
@@ -159,6 +160,28 @@ public class HomeFragment extends Fragment {
         binding.learn.setEnabled(false);
         binding.review.setEnabled(false);
         binding.focusCheck.setEnabled(false);
+    }
+
+    private void wireStudyLanding() {
+        var study = binding.studyLanding;
+        study.studyLearn.setOnClickListener(v -> openStudyAcademy(false));
+        study.studySearch.setOnClickListener(v -> openStudyAcademy(true));
+        study.studyAssistant.setOnClickListener(v -> openTab(R.id.aiLearningFragment));
+        study.studyReview.setOnClickListener(v -> binding.btnStartReviewOnly.performClick());
+        study.studyCheckin.setOnClickListener(v -> binding.btnCheckin.performClick());
+        study.studyWordcards.setOnClickListener(v -> binding.btnStartLearn.performClick());
+        study.studyContent.setOnClickListener(v -> openTab(R.id.profileFragment));
+        study.studyDashboard.setOnClickListener(v -> binding.btnHomeStatsMore.performClick());
+        study.studyMore.setOnClickListener(v -> options());
+        binding.backToStudyLanding.setOnClickListener(v -> {
+            deskOpen = false;
+            prefs.edit().putBoolean("focusLayout", false).apply();
+            setFocus(false);
+        });
+    }
+
+    private void openStudyAcademy(boolean search) {
+        startActivity(StudyAcademyActivity.open(requireContext(), activePackId, search));
     }
 
     private void openTab(int destination) {
@@ -439,7 +462,8 @@ public class HomeFragment extends Fragment {
 
     private void setFocus(boolean focus) {
         binding.focusHome.setVisibility(focus ? View.VISIBLE : View.GONE);
-        binding.workbench.setVisibility(focus ? View.GONE : View.VISIBLE);
+        binding.workbench.setVisibility(!focus && deskOpen ? View.VISIBLE : View.GONE);
+        binding.studyLanding.getRoot().setVisibility(!focus && !deskOpen ? View.VISIBLE : View.GONE);
 
         updateMotion();
         if (requireActivity() instanceof com.myapp.myapplication.MainActivity host)
@@ -540,6 +564,8 @@ public class HomeFragment extends Fragment {
         }
         binding.tvHomeGreeting.setText(greeting);
         String[] weekdays = {"周一", "周二", "周三", "周四", "周五", "周六", "周日"};
+        binding.studyLanding.studyDate.setText(today.getMonthValue() + " 月 "
+                + today.getDayOfMonth() + " 日 · " + weekdays[today.getDayOfWeek().getValue() - 1]);
         binding.tvHomeDate.setText(today.getMonthValue() + " 月 " + today.getDayOfMonth() + " 日 · "
                 + weekdays[today.getDayOfWeek().getValue() - 1] + " · 每天进步一点点");
     }
@@ -570,6 +596,8 @@ public class HomeFragment extends Fragment {
             binding.review.setEnabled(true);
             binding.tvHomeNewCount.setText(String.valueOf(counts.remainingNew));
             binding.tvHomeDueCount.setText(String.valueOf(counts.remainingDue));
+            binding.studyLanding.studyReviewCount.setText(remainingDue == 0 ? "今日到期词卡已完成"
+                    : remainingDue + " 个到期词卡");
             binding.tvHomeTodayDone.setText("全部词书评分 " + counts.ratedToday + " 次 ›");
             renderGoalProgress();
         });
@@ -615,6 +643,10 @@ public class HomeFragment extends Fragment {
         binding.checkDate.setText(DayKeys.today().format(java.time.format.DateTimeFormatter.ofPattern("MM/dd EEE'.'", java.util.Locale.US)));
         binding.checkSymbol.setImageResource(summary.checkedToday ? R.drawable.ic_check_circle : R.drawable.ic_focus_date);
         binding.focusCheck.setEnabled(!checkInRunning);
+        binding.studyLanding.studyCheckin.setEnabled(!checkInRunning);
+        binding.studyLanding.studyCheckin.setText(summary.checkedToday ? "已签到 · 看日历" : "今日签到");
+        binding.studyLanding.studyCheckinMeta.setText("连续学习 " + summary.streak + " 天 · 本月 "
+                + summary.monthCount + " 天");
         if (summary.checkedToday) {
             binding.tvCheckinTitle.setText(R.string.checkin_done);
             binding.btnCheckin.setText("已签到");
@@ -809,11 +841,13 @@ public class HomeFragment extends Fragment {
         checkInRunning = true;
         binding.btnCheckin.setEnabled(false);
         binding.focusCheck.setEnabled(false);
+        binding.studyLanding.studyCheckin.setEnabled(false);
         checkInRepository.checkIn(result -> {
             checkInRunning = false;
             if (binding == null) return;
             binding.btnCheckin.setEnabled(true);
             binding.focusCheck.setEnabled(true);
+            binding.studyLanding.studyCheckin.setEnabled(true);
             if (!result.success && !result.already) {
                 Toast.makeText(requireContext(),"签到保存失败，请重试",Toast.LENGTH_SHORT).show();
                 return;

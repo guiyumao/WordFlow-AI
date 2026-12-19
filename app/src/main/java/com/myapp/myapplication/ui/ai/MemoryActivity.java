@@ -54,6 +54,14 @@ public class MemoryActivity extends AppCompatActivity {
         return new Intent(context,MemoryActivity.class).putExtra("target",target).putExtra("pack",pack);
     }
 
+    public static Intent openHistory(Context context, String pack) {
+        return open(context, "", pack).putExtra("show_scene_history", true);
+    }
+
+    public static Intent openLibrary(Context context, String pack) {
+        return open(context, "", pack).putExtra("show_scene_library", true);
+    }
+
     @Override protected void onCreate(Bundle state) {
         ThemeManager.apply(this);
         super.onCreate(state);
@@ -78,8 +86,18 @@ public class MemoryActivity extends AppCompatActivity {
                 .setItems(new String[]{"本地记录", "云端记录（Web 与安卓）"}, (dialog, choice) -> {
                     if (choice == 0) showLocalHistory(); else showCloudHistory();
                 }).setNegativeButton("关闭", null).show());
+        if (state == null && getIntent().getBooleanExtra("show_scene_history", false)) {
+            b.history.post(() -> {
+                if (!isFinishing() && !isDestroyed()) b.history.performClick();
+            });
+        }
         repo.retryScenePractice(getApplicationContext());
         b.library.setOnClickListener(v -> choose());
+        if (state == null && getIntent().getBooleanExtra("show_scene_library", false)) {
+            b.library.post(() -> {
+                if (!isFinishing() && !isDestroyed()) b.library.performClick();
+            });
+        }
         b.custom.setOnClickListener(v -> customize());
         b.audio.setOnClickListener(v -> narrate(false));
         b.slowAudio.setOnClickListener(v -> narrate(true));

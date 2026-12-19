@@ -92,6 +92,7 @@
         <activity
             android:name=".ui.ai.AIReadingActivity"
             android:exported="false" />
+        <activity android:name=".ui.home.StudyAcademyActivity" android:exported="false" />
         <activity android:name=".ui.ai.MemoryActivity" android:exported="false"
             android:windowSoftInputMode="adjustResize" />
         <activity

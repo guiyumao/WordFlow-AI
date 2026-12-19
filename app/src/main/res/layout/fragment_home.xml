@@ -40,6 +40,7 @@
   </FrameLayout>
   <ScrollView xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:id="@+id/workbench" android:visibility="visible" android:layout_width="match_parent" android:layout_height="match_parent" android:clipToPadding="false" android:fillViewport="true" android:paddingBottom="12dp">
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingHorizontal="@dimen/wf_space_lg" android:paddingTop="@dimen/wf_space_md" android:paddingBottom="@dimen/wf_space_xl">
+      <Button android:id="@+id/back_to_study_landing" style="@style/WfStudyLink" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="‹ 返回学习首页"/>
       <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="WORDFLOW AI  /  今日学习" android:textColor="?attr/wfAccent" android:textSize="12sp" android:textStyle="bold" android:layout_marginTop="10dp"/>
       <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="3dp" android:text="今天学什么？" android:textColor="?attr/wfTextPrimary" android:textSize="30sp" android:textStyle="bold"/>
       <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" android:layout_marginTop="5dp">
@@ -164,4 +165,5 @@
       </LinearLayout>
     </LinearLayout>
   </ScrollView>
+  <include android:id="@+id/study_landing" layout="@layout/view_study_landing" android:layout_width="match_parent" android:layout_height="match_parent" android:visibility="gone"/>
 </FrameLayout>
