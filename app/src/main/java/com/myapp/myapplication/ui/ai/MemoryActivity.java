@@ -10,7 +10,9 @@ import android.text.Spanned;
 import android.text.style.ForegroundColorSpan;
 import android.text.style.StyleSpan;
 import android.view.View;
+import android.widget.ArrayAdapter;
 import android.widget.EditText;
+import android.widget.ListView;
 import android.widget.LinearLayout;
 import android.widget.Toast;
 import androidx.appcompat.app.AlertDialog;
@@ -23,6 +25,7 @@ import com.myapp.myapplication.WordFlowApp;
 import com.myapp.myapplication.core.ai.MemoryLesson;
 import com.myapp.myapplication.core.ai.OfflineWordPractice;
 import com.myapp.myapplication.core.ai.ScenePhotoCatalog;
+import com.myapp.myapplication.core.ai.BundledSceneLibrary;
 import com.myapp.myapplication.core.concurrency.Resource;
 import com.myapp.myapplication.core.session.AccountSession;
 import com.myapp.myapplication.core.theme.ThemeManager;
@@ -67,19 +70,9 @@ public class MemoryActivity extends AppCompatActivity {
         tts = new TtsHelper(this);
         pack = getIntent().getStringExtra("pack");
         target = MemoryLesson.normalize(getIntent().getStringExtra("target"));
-        library = com.myapp.myapplication.core.learn.LearnContent.library(this);
-        // Keep photo-backed exercises in the scene library, not as substitute lexicon examples.
-        try (var reader = new InputStreamReader(getResources().openRawResource(R.raw.scene_photo_lessons),
-                StandardCharsets.UTF_8)) {
-            var more = gson.fromJson(reader, MemoryLesson[].class);
-            if (more != null) {
-                var all = new java.util.ArrayList<>(java.util.Arrays.asList(library));
-                for (var extra : more) if (extra != null && extra.validFor(extra.target)) all.add(extra);
-                library = all.toArray(new MemoryLesson[0]);
-            }
-        } catch (java.io.IOException | RuntimeException error) {
-            android.util.Log.w("MemoryActivity", "Unable to read bundled photo exercises", error);
-        }
+        // Keep independent scene exercises separate from default meanings and learning order.
+        library = BundledSceneLibrary.merge(com.myapp.myapplication.core.learn.LearnContent.library(this),
+                readScenes(R.raw.scene_photo_lessons), readScenes(R.raw.scene_cloud_lessons));
         b.back.setOnClickListener(v -> finish());
         b.history.setOnClickListener(v -> PracticeHistoryDialog.show(this,repo.observePracticeHistory("memory"), row -> {
             try {
@@ -216,10 +209,66 @@ public class MemoryActivity extends AppCompatActivity {
         return true;
     }
 
+    private MemoryLesson[] readScenes(int resource) {
+        try (var reader = new InputStreamReader(getResources().openRawResource(resource),
+                StandardCharsets.UTF_8)) {
+            return gson.fromJson(reader, MemoryLesson[].class);
+        } catch (java.io.IOException | RuntimeException error) {
+            android.util.Log.w("MemoryActivity", "Unable to read bundled scenes: " + resource, error);
+            return new MemoryLesson[0];
+        }
+    }
+
     private void choose() {
-        String[] names = new String[library.length];
-        for (int i=0; i<names.length; i++) names[i] = library[i].phrase + "  ·  " + library[i].meaning;
-        new AlertDialog.Builder(this).setTitle("短语与固定搭配").setItems(names,(d,i) -> start(library[i])).show();
+        var search = new EditText(this);
+        search.setSingleLine(true);
+        search.setHint("搜索单词、搭配或中文释义");
+        var matches = new ListView(this);
+        var adapter = new ArrayAdapter<String>(this, android.R.layout.simple_list_item_1);
+        matches.setAdapter(adapter);
+        var box = new LinearLayout(this);
+        box.setOrientation(LinearLayout.VERTICAL);
+        int padding = Math.round(20 * getResources().getDisplayMetrics().density);
+        box.setPadding(padding, 0, padding, 0);
+        box.addView(search, new LinearLayout.LayoutParams(-1, -2));
+        var empty = new android.widget.TextView(this);
+        empty.setText("没有匹配的离线场景");
+        empty.setVisibility(View.GONE);
+        box.addView(empty, new LinearLayout.LayoutParams(-1, -2));
+        box.addView(matches, new LinearLayout.LayoutParams(-1,
+                Math.round(Math.min(340f, getResources().getConfiguration().screenHeightDp * 0.48f)
+                        * getResources().getDisplayMetrics().density)));
+        matches.setEmptyView(empty);
+
+        var visible = new java.util.ArrayList<MemoryLesson>();
+        Runnable refresh = () -> {
+            visible.clear();
+            visible.addAll(BundledSceneLibrary.search(library, search.getText().toString()));
+            var labels = new java.util.ArrayList<String>(visible.size());
+            for (var lesson : visible) labels.add(lesson.phrase + "  ·  " + lesson.meaning);
+            adapter.setNotifyOnChange(false);
+            adapter.clear();
+            adapter.addAll(labels);
+            adapter.notifyDataSetChanged();
+            matches.setSelection(0);
+        };
+        search.addTextChangedListener(new android.text.TextWatcher() {
+            @Override public void beforeTextChanged(CharSequence s, int start, int count, int after) {}
+            @Override public void onTextChanged(CharSequence s, int start, int before, int count) { refresh.run(); }
+            @Override public void afterTextChanged(android.text.Editable s) {}
+        });
+        var dialog = new AlertDialog.Builder(this).setTitle("离线场景与固定搭配")
+                .setView(box).setNegativeButton("关闭", null).create();
+        matches.setOnItemClickListener((parent, view, position, id) -> {
+            if (position < 0 || position >= visible.size()) return;
+            var selected = visible.get(position);
+            dialog.dismiss();
+            start(selected);
+        });
+        dialog.show();
+        if (dialog.getWindow() != null) dialog.getWindow().setSoftInputMode(
+                android.view.WindowManager.LayoutParams.SOFT_INPUT_STATE_ALWAYS_HIDDEN);
+        refresh.run();
     }
 
     private void customize() {
