@@ -1,0 +1,130 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root_statistics"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/wfBg"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/wf_space_lg">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageButton android:id="@+id/btn_back" style="@style/WfLibraryIcon"
+                android:src="@drawable/ic_back" android:contentDescription="@string/nav_home"/>
+            <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content"
+                android:gravity="center" android:text="@string/my_progress"
+                android:textColor="?attr/wfTextPrimary" android:textSize="17sp"/>
+            <Space android:layout_width="48dp" android:layout_height="1dp"/>
+        </LinearLayout>
+
+        <!-- Local Room Vocabulary & Exam Metrics -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/wf_space_md"
+            android:background="@drawable/library_group"
+            android:orientation="vertical"
+            android:padding="@dimen/wf_space_lg">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="我的数据"
+                android:textColor="?attr/wfAccent"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tv_stats_vocab"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/wf_space_sm"
+                android:lineSpacingExtra="7dp"
+                android:textColor="?attr/wfTextPrimary"
+                android:textSize="15sp" />
+
+            <TextView
+                android:id="@+id/tv_stats_exam"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/wf_space_sm"
+                android:lineSpacingExtra="7dp"
+                android:textColor="?attr/wfTextSecondary"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/wf_space_md"
+            android:background="@drawable/library_group"
+            android:orientation="vertical"
+            android:padding="@dimen/wf_space_lg">
+
+            <TextView
+                android:id="@+id/tv_weekly_review"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="近 7 天评分"
+                android:textColor="?attr/wfTextPrimary"
+                android:textSize="14sp" />
+
+            <com.myapp.myapplication.ui.profile.WeeklyReviewChart
+                android:id="@+id/weekly_review_chart"
+                android:layout_width="match_parent"
+                android:layout_height="150dp" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="词书进度   ·   已掌握 / 总词量"
+                android:textColor="?attr/wfAccent"
+                android:textSize="16sp" />
+            <TextView
+                android:id="@+id/tv_pack_stats"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/wf_space_sm"
+                android:lineSpacingExtra="7dp"
+                android:textColor="?attr/wfTextPrimary"
+                android:textSize="14sp" />
+        </LinearLayout>
+
+        <!-- Weak Points & Recommendations -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/wf_space_md"
+            android:background="@drawable/library_group"
+            android:orientation="vertical"
+            android:padding="@dimen/wf_space_lg">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="学习建议"
+                android:textColor="?attr/wfAccent"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:id="@+id/tv_weak_points"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/wf_space_sm"
+                android:lineSpacingExtra="7dp"
+                android:text="正在加载学习诊断..."
+                android:textColor="?attr/wfTextPrimary"
+                android:textSize="14sp" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

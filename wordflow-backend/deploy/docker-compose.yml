@@ -1,0 +1,57 @@
+# WordFlow AI V1.3 - Docker Compose base stack.
+# PostgreSQL is NOT published to the host or the LAN: only the API container can reach it.
+# Secrets come from deploy/.env (never committed); see .env.deploy.example.
+name: wordflow
+
+services:
+  wordflow-postgres:
+    image: postgres:17.7-alpine
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: ${POSTGRES_DB:-wordflow_test}
+      POSTGRES_USER: ${POSTGRES_USER:-wordflow_admin}
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?set POSTGRES_PASSWORD in deploy/.env}
+    volumes:
+      - wordflow-pgdata:/var/lib/postgresql/data
+      - ./postgres/init_wordflow.sql:/docker-entrypoint-initdb.d/10-wordflow.sql:ro
+    networks:
+      - wordflow-internal
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U ${POSTGRES_USER:-wordflow_admin} -d ${POSTGRES_DB:-wordflow_test}"]
+      interval: 10s
+      timeout: 5s
+      retries: 10
+    # No ports: block on purpose. Phones talk to the API, never to PostgreSQL.
+
+  wordflow-api:
+    build:
+      context: ..
+      dockerfile: deploy/api.Dockerfile
+    restart: unless-stopped
+    depends_on:
+      wordflow-postgres:
+        condition: service_healthy
+    environment:
+      APP_ENV: ${APP_ENV:-lan_test}
+      DATABASE_URL: postgresql+psycopg://${POSTGRES_USER:-wordflow_admin}:${POSTGRES_PASSWORD}@wordflow-postgres:5432/${POSTGRES_DB:-wordflow_test}
+      JWT_SECRET: ${JWT_SECRET:?set JWT_SECRET in deploy/.env}
+      JWT_ISSUER: ${JWT_ISSUER:-wordflow}
+      LLM_API_KEY: ${LLM_API_KEY:-}
+      LLM_BASE_URL: ${LLM_BASE_URL:-https://api.openai.com/v1}
+      LLM_MODEL: ${LLM_MODEL:-gpt-4o-mini}
+    ports:
+      - "${API_BIND:-0.0.0.0}:${API_PORT:-8001}:8001"
+    networks:
+      - wordflow-internal
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request;urllib.request.urlopen('http://127.0.0.1:8001/health/live', timeout=3)"]
+      interval: 15s
+      timeout: 5s
+      retries: 10
+
+volumes:
+  wordflow-pgdata:
+
+networks:
+  wordflow-internal:
+    driver: bridge

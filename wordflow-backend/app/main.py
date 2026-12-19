@@ -1,0 +1,119 @@
+from contextlib import asynccontextmanager
+from hmac import compare_digest
+import logging
+from pathlib import Path
+import threading
+
+from alembic import command
+from alembic.autogenerate import compare_metadata
+from alembic.config import Config
+from alembic.migration import MigrationContext
+from alembic.script import ScriptDirectory
+from fastapi import FastAPI, Request
+from fastapi.middleware.cors import CORSMiddleware
+from fastapi.responses import JSONResponse
+from sqlalchemy import inspect
+
+from app.api.v1.router import api_router
+from app.core.config import settings
+from app.core.exceptions import register_exception_handlers
+from app.database.base import Base
+from app.database.session import engine
+from app.models import all_models  # noqa: F401
+
+
+_MIGRATION_LOCK = threading.Lock()
+logger = logging.getLogger("wordflow.startup")
+
+
+def client_token_state(token: str, required: bool) -> str:
+    """Decide what an empty/blank CLIENT_TOKEN means before the app starts serving.
+
+    Returns ``"enforced"``, ``"disabled"`` or ``"required-missing"``. The check used to be
+    a silent short circuit: ``if token and path.startswith(...)`` meant a deployment with
+    an empty token served every private route with no shared secret and said nothing.
+    """
+    if token.strip():
+        return "enforced"
+    return "required-missing" if required else "disabled"
+
+
+@asynccontextmanager
+async def lifespan(_app: FastAPI):
+    if settings.is_production and settings.jwt_secret == "wordflow-dev-only-secret-change-me":
+        raise RuntimeError("APP_ENV=prod requires a unique JWT_SECRET; refusing to start with the placeholder.")
+    state = client_token_state(settings.client_token, settings.client_token_required)
+    if state == "required-missing":
+        raise RuntimeError(
+            "CLIENT_TOKEN_REQUIRED=true but CLIENT_TOKEN is empty: refusing to start with the "
+            "/api/v1 token check silently disabled. Set CLIENT_TOKEN (and the matching value "
+            "on the device) or unset CLIENT_TOKEN_REQUIRED for a local-only run."
+        )
+    if state == "disabled":
+        logger.warning(
+            "CLIENT_TOKEN is empty: /api/v1/* accepts requests without X-Client-Token. "
+            "This is only acceptable on a local development box; lan_test/production must "
+            "set CLIENT_TOKEN and CLIENT_TOKEN_REQUIRED=true."
+        )
+    config = Config(str(Path(__file__).resolve().parents[1] / "alembic.ini"))
+    # Serialise startup migration: several processes/threads (pytest clients, uvicorn workers)
+    # must never run Alembic's env.py at the same time on one database.
+    with _MIGRATION_LOCK:
+        with engine.begin() as connection:
+            config.attributes["connection"] = connection
+            migration = MigrationContext.configure(connection, opts={"compare_server_default": True})
+            head = ScriptDirectory.from_config(config).get_current_head()
+            current = migration.get_current_revision()
+            if current is None:
+                tables = set(inspect(connection).get_table_names()) - {"alembic_version"}
+                if tables:
+                    # Pre-1.3 installs never stamped Alembic. Recover the revision from
+                    # schema markers, but refuse a database that has columns the current
+                    # models do not know about (never silently "upgrade" a foreign schema).
+                    known = set(Base.metadata.tables)
+                    legacy_tables = tables - known
+                    if legacy_tables - {"wrong_question"}:
+                        raise RuntimeError(f"Unrecognized unversioned WordFlow database schema: {legacy_tables}")
+                    for table in tables & known:
+                        actual = {column["name"] for column in inspect(connection).get_columns(table)}
+                        modeled = {column.key for column in Base.metadata.tables[table].columns}
+                        if actual - modeled:
+                            raise RuntimeError(f"Unrecognized unversioned WordFlow database schema in {table}")
+                    progress_columns = {c["name"] for c in inspect(connection).get_columns("user_word_progress")}
+                    review_columns = {c["name"] for c in inspect(connection).get_columns("review_log")}
+                    if "user_id" in progress_columns:
+                        command.stamp(config, head)
+                    elif "voided_at" in review_columns:
+                        command.stamp(config, "0003")
+                    else:
+                        command.stamp(config, "0001")
+            if current != head:
+                command.upgrade(config, "head")
+    yield
+
+
+app = FastAPI(title=settings.app_name, version=settings.app_version, lifespan=lifespan)
+
+
+@app.middleware("http")
+async def protect_private_api(request: Request, call_next):
+    token = settings.client_token.strip()
+    if token and request.url.path.startswith("/api/v1/") and request.url.path != "/api/v1/health":
+        supplied = request.headers.get("X-Client-Token", "")
+        if not compare_digest(token.encode(), supplied.encode()):
+            return JSONResponse(
+                status_code=401,
+                content={"code": 40101, "message": "请检查客户端访问令牌。", "data": None},
+            )
+    return await call_next(request)
+
+
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+register_exception_handlers(app)
+app.include_router(api_router)

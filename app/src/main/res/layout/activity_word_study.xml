@@ -1,0 +1,306 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.constraintlayout.widget.ConstraintLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/root_word_study"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/wfBg">
+
+    <!-- Top Bar + Progress -->
+    <LinearLayout
+        android:id="@+id/top_bar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="@dimen/wf_space_md"
+        android:paddingVertical="@dimen/wf_space_sm"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toTopOf="parent">
+
+        <Button
+            android:id="@+id/btn_close_study"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="← 结束"
+            android:textColor="?attr/wfTextPrimary" />
+
+        <ProgressBar
+            android:id="@+id/progress_study"
+            style="?android:attr/progressBarStyleHorizontal"
+            android:layout_width="0dp"
+            android:layout_height="6dp"
+            android:layout_marginHorizontal="@dimen/wf_space_md"
+            android:layout_weight="1"
+            android:progressTint="?attr/wfAccent" />
+
+        <TextView
+            android:id="@+id/tv_study_counter"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="0 / 0"
+            android:textColor="?attr/wfAccent"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btn_undo_rating"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:enabled="false"
+            android:text="撤销" />
+    </LinearLayout>
+
+    <!-- Main Card Area -->
+    <ScrollView
+        android:id="@+id/scroll_card"
+        android:layout_width="0dp"
+        android:layout_height="0dp"
+        android:fillViewport="true"
+        app:layout_constraintBottom_toTopOf="@id/bottom_rating_bar"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/top_bar">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center"
+            android:orientation="vertical"
+            android:padding="@dimen/wf_space_lg">
+
+            <!-- Flashcard -->
+            <LinearLayout
+                android:id="@+id/card_flash"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_glass_card"
+                android:tag="wf_glass"
+                android:minHeight="340dp"
+                android:orientation="vertical"
+                android:padding="@dimen/wf_space_xl">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tv_card_state"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_badge_cyan"
+                        android:paddingHorizontal="8dp"
+                        android:paddingVertical="3dp"
+                        android:text="新词"
+                        android:textColor="?attr/wfAccent"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:layout_weight="1" />
+
+                    <Button
+                        android:id="@+id/btn_card_speak"
+                        style="@style/Widget.Material3.Button.OutlinedButton"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="🔊 发音"
+                        android:textColor="?attr/wfTextPrimary"
+                        android:textSize="12sp" />
+                </LinearLayout>
+
+                <TextView
+                    android:id="@+id/tv_card_word"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/wf_space_xl"
+                    android:gravity="center"
+                    android:textColor="?attr/wfTextPrimary"
+                    android:textSize="34sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tv_card_phonetic"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/wf_space_xs"
+                    android:gravity="center"
+                    android:textColor="?attr/wfTextSecondary"
+                    android:textSize="14sp" />
+
+            <Button android:id="@+id/memory" style="@style/WfTonalButton"
+                android:layout_marginTop="10dp" android:text="场景回忆 · 练搭配"/>
+                <TextView
+                    android:id="@+id/tv_tap_hint"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/wf_space_xl"
+                    android:gravity="center"
+                    android:text="点击卡片或下方按钮查看释义"
+                    android:textColor="?attr/wfAccent"
+                    android:textSize="13sp" />
+
+                <!-- Back Side Details -->
+                <LinearLayout
+                    android:id="@+id/layout_card_back"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/wf_space_lg"
+                    android:orientation="vertical"
+                    android:visibility="gone">
+
+                    <View
+                        android:layout_width="match_parent"
+                        android:layout_height="1dp"
+                        android:background="?attr/wfDivider" />
+
+                    <TextView
+                        android:id="@+id/tv_card_senses"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/wf_space_md"
+                        android:lineSpacingExtra="4dp"
+                        android:textColor="?attr/wfTextPrimary"
+                        android:textSize="15sp" />
+
+                    <TextView
+                        android:id="@+id/tv_card_example"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/wf_space_md"
+                        android:lineSpacingExtra="3dp"
+                        android:textColor="?attr/wfTextSecondary"
+                        android:textSize="13sp" />
+
+                    <TextView
+                        android:id="@+id/tv_card_root"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:layout_marginTop="@dimen/wf_space_sm"
+                        android:textColor="?attr/wfAccent"
+                        android:textSize="12sp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <!-- Completion View -->
+            <LinearLayout
+                android:id="@+id/layout_study_done"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_glass_card"
+                android:tag="wf_glass"
+                android:gravity="center"
+                android:orientation="vertical"
+                android:padding="@dimen/wf_space_xl"
+                android:visibility="gone">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="🎉 本轮记忆任务已完成"
+                    android:textColor="?attr/wfTextPrimary"
+                    android:textSize="20sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/tv_done_summary"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/wf_space_sm"
+                    android:gravity="center"
+                    android:textColor="?attr/wfTextSecondary"
+                    android:textSize="14sp" />
+
+                <Button
+                    android:id="@+id/btn_finish_done"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/wf_space_lg"
+                    android:background="@drawable/bg_gradient_primary"
+                    android:text="返回"
+                    android:textColor="?attr/wfOnPrimary" />
+            </LinearLayout>
+        </LinearLayout>
+    </ScrollView>
+
+    <!-- Bottom Rating Controls -->
+    <LinearLayout
+        android:id="@+id/bottom_rating_bar"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:background="@drawable/bg_bottom_nav"
+        android:orientation="vertical"
+        android:padding="@dimen/wf_space_md"
+        app:layout_constraintBottom_toBottomOf="parent"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent">
+
+        <Button
+            android:id="@+id/btn_show_answer"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/bg_gradient_primary"
+            android:text="显示释义"
+            android:textColor="?attr/wfOnPrimary" />
+
+        <LinearLayout
+            android:id="@+id/layout_ratings"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:visibility="gone">
+
+            <Button
+                android:id="@+id/btn_rate_again"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="4dp"
+                android:layout_weight="1"
+                android:text="生疏\nAgain"
+                android:textColor="?attr/wfError"
+                android:textSize="11sp" />
+
+            <Button
+                android:id="@+id/btn_rate_hard"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="2dp"
+                android:layout_weight="1"
+                android:text="困难\nHard"
+                android:textColor="?attr/wfWarning"
+                android:textSize="11sp" />
+
+            <Button
+                android:id="@+id/btn_rate_good"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginHorizontal="2dp"
+                android:layout_weight="1"
+                android:text="掌握\nGood"
+                android:textColor="?attr/wfAccent"
+                android:textSize="11sp" />
+
+            <Button
+                android:id="@+id/btn_rate_easy"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="4dp"
+                android:layout_weight="1"
+                android:text="简单\nEasy"
+                android:textColor="?attr/wfSuccess"
+                android:textSize="11sp" />
+        </LinearLayout>
+    </LinearLayout>
+
+</androidx.constraintlayout.widget.ConstraintLayout>

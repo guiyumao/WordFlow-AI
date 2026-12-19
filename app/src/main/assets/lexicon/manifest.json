@@ -1,0 +1,41 @@
+{
+  "source": "https://github.com/skywind3000/ECDICT/tree/39cfb9672c0906b63569e0453c2e6abfb9ab182a",
+  "csv_sha256": "d1ecbdf9ee2b920afb6f430ca6b6bb9f559588cf0dff86e04bd255f9390843cc",
+  "license": "MIT",
+  "unique": 8231,
+  "links": 32000,
+  "senses_in_asset": 13537,
+  "packs": {
+    "CET4": {
+      "total": 4500,
+      "tagged": 3803,
+      "ipa": 4491
+    },
+    "CET6": {
+      "total": 6000,
+      "tagged": 5354,
+      "ipa": 5981
+    },
+    "KAOYAN_1": {
+      "total": 6000,
+      "tagged": 4783,
+      "ipa": 5983
+    },
+    "KAOYAN_2": {
+      "total": 6000,
+      "tagged": 4783,
+      "ipa": 5983
+    },
+    "DAILY": {
+      "total": 3500,
+      "tagged": 0,
+      "ipa": 3491
+    },
+    "IELTS": {
+      "total": 6000,
+      "tagged": 4935,
+      "ipa": 5775
+    }
+  },
+  "policy": "ECDICT 标签词与常用基础词，非官方考纲。日常英语按词频筛选。考研一、二共享选词，进度独立。"
+}

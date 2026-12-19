@@ -1,0 +1,142 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.RECORD_AUDIO" />
+    <uses-permission android:name="android.permission.CAMERA" />
+    <uses-feature android:name="android.hardware.camera" android:required="false" />
+    <uses-feature android:name="android.hardware.camera.autofocus" android:required="false" />
+    <uses-permission android:name="android.permission.POST_NOTIFICATIONS" />
+    <uses-permission android:name="android.permission.VIBRATE" />
+
+    <!-- Android 11+ package visibility: without this the recogniser looks absent even when the
+         device ships one, which would send every user to the typed-input fallback. -->
+    <queries>
+        <intent>
+            <action android:name="android.speech.RecognitionService" />
+        </intent>
+        <intent>
+            <action android:name="android.intent.action.TTS_SERVICE" />
+        </intent>
+    </queries>
+
+    <application
+        android:name=".WordFlowApp"
+        android:allowBackup="true"
+        android:dataExtractionRules="@xml/data_extraction_rules"
+        android:fullBackupContent="@xml/backup_rules"
+        android:icon="@mipmap/ic_launcher"
+        android:label="@string/app_name"
+        android:roundIcon="@mipmap/ic_launcher_round"
+        android:supportsRtl="true"
+        android:theme="@style/Theme.WordFlowAI"
+        android:usesCleartextTraffic="true">
+        <provider
+            android:name="androidx.core.content.FileProvider"
+            android:authorities="${applicationId}.files"
+            android:exported="false"
+            android:grantUriPermissions="true">
+            <meta-data
+                android:name="android.support.FILE_PROVIDER_PATHS"
+                android:resource="@xml/ocr_photo_paths" />
+        </provider>
+        <activity
+            android:name=".ui.exam.ExamSessionActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.exam.ExamPaperDetailActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.exam.ExamExplanationActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.exam.WrongQuestionActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.profile.StatisticsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.checkin.CheckInCalendarActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.settings.ThemeSettingsActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.account.LoginActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ui.account.RegisterActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ui.account.SyncCenterActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.ai.AIDialogueActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.ai.AISpeakingActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.ai.OcrActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.ai.AIWritingActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.ai.AIReadingActivity"
+            android:exported="false" />
+        <activity android:name=".ui.ai.MemoryActivity" android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ui.ai.AIStoryActivity"
+            android:exported="false" />
+        <activity android:name=".ui.vocabulary.InsightActivity" android:exported="false" />
+        <activity android:name=".ui.vocabulary.QuestActivity" android:exported="false" />
+        <activity android:name=".ui.cinema.ClipCinemaActivity" android:exported="false"
+            android:configChanges="orientation|screenSize|keyboardHidden" />
+        <activity android:name=".ui.vocabulary.StoryActivity" android:exported="false" />
+        <activity android:name=".ui.vocabulary.DictationActivity" android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity android:name=".ui.vocabulary.LearnActivity" android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ui.vocabulary.WordStudyActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.vocabulary.WordDetailActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.coach.CoachChallengeActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ui.coach.CoachDrillActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ui.speech.ShadowingActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ui.plan.TodayPlanActivity"
+            android:exported="false"
+            android:windowSoftInputMode="adjustResize" />
+        <activity
+            android:name=".ui.diagnosis.DiagnosisActivity"
+            android:exported="false" />
+        <activity
+            android:name=".MainActivity"
+            android:exported="true"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
+    </application>
+
+</manifest>

@@ -1,0 +1,102 @@
+{
+  "schema_version": 1,
+  "source_type": "USER_IMPORTED",
+  "source": "WordFlow AI 文档示例（自建，非真题）",
+  "source_url": "https://example.invalid/wordflow/sample",
+  "license": "PROJECT_INTERNAL_DEMO",
+  "data_version": "2026-12-09",
+  "papers": [
+    {
+      "id": "user-demo-cet4-reading-v1",
+      "system_id": "CET4",
+      "year": 2026,
+      "month": 12,
+      "paper_no": 99,
+      "title": "导入格式示例卷（自建 · 4 题）",
+      "duration_min": 20,
+      "total_score": 8,
+      "sections": [
+        {
+          "id": "sec-vocab",
+          "section_type": "VOCABULARY",
+          "title": "词汇与结构",
+          "section_order": 1,
+          "time_limit_min": 5,
+          "passage_text": "",
+          "questions": [
+            {
+              "id": "demo-q1",
+              "question_no": 1,
+              "question_type": "SINGLE_CHOICE",
+              "stem": "The new policy will ______ small businesses to apply for support online.",
+              "score": 2,
+              "options": [
+                "allow",
+                "allows",
+                "allowing",
+                "allowed"
+              ],
+              "correct_answer": "A",
+              "official_analysis": "will 后接动词原形，主语 policy 为第三人称单数不影响情态动词后的形式。"
+            },
+            {
+              "id": "demo-q2",
+              "question_no": 2,
+              "question_type": "SINGLE_CHOICE",
+              "stem": "She was ______ about the outcome, so she checked the results twice.",
+              "score": 2,
+              "options": [
+                "A. anxious",
+                "B. anxiety",
+                "C. anxiously",
+                "D. anxiousness"
+              ],
+              "correct_answer": "A",
+              "official_analysis": "be 动词后需要形容词作表语，anxious 是形容词。"
+            }
+          ]
+        },
+        {
+          "id": "sec-reading",
+          "section_type": "READING",
+          "title": "阅读理解",
+          "section_order": 2,
+          "time_limit_min": 15,
+          "passage_text": "Many students believe that studying longer always leads to better results. However, research on memory suggests that the timing of study matters more than its length. Spreading practice across several days produces stronger recall than a single long session, because each return to the material forces the brain to reconstruct what it knows. The effort of reconstruction, not the comfort of rereading, is what builds durable memory.",
+          "questions": [
+            {
+              "id": "demo-q3",
+              "question_no": 3,
+              "question_type": "SINGLE_CHOICE",
+              "stem": "What does the passage say matters more than the length of study?",
+              "score": 2,
+              "options": [
+                "The timing of study",
+                "The difficulty of the material",
+                "The number of notes taken",
+                "The quietness of the room"
+              ],
+              "correct_answer": "A",
+              "official_analysis": "第二句明确指出 timing of study matters more than its length。"
+            },
+            {
+              "id": "demo-q4",
+              "question_no": 4,
+              "question_type": "SINGLE_CHOICE",
+              "stem": "According to the passage, what builds durable memory?",
+              "score": 2,
+              "options": [
+                "Rereading the same page many times",
+                "The effort of reconstructing knowledge",
+                "Studying in a single long session",
+                "Taking fewer breaks"
+              ],
+              "correct_answer": "B",
+              "official_analysis": "末句说明是「重构的努力」而非「重读的舒适」形成长期记忆。"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

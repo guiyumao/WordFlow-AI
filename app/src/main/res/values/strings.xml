@@ -1,0 +1,214 @@
+<resources>
+    <string name="app_name">WordFlow AI</string>
+
+    <!-- Bottom Navigation -->
+    <string name="nav_home">首页</string>
+    <string name="nav_vocabulary">词汇</string>
+    <string name="nav_exam">真题</string>
+    <string name="nav_ai">AI学习</string>
+    <string name="nav_profile">我的</string>
+
+    <!-- Home -->
+    <string name="home_greeting">今日学习引擎就绪</string>
+    <string name="home_subtitle">词汇记忆 · AI语境 · 真题训练 · 智能复习</string>
+    <string name="home_today_plan">今日学习计划</string>
+    <string name="home_new_words">今日新词</string>
+    <string name="home_due_review">待复习</string>
+    <string name="home_streak_days">连续学习 0 天</string>
+    <string name="home_ai_recommend">AI 今日推荐</string>
+    <string name="home_ai_recommend_desc">完成词汇基础配置后，将根据你的薄弱点生成定制语境训练。</string>
+    <string name="home_quick_exam">真题训练入口</string>
+    <string name="home_quick_exam_desc">支持 CET-4 / CET-6 / 考研英语一·二 历年真题与模考</string>
+
+    <!-- Vocabulary -->
+    <string name="vocab_title">词汇</string>
+    <string name="vocab_subtitle">CET-4 · CET-6 · 考研英语 · 日常与学术</string>
+    <string name="vocab_pack_preview">词库体系将在 P2 阶段接入本地 Room 数据库，支持一词多义与 FSRS 独立进度。</string>
+
+    <!-- Exam -->
+    <string name="exam_title">真题</string>
+    <string name="exam_subtitle">历年真题 · 专项训练 · 全真模考 · 错题本</string>
+    <string name="exam_preview">真题库、可配置考纲规则与 PDF/Word 导入将在 P5-P6 阶段上线。</string>
+
+    <!-- AI Learning -->
+    <string name="ai_title">AI 学习</string>
+    <string name="ai_subtitle">AI故事 · 情景对话 · 口语 · 拍照识词 · 写作 · 阅读</string>
+    <string name="ai_preview">统一由 FastAPI 后端调度大模型与语音服务，保障 API Key 安全隔离。</string>
+
+    <!-- Profile -->
+    <string name="profile_title">我的</string>
+    <string name="profile_subtitle">目标设定 · 数据统计 · 离线同步 · 主题切换</string>
+    <string name="profile_theme_label">界面外观模式</string>
+    <string name="profile_theme_system">跟随系统</string>
+    <string name="profile_theme_dark">深空蓝黑（推荐）</string>
+    <string name="profile_theme_light">极简浅色</string>
+    <string name="profile_server_label">FastAPI 后端地址</string>
+    <string name="profile_server_hint">http://10.0.2.2:8000/</string>
+    <string name="profile_save">保存配置</string>
+    <string name="profile_saved">配置已保存至本地数据库</string>
+
+    <!-- Themes -->
+    <string name="theme_tech">深蓝科技</string>
+    <string name="theme_tech_desc">深蓝渐变 · 星点光流 · 冷色玻璃</string>
+    <string name="theme_light">清新浅色</string>
+    <string name="theme_light_desc">通透白卡 · 浅蓝渐变 · 柔和阴影</string>
+    <string name="theme_forest">森林绿意</string>
+    <string name="theme_forest_desc">山林轮廓 · 自然绿调 · 静谧阅读</string>
+    <string name="theme_sakura">樱花粉暖</string>
+    <string name="theme_sakura_desc">粉紫渐变 · 飘落花瓣 · 圆润组件</string>
+    <string name="theme_mono">极简灰白</string>
+    <string name="theme_mono_desc">去除装饰 · 石墨灰层级 · 专注内容</string>
+    <string name="theme_ink">护眼墨绿</string>
+    <string name="theme_ink_desc">低亮度深绿 · 柔和微光 · 夜间长读</string>
+    <string name="theme_paper">暖色纸质</string>
+    <string name="theme_paper_desc">米白纸纹 · 暖棕分隔 · 书籍排版</string>
+    <string name="theme_dream">梦幻紫渐变</string>
+    <string name="theme_dream_desc">紫蓝光晕 · 半透明卡片 · 流动光点</string>
+
+    <string name="theme_settings_title">主题与风格</string>
+    <string name="theme_settings_subtitle">八套主题 · 页面预览 · 个性化显示</string>
+    <string name="theme_preview_home">首页</string>
+    <string name="theme_preview_vocab">词汇</string>
+    <string name="theme_preview_exam">真题答题</string>
+    <string name="theme_preview_ai">AI 对话</string>
+    <string name="theme_preview_label">效果预览</string>
+    <string name="theme_current">当前使用</string>
+    <string name="theme_apply">应用此主题</string>
+    <string name="theme_applied">已应用 · 全局页面同步切换</string>
+    <string name="theme_restore_default">恢复默认</string>
+    <string name="theme_restore_default_failed">恢复默认失败，请重试</string>
+    <string name="theme_follow_system">跟随系统深浅色</string>
+    <string name="theme_follow_system_desc">浅色系统使用清新浅色，深色系统使用深蓝科技</string>
+    <string name="theme_display_section">显示与动效</string>
+    <string name="theme_dynamic_bg">动态背景</string>
+    <string name="theme_animations">界面动画</string>
+    <string name="theme_haptics">触觉反馈</string>
+    <string name="theme_reduce_motion">减少动态效果</string>
+    <string name="theme_glass_strength">玻璃质感强度</string>
+    <string name="theme_card_alpha">卡片透明度</string>
+    <string name="theme_font_scale">学习页字号</string>
+    <string name="theme_line_spacing">阅读行间距</string>
+
+    <!-- Check-in -->
+    <string name="checkin_today">今日签到</string>
+    <string name="checkin_done">今日已签到</string>
+    <string name="checkin_streak">连续学习</string>
+    <string name="checkin_days_unit">天</string>
+    <string name="checkin_month_count">本月累计</string>
+    <string name="checkin_open_calendar">查看签到日历 ›</string>
+    <string name="checkin_success_title">签到成功</string>
+    <string name="checkin_already">今天已经签到过了，明天继续保持</string>
+    <string name="checkin_start_study">开始今日学习</string>
+    <string name="checkin_goal_progress">今日目标进度</string>
+    <string name="checkin_calendar_title">学习日历</string>
+    <string name="checkin_longest">历史最长</string>
+    <string name="checkin_total">总签到</string>
+    <string name="checkin_month_hours">本月学习时长</string>
+    <string name="checkin_today_label">今天</string>
+    <string name="checkin_back_today">返回本月</string>
+    <string name="checkin_no_record">已签到，尚未学习</string>
+    <string name="checkin_achievements">学习成就</string>
+    <string name="checkin_reminder">每日签到提醒</string>
+    <string name="checkin_reminder_desc">到点提醒一次，已签到当天不再通知</string>
+    <string name="checkin_reminder_time">提醒时间</string>
+    <string name="checkin_reminder_channel">学习提醒</string>
+    <string name="checkin_reminder_text">今天还没有签到，花一分钟记录你的学习</string>
+    <string name="checkin_goal_title">学习目标与提醒</string>
+    <string name="checkin_goal_new_words">每日新词</string>
+    <string name="checkin_goal_review_words">每日复习</string>
+    <string name="checkin_vocab_detail">当天数据来自真实学习记录</string>
+    <string name="ocr_context_preview_hint">示例预览 · 当前显示本地释义，配置 AI 模型后可获取语境分析。</string>
+    <string name="exam_paper_back">← 返回</string>
+    <string name="exam_paper_detail">试卷详情</string>
+    <string name="exam_paper_view">查看详情</string>
+    <string name="exam_paper_sections">试卷结构</string>
+    <string name="exam_paper_history">最近作答</string>
+    <string name="exam_paper_empty_history">暂无作答记录</string>
+    <string name="exam_paper_missing">未找到这份试卷</string>
+    <string name="exam_paper_empty_sections">没有可用的题目</string>
+    <string name="exam_paper_text_mode">此卷听力仅支持文本模式，暂无可播放的音频。</string>
+    <string name="exam_paper_practice">逐题练习</string>
+    <string name="exam_paper_mock">全真模考</string>
+    <string name="exam_paper_generic_attempt">作答记录</string>
+    <string name="exam_paper_summary">%1$s · %2$d 题 · %3$d 分钟 · 总分 %4$s 分</string>
+    <string name="exam_paper_section_summary">%1$d 题 · %2$s 分</string>
+    <string name="exam_paper_section_timing">%1$s · 限时 %2$d 分钟</string>
+    <string name="exam_paper_section_unnamed">第 %1$d 部分</string>
+    <string name="exam_paper_attempt_summary">%1$s · 客观题 %2$s 分 · 用时 %3$d 秒</string>
+    <string name="exam_paper_attempt_draft">%1$s · 已暂存</string>
+    <string name="exam_paper_resume">继续作答</string>
+    <string name="exam_paper_source_marked">用户标注为官方真题</string>
+    <string name="exam_paper_source_sample">结构示例</string>
+    <string name="exam_paper_source_imported">个人导入</string>
+    <string name="exam_paper_source_verified">官方真题（来源已核实）</string>
+    <string name="exam_paper_source_open">开放授权练习</string>
+    <string name="exam_paper_source_original">原创模拟练习</string>
+    <string name="exam_paper_source_generated">AI 生成练习</string>
+
+    <string name="shadowing_entry">跟读练习</string>
+    <string name="shadowing_title">跟读练习</string>
+    <string name="shadowing_play_standard">播放标准发音</string>
+    <string name="shadowing_play_slow">慢速播放</string>
+    <string name="shadowing_mode_recognize">语音识别跟读</string>
+    <string name="shadowing_mode_record">录音对比</string>
+    <string name="shadowing_start_listen">开始识别</string>
+    <string name="shadowing_start_record">开始录音</string>
+    <string name="shadowing_stop">停止</string>
+    <string name="shadowing_play_mine">播放我的录音</string>
+    <string name="shadowing_retry">再试一次</string>
+    <string name="shadowing_heard">识别结果</string>
+    <string name="shadowing_empty_heard">（还没有识别结果）</string>
+    <string name="shadowing_coverage">文本匹配度 %1$d%%</string>
+    <string name="shadowing_exact">完全匹配</string>
+    <string name="shadowing_missed">可能漏掉：%1$s</string>
+    <string name="shadowing_no_missed">目标里的词都听到了</string>
+    <string name="shadowing_disclaimer">识别结果只用于文本匹配，不代表音素级发音评分；听不清也可能是识别引擎的限制。</string>
+    <string name="shadowing_asr_unavailable">此设备没有可用的语音识别服务，请改用录音对比或文字练习。</string>
+    <string name="shadowing_permission_needed">需要麦克风权限才能跟读</string>
+    <string name="shadowing_permission_denied_forever">麦克风权限已被永久拒绝，请到系统设置中开启</string>
+    <string name="shadowing_listening">正在听…</string>
+    <string name="shadowing_recording">录音中… %1$s</string>
+    <string name="shadowing_recording_done">录音完成 · %1$s</string>
+    <string name="shadowing_saved">已记录本次口语练习</string>
+    <string name="shadowing_target_label">跟读目标（可修改为自己的句子）</string>
+    <string name="exam_practice_untimed">练习 · 不限时</string>
+    <string name="exam_practice_show_answer">查看本题答案</string>
+    <string name="exam_practice_reference_answer">练习参考答案为 %1$s</string>
+    <string name="exam_practice_verified_answer">已核实答案为 %1$s</string>
+    <string name="exam_practice_unverified">本题暂无已核实答案。</string>
+    <string name="tts_unavailable">系统未安装可用的语音引擎，单词发音无法播放。请先在系统设置中启用文字转语音（TTS）。</string>
+    <string name="tts_not_ready">语音引擎正在准备中，请稍后再试。</string>
+    <string name="shadowing_input_hint">在此输入或修改要跟读的句子</string>
+
+    <!-- V1.3 account + sync -->
+    <string name="account_login_title">登录 WordFlow</string>
+    <string name="account_login_subtitle">同一账号可在多台设备同步学习记录；不登录也可以继续离线学习。</string>
+    <string name="account_username">用户名</string>
+    <string name="account_password">密码（至少 8 位）</string>
+    <string name="account_password_confirm">确认密码</string>
+    <string name="account_login_action">登录</string>
+    <string name="account_test_server">测试服务器连接</string>
+    <string name="account_create">创建新账号</string>
+    <string name="account_register_title">创建 WordFlow 账号</string>
+    <string name="account_register_action">注册并登录</string>
+    <string name="account_register_note">账号仅用于学习数据隔离与多设备同步，不含会员、支付或广告功能。</string>
+    <string name="account_offline_note">登录失败或服务器不可达时，本地已下载的词库和学习记录仍可正常使用。</string>
+    <string name="account_entry">账号与数据同步</string>
+    <string name="account_logged_out">未登录（访客模式）</string>
+    <string name="sync_center_title">数据同步与服务器</string>
+    <string name="sync_center_account">当前账号</string>
+    <string name="sync_center_server">当前服务器</string>
+    <string name="sync_center_device">当前设备</string>
+    <string name="sync_center_status">同步状态</string>
+    <string name="sync_center_pending">服务端记录</string>
+    <string name="sync_center_last">上次成功同步</string>
+    <string name="sync_center_now">立即同步</string>
+    <string name="sync_center_logout">退出当前账号</string>
+    <string name="sync_center_claim">认领本机历史数据</string>
+    <string name="sync_center_claim_note">首次登录后可把本机访客模式下的学习记录复制到当前账号（不会删除原数据）。</string>
+    <string name="sync_center_offline">本地学习正常，待联网后同步</string>
+    <string name="clip_line_position">第 %1$d / %2$d 句</string>
+    <string name="clip_phonetic">/%1$s/</string>
+    <string name="memory_art_progress">配图 %1$d / %2$d</string>
+    <string name="memory_art_progress_running">配图中 %1$d / %2$d</string>
+    <string name="memory_art_progress_plain">配图 %1$d</string></resources>

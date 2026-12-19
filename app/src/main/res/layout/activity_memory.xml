@@ -1,0 +1,84 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/scroll" android:layout_width="match_parent" android:layout_height="match_parent"
+    android:fillViewport="true" android:background="?attr/wfBg">
+    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+        android:padding="18dp" android:orientation="vertical">
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:gravity="center_vertical">
+            <TextView android:id="@+id/back" style="@style/MemoryAction" android:text="‹  返回"/>
+            <TextView style="@style/MemoryText" android:layout_width="0dp" android:layout_weight="1"
+                android:text="场景记忆" android:textStyle="bold" android:gravity="center" android:textSize="19sp"/>
+            <TextView android:id="@+id/motionToggle" style="@style/MemoryAction" android:textSize="13sp"
+                android:text="动态 开" android:contentDescription="切换动态场景"/>
+            <TextView android:id="@+id/history" style="@style/MemoryAction" android:text="记录"/>
+        </LinearLayout>
+        <LinearLayout android:id="@+id/options" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginVertical="10dp" android:gravity="center_vertical">
+            <Button android:id="@+id/library" style="@style/WfTonalButton" android:layout_width="0dp"
+                android:layout_weight="1" android:text="本地场景"/>
+            <Space android:layout_width="12dp" android:layout_height="1dp"/>
+            <Button android:id="@+id/custom" style="@style/WfTonalButton" android:layout_width="0dp"
+                android:layout_weight="1" android:text="AI 定制场景"/>
+        </LinearLayout>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:gravity="center_vertical">
+            <TextView android:id="@+id/warm" style="@style/MemoryAction" android:textSize="13sp"
+                android:text="配图 0"/>
+            <Space android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1"/>
+            <TextView style="@style/MemoryText" android:textSize="11sp"
+                android:textColor="?attr/wfTextSecondary" android:maxLines="2"
+                android:text="每个词一张图：先用公开授权图片库检索，找不到再生成"/>
+        </LinearLayout>
+        <TextView android:id="@+id/status" style="@style/MemoryText" android:textColor="?attr/wfWarning"
+            android:accessibilityLiveRegion="polite" android:visibility="gone"/>
+        <LinearLayout android:id="@+id/panel" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:background="@drawable/bg_glass_card" android:padding="14dp">
+            <TextView android:id="@+id/phase" style="@style/MemoryText" android:textSize="13sp"
+                android:textStyle="bold" android:textColor="?attr/wfAccent"/>
+            <TextView android:id="@+id/title" style="@style/MemoryText" android:textSize="23sp" android:textStyle="bold"/>
+            <com.myapp.myapplication.ui.vocabulary.MotionSceneView
+                android:id="@+id/illustration" android:layout_width="match_parent"
+                android:layout_height="216dp" android:layout_marginTop="12dp"
+                android:importantForAccessibility="no"
+                android:visibility="gone"/>
+            <LinearLayout android:id="@+id/artBar" android:layout_width="match_parent"
+                android:layout_height="wrap_content" android:gravity="center_vertical"
+                android:visibility="gone">
+                <TextView android:id="@+id/credit" style="@style/MemoryText" android:layout_width="0dp"
+                    android:layout_weight="1" android:textSize="11sp" android:maxLines="2"
+                    android:minLines="2" android:gravity="center_vertical"
+                    android:ellipsize="end" android:textColor="?attr/wfTextSecondary"/>
+                <TextView android:id="@+id/shuffle" style="@style/MemoryAction" android:textSize="13sp"
+                    android:text="换一张"/>
+            </LinearLayout>
+            <TextView android:id="@+id/line" style="@style/MemoryText" android:layout_marginTop="18dp"
+                android:textSize="20sp" android:fontFamily="serif" android:lineSpacingExtra="5dp"/>
+            <TextView android:id="@+id/translation" style="@style/MemoryText" android:textColor="?attr/wfTextSecondary"/>
+            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content">
+                <TextView android:id="@+id/audio" style="@style/MemoryAction" android:text="▷  听整句"/>
+                <TextView android:id="@+id/slowAudio" style="@style/MemoryAction"
+                    android:layout_marginStart="24dp" android:text="慢速跟读"/>
+            </LinearLayout>
+            <View android:layout_width="match_parent" android:layout_height="1dp"
+                android:layout_marginVertical="10dp" android:background="?attr/wfDivider"/>
+            <TextView android:id="@+id/phrase" style="@style/MemoryText" android:textColor="?attr/wfAccent"
+                android:textSize="20sp" android:textStyle="bold"/>
+            <TextView android:id="@+id/tip" style="@style/MemoryText" android:textSize="15sp"/>
+            <EditText android:id="@+id/answer" style="@style/MemoryText" android:minHeight="54dp"
+                android:singleLine="true" android:imeOptions="actionDone" android:inputType="textNoSuggestions"
+                android:saveEnabled="false" android:textColorHint="?attr/wfTextHint"/>
+            <LinearLayout android:id="@+id/tools" android:layout_width="match_parent" android:layout_height="wrap_content">
+                <TextView android:id="@+id/hint" style="@style/MemoryAction" android:text="首字母提示"/>
+                <Space android:layout_width="0dp" android:layout_height="1dp" android:layout_weight="1"/>
+                <TextView android:id="@+id/reveal" style="@style/MemoryAction" android:text="查看答案"/>
+            </LinearLayout>
+            <TextView android:id="@+id/feedback" style="@style/MemoryText" android:accessibilityLiveRegion="polite"
+                android:textColor="?attr/wfAccent" android:textSize="15sp"/>
+        </LinearLayout>
+        <Button android:id="@+id/next" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="16dp" android:minHeight="56dp" android:textAllCaps="false"/>
+        <Button android:id="@+id/keep" style="@style/WfTonalButton" android:text="＋ 将整条短语加入单词本"/>
+        <TextView android:id="@+id/retry" style="@style/MemoryAction" android:text="再练一次"/>
+    </LinearLayout>
+</ScrollView>

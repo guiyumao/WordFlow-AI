@@ -1,0 +1,57 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!--
+      WordFlow AI design tokens.
+      Every screen references these attributes instead of literal colors so that the
+      eight theme styles can repaint the whole app without touching layout files.
+    -->
+    <attr name="wfBg" format="color" />
+    <attr name="wfSurface" format="color" />
+    <attr name="wfCard" format="color" />
+    <attr name="wfSurfaceGlass" format="color" />
+    <attr name="wfStroke" format="color" />
+    <attr name="wfPrimary" format="color" />
+    <attr name="wfPrimaryEnd" format="color" />
+    <attr name="wfOnPrimary" format="color" />
+    <attr name="wfAccent" format="color" />
+    <attr name="wfAccentSoft" format="color" />
+    <attr name="wfTextPrimary" format="color" />
+    <attr name="wfTextSecondary" format="color" />
+    <attr name="wfTextHint" format="color" />
+    <attr name="wfSuccess" format="color" />
+    <attr name="wfWarning" format="color" />
+    <attr name="wfError" format="color" />
+    <attr name="wfNavBg" format="color" />
+    <attr name="wfDivider" format="color" />
+    <attr name="wfBubbleAi" format="color" />
+    <attr name="wfBubbleUser" format="color" />
+    <attr name="wfChartBar" format="color" />
+    <attr name="wfChartTrack" format="color" />
+
+    <!-- Background decoration mode consumed by ThemeBackgroundView (0..7 theme order). -->
+    <attr name="wfThemeId" format="string" />
+    <declare-styleable name="WordFlowPalette">
+        <attr name="wfBg" />
+        <attr name="wfSurface" />
+        <attr name="wfCard" />
+        <attr name="wfSurfaceGlass" />
+        <attr name="wfStroke" />
+        <attr name="wfPrimary" />
+        <attr name="wfPrimaryEnd" />
+        <attr name="wfOnPrimary" />
+        <attr name="wfAccent" />
+        <attr name="wfAccentSoft" />
+        <attr name="wfTextPrimary" />
+        <attr name="wfTextSecondary" />
+        <attr name="wfTextHint" />
+        <attr name="wfSuccess" />
+        <attr name="wfWarning" />
+        <attr name="wfError" />
+        <attr name="wfNavBg" />
+        <attr name="wfDivider" />
+        <attr name="wfBubbleAi" />
+        <attr name="wfBubbleUser" />
+        <attr name="wfChartBar" />
+        <attr name="wfChartTrack" />
+    </declare-styleable>
+</resources>

@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="wf_space_xs">4dp</dimen>
+    <dimen name="wf_space_sm">8dp</dimen>
+    <dimen name="wf_space_md">12dp</dimen>
+    <dimen name="wf_space_lg">16dp</dimen>
+    <dimen name="wf_space_xl">24dp</dimen>
+
+    <dimen name="wf_radius_chip">8dp</dimen>
+    <dimen name="wf_radius_button">12dp</dimen>
+    <dimen name="wf_radius_card">16dp</dimen>
+    <dimen name="wf_radius_sheet">24dp</dimen>
+
+    <dimen name="wf_glass_stroke_width">1dp</dimen>
+    <dimen name="wf_page">18dp</dimen>
+    <dimen name="wf_touch">48dp</dimen>
+    <dimen name="wf_heading">28sp</dimen>
+    <dimen name="wf_section">18sp</dimen>
+    <dimen name="wf_body">15sp</dimen>
+    <dimen name="wf_note">13sp</dimen>
+</resources>

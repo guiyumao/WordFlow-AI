@@ -1,0 +1,102 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root_diagnosis"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/wfBg"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/wf_space_lg">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btn_back"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="← 返回"
+                android:textColor="?attr/wfTextPrimary" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="学习诊断"
+                android:textColor="?attr/wfTextPrimary"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/wf_space_sm"
+            android:text="以下结论全部来自本机的真实学习记录，由本地规则计算，不依赖网络或模型。"
+            android:textColor="?attr/wfTextHint"
+            android:textSize="11sp" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/wf_space_md"
+            android:background="@drawable/bg_glass_card"
+            android:orientation="vertical"
+            android:padding="@dimen/wf_space_lg"
+            android:tag="wf_glass">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="客观统计"
+                android:textColor="?attr/wfTextSecondary"
+                android:textSize="12sp" />
+
+            <TextView android:id="@+id/taskRatio" android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:visibility="gone" android:textSize="@dimen/wf_body" android:layout_marginTop="12dp" android:textColor="?attr/wfTextPrimary"/>
+            <ProgressBar android:id="@+id/taskBar" style="?android:attr/progressBarStyleHorizontal" android:visibility="gone"
+                android:layout_width="match_parent" android:layout_height="10dp" android:layout_marginTop="6dp" android:progressTint="?attr/wfAccent"/>
+            <TextView
+                android:id="@+id/tv_stats"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/wf_space_sm"
+                android:lineSpacingExtra="4dp"
+                android:textColor="?attr/wfTextPrimary"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/wf_space_lg"
+            android:text="诊断结论"
+            android:textColor="?attr/wfTextPrimary"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:id="@+id/container_findings"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/wf_space_sm"
+            android:orientation="vertical" />
+
+        <Button
+            android:id="@+id/btn_go_plan"
+            style="@style/Widget.Material3.Button.TonalButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/wf_space_lg"
+            android:text="按诊断结果查看今日任务"
+            android:textSize="13sp" />
+    </LinearLayout>
+</ScrollView>

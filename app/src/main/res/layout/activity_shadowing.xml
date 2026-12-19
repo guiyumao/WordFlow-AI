@@ -1,0 +1,254 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root_shadowing"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/wfBg"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/wf_space_lg">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btn_back"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="← 返回"
+                android:textColor="?attr/wfTextPrimary" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/shadowing_title"
+                android:textColor="?attr/wfTextPrimary"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/wf_space_md"
+            android:background="@drawable/bg_glass_card"
+            android:orientation="vertical"
+            android:padding="@dimen/wf_space_lg"
+            android:tag="wf_glass">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/shadowing_target_label"
+                android:textColor="?attr/wfTextSecondary"
+                android:textSize="12sp" />
+
+            <EditText
+                android:id="@+id/et_target"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/wf_space_sm"
+                android:hint="@string/shadowing_input_hint"
+                android:inputType="textMultiLine"
+                android:minLines="2"
+                android:textColor="?attr/wfTextPrimary"
+                android:textColorHint="?attr/wfTextHint"
+                android:textSize="16sp" />
+
+            <TextView
+                android:id="@+id/tv_phonetic"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/wf_space_sm"
+                android:textColor="?attr/wfTextSecondary"
+                android:textSize="13sp"
+                android:visibility="gone" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/wf_space_sm"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btn_play_standard"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/shadowing_play_standard"
+                    android:textSize="12sp" />
+
+                <Button
+                    android:id="@+id/btn_play_slow"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/wf_space_sm"
+                    android:layout_weight="1"
+                    android:text="@string/shadowing_play_slow"
+                    android:textSize="12sp" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/wf_space_md"
+            android:background="@drawable/bg_glass_card"
+            android:orientation="vertical"
+            android:padding="@dimen/wf_space_lg"
+            android:tag="wf_glass">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="练习方式"
+                android:textColor="?attr/wfTextSecondary"
+                android:textSize="12sp" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/wf_space_sm"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btn_mode_recognize"
+                    style="@style/Widget.Material3.Button.TonalButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/shadowing_mode_recognize"
+                    android:textSize="12sp" />
+
+                <Button
+                    android:id="@+id/btn_mode_record"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/wf_space_sm"
+                    android:layout_weight="1"
+                    android:text="@string/shadowing_mode_record"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/tv_status"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/wf_space_md"
+                android:textColor="?attr/wfTextPrimary"
+                android:textSize="13sp" />
+
+            <ProgressBar
+                android:id="@+id/pb_level"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/wf_space_sm"
+                android:max="100"
+                android:progress="0" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/wf_space_md"
+                android:orientation="horizontal">
+
+                <Button
+                    android:id="@+id/btn_primary_action"
+                    style="@style/Widget.Material3.Button"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:text="@string/shadowing_start_listen"
+                    android:textSize="13sp" />
+
+                <Button
+                    android:id="@+id/btn_stop"
+                    style="@style/Widget.Material3.Button.OutlinedButton"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="@dimen/wf_space_sm"
+                    android:layout_weight="1"
+                    android:enabled="false"
+                    android:text="@string/shadowing_stop"
+                    android:textSize="13sp" />
+            </LinearLayout>
+
+            <Button
+                android:id="@+id/btn_play_mine"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/wf_space_sm"
+                android:enabled="false"
+                android:text="@string/shadowing_play_mine"
+                android:textColor="?attr/wfAccent"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/wf_space_md"
+            android:background="@drawable/bg_glass_card"
+            android:orientation="vertical"
+            android:padding="@dimen/wf_space_lg"
+            android:tag="wf_glass">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/shadowing_heard"
+                android:textColor="?attr/wfTextSecondary"
+                android:textSize="12sp" />
+
+            <TextView
+                android:id="@+id/tv_heard"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/wf_space_sm"
+                android:text="@string/shadowing_empty_heard"
+                android:textColor="?attr/wfTextPrimary"
+                android:textSize="15sp" />
+
+            <TextView
+                android:id="@+id/tv_coverage"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/wf_space_sm"
+                android:textColor="?attr/wfAccent"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:visibility="gone" />
+
+            <TextView
+                android:id="@+id/tv_missed"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/wf_space_sm"
+                android:textColor="?attr/wfTextSecondary"
+                android:textSize="13sp"
+                android:visibility="gone" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/wf_space_md"
+                android:text="@string/shadowing_disclaimer"
+                android:textColor="?attr/wfTextHint"
+                android:textSize="11sp" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

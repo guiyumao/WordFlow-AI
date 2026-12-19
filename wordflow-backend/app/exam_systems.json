@@ -1,0 +1,149 @@
+[
+  {
+    "id": "CET4",
+    "name": "大学英语四级 (CET-4)",
+    "default_duration_min": 125,
+    "total_score": 710.0,
+    "sections": [
+      {
+        "type": "WRITING",
+        "name": "写作",
+        "weight": 0.15,
+        "time_min": 30
+      },
+      {
+        "type": "LISTENING",
+        "name": "听力理解",
+        "weight": 0.35,
+        "time_min": 25
+      },
+      {
+        "type": "READING",
+        "name": "阅读理解（选词/匹配/仔细阅读）",
+        "weight": 0.35,
+        "time_min": 40
+      },
+      {
+        "type": "TRANSLATION",
+        "name": "段落翻译",
+        "weight": 0.15,
+        "time_min": 30
+      }
+    ]
+  },
+  {
+    "id": "CET6",
+    "name": "大学英语六级 (CET-6)",
+    "default_duration_min": 130,
+    "total_score": 710.0,
+    "sections": [
+      {
+        "type": "WRITING",
+        "name": "写作",
+        "weight": 0.15,
+        "time_min": 30
+      },
+      {
+        "type": "LISTENING",
+        "name": "听力理解",
+        "weight": 0.35,
+        "time_min": 30
+      },
+      {
+        "type": "READING",
+        "name": "阅读理解（选词/匹配/仔细阅读）",
+        "weight": 0.35,
+        "time_min": 40
+      },
+      {
+        "type": "TRANSLATION",
+        "name": "段落翻译",
+        "weight": 0.15,
+        "time_min": 30
+      }
+    ]
+  },
+  {
+    "id": "KAOYAN_1",
+    "name": "考研英语（一）",
+    "default_duration_min": 180,
+    "total_score": 100.0,
+    "sections": [
+      {
+        "type": "CLOZE",
+        "name": "完形填空 (20题)",
+        "weight": 0.1,
+        "time_min": 20
+      },
+      {
+        "type": "READING",
+        "name": "阅读理解 Part A (4篇20题)",
+        "weight": 0.4,
+        "time_min": 70
+      },
+      {
+        "type": "NEW_TYPE",
+        "name": "新题型 Part B (5题)",
+        "weight": 0.1,
+        "time_min": 20
+      },
+      {
+        "type": "TRANSLATION",
+        "name": "英译汉 Part C (5句)",
+        "weight": 0.1,
+        "time_min": 25
+      },
+      {
+        "type": "WRITING",
+        "name": "写作 (小作文+大作文)",
+        "weight": 0.3,
+        "time_min": 45
+      }
+    ]
+  },
+  {
+    "id": "KAOYAN_2",
+    "name": "考研英语（二）",
+    "default_duration_min": 180,
+    "total_score": 100.0,
+    "sections": [
+      {
+        "type": "CLOZE",
+        "name": "完形填空 (20题)",
+        "weight": 0.1,
+        "time_min": 20
+      },
+      {
+        "type": "READING",
+        "name": "阅读理解 Part A (4篇20题)",
+        "weight": 0.4,
+        "time_min": 70
+      },
+      {
+        "type": "NEW_TYPE",
+        "name": "新题型 Part B (5题)",
+        "weight": 0.1,
+        "time_min": 20
+      },
+      {
+        "type": "TRANSLATION",
+        "name": "英译汉 Part C (短文翻译)",
+        "weight": 0.15,
+        "time_min": 25
+      },
+      {
+        "type": "WRITING",
+        "name": "写作 (小作文+图表大作文)",
+        "weight": 0.25,
+        "time_min": 45
+      }
+    ]
+  },
+  {
+    "id": "GENERAL",
+    "name": "日常与学术专项",
+    "default_duration_min": 60,
+    "total_score": 100.0,
+    "sections": []
+  }
+]

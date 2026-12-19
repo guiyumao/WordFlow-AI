@@ -1,0 +1,434 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+
+    <!--
+      Eight appearance themes. Every theme defines the full token set (wf* attributes for
+      app views) plus concrete Material color roles (libraries resolve those by resource id).
+    -->
+    <style name="Theme.WordFlowAI.Tech" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- 深蓝科技（默认） -->
+        <item name="wfBg">@color/t_tech_bg</item>
+        <item name="wfSurface">@color/t_tech_surface</item>
+        <item name="wfCard">@color/t_tech_card</item>
+        <item name="wfSurfaceGlass">@color/t_tech_glass</item>
+        <item name="wfStroke">@color/t_tech_stroke</item>
+        <item name="wfPrimary">@color/t_tech_primary</item>
+        <item name="wfPrimaryEnd">@color/t_tech_primary_end</item>
+        <item name="wfOnPrimary">@color/t_tech_on_primary</item>
+        <item name="wfAccent">@color/t_tech_accent</item>
+        <item name="wfAccentSoft">@color/t_tech_accent_soft</item>
+        <item name="wfTextPrimary">@color/t_tech_text_primary</item>
+        <item name="wfTextSecondary">@color/t_tech_text_secondary</item>
+        <item name="wfTextHint">@color/t_tech_text_hint</item>
+        <item name="wfSuccess">@color/t_tech_success</item>
+        <item name="wfWarning">@color/t_tech_warning</item>
+        <item name="wfError">@color/t_tech_error</item>
+        <item name="wfNavBg">@color/t_tech_nav</item>
+        <item name="wfDivider">@color/t_tech_divider</item>
+        <item name="wfBubbleAi">@color/t_tech_bubble_ai</item>
+        <item name="wfBubbleUser">@color/t_tech_bubble_user</item>
+        <item name="wfChartBar">@color/t_tech_chart_bar</item>
+        <item name="wfChartTrack">@color/t_tech_chart_track</item>
+
+        <item name="colorPrimary">@color/t_tech_primary</item>
+        <item name="colorOnPrimary">@color/t_tech_on_primary</item>
+        <item name="colorSecondary">@color/t_tech_accent</item>
+        <item name="colorOnSecondary">@color/t_tech_on_primary</item>
+        <item name="colorTertiary">@color/t_tech_primary_end</item>
+        <item name="colorPrimaryContainer">@color/t_tech_card</item>
+        <item name="colorOnPrimaryContainer">@color/t_tech_text_primary</item>
+        <item name="colorSecondaryContainer">@color/t_tech_card</item>
+        <item name="colorOnSecondaryContainer">@color/t_tech_text_primary</item>
+        <item name="colorSurface">@color/t_tech_surface</item>
+        <item name="colorOnSurface">@color/t_tech_text_primary</item>
+        <item name="colorSurfaceVariant">@color/t_tech_card</item>
+        <item name="colorOnSurfaceVariant">@color/t_tech_text_secondary</item>
+        <item name="colorOutline">@color/t_tech_stroke</item>
+        <item name="colorOutlineVariant">@color/t_tech_divider</item>
+        <item name="colorError">@color/t_tech_error</item>
+        <item name="colorOnError">@color/t_tech_on_primary</item>
+        <item name="android:colorBackground">@color/t_tech_bg</item>
+        <item name="android:windowBackground">@color/t_tech_bg</item>
+        <item name="android:navigationBarColor">@color/t_tech_nav</item>
+        <item name="android:textColorPrimary">@color/t_tech_text_primary</item>
+        <item name="android:textColorSecondary">@color/t_tech_text_secondary</item>
+        <item name="android:textColorHint">@color/t_tech_text_hint</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <style name="Theme.WordFlowAI.Light" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- 清新浅色 -->
+        <item name="wfBg">@color/t_light_bg</item>
+        <item name="wfSurface">@color/t_light_surface</item>
+        <item name="wfCard">@color/t_light_card</item>
+        <item name="wfSurfaceGlass">@color/t_light_glass</item>
+        <item name="wfStroke">@color/t_light_stroke</item>
+        <item name="wfPrimary">@color/t_light_primary</item>
+        <item name="wfPrimaryEnd">@color/t_light_primary_end</item>
+        <item name="wfOnPrimary">@color/t_light_on_primary</item>
+        <item name="wfAccent">@color/t_light_accent</item>
+        <item name="wfAccentSoft">@color/t_light_accent_soft</item>
+        <item name="wfTextPrimary">@color/t_light_text_primary</item>
+        <item name="wfTextSecondary">@color/t_light_text_secondary</item>
+        <item name="wfTextHint">@color/t_light_text_hint</item>
+        <item name="wfSuccess">@color/t_light_success</item>
+        <item name="wfWarning">@color/t_light_warning</item>
+        <item name="wfError">@color/t_light_error</item>
+        <item name="wfNavBg">@color/t_light_nav</item>
+        <item name="wfDivider">@color/t_light_divider</item>
+        <item name="wfBubbleAi">@color/t_light_bubble_ai</item>
+        <item name="wfBubbleUser">@color/t_light_bubble_user</item>
+        <item name="wfChartBar">@color/t_light_chart_bar</item>
+        <item name="wfChartTrack">@color/t_light_chart_track</item>
+
+        <item name="colorPrimary">@color/t_light_primary</item>
+        <item name="colorOnPrimary">@color/t_light_on_primary</item>
+        <item name="colorSecondary">@color/t_light_accent</item>
+        <item name="colorOnSecondary">@color/t_light_on_primary</item>
+        <item name="colorTertiary">@color/t_light_primary_end</item>
+        <item name="colorPrimaryContainer">@color/t_light_card</item>
+        <item name="colorOnPrimaryContainer">@color/t_light_text_primary</item>
+        <item name="colorSecondaryContainer">@color/t_light_card</item>
+        <item name="colorOnSecondaryContainer">@color/t_light_text_primary</item>
+        <item name="colorSurface">@color/t_light_surface</item>
+        <item name="colorOnSurface">@color/t_light_text_primary</item>
+        <item name="colorSurfaceVariant">@color/t_light_card</item>
+        <item name="colorOnSurfaceVariant">@color/t_light_text_secondary</item>
+        <item name="colorOutline">@color/t_light_stroke</item>
+        <item name="colorOutlineVariant">@color/t_light_divider</item>
+        <item name="colorError">@color/t_light_error</item>
+        <item name="colorOnError">@color/t_light_on_primary</item>
+        <item name="android:colorBackground">@color/t_light_bg</item>
+        <item name="android:windowBackground">@color/t_light_bg</item>
+        <item name="android:navigationBarColor">@color/t_light_nav</item>
+        <item name="android:textColorPrimary">@color/t_light_text_primary</item>
+        <item name="android:textColorSecondary">@color/t_light_text_secondary</item>
+        <item name="android:textColorHint">@color/t_light_text_hint</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+
+    <style name="Theme.WordFlowAI.Forest" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- 森林绿意 -->
+        <item name="wfBg">@color/t_forest_bg</item>
+        <item name="wfSurface">@color/t_forest_surface</item>
+        <item name="wfCard">@color/t_forest_card</item>
+        <item name="wfSurfaceGlass">@color/t_forest_glass</item>
+        <item name="wfStroke">@color/t_forest_stroke</item>
+        <item name="wfPrimary">@color/t_forest_primary</item>
+        <item name="wfPrimaryEnd">@color/t_forest_primary_end</item>
+        <item name="wfOnPrimary">@color/t_forest_on_primary</item>
+        <item name="wfAccent">@color/t_forest_accent</item>
+        <item name="wfAccentSoft">@color/t_forest_accent_soft</item>
+        <item name="wfTextPrimary">@color/t_forest_text_primary</item>
+        <item name="wfTextSecondary">@color/t_forest_text_secondary</item>
+        <item name="wfTextHint">@color/t_forest_text_hint</item>
+        <item name="wfSuccess">@color/t_forest_success</item>
+        <item name="wfWarning">@color/t_forest_warning</item>
+        <item name="wfError">@color/t_forest_error</item>
+        <item name="wfNavBg">@color/t_forest_nav</item>
+        <item name="wfDivider">@color/t_forest_divider</item>
+        <item name="wfBubbleAi">@color/t_forest_bubble_ai</item>
+        <item name="wfBubbleUser">@color/t_forest_bubble_user</item>
+        <item name="wfChartBar">@color/t_forest_chart_bar</item>
+        <item name="wfChartTrack">@color/t_forest_chart_track</item>
+
+        <item name="colorPrimary">@color/t_forest_primary</item>
+        <item name="colorOnPrimary">@color/t_forest_on_primary</item>
+        <item name="colorSecondary">@color/t_forest_accent</item>
+        <item name="colorOnSecondary">@color/t_forest_on_primary</item>
+        <item name="colorTertiary">@color/t_forest_primary_end</item>
+        <item name="colorPrimaryContainer">@color/t_forest_card</item>
+        <item name="colorOnPrimaryContainer">@color/t_forest_text_primary</item>
+        <item name="colorSecondaryContainer">@color/t_forest_card</item>
+        <item name="colorOnSecondaryContainer">@color/t_forest_text_primary</item>
+        <item name="colorSurface">@color/t_forest_surface</item>
+        <item name="colorOnSurface">@color/t_forest_text_primary</item>
+        <item name="colorSurfaceVariant">@color/t_forest_card</item>
+        <item name="colorOnSurfaceVariant">@color/t_forest_text_secondary</item>
+        <item name="colorOutline">@color/t_forest_stroke</item>
+        <item name="colorOutlineVariant">@color/t_forest_divider</item>
+        <item name="colorError">@color/t_forest_error</item>
+        <item name="colorOnError">@color/t_forest_on_primary</item>
+        <item name="android:colorBackground">@color/t_forest_bg</item>
+        <item name="android:windowBackground">@color/t_forest_bg</item>
+        <item name="android:navigationBarColor">@color/t_forest_nav</item>
+        <item name="android:textColorPrimary">@color/t_forest_text_primary</item>
+        <item name="android:textColorSecondary">@color/t_forest_text_secondary</item>
+        <item name="android:textColorHint">@color/t_forest_text_hint</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+
+    <style name="Theme.WordFlowAI.Sakura" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- 樱花粉暖 -->
+        <item name="wfBg">@color/t_sakura_bg</item>
+        <item name="wfSurface">@color/t_sakura_surface</item>
+        <item name="wfCard">@color/t_sakura_card</item>
+        <item name="wfSurfaceGlass">@color/t_sakura_glass</item>
+        <item name="wfStroke">@color/t_sakura_stroke</item>
+        <item name="wfPrimary">@color/t_sakura_primary</item>
+        <item name="wfPrimaryEnd">@color/t_sakura_primary_end</item>
+        <item name="wfOnPrimary">@color/t_sakura_on_primary</item>
+        <item name="wfAccent">@color/t_sakura_accent</item>
+        <item name="wfAccentSoft">@color/t_sakura_accent_soft</item>
+        <item name="wfTextPrimary">@color/t_sakura_text_primary</item>
+        <item name="wfTextSecondary">@color/t_sakura_text_secondary</item>
+        <item name="wfTextHint">@color/t_sakura_text_hint</item>
+        <item name="wfSuccess">@color/t_sakura_success</item>
+        <item name="wfWarning">@color/t_sakura_warning</item>
+        <item name="wfError">@color/t_sakura_error</item>
+        <item name="wfNavBg">@color/t_sakura_nav</item>
+        <item name="wfDivider">@color/t_sakura_divider</item>
+        <item name="wfBubbleAi">@color/t_sakura_bubble_ai</item>
+        <item name="wfBubbleUser">@color/t_sakura_bubble_user</item>
+        <item name="wfChartBar">@color/t_sakura_chart_bar</item>
+        <item name="wfChartTrack">@color/t_sakura_chart_track</item>
+
+        <item name="colorPrimary">@color/t_sakura_primary</item>
+        <item name="colorOnPrimary">@color/t_sakura_on_primary</item>
+        <item name="colorSecondary">@color/t_sakura_accent</item>
+        <item name="colorOnSecondary">@color/t_sakura_on_primary</item>
+        <item name="colorTertiary">@color/t_sakura_primary_end</item>
+        <item name="colorPrimaryContainer">@color/t_sakura_card</item>
+        <item name="colorOnPrimaryContainer">@color/t_sakura_text_primary</item>
+        <item name="colorSecondaryContainer">@color/t_sakura_card</item>
+        <item name="colorOnSecondaryContainer">@color/t_sakura_text_primary</item>
+        <item name="colorSurface">@color/t_sakura_surface</item>
+        <item name="colorOnSurface">@color/t_sakura_text_primary</item>
+        <item name="colorSurfaceVariant">@color/t_sakura_card</item>
+        <item name="colorOnSurfaceVariant">@color/t_sakura_text_secondary</item>
+        <item name="colorOutline">@color/t_sakura_stroke</item>
+        <item name="colorOutlineVariant">@color/t_sakura_divider</item>
+        <item name="colorError">@color/t_sakura_error</item>
+        <item name="colorOnError">@color/t_sakura_on_primary</item>
+        <item name="android:colorBackground">@color/t_sakura_bg</item>
+        <item name="android:windowBackground">@color/t_sakura_bg</item>
+        <item name="android:navigationBarColor">@color/t_sakura_nav</item>
+        <item name="android:textColorPrimary">@color/t_sakura_text_primary</item>
+        <item name="android:textColorSecondary">@color/t_sakura_text_secondary</item>
+        <item name="android:textColorHint">@color/t_sakura_text_hint</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+
+    <style name="Theme.WordFlowAI.Mono" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- 极简灰白 -->
+        <item name="wfBg">@color/t_mono_bg</item>
+        <item name="wfSurface">@color/t_mono_surface</item>
+        <item name="wfCard">@color/t_mono_card</item>
+        <item name="wfSurfaceGlass">@color/t_mono_glass</item>
+        <item name="wfStroke">@color/t_mono_stroke</item>
+        <item name="wfPrimary">@color/t_mono_primary</item>
+        <item name="wfPrimaryEnd">@color/t_mono_primary_end</item>
+        <item name="wfOnPrimary">@color/t_mono_on_primary</item>
+        <item name="wfAccent">@color/t_mono_accent</item>
+        <item name="wfAccentSoft">@color/t_mono_accent_soft</item>
+        <item name="wfTextPrimary">@color/t_mono_text_primary</item>
+        <item name="wfTextSecondary">@color/t_mono_text_secondary</item>
+        <item name="wfTextHint">@color/t_mono_text_hint</item>
+        <item name="wfSuccess">@color/t_mono_success</item>
+        <item name="wfWarning">@color/t_mono_warning</item>
+        <item name="wfError">@color/t_mono_error</item>
+        <item name="wfNavBg">@color/t_mono_nav</item>
+        <item name="wfDivider">@color/t_mono_divider</item>
+        <item name="wfBubbleAi">@color/t_mono_bubble_ai</item>
+        <item name="wfBubbleUser">@color/t_mono_bubble_user</item>
+        <item name="wfChartBar">@color/t_mono_chart_bar</item>
+        <item name="wfChartTrack">@color/t_mono_chart_track</item>
+
+        <item name="colorPrimary">@color/t_mono_primary</item>
+        <item name="colorOnPrimary">@color/t_mono_on_primary</item>
+        <item name="colorSecondary">@color/t_mono_accent</item>
+        <item name="colorOnSecondary">@color/t_mono_on_primary</item>
+        <item name="colorTertiary">@color/t_mono_primary_end</item>
+        <item name="colorPrimaryContainer">@color/t_mono_card</item>
+        <item name="colorOnPrimaryContainer">@color/t_mono_text_primary</item>
+        <item name="colorSecondaryContainer">@color/t_mono_card</item>
+        <item name="colorOnSecondaryContainer">@color/t_mono_text_primary</item>
+        <item name="colorSurface">@color/t_mono_surface</item>
+        <item name="colorOnSurface">@color/t_mono_text_primary</item>
+        <item name="colorSurfaceVariant">@color/t_mono_card</item>
+        <item name="colorOnSurfaceVariant">@color/t_mono_text_secondary</item>
+        <item name="colorOutline">@color/t_mono_stroke</item>
+        <item name="colorOutlineVariant">@color/t_mono_divider</item>
+        <item name="colorError">@color/t_mono_error</item>
+        <item name="colorOnError">@color/t_mono_on_primary</item>
+        <item name="android:colorBackground">@color/t_mono_bg</item>
+        <item name="android:windowBackground">@color/t_mono_bg</item>
+        <item name="android:navigationBarColor">@color/t_mono_nav</item>
+        <item name="android:textColorPrimary">@color/t_mono_text_primary</item>
+        <item name="android:textColorSecondary">@color/t_mono_text_secondary</item>
+        <item name="android:textColorHint">@color/t_mono_text_hint</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+
+    <style name="Theme.WordFlowAI.Ink" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- 护眼墨绿 -->
+        <item name="wfBg">@color/t_ink_bg</item>
+        <item name="wfSurface">@color/t_ink_surface</item>
+        <item name="wfCard">@color/t_ink_card</item>
+        <item name="wfSurfaceGlass">@color/t_ink_glass</item>
+        <item name="wfStroke">@color/t_ink_stroke</item>
+        <item name="wfPrimary">@color/t_ink_primary</item>
+        <item name="wfPrimaryEnd">@color/t_ink_primary_end</item>
+        <item name="wfOnPrimary">@color/t_ink_on_primary</item>
+        <item name="wfAccent">@color/t_ink_accent</item>
+        <item name="wfAccentSoft">@color/t_ink_accent_soft</item>
+        <item name="wfTextPrimary">@color/t_ink_text_primary</item>
+        <item name="wfTextSecondary">@color/t_ink_text_secondary</item>
+        <item name="wfTextHint">@color/t_ink_text_hint</item>
+        <item name="wfSuccess">@color/t_ink_success</item>
+        <item name="wfWarning">@color/t_ink_warning</item>
+        <item name="wfError">@color/t_ink_error</item>
+        <item name="wfNavBg">@color/t_ink_nav</item>
+        <item name="wfDivider">@color/t_ink_divider</item>
+        <item name="wfBubbleAi">@color/t_ink_bubble_ai</item>
+        <item name="wfBubbleUser">@color/t_ink_bubble_user</item>
+        <item name="wfChartBar">@color/t_ink_chart_bar</item>
+        <item name="wfChartTrack">@color/t_ink_chart_track</item>
+
+        <item name="colorPrimary">@color/t_ink_primary</item>
+        <item name="colorOnPrimary">@color/t_ink_on_primary</item>
+        <item name="colorSecondary">@color/t_ink_accent</item>
+        <item name="colorOnSecondary">@color/t_ink_on_primary</item>
+        <item name="colorTertiary">@color/t_ink_primary_end</item>
+        <item name="colorPrimaryContainer">@color/t_ink_card</item>
+        <item name="colorOnPrimaryContainer">@color/t_ink_text_primary</item>
+        <item name="colorSecondaryContainer">@color/t_ink_card</item>
+        <item name="colorOnSecondaryContainer">@color/t_ink_text_primary</item>
+        <item name="colorSurface">@color/t_ink_surface</item>
+        <item name="colorOnSurface">@color/t_ink_text_primary</item>
+        <item name="colorSurfaceVariant">@color/t_ink_card</item>
+        <item name="colorOnSurfaceVariant">@color/t_ink_text_secondary</item>
+        <item name="colorOutline">@color/t_ink_stroke</item>
+        <item name="colorOutlineVariant">@color/t_ink_divider</item>
+        <item name="colorError">@color/t_ink_error</item>
+        <item name="colorOnError">@color/t_ink_on_primary</item>
+        <item name="android:colorBackground">@color/t_ink_bg</item>
+        <item name="android:windowBackground">@color/t_ink_bg</item>
+        <item name="android:navigationBarColor">@color/t_ink_nav</item>
+        <item name="android:textColorPrimary">@color/t_ink_text_primary</item>
+        <item name="android:textColorSecondary">@color/t_ink_text_secondary</item>
+        <item name="android:textColorHint">@color/t_ink_text_hint</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <style name="Theme.WordFlowAI.Paper" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- 暖色纸质 -->
+        <item name="wfBg">@color/t_paper_bg</item>
+        <item name="wfSurface">@color/t_paper_surface</item>
+        <item name="wfCard">@color/t_paper_card</item>
+        <item name="wfSurfaceGlass">@color/t_paper_glass</item>
+        <item name="wfStroke">@color/t_paper_stroke</item>
+        <item name="wfPrimary">@color/t_paper_primary</item>
+        <item name="wfPrimaryEnd">@color/t_paper_primary_end</item>
+        <item name="wfOnPrimary">@color/t_paper_on_primary</item>
+        <item name="wfAccent">@color/t_paper_accent</item>
+        <item name="wfAccentSoft">@color/t_paper_accent_soft</item>
+        <item name="wfTextPrimary">@color/t_paper_text_primary</item>
+        <item name="wfTextSecondary">@color/t_paper_text_secondary</item>
+        <item name="wfTextHint">@color/t_paper_text_hint</item>
+        <item name="wfSuccess">@color/t_paper_success</item>
+        <item name="wfWarning">@color/t_paper_warning</item>
+        <item name="wfError">@color/t_paper_error</item>
+        <item name="wfNavBg">@color/t_paper_nav</item>
+        <item name="wfDivider">@color/t_paper_divider</item>
+        <item name="wfBubbleAi">@color/t_paper_bubble_ai</item>
+        <item name="wfBubbleUser">@color/t_paper_bubble_user</item>
+        <item name="wfChartBar">@color/t_paper_chart_bar</item>
+        <item name="wfChartTrack">@color/t_paper_chart_track</item>
+
+        <item name="colorPrimary">@color/t_paper_primary</item>
+        <item name="colorOnPrimary">@color/t_paper_on_primary</item>
+        <item name="colorSecondary">@color/t_paper_accent</item>
+        <item name="colorOnSecondary">@color/t_paper_on_primary</item>
+        <item name="colorTertiary">@color/t_paper_primary_end</item>
+        <item name="colorPrimaryContainer">@color/t_paper_card</item>
+        <item name="colorOnPrimaryContainer">@color/t_paper_text_primary</item>
+        <item name="colorSecondaryContainer">@color/t_paper_card</item>
+        <item name="colorOnSecondaryContainer">@color/t_paper_text_primary</item>
+        <item name="colorSurface">@color/t_paper_surface</item>
+        <item name="colorOnSurface">@color/t_paper_text_primary</item>
+        <item name="colorSurfaceVariant">@color/t_paper_card</item>
+        <item name="colorOnSurfaceVariant">@color/t_paper_text_secondary</item>
+        <item name="colorOutline">@color/t_paper_stroke</item>
+        <item name="colorOutlineVariant">@color/t_paper_divider</item>
+        <item name="colorError">@color/t_paper_error</item>
+        <item name="colorOnError">@color/t_paper_on_primary</item>
+        <item name="android:colorBackground">@color/t_paper_bg</item>
+        <item name="android:windowBackground">@color/t_paper_bg</item>
+        <item name="android:navigationBarColor">@color/t_paper_nav</item>
+        <item name="android:textColorPrimary">@color/t_paper_text_primary</item>
+        <item name="android:textColorSecondary">@color/t_paper_text_secondary</item>
+        <item name="android:textColorHint">@color/t_paper_text_hint</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:windowLightStatusBar">true</item>
+    </style>
+
+    <style name="Theme.WordFlowAI.Dream" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- 梦幻紫渐变 -->
+        <item name="wfBg">@color/t_dream_bg</item>
+        <item name="wfSurface">@color/t_dream_surface</item>
+        <item name="wfCard">@color/t_dream_card</item>
+        <item name="wfSurfaceGlass">@color/t_dream_glass</item>
+        <item name="wfStroke">@color/t_dream_stroke</item>
+        <item name="wfPrimary">@color/t_dream_primary</item>
+        <item name="wfPrimaryEnd">@color/t_dream_primary_end</item>
+        <item name="wfOnPrimary">@color/t_dream_on_primary</item>
+        <item name="wfAccent">@color/t_dream_accent</item>
+        <item name="wfAccentSoft">@color/t_dream_accent_soft</item>
+        <item name="wfTextPrimary">@color/t_dream_text_primary</item>
+        <item name="wfTextSecondary">@color/t_dream_text_secondary</item>
+        <item name="wfTextHint">@color/t_dream_text_hint</item>
+        <item name="wfSuccess">@color/t_dream_success</item>
+        <item name="wfWarning">@color/t_dream_warning</item>
+        <item name="wfError">@color/t_dream_error</item>
+        <item name="wfNavBg">@color/t_dream_nav</item>
+        <item name="wfDivider">@color/t_dream_divider</item>
+        <item name="wfBubbleAi">@color/t_dream_bubble_ai</item>
+        <item name="wfBubbleUser">@color/t_dream_bubble_user</item>
+        <item name="wfChartBar">@color/t_dream_chart_bar</item>
+        <item name="wfChartTrack">@color/t_dream_chart_track</item>
+
+        <item name="colorPrimary">@color/t_dream_primary</item>
+        <item name="colorOnPrimary">@color/t_dream_on_primary</item>
+        <item name="colorSecondary">@color/t_dream_accent</item>
+        <item name="colorOnSecondary">@color/t_dream_on_primary</item>
+        <item name="colorTertiary">@color/t_dream_primary_end</item>
+        <item name="colorPrimaryContainer">@color/t_dream_card</item>
+        <item name="colorOnPrimaryContainer">@color/t_dream_text_primary</item>
+        <item name="colorSecondaryContainer">@color/t_dream_card</item>
+        <item name="colorOnSecondaryContainer">@color/t_dream_text_primary</item>
+        <item name="colorSurface">@color/t_dream_surface</item>
+        <item name="colorOnSurface">@color/t_dream_text_primary</item>
+        <item name="colorSurfaceVariant">@color/t_dream_card</item>
+        <item name="colorOnSurfaceVariant">@color/t_dream_text_secondary</item>
+        <item name="colorOutline">@color/t_dream_stroke</item>
+        <item name="colorOutlineVariant">@color/t_dream_divider</item>
+        <item name="colorError">@color/t_dream_error</item>
+        <item name="colorOnError">@color/t_dream_on_primary</item>
+        <item name="android:colorBackground">@color/t_dream_bg</item>
+        <item name="android:windowBackground">@color/t_dream_bg</item>
+        <item name="android:navigationBarColor">@color/t_dream_nav</item>
+        <item name="android:textColorPrimary">@color/t_dream_text_primary</item>
+        <item name="android:textColorSecondary">@color/t_dream_text_secondary</item>
+        <item name="android:textColorHint">@color/t_dream_text_hint</item>
+        <item name="android:statusBarColor">@android:color/transparent</item>
+        <item name="android:windowDrawsSystemBarBackgrounds">true</item>
+        <item name="android:windowLightStatusBar">false</item>
+    </style>
+
+    <!-- Manifest entry; every activity re-applies the stored theme in onCreate. -->
+    <style name="Theme.WordFlowAI" parent="Theme.WordFlowAI.Tech" />
+</resources>

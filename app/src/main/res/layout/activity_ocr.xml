@@ -1,0 +1,148 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root_ocr"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/wfBg"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/wf_space_lg">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btn_back"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="← 返回"
+                android:textColor="?attr/wfTextPrimary" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="AI 拍照识词 (ML Kit 离线 OCR)"
+                android:textColor="?attr/wfTextPrimary"
+                android:textSize="17sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/wf_space_md"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btn_take_photo"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="@dimen/wf_space_sm"
+                android:layout_weight="1"
+                android:background="@drawable/bg_gradient_primary"
+                android:text="📷 拍照识词"
+                android:textColor="?attr/wfOnPrimary" />
+
+            <Button
+                android:id="@+id/btn_pick_gallery"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="🖼️ 从相册选图"
+                android:textColor="?attr/wfAccent" />
+        </LinearLayout>
+
+        <!-- Editable OCR Preview -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/wf_space_md"
+            android:background="@drawable/bg_glass_card"
+            android:tag="wf_glass"
+            android:orientation="vertical"
+            android:padding="@dimen/wf_space_md">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="识别结果预览（可手动修改或截取目标段落）"
+                android:textColor="?attr/wfAccent"
+                android:textSize="12sp" />
+
+            <EditText
+                android:id="@+id/et_ocr_text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/wf_space_sm"
+                android:hint="拍照或选图后将自动提取英文文本，也可直接粘贴测试..."
+                android:minLines="4"
+                android:textColor="?attr/wfTextPrimary"
+                android:textColorHint="?attr/wfTextHint"
+                android:textSize="14sp" />
+
+            <Button
+                android:id="@+id/btn_extract_unknown"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/wf_space_sm"
+                android:text="筛选生词"
+                android:textColor="?attr/wfAccent" />
+        </LinearLayout>
+
+        <!-- Unknown Words Confirmation Container -->
+        <LinearLayout
+            android:id="@+id/layout_ocr_results"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/wf_space_md"
+            android:background="@drawable/bg_glass_card"
+            android:tag="wf_glass"
+            android:orientation="vertical"
+            android:padding="@dimen/wf_space_md"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/tv_ocr_words_hint"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="勾选需要加入生词本的词汇（确认后入库）："
+                android:textColor="?attr/wfTextPrimary"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+
+            <LinearLayout
+                android:id="@+id/container_ocr_words"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/wf_space_sm"
+                android:orientation="vertical" />
+
+            <Button
+                android:id="@+id/btn_ocr_ai_context"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="分析所选词的语境" />
+
+            <Button
+                android:id="@+id/btn_confirm_add_wordbook"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/wf_space_md"
+                android:background="@drawable/bg_gradient_primary"
+                android:text="确认加入生词本"
+                android:textColor="?attr/wfOnPrimary" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

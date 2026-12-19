@@ -1,0 +1,156 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/root_ai_speaking"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/wfBg"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/wf_space_lg">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/btn_back"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="← 返回"
+                android:textColor="?attr/wfTextPrimary" />
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="AI 口语与跟读训练"
+                android:textColor="?attr/wfTextPrimary"
+                android:textSize="18sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- Reference Sentence Card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/wf_space_md"
+            android:background="@drawable/bg_glass_card"
+            android:tag="wf_glass"
+            android:orientation="vertical"
+            android:padding="@dimen/wf_space_lg">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="跟读示范句"
+                android:textColor="?attr/wfAccent"
+                android:textSize="12sp"
+                android:textStyle="bold" />
+
+            <Spinner
+                android:id="@+id/sp_speaking_mode"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:minHeight="44dp" />
+
+            <TextView
+                android:id="@+id/tv_ref_sentence"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/wf_space_sm"
+                android:text="Consistent spaced repetition makes long-term vocabulary mastery feasible."
+                android:textColor="?attr/wfTextPrimary"
+                android:textSize="16sp" />
+
+            <Button
+                android:id="@+id/btn_play_ref"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/wf_space_sm"
+                android:text="🔊 播放示范发音"
+                android:textColor="?attr/wfAccent" />
+        </LinearLayout>
+
+        <!-- Speech Input / Transcript Card -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/wf_space_md"
+            android:background="@drawable/bg_glass_card"
+            android:tag="wf_glass"
+            android:orientation="vertical"
+            android:padding="@dimen/wf_space_lg">
+
+            <com.myapp.myapplication.ui.ai.LevelView
+                android:id="@+id/level"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:visibility="gone" />
+            <Button
+                android:id="@+id/btn_start_asr"
+                android:layout_width="wrap_content"
+                android:minWidth="148dp"
+                android:layout_gravity="center_horizontal"
+                android:layout_height="wrap_content"
+                android:minHeight="64dp"
+                android:background="@drawable/bg_gradient_primary"
+                android:text="@string/speech_start"
+                android:textColor="?attr/wfOnPrimary" />
+
+            <EditText
+                android:id="@+id/et_transcript"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/wf_space_md"
+                android:hint="语音转写结果（也可手动补充或修改）..."
+                android:minLines="3"
+                android:textColor="?attr/wfTextPrimary"
+                android:textColorHint="?attr/wfTextHint" />
+
+            <Button
+                android:id="@+id/btn_speaking_history"
+                style="@style/Widget.Material3.Button.TextButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="口语历史" />
+
+            <Button
+                android:id="@+id/btn_analyze_speaking"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="@dimen/wf_space_sm"
+                android:text="生成 AI 口语表达分析报告"
+                android:textColor="?attr/wfAccent" />
+        </LinearLayout>
+
+        <!-- Report Card -->
+        <LinearLayout
+            android:id="@+id/layout_speaking_report"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/wf_space_md"
+            android:background="@drawable/bg_glass_card"
+            android:tag="wf_glass"
+            android:orientation="vertical"
+            android:padding="@dimen/wf_space_lg"
+            android:visibility="gone">
+
+            <TextView
+                android:id="@+id/tv_speaking_report"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:lineSpacingExtra="4dp"
+                android:textColor="?attr/wfTextPrimary"
+                android:textSize="14sp" />
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

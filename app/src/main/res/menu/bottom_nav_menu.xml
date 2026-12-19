@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <item
+        android:id="@+id/homeFragment"
+        android:icon="@drawable/ic_nav_home"
+        android:title="@string/nav_home" />
+    <item
+        android:id="@+id/vocabularyFragment"
+        android:icon="@drawable/ic_nav_vocab"
+        android:title="@string/nav_vocabulary" />
+    <item
+        android:id="@+id/examFragment"
+        android:icon="@drawable/ic_nav_exam"
+        android:title="@string/nav_exam" />
+    <item
+        android:id="@+id/aiLearningFragment"
+        android:icon="@drawable/ic_nav_ai"
+        android:title="@string/nav_ai" />
+    <item
+        android:id="@+id/profileFragment"
+        android:icon="@drawable/ic_nav_profile"
+        android:title="@string/nav_profile" />
+</menu>

@@ -1,0 +1,5 @@
+<manifest xmlns:android="http://schemas.android.com/apk/res/android" package="com.myapp.myapplication.usb">
+  <uses-sdk android:minSdkVersion="29" android:targetSdkVersion="36"/>
+  <application android:label="WordFlow USB Test" android:testOnly="true" android:allowBackup="false"/>
+  <instrumentation android:name="usb.Probe" android:targetPackage="com.myapp.myapplication"/>
+</manifest>

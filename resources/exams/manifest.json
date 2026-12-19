@@ -1,0 +1,82 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-09",
+  "purpose": "记录随包发布的试卷来源。试卷 id 固定，便于审计与去重。",
+  "honesty_rules": [
+    "本应用没有取得任何真题的复制与分发授权，因此不存在 VERIFIED_OFFICIAL 试卷。",
+    "四套原创练习均由本项目自行撰写，标记 ORIGINAL_MOCK，标题写明「原创」「缩编」与实际题量。",
+    "原创卷的答案标记 PRACTICE_KEY（我们自己的练习参考答案），绝不标记为 OFFICIAL_VERIFIED。",
+    "文件导入的试卷一律不得自称官方：ExamPaperImport 只接受 USER_IMPORTED / OPEN_LICENSED / ORIGINAL_MOCK。"
+  ],
+  "papers": [
+    {
+      "id": "orig-cet4-abridged-v1",
+      "title": "CET-4 原创综合练习（缩编 · 12 题）",
+      "exam_system": "CET4",
+      "source_type": "ORIGINAL_MOCK",
+      "answer_status": "PRACTICE_KEY",
+      "question_count": 12,
+      "duration_min": 45,
+      "structure": "词汇与结构 4 题 ×2 组 + 阅读 4 题 ×2 篇",
+      "license": "PROJECT_INTERNAL_ORIGINAL",
+      "notes": "篇章与题目为本项目撰写，非真题节选。"
+    },
+    {
+      "id": "orig-cet6-abridged-v1",
+      "title": "CET-6 原创综合练习（缩编 · 12 题）",
+      "exam_system": "CET6",
+      "source_type": "ORIGINAL_MOCK",
+      "answer_status": "PRACTICE_KEY",
+      "question_count": 12,
+      "duration_min": 50,
+      "structure": "词汇与结构 4 题 ×2 组 + 阅读 4 题 ×2 篇",
+      "license": "PROJECT_INTERNAL_ORIGINAL",
+      "notes": "难度按六级常见设问方式设计，答案唯一。"
+    },
+    {
+      "id": "orig-ky1-abridged-v1",
+      "title": "考研英语（一）原创综合练习（缩编 · 12 题）",
+      "exam_system": "KAOYAN_1",
+      "source_type": "ORIGINAL_MOCK",
+      "answer_status": "PRACTICE_KEY",
+      "question_count": 12,
+      "duration_min": 55,
+      "structure": "词汇辨析 4 题 ×2 组 + 阅读理解 4 题 ×2 篇",
+      "license": "PROJECT_INTERNAL_ORIGINAL",
+      "notes": "含态度题与同义替换题，解析指向原文定位句。"
+    },
+    {
+      "id": "orig-ky2-abridged-v1",
+      "title": "考研英语（二）原创综合练习（缩编 · 12 题）",
+      "exam_system": "KAOYAN_2",
+      "source_type": "ORIGINAL_MOCK",
+      "answer_status": "PRACTICE_KEY",
+      "question_count": 12,
+      "duration_min": 55,
+      "structure": "词汇辨析 4 题 ×2 组 + 阅读理解 4 题 ×2 篇",
+      "license": "PROJECT_INTERNAL_ORIGINAL",
+      "notes": "经济与教育话题为主。"
+    }
+  ],
+  "legacy_rows": [
+    {
+      "ids": ["sample-cet4-2025", "sample-ky1-2025"],
+      "source_type": "STRUCTURAL_DEMO",
+      "note": "v6 之前写入的结构示例卷，数据库中以 AI_PRACTICE 存储，读取时由 ExamSourceType 映射为 STRUCTURAL_DEMO，不参与「已验证答案」判定。"
+    }
+  ],
+  "import_contract": {
+    "document": "resources/exams/import_schema.md",
+    "accepted_source_types": ["USER_IMPORTED", "OPEN_LICENSED", "ORIGINAL_MOCK"],
+    "rejected_source_types": ["VERIFIED_OFFICIAL", "AI_GENERATED", "STRUCTURAL_DEMO"],
+    "rejection_reasons": [
+      "schema_version 不是 1",
+      "source_type 不在允许列表",
+      "OPEN_LICENSED 缺少 license",
+      "题目选项数量不是 4",
+      "答案不是 A/B/C/D",
+      "文件内试卷 id 重复",
+      "试卷已在数据库中（避免覆盖做题记录）"
+    ]
+  }
+}

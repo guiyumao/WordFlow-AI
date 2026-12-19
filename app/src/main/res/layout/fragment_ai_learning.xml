@@ -1,0 +1,51 @@
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
+    <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="@dimen/wf_page">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/WfHeading" android:text="@string/ai_title"/>
+        <Button android:id="@+id/memory" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="84dp"
+            android:paddingHorizontal="18dp" android:gravity="center_vertical|start" android:layout_marginTop="16dp"
+            android:background="@drawable/bg_gradient_primary" android:textColor="?attr/wfOnPrimary" android:textSize="19sp" android:text="@string/ai_scene_link"/>
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
+            <Button android:id="@+id/planLink" style="@style/WfListLink" android:layout_width="0dp" android:layout_weight="1" android:gravity="center" android:text="@string/plan_link"/>
+            <Button android:id="@+id/diagnosisLink" style="@style/WfListLink" android:layout_width="0dp" android:layout_weight="1" android:gravity="center" android:text="@string/diagnosis_link"/>
+        </LinearLayout>
+        <TextView style="@style/WfGroupLabel" android:text="@string/group_story"/>
+        <LinearLayout android:id="@+id/card_ai_story" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:paddingHorizontal="16dp" android:paddingVertical="14dp" android:layout_marginBottom="1dp"
+            android:background="?attr/wfSurfaceGlass" android:foreground="?attr/selectableItemBackground" android:focusable="true">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/link_story" android:textSize="17sp" android:textColor="?attr/wfTextPrimary"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="@string/link_story_note" android:textSize="@dimen/wf_note" android:textColor="?attr/wfTextSecondary"/>
+        </LinearLayout>
+        <LinearLayout android:id="@+id/card_ai_reading" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:paddingHorizontal="16dp" android:paddingVertical="14dp" android:layout_marginBottom="1dp"
+            android:background="?attr/wfSurfaceGlass" android:foreground="?attr/selectableItemBackground" android:focusable="true">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/link_reading" android:textSize="17sp" android:textColor="?attr/wfTextPrimary"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="@string/link_reading_note" android:textSize="@dimen/wf_note" android:textColor="?attr/wfTextSecondary"/>
+        </LinearLayout>
+        <TextView style="@style/WfGroupLabel" android:text="@string/group_dialogue"/>
+        <LinearLayout android:id="@+id/card_ai_dialogue" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:paddingHorizontal="16dp" android:paddingVertical="14dp" android:layout_marginBottom="1dp"
+            android:background="?attr/wfSurfaceGlass" android:foreground="?attr/selectableItemBackground" android:focusable="true">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/link_dialogue" android:textSize="17sp" android:textColor="?attr/wfTextPrimary"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="@string/link_dialogue_note" android:textSize="@dimen/wf_note" android:textColor="?attr/wfTextSecondary"/>
+        </LinearLayout>
+        <LinearLayout android:id="@+id/card_ai_speaking" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:paddingHorizontal="16dp" android:paddingVertical="14dp" android:layout_marginBottom="1dp"
+            android:background="?attr/wfSurfaceGlass" android:foreground="?attr/selectableItemBackground" android:focusable="true">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/link_speaking" android:textSize="17sp" android:textColor="?attr/wfTextPrimary"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="@string/link_speaking_note" android:textSize="@dimen/wf_note" android:textColor="?attr/wfTextSecondary"/>
+        </LinearLayout>
+        <LinearLayout android:id="@+id/card_ai_writing" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:paddingHorizontal="16dp" android:paddingVertical="14dp" android:layout_marginBottom="1dp"
+            android:background="?attr/wfSurfaceGlass" android:foreground="?attr/selectableItemBackground" android:focusable="true">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/link_writing" android:textSize="17sp" android:textColor="?attr/wfTextPrimary"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="@string/link_writing_note" android:textSize="@dimen/wf_note" android:textColor="?attr/wfTextSecondary"/>
+        </LinearLayout>
+        <TextView style="@style/WfGroupLabel" android:text="@string/group_ocr"/>
+        <LinearLayout android:id="@+id/card_ai_ocr" android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" android:paddingHorizontal="16dp" android:paddingVertical="14dp" android:layout_marginBottom="1dp"
+            android:background="?attr/wfSurfaceGlass" android:foreground="?attr/selectableItemBackground" android:focusable="true">
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/link_ocr" android:textSize="17sp" android:textColor="?attr/wfTextPrimary"/>
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="@string/link_ocr_note" android:textSize="@dimen/wf_note" android:textColor="?attr/wfTextSecondary"/>
+        </LinearLayout>
+    </LinearLayout>
+</ScrollView>

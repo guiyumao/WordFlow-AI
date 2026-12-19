@@ -1,0 +1,106 @@
+<resources>
+    <string name="home_check">签到</string>
+    <string name="home_done">已签到</string>
+    <string name="home_account">个人档案与账号</string>
+    <string name="home_options">外观与学习设置</string>
+    <string name="home_learn">Learn</string>
+    <string name="home_review">Review</string>
+    <style name="WfCorner">
+        <item name="android:layout_width">@dimen/wf_touch</item>
+        <item name="android:layout_height">@dimen/wf_touch</item>
+        <item name="android:layout_marginHorizontal">14dp</item>
+        <item name="android:layout_marginTop">10dp</item>
+        <item name="android:padding">12dp</item>
+        <item name="tint">?attr/wfTextPrimary</item>
+    </style>
+    <style name="WfFocusText">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:gravity">center</item>
+        <item name="android:maxLines">1</item>
+        <item name="android:includeFontPadding">false</item>
+        <item name="android:textColor">?attr/wfTextPrimary</item>
+        <item name="autoSizeTextType">uniform</item>
+        <item name="autoSizeMinTextSize">12sp</item>
+        <item name="autoSizeMaxTextSize">26sp</item>
+        <item name="autoSizeStepGranularity">1sp</item>
+    </style>
+    <style name="WfStudyGate">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_height">72dp</item>
+        <item name="android:layout_marginBottom">24dp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:orientation">vertical</item>
+        <item name="android:paddingHorizontal">@dimen/wf_space_lg</item>
+        <item name="android:focusable">true</item>
+    </style>
+    <style name="WfNavText" parent="TextAppearance.Material3.LabelSmall">
+        <item name="android:textSize">11sp</item>
+    </style>
+    <style name="WfHeading" parent="TextAppearance.Material3.HeadlineMedium">
+        <item name="android:textSize">@dimen/wf_heading</item>
+        <item name="android:fontFamily">sans-serif-medium</item>
+        <item name="android:textColor">?attr/wfTextPrimary</item>
+    </style>
+    <string name="filter_open">词书与筛选 ▾</string>
+    <string name="filter_close">收起筛选 ▴</string>
+    <string name="daily_entry">每日单词与计划</string>
+    <string name="system_settings">系统设置</string>
+    <style name="WfListLink" parent="Widget.Material3.Button.TextButton">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="android:gravity">start|center_vertical</item>
+        <item name="android:textSize">@dimen/wf_body</item>
+        <item name="android:textColor">?attr/wfTextPrimary</item>
+    </style>
+    <style name="WfGroupLabel">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:layout_marginTop">@dimen/wf_space_xl</item>
+        <item name="android:layout_marginBottom">@dimen/wf_space_sm</item>
+        <item name="android:textSize">@dimen/wf_section</item>
+        <item name="android:textColor">?attr/wfTextPrimary</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+    <string name="group_story">语境与阅读</string>
+    <string name="link_story">语境故事   ›</string>
+    <string name="link_story_note">用正在学的词生成故事，逐句理解并测验</string>
+    <string name="link_reading">分级阅读   ›</string>
+    <string name="link_reading_note">选择阅读难度，解析长句和文章结构</string>
+    <string name="group_dialogue">表达训练</string>
+    <string name="link_dialogue">情景对话   ›</string>
+    <string name="link_dialogue_note">带着词汇任务，练习真实对话</string>
+    <string name="link_speaking">口语练习   ›</string>
+    <string name="link_speaking_note">跟读或自由表达，查看转写和建议</string>
+    <string name="link_writing">写作纠错   ›</string>
+    <string name="link_writing_note">对照原文，区分语法错误与润色建议</string>
+    <string name="group_ocr">收集词汇</string>
+    <string name="link_ocr">拍照识词   ›</string>
+    <string name="link_ocr_note">在设备上识别课本、试卷中的生词</string>
+    <string name="ai_scene_link">场景背词   /   短语默写     →</string>
+    <string name="speech_start">开始录音</string>
+    <string name="speech_end">结束录音</string>
+    <string name="continue_book">继续学习</string>
+    <string name="pack_mastered">已掌握 %1$d / %2$d</string>
+    <string name="plan_link">今日计划</string>
+    <string name="diagnosis_link">学习诊断</string>
+    <string name="task_ratio">近七天任务完成 %1$d / %2$d</string>
+    <string name="library_title">我的词库</string>
+    <string name="my_progress">学习数据</string>
+    <string name="word_detail_on">显示释义、发音与收录</string>
+    <string name="word_detail_off">只看单词</string>
+    <string name="search_words_toggle">展开或收起搜索</string>
+    <style name="WfFocusAction">
+        <item name="android:layout_width">0dp</item>
+        <item name="android:layout_weight">1</item>
+        <item name="android:layout_height">match_parent</item>
+        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
+        <item name="tint">#F0FFFFFF</item>
+    </style>
+    <style name="WfLibraryIcon">
+        <item name="android:layout_width">48dp</item>
+        <item name="android:layout_height">48dp</item>
+        <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
+        <item name="tint">?attr/wfTextPrimary</item>
+    </style>
+</resources>

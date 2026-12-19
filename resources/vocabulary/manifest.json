@@ -1,0 +1,124 @@
+{
+  "schema_version": 1,
+  "generated_at": "2026-12-09",
+  "purpose": "记录应用内随包发布的词库内容的真实来源。本清单是「我们说过什么」的唯一凭据：凡是这里没有明确许可来源的内容，界面与文档都不得称为官方词表。",
+  "honesty_rules": [
+    "未取得授权的内容一律标记 SELF_AUTHORED_DEMO，不得标注为 CET/考研官方词表。",
+    "词条的 source / license 字段在导入时写入数据库，界面读取数据库而不是本文件，避免文案与数据脱节。",
+    "历史数据（v14 之前写入的词条）统一回填 verification_status = LEGACY_UNVERIFIED，表示来源不可考，而不是「已验证」。"
+  ],
+  "current_shipped_total_words": 22,
+  "current_shipped_status": "SELF_AUTHORED_DEMO",
+  "target_total_words": 5000,
+  "target_status": "BLOCKED_EXTERNAL_SOURCE",
+  "target_blocker": "5000 词规模需要一份许可明确的外部词表（含音标、词性、释义、例句）。当前环境无网络，无法下载与核验授权，因此只交付工具链与来源字段，不伪造 5000 词数据。",
+  "packs": [
+    {
+      "id": "CET4",
+      "name": "大学英语四级 CET-4",
+      "exam_system": "CET4",
+      "word_count": 5,
+      "source": "WordFlow AI 项目自建示例",
+      "source_url": null,
+      "license": "PROJECT_INTERNAL_DEMO",
+      "data_version": "1.0-demo",
+      "verification_status": "SELF_AUTHORED_DEMO",
+      "notes": "仅用于演示一词多义、词包重要度与例句结构，不构成四级备考词表。"
+    },
+    {
+      "id": "CET6",
+      "name": "大学英语六级 CET-6",
+      "exam_system": "CET6",
+      "word_count": 4,
+      "source": "WordFlow AI 项目自建示例",
+      "source_url": null,
+      "license": "PROJECT_INTERNAL_DEMO",
+      "data_version": "1.0-demo",
+      "verification_status": "SELF_AUTHORED_DEMO",
+      "notes": "演示六级熟词僻义（compromise / exploit）的义项拆分。"
+    },
+    {
+      "id": "KAOYAN_1",
+      "name": "考研英语（一）",
+      "exam_system": "KAOYAN_1",
+      "word_count": 5,
+      "source": "WordFlow AI 项目自建示例",
+      "source_url": null,
+      "license": "PROJECT_INTERNAL_DEMO",
+      "data_version": "1.0-demo",
+      "verification_status": "SELF_AUTHORED_DEMO",
+      "notes": "演示阅读态度题、同义替换等考研常见考法对应的词条备注。"
+    },
+    {
+      "id": "KAOYAN_2",
+      "name": "考研英语（二）",
+      "exam_system": "KAOYAN_2",
+      "word_count": 3,
+      "source": "WordFlow AI 项目自建示例",
+      "source_url": null,
+      "license": "PROJECT_INTERNAL_DEMO",
+      "data_version": "1.0-demo",
+      "verification_status": "SELF_AUTHORED_DEMO",
+      "notes": "演示经济与心理话题词汇。"
+    },
+    {
+      "id": "DAILY",
+      "name": "日常与旅游英语",
+      "exam_system": "DAILY",
+      "word_count": 2,
+      "source": "WordFlow AI 项目自建示例",
+      "source_url": null,
+      "license": "PROJECT_INTERNAL_DEMO",
+      "data_version": "1.0-demo",
+      "verification_status": "SELF_AUTHORED_DEMO",
+      "notes": "演示生活场景例句。"
+    },
+    {
+      "id": "ACADEMIC",
+      "name": "学术与科技英语",
+      "exam_system": "ACADEMIC",
+      "word_count": 3,
+      "source": "WordFlow AI 项目自建示例",
+      "source_url": null,
+      "license": "PROJECT_INTERNAL_DEMO",
+      "data_version": "1.0-demo",
+      "verification_status": "SELF_AUTHORED_DEMO",
+      "notes": "演示学术写作替换词。"
+    }
+  ],
+  "import_contract": {
+    "formats": ["json", "csv", "tsv", "txt"],
+    "json_shape": {
+      "pack_id": "目标词书 id（必须在数据库中已存在）",
+      "words": [
+        {
+          "word": "address",
+          "pos": "v.",
+          "meaning_zh": "处理；解决",
+          "meaning_en": "to deal with a problem",
+          "cefr": "B1"
+        }
+      ]
+    },
+    "csv_header": "word,pos,meaning_zh[,meaning_en][,cefr]",
+    "required_fields": ["word", "meaning_zh"],
+    "rejection_reasons": [
+      "缺少单词",
+      "缺少中文释义",
+      "同一文件内单词重复",
+      "无法识别的文件编码或格式"
+    ],
+    "preview_required": true,
+    "written_provenance": {
+      "source": "USER_IMPORT",
+      "verification_status": "USER_PROVIDED",
+      "imported_at": "导入时刻的时间戳",
+      "data_version": "导入时写入的版本串"
+    }
+  },
+  "fixtures": {
+    "location": "app/src/test/resources 与 app/src/androidTest",
+    "shipped": false,
+    "rule": "测试用词表只用于验证解析与去重逻辑，绝不会打包进 APK，也不会写入用户数据库。"
+  }
+}
