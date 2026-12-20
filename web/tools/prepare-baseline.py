@@ -63,7 +63,7 @@ def main():
         stage = photo["stage"]
         lesson = lessons.get(norm(photo["phrase"]))
         photo_key = (photo["phrase"], stage, photo["sentence"])
-        if (not lesson or stage not in {"first", "second"} or
+        if (not lesson or photo["phrase"] != lesson["phrase"] or stage not in {"first", "second"} or
                 photo["sentence"] != lesson[stage] or photo_key in photo_keys):
             raise ValueError(f"{name}: picture has no unique stage/sentence match")
         path = photo_dir / name
@@ -71,7 +71,9 @@ def main():
             raise ValueError(f"{name}: invalid JPEG header")
         photo_keys.add(photo_key)
         filenames.add(name)
-    if (len(covered), len(lessons), len(photos)) != (819, 846, 46):
+    if not filenames or filenames != {path.name for path in photo_dir.glob("*.jpg")}:
+        raise ValueError("Android scene photo manifest and JPEG folder disagree")
+    if (len(covered), len(lessons)) != (819, 846):
         raise ValueError(f"unexpected Android baseline: {len(covered)} words, {len(lessons)} lessons, {len(photos)} photos")
 
     output_photos = OUTPUT / "photos"
@@ -83,7 +85,7 @@ def main():
         copyfile(photo_dir / name, output_photos / name)
     save_json(OUTPUT / "photos.json", photos)
     save_json(OUTPUT / "scenes.json", {
-        "version": "android-1.7.1-819",
+        "version": f"android-{len(covered)}-{len(lessons)}-{len(photos)}",
         "headwords": len(covered),
         "exercises": len(lessons),
         "photos": len(photos),
