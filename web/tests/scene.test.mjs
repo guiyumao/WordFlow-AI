@@ -31,3 +31,13 @@ test('P8 images match the correct round and never leak to unrelated contexts',()
   assert.equal(creditPhoto(photos,link,'second'),undefined);
   assert.equal(creditPhoto(photos,{...generate,first:'Wind turbines can generate electricity.'},'first'),undefined);
 });
+test('P10 uses separate cards for different contexts and never borrows an image for round two',()=>{
+  const get=(phrase)=>items.find(x=>x.content.phrase===phrase).content;
+  const departure=get('depart from'),grinder=get('grind coffee beans'),ticket=get('purchase a ticket');
+  assert.equal(creditPhoto(photos,departure,'first')?.file,'p10_train_platform_six.jpg');
+  assert.equal(creditPhoto(photos,departure,'second')?.file,'p10_terminal_two.jpg');
+  assert.equal(creditPhoto(photos,grinder,'first')?.file,'p10_cafe_grinder_alt.jpg');
+  assert.equal(creditPhoto(photos,grinder,'second')?.file,'p10_hand_grinder.jpg');
+  assert.equal(creditPhoto(photos,ticket,'first')?.file,'p10_train_ticket_machine.jpg');
+  assert.equal(creditPhoto(photos,ticket,'second'),undefined);
+});

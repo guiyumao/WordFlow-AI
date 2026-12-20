@@ -36,7 +36,7 @@ public class ScenePhotoCatalogTest {
         var input=Files.readString(source("assets/"+ScenePhotoCatalog.MANIFEST));
         var rows=gson.fromJson(input,ScenePhotoCatalog.Photo[].class);
         var catalog=new ScenePhotoCatalog(new java.io.StringReader(input));
-        assertEquals(58, rows.length);
+        assertEquals(93, rows.length);
         var keys=new HashSet<String>();
         for(var photo:rows){
             assertTrue(keys.add(photo.phrase()+"/"+photo.stage()));
@@ -57,8 +57,17 @@ public class ScenePhotoCatalogTest {
             if (photo.file().startsWith("p8_")) newHeadwords.add(map.get(photo.phrase()).target);
         }
         assertEquals(10, newHeadwords.size());
-        assertEquals(50, java.util.Arrays.stream(rows).map(p -> map.get(p.phrase()).target).distinct().count());
+        assertEquals(80, java.util.Arrays.stream(rows).map(p -> map.get(p.phrase()).target).distinct().count());
 
+        var departure=map.get("depart from");
+        assertEquals("p10_train_platform_six.jpg",catalog.find(departure,false).file());
+        assertEquals("p10_terminal_two.jpg",catalog.find(departure,true).file());
+        var grinder=map.get("grind coffee beans");
+        assertEquals("p10_cafe_grinder_alt.jpg",catalog.find(grinder,false).file());
+        assertEquals("p10_hand_grinder.jpg",catalog.find(grinder,true).file());
+        var ticket=map.get("purchase a ticket");
+        assertEquals("p10_train_ticket_machine.jpg",catalog.find(ticket,false).file());
+        assertNull(catalog.find(ticket,true)); // A station machine doesn't illustrate exhibition admission.
         var generation=map.get("generate electricity");
         assertEquals("p8_solar_close.jpg",catalog.find(generation,false).file());
         assertEquals("p8_hydro_turbines.jpg",catalog.find(generation,true).file());

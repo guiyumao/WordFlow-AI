@@ -46,7 +46,7 @@ let browser;try{
    },{expected:file});
    const credit=page.locator('figure').filter({has:image}).locator('figcaption');
    assert.match(await credit.getByRole('link',{name:'原图'}).getAttribute('href'),/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
-   assert.match(await credit.getByRole('link',{name:/CC BY/}).getAttribute('href'),/^https:\/\/creativecommons\.org\//);
+   assert.match(await credit.getByRole('link',{name:/CC (BY|0)|CC0/}).getAttribute('href'),/^https:\/\/creativecommons\.org\//);
  };
  await startBuiltIn('generate electricity');
  assert.equal(await image.count(),0);
@@ -59,6 +59,17 @@ let browser;try{
  await next();assert.equal(await image.count(),0);
  await reveal();assert.equal(await image.count(),0);await finish();
  console.log('PASS P8 at '+width+'px: two exact photos after reveal, credits, no photo for the database sentence');
+ await startBuiltIn('depart from');
+ assert.equal(await image.count(),0);
+ await reveal();await loaded('p10_train_platform_six.jpg');
+ await next();assert.equal(await image.count(),0);
+ await reveal();await loaded('p10_terminal_two.jpg');await finish();
+ await startBuiltIn('purchase a ticket');
+ assert.equal(await image.count(),0);
+ await reveal();await loaded('p10_train_ticket_machine.jpg');
+ await next();assert.equal(await image.count(),0);
+ await reveal();assert.equal(await image.count(),0);await finish();
+ console.log('PASS P10 at '+width+'px: train platform then airport and ticket machine only in station scenario');
  const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth);assert.equal(overflow,false);
  await page.getByRole('button',{name:'退出'}).click();await page.getByRole('button',{name:'登录 WordFlow'}).waitFor();assert.equal(await page.getByText('两轮练习已完成').count(),0);assert.deepEqual(errors,[]);console.log('PASS frontend contract, width '+width+', student 403, server error, correct wind image hidden prior to answer, both rounds, isolated logout, no overflow or JS crash');await ctx.close();
  }
