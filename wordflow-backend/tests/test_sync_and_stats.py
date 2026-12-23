@@ -50,7 +50,30 @@ def test_sync_and_dashboard_stats():
         assert stats_resp.status_code == 200
         data = stats_resp.json()["data"]
         assert data["vocab"]["tracked"] >= 1
-        assert len(data["weak_points"]) >= 1
+        # 样本不足（只有 1 条评分、没有待巩固错题）时不返回任何填充文案。
+        assert data["weak_points"] == []
+
+        # 评分样本达到 5 条且正确率低于 75% 时才给出薄弱项提示。
+        low_ratings = [
+            {
+                "id": f"log-low-{i}",
+                "progress_id": "prog-sync-1",
+                "rating": 1,
+                "state_before": 2,
+                "stability_before": 1.2,
+                "difficulty_before": 6.0,
+                "elapsed_days": 1.0,
+                "scheduled_days": 1.0,
+                "review_duration_ms": 2600,
+                "reviewed_at": 1700000000000 + i * 60000,
+            }
+            for i in range(5)
+        ]
+        assert client.post("/api/v1/reviews/submit", json={"review_logs": low_ratings}).status_code == 200
+        data = client.get("/api/v1/statistics/dashboard").json()["data"]
+        assert data["vocab"]["total_reviews"] >= 6
+        assert data["vocab"]["retention_rate"] < 75.0
+        assert any("正确率低于 75%" in p for p in data["weak_points"])
 
 
 def test_replayed_rating_cannot_reactivate_undone_log():

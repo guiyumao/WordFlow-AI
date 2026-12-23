@@ -1,0 +1,90 @@
+{
+  "generated_at": "2026-12-22T15:19:44.935253+00:00",
+  "environment": "isolated production-mode SQLite + temporary data + fake secrets + mock AI",
+  "results": [
+    {
+      "id": "P15-GATE",
+      "title": "生产配置缺密钥/弱配置拒绝启动",
+      "status": "PASS",
+      "detail": "{\"placeholder_jwt\": {\"exit\": 1, \"rejected\": true}, \"missing_client_token\": {\"exit\": 1, \"rejected\": true}, \"wildcard_cors\": {\"exit\": 1, \"rejected\": true}}"
+    },
+    {
+      "id": "P15-12",
+      "title": "生产 docs 隐藏/health 不泄露内部配置/安全头",
+      "status": "PASS",
+      "detail": "health_keys=['app_version', 'db_ok', 'status'] docs=404 openapi=404"
+    },
+    {
+      "id": "P15-01",
+      "title": "注册/登录/登出/刷新令牌轮换与重放撤销",
+      "status": "PASS",
+      "detail": "me=True logout=200 after_logout=401 rotate=200 replay=401 rotated_after_reuse=401"
+    },
+    {
+      "id": "P15-02",
+      "title": "A/B 数据隔离、缓存重建、乱序/重复事件幂等",
+      "status": "PASS",
+      "detail": "b_paper=404 a_events=2 b_empty=True dup=1 reconcile=True"
+    },
+    {
+      "id": "P15-07",
+      "title": "并发/重复/乱序同步幂等（4 线程同 event_id 仅插入 1 次；冲突 409 由 P13/P14 自动化测试覆盖）",
+      "status": "PASS",
+      "detail": "http=[200, 200, 200, 200] inserted=1 duplicate=3"
+    },
+    {
+      "id": "P15-03",
+      "title": "学生访问 P13/P14 管理 API 被拒绝",
+      "status": "PASS",
+      "detail": "p13=403 p14=403"
+    },
+    {
+      "id": "P15-04",
+      "title": "编辑/管理员不能审核自己提交的内容（角色门禁+自审 40316）",
+      "status": "PASS",
+      "detail": "editor_create=200 submit=200 editor_review=403; admin_create=200 admin_self_review=403 code=40316"
+    },
+    {
+      "id": "P15-05",
+      "title": "过期 access token 拒绝、跨设备全会话撤销",
+      "status": "PASS",
+      "detail": "expired=401 device2_before=200 logout_all=200 device2_after=401"
+    },
+    {
+      "id": "P15-06",
+      "title": "超大导入/超限请求体拒绝且不落半套题、文件名不当路径使用",
+      "status": "PASS",
+      "detail": "import_oversize=413 body_oversize=413 papers=1->1 traversal_preview=200 evil_file=False"
+    },
+    {
+      "id": "P15-10",
+      "title": "AI 无真实 key 时仅走本地 mock/降级，不发出付费请求",
+      "status": "PASS",
+      "detail": "llm_key_present=False p13_ai_mode=mock feedback_source=mock; timeout/429/无效结构测试见 pytest"
+    },
+    {
+      "id": "P15-09",
+      "title": "服务进程断开后重启，登录与已有学习数据恢复（数据库依赖超时未在真实 PG/云环境验证）",
+      "status": "PASS",
+      "detail": "observed_down=True relogin=200 overview_after_restart=200"
+    },
+    {
+      "id": "P15-15",
+      "title": "隔离副本备份→恢复→数量/主外键/索引/所有权对账（备份已脱敏会话表）",
+      "status": "PASS",
+      "detail": "backup_rc=0 restore_rc=0 {\"users\": 2, \"restored_sessions\": 0, \"fk\": 0, \"indexes\": 42, \"manifest_indexes\": 42, \"paper_owner\": \"91ec86cd-f323-4735-8816-92a84a67e674\"}"
+    },
+    {
+      "id": "P15-RESTORE-USE",
+      "title": "使用恢复副本启动后可登录并读取原 P13/P14 数据",
+      "status": "PASS",
+      "detail": "login=200 overview=200 paper_visible=200"
+    },
+    {
+      "id": "P15-LOG",
+      "title": "隔离服务日志不含测试密码/客户端令牌/JWT 密钥",
+      "status": "PASS",
+      "detail": "{\"password\": false, \"client_token\": false, \"jwt_secret\": false}"
+    }
+  ]
+}

@@ -23,12 +23,12 @@ import java.util.UUID;
 
 @RunWith(Parameterized.class)
 public class RoomUpgradeMatrixTest {
-    private static final int CURRENT_VERSION = 14;
+    private static final int CURRENT_VERSION = 15;
     private final int sourceVersion;
 
-    @Parameterized.Parameters(name = "v{0} to v14")
+    @Parameterized.Parameters(name = "v{0} to v15")
     public static Integer[] sourceVersions() {
-        return new Integer[]{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13};
+        return new Integer[]{1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12, 13, 14};
     }
 
     public RoomUpgradeMatrixTest(int sourceVersion) {
@@ -77,13 +77,21 @@ public class RoomUpgradeMatrixTest {
                 // v12 already ships correct pack sizes, so the fixture only carries a stale
                 // count for older versions where MIGRATION_11_12 has to repair it.
                 int staleTotal = sourceVersion >= 12 ? 1 : 500;
-                db.execSQL("INSERT INTO vocabulary_pack VALUES ('A', 'A', 'Fixture', NULL, " + staleTotal + ", 1)");
+                db.execSQL("INSERT INTO vocabulary_pack (id, code, name, description, total_words, version) " +
+                        "VALUES ('A', 'A', 'Fixture', NULL, " + staleTotal + ", 1)");
                 db.execSQL("INSERT INTO word (id, word, frequency_rank) VALUES (1, 'address', 1)");
                 db.execSQL("INSERT INTO pack_word (pack_id, word_id, importance, unit_no) VALUES ('A', 1, 1, 1)");
                 db.execSQL("INSERT INTO user_word_progress (id, word_id, pack_id, is_in_wordbook, " +
                         "is_favorite, mastery_level, fsrs_state, difficulty, stability, reps, lapses, " +
                         "last_review_at, due_at, sync_status, updated_at) VALUES " +
                         "('p1', 1, 'A', 1, 0, 3, 2, 5.0, 10.0, 2, 0, 1000, 2000, 1, 1000)");
+                // A v14 fixture skips the 13→14 provenance backfill, so seed the legacy
+                // provenance columns the way that migration would have produced.
+                if (sourceVersion == 14) {
+                    db.execSQL("UPDATE word SET verification_status = 'LEGACY_UNVERIFIED' WHERE id = 1");
+                    db.execSQL("UPDATE vocabulary_pack SET pack_origin = 'BUILTIN', " +
+                            "verification_status = 'LEGACY_UNVERIFIED' WHERE id = 'A'");
+                }
             }
             if (sourceVersion >= 3) {
                 // A real v13 database was produced by MIGRATION_12_13, which stamps pre-existing
@@ -173,6 +181,9 @@ public class RoomUpgradeMatrixTest {
         assertEquals("0", value(db, "SELECT COUNT(*) FROM daily_study_plan"));
         assertEquals("0", value(db, "SELECT COUNT(*) FROM study_task"));
         assertEquals("0", value(db, "SELECT COUNT(*) FROM study_event"));
+        // v15 sentence book and notes start empty — an upgrade must not fabricate any.
+        assertEquals("0", value(db, "SELECT COUNT(*) FROM saved_sentence"));
+        assertEquals("0", value(db, "SELECT COUNT(*) FROM word_note"));
     }
 
     private static String value(SupportSQLiteDatabase db, String sql) {

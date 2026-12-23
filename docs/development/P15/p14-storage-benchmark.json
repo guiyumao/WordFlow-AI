@@ -1,0 +1,53 @@
+{
+  "environment": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "python": "3.12.3",
+    "cpu_count": 20,
+    "sqlite": "3.50.4"
+  },
+  "storage": "throwaway SQLite per size; indexes user_id+local_date/time/type; Python reducer after indexed SELECT",
+  "fsrs_model": "p14-fsrs-variant-1",
+  "runs": [
+    {
+      "events": 10000,
+      "insert_seconds_incl_batch": 0.065,
+      "db_size_bytes_after_insert": 3137536,
+      "query_30d_ms_runs": [
+        202.32,
+        170.19,
+        169.81
+      ],
+      "query_30d_ms_median": 170.19,
+      "reconcile_ms": 196.65,
+      "reconcile_match": true,
+      "two_cached_overviews_ms": 23.29,
+      "summary_30d": {
+        "valid_answers": 810,
+        "independent_correct": 648,
+        "wrong": 162,
+        "duration_sec": 16200
+      }
+    },
+    {
+      "events": 100000,
+      "insert_seconds_incl_batch": 2.07,
+      "db_size_bytes_after_insert": 31576064,
+      "query_30d_ms_runs": [
+        2701.43,
+        2717.31,
+        2777.1
+      ],
+      "query_30d_ms_median": 2717.31,
+      "reconcile_ms": 2838.92,
+      "reconcile_match": true,
+      "two_cached_overviews_ms": 102.39,
+      "summary_30d": {
+        "valid_answers": 8210,
+        "independent_correct": 6568,
+        "wrong": 1642,
+        "duration_sec": 164200
+      }
+    }
+  ],
+  "total_seconds": 13.63
+}

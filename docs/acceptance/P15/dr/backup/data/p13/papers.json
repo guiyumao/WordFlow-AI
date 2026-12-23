@@ -1,0 +1,390 @@
+{
+  "schema_version": 1,
+  "papers": {
+    "priv-556a147a72c7": {
+      "id": "priv-556a147a72c7",
+      "visibility": "private",
+      "owner_id": "91ec86cd-f323-4735-8816-92a84a67e674",
+      "status": "private",
+      "current_version": 1,
+      "published_version": 1,
+      "versions": [
+        {
+          "version": 1,
+          "content": {
+            "title": "P15 Private A",
+            "system_id": "CET4",
+            "year": null,
+            "source_type": "USER_PRIVATE",
+            "license_status": "UNVERIFIED",
+            "source_note": "",
+            "authorization_note": "",
+            "duration_min": 20,
+            "total_score": 4.0,
+            "sections": [
+              {
+                "id": "sec-a651405e3431",
+                "type": "READING",
+                "title": "Reading Part",
+                "passage": null,
+                "questions": [
+                  {
+                    "id": "q1",
+                    "type": "single_choice",
+                    "stem": "What is wind power?",
+                    "options": [
+                      {
+                        "key": "A",
+                        "text": "Renewable energy"
+                      },
+                      {
+                        "key": "B",
+                        "text": "Coal"
+                      }
+                    ],
+                    "correct_answer": "A",
+                    "score": 2.0,
+                    "knowledge_point": "reading.detail",
+                    "difficulty": 1,
+                    "explanation": "Original P15 fixture.",
+                    "explanation_status": "verified",
+                    "answer_status": "practice_key",
+                    "evidence": null,
+                    "evidence_status": "none",
+                    "source_type": "USER_PRIVATE"
+                  },
+                  {
+                    "id": "q2",
+                    "type": "single_choice",
+                    "stem": "Does wind supply vary?",
+                    "options": [
+                      {
+                        "key": "A",
+                        "text": "Never"
+                      },
+                      {
+                        "key": "B",
+                        "text": "With weather"
+                      }
+                    ],
+                    "correct_answer": "B",
+                    "score": 2.0,
+                    "knowledge_point": "reading.detail",
+                    "difficulty": 1,
+                    "explanation": "Original P15 fixture.",
+                    "explanation_status": "verified",
+                    "answer_status": "practice_key",
+                    "evidence": null,
+                    "evidence_status": "none",
+                    "source_type": "USER_PRIVATE"
+                  }
+                ]
+              }
+            ],
+            "warnings": [],
+            "exam_name": "大学英语四级 (CET-4)"
+          },
+          "hash": "3684c763009d32f7e2ef",
+          "created_at": "2026-12-22T15:19:35+00:00",
+          "created_by": "91ec86cd-f323-4735-8816-92a84a67e674",
+          "note": ""
+        }
+      ],
+      "submitted_by": null,
+      "approved_by": null,
+      "created_at": "2026-12-22T15:19:35+00:00",
+      "updated_at": "2026-12-22T15:19:35+00:00"
+    },
+    "pub-6e9874e9bb08": {
+      "id": "pub-6e9874e9bb08",
+      "visibility": "public",
+      "owner_id": null,
+      "status": "pending_review",
+      "current_version": 1,
+      "published_version": null,
+      "versions": [
+        {
+          "version": 1,
+          "content": {
+            "title": "P15 Editor Self Paper",
+            "system_id": "CET4",
+            "year": null,
+            "source_type": "ORIGINAL_MOCK",
+            "license_status": "SELF_AUTHORED",
+            "source_note": "P15 QA original editor",
+            "authorization_note": "",
+            "duration_min": 20,
+            "total_score": 4.0,
+            "sections": [
+              {
+                "id": "sec-6f38f4d280ee",
+                "type": "READING",
+                "title": "Reading Part",
+                "passage": null,
+                "questions": [
+                  {
+                    "id": "q1",
+                    "type": "single_choice",
+                    "stem": "What is wind power?",
+                    "options": [
+                      {
+                        "key": "A",
+                        "text": "Renewable energy"
+                      },
+                      {
+                        "key": "B",
+                        "text": "Coal"
+                      }
+                    ],
+                    "correct_answer": "A",
+                    "score": 2.0,
+                    "knowledge_point": "reading.detail",
+                    "difficulty": 1,
+                    "explanation": "Original P15 fixture.",
+                    "explanation_status": "verified",
+                    "answer_status": "verified",
+                    "evidence": null,
+                    "evidence_status": "none",
+                    "source_type": "ORIGINAL_MOCK"
+                  },
+                  {
+                    "id": "q2",
+                    "type": "single_choice",
+                    "stem": "Does wind supply vary?",
+                    "options": [
+                      {
+                        "key": "A",
+                        "text": "Never"
+                      },
+                      {
+                        "key": "B",
+                        "text": "With weather"
+                      }
+                    ],
+                    "correct_answer": "B",
+                    "score": 2.0,
+                    "knowledge_point": "reading.detail",
+                    "difficulty": 1,
+                    "explanation": "Original P15 fixture.",
+                    "explanation_status": "verified",
+                    "answer_status": "verified",
+                    "evidence": null,
+                    "evidence_status": "none",
+                    "source_type": "ORIGINAL_MOCK"
+                  }
+                ]
+              }
+            ],
+            "warnings": [],
+            "exam_name": "大学英语四级 (CET-4)"
+          },
+          "hash": "3a12a0b9fef86acb1ed4",
+          "created_at": "2026-12-22T15:19:35+00:00",
+          "created_by": "system",
+          "note": ""
+        }
+      ],
+      "submitted_by": "95058a42-79c2-4cf7-b18f-5d7f4e1cb1c2",
+      "approved_by": null,
+      "created_at": "2026-12-22T15:19:35+00:00",
+      "updated_at": "2026-12-22T15:19:35+00:00"
+    },
+    "pub-aeb7abdafaad": {
+      "id": "pub-aeb7abdafaad",
+      "visibility": "public",
+      "owner_id": null,
+      "status": "pending_review",
+      "current_version": 1,
+      "published_version": null,
+      "versions": [
+        {
+          "version": 1,
+          "content": {
+            "title": "P15 Reviewer Self Paper",
+            "system_id": "CET4",
+            "year": null,
+            "source_type": "ORIGINAL_MOCK",
+            "license_status": "SELF_AUTHORED",
+            "source_note": "P15 QA original admin",
+            "authorization_note": "",
+            "duration_min": 20,
+            "total_score": 4.0,
+            "sections": [
+              {
+                "id": "sec-fae049469b78",
+                "type": "READING",
+                "title": "Reading Part",
+                "passage": null,
+                "questions": [
+                  {
+                    "id": "q1",
+                    "type": "single_choice",
+                    "stem": "What is wind power?",
+                    "options": [
+                      {
+                        "key": "A",
+                        "text": "Renewable energy"
+                      },
+                      {
+                        "key": "B",
+                        "text": "Coal"
+                      }
+                    ],
+                    "correct_answer": "A",
+                    "score": 2.0,
+                    "knowledge_point": "reading.detail",
+                    "difficulty": 1,
+                    "explanation": "Original P15 fixture.",
+                    "explanation_status": "verified",
+                    "answer_status": "verified",
+                    "evidence": null,
+                    "evidence_status": "none",
+                    "source_type": "ORIGINAL_MOCK"
+                  },
+                  {
+                    "id": "q2",
+                    "type": "single_choice",
+                    "stem": "Does wind supply vary?",
+                    "options": [
+                      {
+                        "key": "A",
+                        "text": "Never"
+                      },
+                      {
+                        "key": "B",
+                        "text": "With weather"
+                      }
+                    ],
+                    "correct_answer": "B",
+                    "score": 2.0,
+                    "knowledge_point": "reading.detail",
+                    "difficulty": 1,
+                    "explanation": "Original P15 fixture.",
+                    "explanation_status": "verified",
+                    "answer_status": "verified",
+                    "evidence": null,
+                    "evidence_status": "none",
+                    "source_type": "ORIGINAL_MOCK"
+                  }
+                ]
+              }
+            ],
+            "warnings": [],
+            "exam_name": "大学英语四级 (CET-4)"
+          },
+          "hash": "3f3f7d23c72f9935b82f",
+          "created_at": "2026-12-22T15:19:35+00:00",
+          "created_by": "system",
+          "note": ""
+        }
+      ],
+      "submitted_by": "a00d7f44-bf49-47dc-9d5c-9b36f770e77f",
+      "approved_by": null,
+      "created_at": "2026-12-22T15:19:35+00:00",
+      "updated_at": "2026-12-22T15:19:35+00:00"
+    }
+  },
+  "audits": [
+    {
+      "at": "2026-12-22T15:19:35+00:00",
+      "actor": "91ec86cd-f323-4735-8816-92a84a67e674",
+      "action": "paper.create",
+      "paper_id": "priv-556a147a72c7",
+      "visibility": "private"
+    },
+    {
+      "at": "2026-12-22T15:19:35+00:00",
+      "actor": "95058a42-79c2-4cf7-b18f-5d7f4e1cb1c2",
+      "action": "paper.create",
+      "paper_id": "pub-6e9874e9bb08",
+      "visibility": "public"
+    },
+    {
+      "at": "2026-12-22T15:19:35+00:00",
+      "actor": "95058a42-79c2-4cf7-b18f-5d7f4e1cb1c2",
+      "action": "paper.submit",
+      "paper_id": "pub-6e9874e9bb08",
+      "version": 1
+    },
+    {
+      "at": "2026-12-22T15:19:35+00:00",
+      "actor": "a00d7f44-bf49-47dc-9d5c-9b36f770e77f",
+      "action": "paper.create",
+      "paper_id": "pub-aeb7abdafaad",
+      "visibility": "public"
+    },
+    {
+      "at": "2026-12-22T15:19:35+00:00",
+      "actor": "a00d7f44-bf49-47dc-9d5c-9b36f770e77f",
+      "action": "paper.submit",
+      "paper_id": "pub-aeb7abdafaad",
+      "version": 1
+    },
+    {
+      "at": "2026-12-22T15:19:35+00:00",
+      "actor": "91ec86cd-f323-4735-8816-92a84a67e674",
+      "action": "paper.import.preview",
+      "filename": "../../p15_evil.json",
+      "preview_id": "imp-49d791ffe6fa"
+    }
+  ],
+  "imports": {
+    "imp-49d791ffe6fa": {
+      "preview_id": "imp-49d791ffe6fa",
+      "owner_id": "91ec86cd-f323-4735-8816-92a84a67e674",
+      "filename": "../../p15_evil.json",
+      "content": {
+        "title": "P15 Traversal Original",
+        "system_id": "CET4",
+        "year": 2026,
+        "source_type": "USER_PRIVATE",
+        "license_status": "UNVERIFIED",
+        "source_note": "",
+        "authorization_note": "",
+        "duration_min": 20,
+        "total_score": 2.0,
+        "sections": [
+          {
+            "id": "sec-12de5cfccc-0",
+            "type": "READING",
+            "title": "R",
+            "passage": null,
+            "questions": [
+              {
+                "id": "q1",
+                "type": "single_choice",
+                "stem": "Wind power is?",
+                "options": [
+                  {
+                    "key": "A",
+                    "text": "Renewable"
+                  },
+                  {
+                    "key": "B",
+                    "text": "Fossil"
+                  }
+                ],
+                "correct_answer": "A",
+                "score": 2.0,
+                "knowledge_point": "reading.detail",
+                "difficulty": 1,
+                "explanation": "Stated in text.",
+                "explanation_status": "pending_review",
+                "answer_status": "unverified",
+                "evidence": null,
+                "evidence_status": "none",
+                "source_type": "USER_PRIVATE"
+              }
+            ]
+          }
+        ],
+        "warnings": [],
+        "exam_name": "大学英语四级 (CET-4)"
+      },
+      "warnings": [],
+      "duplicate_of": null,
+      "hash": "44917cd28efc84d0d5f7",
+      "created_at": "2026-12-22T15:19:35+00:00"
+    }
+  }
+}

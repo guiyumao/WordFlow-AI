@@ -21,12 +21,14 @@ import com.myapp.myapplication.data.local.dao.StudyStatsDao;
 import com.myapp.myapplication.data.local.dao.ExamDao;
 import com.myapp.myapplication.data.local.dao.LearningPlanDao;
 import com.myapp.myapplication.data.local.dao.ReviewLogDao;
+import com.myapp.myapplication.data.local.dao.SavedSentenceDao;
 import com.myapp.myapplication.data.local.dao.StudySessionDao;
 import com.myapp.myapplication.data.local.dao.UserSettingDao;
 import com.myapp.myapplication.data.local.dao.UserWordProgressDao;
 import com.myapp.myapplication.data.local.dao.VocabularyPackDao;
 import com.myapp.myapplication.data.local.dao.WordCollectionDao;
 import com.myapp.myapplication.data.local.dao.WordDao;
+import com.myapp.myapplication.data.local.dao.WordNoteDao;
 import com.myapp.myapplication.data.local.entity.AIStoryEntity;
 import com.myapp.myapplication.data.local.entity.AIPracticeRecordEntity;
 import com.myapp.myapplication.data.local.entity.AchievementEntity;
@@ -41,6 +43,7 @@ import com.myapp.myapplication.data.local.entity.ExamPaperEntity;
 import com.myapp.myapplication.data.local.entity.LearningPlanEntity;
 import com.myapp.myapplication.data.local.entity.PackWordEntity;
 import com.myapp.myapplication.data.local.entity.ReviewLogEntity;
+import com.myapp.myapplication.data.local.entity.SavedSentenceEntity;
 import com.myapp.myapplication.data.local.entity.StudySessionEntity;
 import com.myapp.myapplication.data.local.entity.UserSettingEntity;
 import com.myapp.myapplication.data.local.entity.UserWordProgressEntity;
@@ -49,6 +52,7 @@ import com.myapp.myapplication.data.local.entity.WordCollectionEntity;
 import com.myapp.myapplication.data.local.entity.WordCollectionItemEntity;
 import com.myapp.myapplication.data.local.entity.WordEntity;
 import com.myapp.myapplication.data.local.entity.WordExampleEntity;
+import com.myapp.myapplication.data.local.entity.WordNoteEntity;
 import com.myapp.myapplication.data.local.entity.WordSenseEntity;
 import com.myapp.myapplication.data.local.entity.WrongQuestionEntity;
 
@@ -80,9 +84,11 @@ import com.myapp.myapplication.data.local.entity.WrongQuestionEntity;
                 LearningGoalRevisionEntity.class,
                 DailyStudyPlanEntity.class,
                 StudyTaskEntity.class,
-                StudyEventEntity.class
+                StudyEventEntity.class,
+                SavedSentenceEntity.class,
+                WordNoteEntity.class
         },
-        version = 14,
+        version = 15,
         exportSchema = true
 )
 public abstract class AppDatabase extends RoomDatabase {
@@ -121,8 +127,9 @@ public abstract class AppDatabase extends RoomDatabase {
     public abstract StudyPlanDao studyPlanDao();
 
     public abstract StudyTaskDao studyTaskDao();
-
     public abstract StudyEventDao studyEventDao();
+    public abstract SavedSentenceDao savedSentenceDao();
+    public abstract WordNoteDao wordNoteDao();
 
     public static final Migration MIGRATION_1_2 = new Migration(1, 2) {
         @Override
@@ -206,19 +213,17 @@ public abstract class AppDatabase extends RoomDatabase {
         return instance;
     }
 
-    /**
-     * V1.3 account switch: closes the current Room file and opens the one that belongs to the
-     * given account scope. Callers must rebuild repositories afterwards (see
-     * {@code WordFlowApp#rebuildForAccount}) and restart the UI task.
-     */
-    public static synchronized void switchToAccount(Context context, String userId) {
+    /** Publish the new scope immediately. Drain old seed/write tasks on the same serial
+     * disk queue before closing their Room handle, including during rapid login/logout. */
+    public static synchronized AppDatabase switchToAccount(Context context, String userId,
+                                                            java.util.concurrent.Executor diskQueue) {
         String name = com.myapp.myapplication.core.session.AccountScope.databaseNameFor(userId);
+        AppDatabase previous = instance;
+        AppDatabase next = builder(context, name).build();
         com.myapp.myapplication.core.session.AccountScope.setActiveDatabaseName(context, name);
-        if (instance != null) {
-            instance.close();
-            instance = null;
-        }
-        instance = builder(context, name).build();
+        instance = next;
+        if (previous != null) diskQueue.execute(previous::close);
+        return next;
     }
 
     public static synchronized void closeInstance() {
@@ -238,7 +243,7 @@ public abstract class AppDatabase extends RoomDatabase {
                 .addMigrations(MIGRATION_1_2, MIGRATION_2_3, MIGRATION_3_4,
                         MIGRATION_4_5, MIGRATION_5_6, MIGRATION_6_7, MIGRATION_7_8, MIGRATION_8_9,
                         MIGRATION_9_10, MIGRATION_10_11, MIGRATION_11_12, MIGRATION_12_13,
-                        MIGRATION_13_14);
+                        MIGRATION_13_14, MIGRATION_14_15);
     }
 
     /**
@@ -352,6 +357,44 @@ public abstract class AppDatabase extends RoomDatabase {
             db.execSQL("UPDATE `vocabulary_pack` SET `pack_origin` = 'BUILTIN', " +
                     "`verification_status` = 'LEGACY_UNVERIFIED' " +
                     "WHERE `pack_origin` IS NULL");
+        }
+    };
+
+    /**
+     * v15 adds the user-owned sentence book and per-word notes. Purely additive: both tables
+     * start empty and never rewrite a review, progress or plan row.
+     */
+    public static final Migration MIGRATION_14_15 = new Migration(14, 15) {
+        @Override
+        public void migrate(@NonNull SupportSQLiteDatabase db) {
+            db.execSQL("CREATE TABLE IF NOT EXISTS `saved_sentence` (" +
+                    "`id` TEXT NOT NULL, " +
+                    "`word_id` INTEGER NOT NULL, " +
+                    "`pack_id` TEXT NOT NULL, " +
+                    "`word_text` TEXT NOT NULL, " +
+                    "`sentence_en` TEXT NOT NULL, " +
+                    "`sentence_zh` TEXT, " +
+                    "`created_at` INTEGER NOT NULL, " +
+                    "`sync_status` INTEGER NOT NULL DEFAULT 0, " +
+                    "PRIMARY KEY(`id`))");
+            db.execSQL("CREATE INDEX IF NOT EXISTS `index_saved_sentence_word_id_pack_id` " +
+                    "ON `saved_sentence` (`word_id`, `pack_id`)");
+            db.execSQL("CREATE INDEX IF NOT EXISTS `index_saved_sentence_created_at` " +
+                    "ON `saved_sentence` (`created_at`)");
+
+            db.execSQL("CREATE TABLE IF NOT EXISTS `word_note` (" +
+                    "`id` TEXT NOT NULL, " +
+                    "`word_id` INTEGER NOT NULL, " +
+                    "`pack_id` TEXT NOT NULL, " +
+                    "`word_text` TEXT NOT NULL, " +
+                    "`content` TEXT NOT NULL, " +
+                    "`updated_at` INTEGER NOT NULL, " +
+                    "`sync_status` INTEGER NOT NULL DEFAULT 0, " +
+                    "PRIMARY KEY(`id`))");
+            db.execSQL("CREATE UNIQUE INDEX IF NOT EXISTS `index_word_note_word_id_pack_id` " +
+                    "ON `word_note` (`word_id`, `pack_id`)");
+            db.execSQL("CREATE INDEX IF NOT EXISTS `index_word_note_updated_at` " +
+                    "ON `word_note` (`updated_at`)");
         }
     };
 

@@ -8,11 +8,16 @@ from app.api.v1 import (
     coach,
     exams,
     health,
+    p11,
+    p12,
+    p13,
+    p14,
     scene_image,
     scene_practice,
     scene_workflow,
     stats_sync,
     sync,
+    vocab,
     web_checkins,
 )
 
@@ -31,3 +36,8 @@ api_router.include_router(stats_sync.router)
 api_router.include_router(sync.router)
 api_router.include_router(web_checkins.router)
 api_router.include_router(coach.router)
+api_router.include_router(p11.router)
+api_router.include_router(p12.router)
+api_router.include_router(p13.router)
+api_router.include_router(p14.router)
+api_router.include_router(vocab.router)

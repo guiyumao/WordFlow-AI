@@ -18,9 +18,8 @@ public class SettingsRepository {
     public static final String KEY_CLIENT_TOKEN = "client_token";
 
     // LAN test default for the Android emulator (10.0.2.2 reaches the host loopback).
-    // The local host already has an unrelated service on 8001, so WordFlow runs on 8002 here;
-    // real phones use the same port on the detected LAN IPv4 address.
-    public static final String DEFAULT_SERVER_URL = "http://10.0.2.2:8002/";
+    public static final String DEFAULT_SERVER_URL = "http://10.0.2.2:" +
+            com.myapp.myapplication.BuildConfig.EMULATOR_PORT + "/";
 
     private final UserSettingDao userSettingDao;
     private final AppExecutors executors;

@@ -1,0 +1,92 @@
+{
+  "title": "Original JSON Sample: Wind Power",
+  "system_id": "CET4",
+  "duration_min": 20,
+  "source_type": "ORIGINAL_MOCK",
+  "license_status": "SELF_AUTHORED",
+  "source_note": "WordFlow P13 self-authored fixture; not a real exam paper",
+  "authorization_note": "Self-authored original content",
+  "sections": [
+    {
+      "type": "READING",
+      "title": "Reading Part",
+      "passage": {
+        "title": "Wind Power",
+        "paragraphs": [
+          "Wind power is a renewable source of energy. It can reduce carbon emissions in cities.",
+          "Many countries now invest in wind infrastructure. However, wind supply changes with weather."
+        ]
+      },
+      "questions": [
+        {
+          "id": "j1",
+          "type": "single_choice",
+          "stem": "What is the main idea of the passage?",
+          "options": [
+            {
+              "key": "A",
+              "text": "Wind power is renewable but its supply varies."
+            },
+            {
+              "key": "B",
+              "text": "Wind power cannot be used in cities."
+            },
+            {
+              "key": "C",
+              "text": "Weather has no effect on wind."
+            },
+            {
+              "key": "D",
+              "text": "Carbon emissions are unrelated to wind."
+            }
+          ],
+          "correct_answer": "A",
+          "score": 2,
+          "knowledge_point": "reading.main_idea",
+          "difficulty": 2,
+          "explanation": "The passage calls wind power renewable and says supply changes with weather.",
+          "evidence": {
+            "paragraph": 0,
+            "quote": "Wind power is a renewable source of energy."
+          },
+          "answer_status": "verified",
+          "explanation_status": "verified"
+        },
+        {
+          "id": "j2",
+          "type": "single_choice",
+          "stem": "Why do countries invest in wind infrastructure?",
+          "options": [
+            {
+              "key": "A",
+              "text": "To increase emissions."
+            },
+            {
+              "key": "B",
+              "text": "To use a renewable energy source."
+            },
+            {
+              "key": "C",
+              "text": "To control the weather."
+            },
+            {
+              "key": "D",
+              "text": "To stop all city traffic."
+            }
+          ],
+          "correct_answer": "B",
+          "score": 2,
+          "knowledge_point": "reading.detail",
+          "difficulty": 2,
+          "explanation": "Wind power is described as a renewable source of energy.",
+          "evidence": {
+            "paragraph": 0,
+            "quote": "Wind power is a renewable source of energy."
+          },
+          "answer_status": "verified",
+          "explanation_status": "verified"
+        }
+      ]
+    }
+  ]
+}

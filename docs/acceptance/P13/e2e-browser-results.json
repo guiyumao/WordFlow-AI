@@ -1,0 +1,91 @@
+{
+  "run_at": "2026-12-21T06:34:34.414Z",
+  "base": "http://127.0.0.1:4173",
+  "api": "http://127.0.0.1:8020/api/v1",
+  "results": [
+    {
+      "id": "P13-01a",
+      "name": "管理端 JSON/PDF/DOCX 导入预览、修正、保存",
+      "status": "PASS",
+      "detail": "3 formats preview→edit→save as private"
+    },
+    {
+      "id": "P13-01b",
+      "name": "重复文档与损坏文件拒绝且不留下半套题",
+      "status": "PASS",
+      "detail": "dup=\"检测到重复试卷（priv-c5b210d27833），未保存。\" corrupt=\"PDF 文件损坏、加密或不支持：Failed to open stream，未保存任何题目。\""
+    },
+    {
+      "id": "P13-01c",
+      "name": "管理端新建公共原创卷、审核发布",
+      "status": "PASS",
+      "detail": "reviewer approved + published"
+    },
+    {
+      "id": "P13-02",
+      "name": "固定可手算数据集逐项对照（全对/全错/漏答/部分/缺答案/舍入）",
+      "status": "PASS",
+      "detail": "{\"allRight\":14.01,\"allWrong\":0,\"partial\":9.51,\"missing\":2,\"allRightPending\":1,\"allRightUngraded\":1,\"partialPartial\":1,\"partialWrong\":1,\"missingUnanswered\":7}"
+    },
+    {
+      "id": "P13-03/04",
+      "name": "浏览器答题、刷新恢复、交卷确认、重复交卷仅一份成绩",
+      "status": "PASS",
+      "detail": "4/4 all-right; duplicate submit idempotent; reload resume; 2/4 with q2 wrong"
+    },
+    {
+      "id": "P13-06",
+      "name": "阅读点词、收藏、加入复习、批注、错题标签归档恢复重练再次出错",
+      "status": "PASS",
+      "detail": "lookup/favorite/review marker/annotation + tags/archive/restore/retrain streak=1/re-error count=2"
+    },
+    {
+      "id": "P13-07",
+      "name": "写作草稿跨端恢复、历史比较、批注建议采纳撤销与再次提交",
+      "status": "PASS",
+      "detail": "reload restore + feedback accept/undo + second submit + history compare + originals retained"
+    },
+    {
+      "id": "P13-08a",
+      "name": "口语文字模式、文本评价与权限拒绝回退",
+      "status": "PASS",
+      "detail": "text fallback evaluated without acoustic score; mic denial clear + fallback session"
+    },
+    {
+      "id": "P13-08b",
+      "name": "口语真实本地录音、停止登记、删除元数据",
+      "status": "PASS",
+      "detail": "MediaRecorder local stop → metadata only server bytes=0 → deleted"
+    },
+    {
+      "id": "P13-09",
+      "name": "服务端隔离：其他学生访问私有试卷/草稿/口语会话被拒",
+      "status": "PASS",
+      "detail": "privatePaper=404 ownDraftIsolation=ok submission=404 speaking=404"
+    },
+    {
+      "id": "P13-AI",
+      "name": "AI 候选题结构校验、不自动发布、不修改公共答案、无付费调用",
+      "status": "PASS",
+      "detail": "candidate status=candidate; low-confidence status=pending_review; paid_call=false; public_answer_modified=false"
+    },
+    {
+      "id": "P14-events",
+      "name": "P14 事件去重、撤销、手算口径与空白账号",
+      "status": "PASS",
+      "detail": "3 valid (1 wrong + 1 independent right + 1 reading right); duplicate & revoked excluded; first-independent=2/3; empty=None"
+    },
+    {
+      "id": "P14-UI",
+      "name": "P14 学习分析 Web：概览、热力下钻练习、报告、挑战成就、偏好、FSRS、账号筛选隔离",
+      "status": "PASS",
+      "detail": "drill emit +1 only; CSV/PDF downloaded; share; challenge once; prefs saved; FSRS undo; filters isolated"
+    },
+    {
+      "id": "P14-Admin",
+      "name": "P14 管理端 k≥5 聚合与权限（student 403 / reviewer 200）",
+      "status": "PASS",
+      "detail": "student=403; reviewer aggregate only; k<5 suppressed; no usernames"
+    }
+  ]
+}

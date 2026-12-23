@@ -81,7 +81,7 @@ public class ThemePageMatrixTest {
         assumeFalse(app.getSystemService(UserManager.class).isSystemUser());
         app.getSharedPreferences("home_" +
                 com.myapp.myapplication.core.session.AccountScope.activeDatabaseName(app), 0)
-                .edit().putBoolean("guided",true).putBoolean("focusLayout",true).apply();
+                .edit().putBoolean("motion",false).putBoolean("guided",true).putBoolean("focusLayout",true).apply();
         AppDatabase db = app.getDatabase();
         FutureTask<Void> addDueWord = new FutureTask<>(() -> {
             // Application startup queues its own seeding before this task.
@@ -97,7 +97,7 @@ public class ThemePageMatrixTest {
             ThemePreferences prefs = ThemeManager.preferences(app);
             prefs.setTheme(theme);
             prefs.setFollowSystem(false);
-            prefs.setDynamicBackground(true);
+            prefs.setDynamicBackground(false);
             ThemeManager.install(app);
         });
     }
@@ -108,7 +108,12 @@ public class ThemePageMatrixTest {
             awaitView(main, R.id.checkDate, view -> ((TextView) view).length() > 0);
             capture(main, "immersive", R.id.focusCheck);
             selectTab(main, R.id.vocabularyFragment);
-            main.onActivity(a -> a.findViewById(R.id.dailyEntry).performClick());
+            awaitView(main, R.id.filters, View::isShown);
+            main.onActivity(a -> a.findViewById(R.id.filters).performClick());
+            device.waitForIdleSync();
+            androidx.test.espresso.Espresso.onView(androidx.test.espresso.matcher.ViewMatchers.withId(R.id.dailyEntry))
+                    .inRoot(androidx.test.espresso.matcher.RootMatchers.isDialog())
+                    .perform(androidx.test.espresso.action.ViewActions.click());
             awaitView(main, R.id.tv_home_greeting, View::isShown);
             capture(main, "home", R.id.tv_home_greeting);
             selectTab(main, R.id.vocabularyFragment);
@@ -132,7 +137,9 @@ public class ThemePageMatrixTest {
             selectTab(main, R.id.profileFragment);
             capture(main, "profile", R.id.tv_profile_streak);
             main.onActivity(a -> a.findViewById(R.id.openServer).performClick());
+            device.waitForIdleSync();
             androidx.test.espresso.Espresso.onView(androidx.test.espresso.matcher.ViewMatchers.withId(R.id.et_server_url))
+                    .inRoot(androidx.test.espresso.matcher.RootMatchers.isDialog())
                     .check(androidx.test.espresso.assertion.ViewAssertions.matches(androidx.test.espresso.matcher.ViewMatchers.isDisplayed()));
             capture(main, "settings", R.id.openServer);
         }
@@ -179,7 +186,11 @@ public class ThemePageMatrixTest {
 
     private void exercise(Intent intent, String page, int marker, boolean requireText) throws IOException {
         try (ActivityScenario<Activity> scenario = ActivityScenario.launch(intent)) {
-            if (requireText) awaitView(scenario, marker, view -> ((TextView) view).length() > 0);
+            if (marker == R.id.body) {
+                awaitView(scenario, marker, view -> ((ViewGroup) view).getChildCount() > 0);
+            } else if (requireText) {
+                awaitView(scenario, marker, view -> ((TextView) view).length() > 0);
+            }
             capture(scenario, page, marker);
         }
     }

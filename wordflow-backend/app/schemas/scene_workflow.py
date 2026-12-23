@@ -6,7 +6,7 @@ from pydantic import BaseModel, ConfigDict, Field, StringConstraints, model_vali
 Short = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=160)]
 Line = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=800)]
 Revision = Annotated[int, Field(strict=True, ge=1)]
-Status = Literal["draft", "submitted", "approved", "rejected", "published"]
+Status = Literal["draft", "submitted", "approved", "rejected", "published", "offline"]
 
 
 class StrictBody(BaseModel):

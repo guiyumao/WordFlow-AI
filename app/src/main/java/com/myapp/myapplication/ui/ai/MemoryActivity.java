@@ -54,6 +54,16 @@ public class MemoryActivity extends AppCompatActivity {
         return new Intent(context,MemoryActivity.class).putExtra("target",target).putExtra("pack",pack);
     }
 
+    /**
+     * Opens exactly the card the learner tapped: the published scene is passed as JSON (with its
+     * sceneId/version) instead of being looked up by phrase, so two released scenes that share a
+     * phrase can never open each other's content.
+     */
+    public static Intent openLesson(Context context, String lessonJson, String pack) {
+        return new Intent(context, MemoryActivity.class).putExtra("target", "")
+                .putExtra("pack", pack).putExtra("lesson_json", lessonJson);
+    }
+
     public static Intent openHistory(Context context, String pack) {
         return open(context, "", pack).putExtra("show_scene_history", true);
     }
@@ -79,7 +89,10 @@ public class MemoryActivity extends AppCompatActivity {
         pack = getIntent().getStringExtra("pack");
         target = MemoryLesson.normalize(getIntent().getStringExtra("target"));
         // Keep independent scene exercises separate from default meanings and learning order.
-        library = BundledSceneLibrary.merge(com.myapp.myapplication.core.learn.LearnContent.library(this),
+        // Released online scenes go first: when the editorial console publishes a phrase that also
+        // exists in the bundled set, the card shown in the academy must open the published text.
+        library = BundledSceneLibrary.merge(com.myapp.myapplication.core.ai.PublishedSceneStore.snapshot(),
+                com.myapp.myapplication.core.learn.LearnContent.library(this),
                 readScenes(R.raw.scene_photo_lessons), readScenes(R.raw.scene_cloud_lessons));
         b.back.setOnClickListener(v -> finish());
         b.history.setOnClickListener(v -> new AlertDialog.Builder(this).setTitle("场景练习记录")
@@ -152,6 +165,21 @@ public class MemoryActivity extends AppCompatActivity {
             return;
         }
         if (target.isEmpty()) target = "come up with";
+        String lessonJson = getIntent().getStringExtra("lesson_json");
+        if (lessonJson != null && !lessonJson.isEmpty()) {
+            try {
+                MemoryLesson explicit = gson.fromJson(lessonJson, MemoryLesson.class);
+                String explicitTarget = explicit == null ? "" : MemoryLesson.normalize(explicit.target);
+                if (!explicitTarget.isEmpty() && explicit.validFor(explicitTarget)) {
+                    explicit.target = explicitTarget;
+                    target = explicitTarget;
+                    start(explicit);
+                    return;
+                }
+            } catch (RuntimeException ignored) {
+                // A damaged extra falls back to the ordinary phrase lookup below.
+            }
+        }
         if (target.contains(" ")) {
             render();
             String requested = target;
@@ -709,7 +737,8 @@ public class MemoryActivity extends AppCompatActivity {
         boolean second = stage==2;
         b.options.setVisibility(quiz ? View.GONE : View.VISIBLE);
         b.history.setVisibility(quiz ? View.INVISIBLE : View.VISIBLE);
-        b.phase.setText((wordOnly ? "离线词义练习" : ("ai".equals(card.source) ? "AI 生成" : (card.hasLicensedText() ? "授权语料" : "本地原创"))) +
+        b.phase.setText((wordOnly ? "离线词义练习" : ("ai".equals(card.source) ? "AI 生成" : (card.hasLicensedText() ? "授权语料"
+                : (card.sceneId > 0 ? "线上场景 v" + card.version : "本地原创")))) +
                 "     /     " + (wordOnly ? new String[]{"01   看义","02   回忆","03   听写","练习完成"}
                         : new String[]{"01   理解","02   回忆","03   迁移","练习完成"})[stage]);
         b.title.setText(stage==3 ? "独立答对  " + score + " / 2" :

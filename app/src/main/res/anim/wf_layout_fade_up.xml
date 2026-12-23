@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  容器逐行入场：给 LinearLayout/RecyclerView 父布局挂 android:layoutAnimation，
+  子项按顺序依次 fade-up，间隔 10%。复刻 Aceternity / Motion Primitives 的 stagger 入场。
+  delay 按子项动画时长（360ms）取百分比，10% ≈ 36ms/项，9 项级联约 0.65s。
+-->
+<layoutAnimation xmlns:android="http://schemas.android.com/apk/res/android"
+    android:animation="@anim/wf_fade_up"
+    android:animationOrder="normal"
+    android:delay="10%" />

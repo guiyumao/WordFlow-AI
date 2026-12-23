@@ -46,6 +46,30 @@ def utcnow():
     return datetime.now(timezone.utc)
 
 
+def epoch_ms(value):
+    """Release timestamps as epoch milliseconds; SQLite hands back naive datetimes."""
+    if value is None:
+        return 0
+    if value.tzinfo is None:
+        value = value.replace(tzinfo=timezone.utc)
+    return int(value.timestamp() * 1000)
+
+
+def live():
+    """Conditions for the release a learner may see.
+
+    A scene with a published release stays readable while a newer draft is in review, but an
+    explicit offline (unpublish) hides it from both list and detail until it is re-listed.
+    """
+    return and_(Scene.id == Release.scene_id, Scene.published_version == Release.version,
+                Scene.status != "offline")
+
+
+def released(row):
+    return {"id": row.scene_id, "version": row.version, "content": row.content,
+            "published_at": epoch_ms(row.published_at)}
+
+
 def row_data(row):
     return dict(id=row.id, revision=row.revision, status=row.status, author_id=row.author_id,
                 submitter_id=row.submitter_id, published_version=row.published_version,
@@ -106,19 +130,16 @@ def published_list(q: str = Query("", max_length=160), limit: int = Query(50, ge
                    offset: int = Query(0, ge=0), user: UserModel = Depends(get_current_user),
                    db: Session = Depends(get_db)):
     # Query release search_text only: unpublished working copies must not affect hits.
-    stmt = select(Release).join(Scene, and_(Scene.id == Release.scene_id,
-                                          Scene.published_version == Release.version))
-    return page(db, search(stmt, Release.search_text, q), [Release.scene_id], limit, offset,
-                lambda r: {"id": r.scene_id, "version": r.version, "content": r.content})
+    stmt = select(Release).join(Scene, live())
+    return page(db, search(stmt, Release.search_text, q), [Release.scene_id], limit, offset, released)
 
 
 @router.get("/scenes/{scene_id}")
 def published_detail(scene_id: int, user: UserModel = Depends(get_current_user), db: Session = Depends(get_db)):
-    release = db.scalar(select(Release).join(Scene, and_(Scene.id == Release.scene_id,
-        Scene.published_version == Release.version)).where(Scene.id == scene_id))
+    release = db.scalar(select(Release).join(Scene, live()).where(Scene.id == scene_id))
     if release is None:
         fail(404, "未找到已发布的场景")
-    return reply({"id": release.scene_id, "version": release.version, "content": release.content})
+    return reply(released(release))
 
 
 @router.get("/admin/scenes")
@@ -155,6 +176,8 @@ def create(body: Create, actor: UserModel = Depends(editors), db: Session = Depe
 @router.patch("/admin/scenes/{scene_id}")
 def edit(scene_id: int, body: Edit, actor: UserModel = Depends(editors), db: Session = Depends(get_db)):
     row = get_row(db, scene_id)
+    if row.status == "offline":
+        fail(409, "已下架场景请先重新上架，再修改")
     if row.status not in ("draft", "rejected", "published"):
         fail(409, "先退回审核中的场景，才能修改")
     if row.status != "published" and actor.id != row.author_id and actor.role != "admin":
@@ -190,7 +213,8 @@ def audit_list(scene_id: int, limit: int = Query(50, ge=1, le=200), offset: int 
 
 
 @router.post("/admin/scenes/{scene_id}/{action}")
-def transition(scene_id: int, action: Literal["submit", "reject", "approve", "publish", "rollback"],
+def transition(scene_id: int,
+               action: Literal["submit", "reject", "approve", "publish", "rollback", "unpublish", "relist"],
                body: Transition, actor: UserModel = Depends(staff), db: Session = Depends(get_db)):
     row = get_row(db, scene_id)
     if action == "submit":
@@ -200,12 +224,13 @@ def transition(scene_id: int, action: Literal["submit", "reject", "approve", "pu
         fail(403, "需要审核发布权限")
     if action in ("approve", "reject") and actor.id in (row.submitter_id, row.author_id):
         fail(403, "不能审核自己编写或提交的场景")
-    if action in ("reject", "rollback") and not body.reason:
+    if action in ("reject", "rollback", "unpublish") and not body.reason:
         fail(422, "请填写操作原因")
     if (action == "rollback") != (body.version is not None):
         fail(422, "只有回滚操作需要指定历史版本")
     expected = {"submit": "draft", "approve": "submitted", "reject": "submitted",
-                "publish": "approved", "rollback": "published"}
+                "publish": "approved", "rollback": "published", "unpublish": "published",
+                "relist": "offline"}
     if row.status != expected[action]:
         fail(409, "当前状态不允许此操作，请刷新")
     prior = before(row)
@@ -222,6 +247,11 @@ def transition(scene_id: int, action: Literal["submit", "reject", "approve", "pu
         row.status = "approved"
     elif action == "reject":
         row.status = "rejected"
+    elif action == "unpublish":
+        # Hide the live release from learners without deleting history; the audit row keeps why.
+        row.status = "offline"
+    elif action == "relist":
+        row.status = "published"
     else:
         if restore is not None:
             row.content = dict(restore.content)

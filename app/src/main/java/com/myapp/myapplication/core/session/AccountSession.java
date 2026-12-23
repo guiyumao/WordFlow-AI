@@ -198,8 +198,12 @@ public final class AccountSession {
                 Response<AuthDtos.Envelope<AuthDtos.HealthData>> response = api.ready().execute();
                 AuthDtos.HealthData data = response.body() == null ? null : response.body().data;
                 if (response.isSuccessful() && data != null) {
+                    // /health/ready 在数据库探测失败时仍返回 HTTP 200，只有 status 变成 not_ready，
+                    // 所以前缀必须跟着 status 走，否则会出现“服务正常 · not_ready”的自相矛盾文案。
+                    boolean healthy = "ready".equals(data.status);
                     MAIN.post(() -> callback.onSuccess(
-                            "服务正常 · " + data.status + " · 数据库 " + data.database
+                            (healthy ? "服务正常" : "服务异常") + " · " + data.status
+                                    + " · 数据库 " + data.database
                                     + " · v" + data.appVersion));
                 } else {
                     MAIN.post(() -> callback.onError("服务器返回 HTTP " + response.code()));

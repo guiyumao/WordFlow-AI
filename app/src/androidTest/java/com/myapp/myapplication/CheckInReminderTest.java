@@ -124,20 +124,28 @@ public class CheckInReminderTest {
 
         new ThemePreferences(context).setReminder(true, 20, 0);
         AppDatabase database = AppDatabase.getInstance(context);
-        database.checkInDao().insert(new CheckInRecordEntity(
+        long fixtureId = database.checkInDao().insert(new CheckInRecordEntity(
                 DayKeys.key(DayKeys.today()), System.currentTimeMillis(),
                 DayKeys.zone().getId(), System.currentTimeMillis()));
-        assertTrue(database.checkInDao().exists(DayKeys.key(DayKeys.today())));
+        try {
+            assertTrue(database.checkInDao().exists(DayKeys.key(DayKeys.today())));
 
-        CheckInReminder.dismissTodayNotification(context);
-        WorkManagerTestInitHelper.initializeTestWorkManager(context);
+            CheckInReminder.dismissTodayNotification(context);
+            WorkManagerTestInitHelper.initializeTestWorkManager(context);
 
-        CheckInReminderWorker worker = TestListenableWorkerBuilder
-                .from(context, CheckInReminderWorker.class)
-                .build();
-        worker.startWork().get();
+            CheckInReminderWorker worker = TestListenableWorkerBuilder
+                    .from(context, CheckInReminderWorker.class)
+                    .build();
+            worker.startWork().get();
 
-        assertEquals("A checked-in day must never produce a reminder", null,
-                awaitReminder(false, 2000L));
+            assertEquals("A checked-in day must never produce a reminder", null,
+                    awaitReminder(false, 2000L));
+        } finally {
+            // Keep a pre-existing check-in intact; only remove a row inserted by this test.
+            if (fixtureId > 0) {
+                database.getOpenHelper().getWritableDatabase().execSQL(
+                        "DELETE FROM check_in_record WHERE id = ?", new Object[]{fixtureId});
+            }
+        }
     }
 }

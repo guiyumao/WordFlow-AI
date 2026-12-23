@@ -23,6 +23,9 @@ class AuthedClient:
     def patch(self, url, **kwargs):
         return self._client.patch(url, headers=self._merge(kwargs), **kwargs)
 
+    def put(self, url, **kwargs):
+        return self._client.put(url, headers=self._merge(kwargs), **kwargs)
+
     def delete(self, url, **kwargs):
         return self._client.delete(url, headers=self._merge(kwargs), **kwargs)
 

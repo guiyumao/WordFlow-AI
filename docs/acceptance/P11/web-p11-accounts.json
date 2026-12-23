@@ -1,0 +1,11 @@
+{
+  "run": "p11a",
+  "a": {
+    "username": "qa_p11a_ui_a_e0fbb2",
+    "user_id": "1cf7f306-9185-441f-8a8a-1e0f4ca3349e"
+  },
+  "b": {
+    "username": "qa_p11a_ui_b_e004e5",
+    "user_id": "cb9139ad-f3f8-4e60-b2dc-513f24e3b311"
+  }
+}

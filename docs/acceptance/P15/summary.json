@@ -1,0 +1,35 @@
+{
+  "generated_at": "2026-12-21T07:16:06.899956+00:00",
+  "release_decision": "NOT_RELEASABLE",
+  "reason": "Release 未签名、Android 原生 P13/P14 与设备验证缺失、PG/CloudBase 与 HTTPS/反代未验证、依赖漏洞扫描与 PyMuPDF 许可证未决、Web 缓存头缺失、P14 10万事件查询偏慢",
+  "counts": {
+    "pytest_passed": 245,
+    "pytest_skipped": 13,
+    "web_tests_passed": 5,
+    "e2e_pass": 14,
+    "migration_drill_pass": 1
+  },
+  "artifacts": {
+    "debug_apk": {
+      "path": "outputs/P15/apk/WordFlow-P15-debug.apk",
+      "bytes": 72841669,
+      "sha256": "b9a5e0a8cf8ca4796bbd1593e0f5a5782a05b752d3ad302f190918e93235059a",
+      "signing": "Android Debug certificate (仅开发/测试，不可作为发布签名)"
+    },
+    "release_apk": {
+      "path": "outputs/P15/apk/WordFlow-P15-release-unsigned.apk",
+      "bytes": 67313898,
+      "sha256": "076b44d075370ef33aaeb3a2ea2fb8a5106cf98aedbb907aa3f82684335f0e8c",
+      "signing": "UNSIGNED（未配置正式 keystore，不能安装为正式 Release）"
+    },
+    "web_dist": {
+      "path": "outputs/P15/web-dist",
+      "index_sha256": "6716f2d5a181eea2d55682ffb2305bd8ff4290e05a4a07df18fce2d284af74e3",
+      "js_sha256": "f692c70cb7a7016d87305ea6b350a62067bfee6c62e5fa314f865220cde7fc17",
+      "css_sha256": "7b08795d48d4927341cdedea116917fe6b62d40e1894bcbff459d5a87bca21bb",
+      "total_bytes": 310453,
+      "total_gzip_bytes": 97833,
+      "sourcemap_present": false
+    }
+  }
+}

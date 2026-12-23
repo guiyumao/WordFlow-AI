@@ -3,6 +3,7 @@
     xmlns:tools="http://schemas.android.com/tools">
 
     <uses-permission android:name="android.permission.INTERNET" />
+    <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
     <uses-permission android:name="android.permission.RECORD_AUDIO" />
     <uses-permission android:name="android.permission.CAMERA" />
     <uses-feature android:name="android.hardware.camera" android:required="false" />
@@ -23,7 +24,7 @@
 
     <application
         android:name=".WordFlowApp"
-        android:allowBackup="true"
+        android:allowBackup="false"
         android:dataExtractionRules="@xml/data_extraction_rules"
         android:fullBackupContent="@xml/backup_rules"
         android:icon="@mipmap/ic_launcher"
@@ -31,7 +32,7 @@
         android:roundIcon="@mipmap/ic_launcher_round"
         android:supportsRtl="true"
         android:theme="@style/Theme.WordFlowAI"
-        android:usesCleartextTraffic="true">
+        android:usesCleartextTraffic="false">
         <provider
             android:name="androidx.core.content.FileProvider"
             android:authorities="${applicationId}.files"
@@ -114,6 +115,12 @@
             android:name=".ui.vocabulary.WordDetailActivity"
             android:exported="false" />
         <activity
+            android:name=".ui.vocabulary.PersonalContentActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.vocabulary.AudioStudyActivity"
+            android:exported="false" />
+        <activity
             android:name=".ui.coach.CoachChallengeActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
@@ -132,6 +139,7 @@
         <activity
             android:name=".ui.diagnosis.DiagnosisActivity"
             android:exported="false" />
+        <activity android:name=".ui.intro.IntroActivity" android:exported="false" />
         <activity
             android:name=".MainActivity"
             android:exported="true"

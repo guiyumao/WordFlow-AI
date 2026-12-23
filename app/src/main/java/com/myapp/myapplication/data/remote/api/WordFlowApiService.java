@@ -4,6 +4,7 @@ import com.myapp.myapplication.core.network.ApiResponse;
 import com.myapp.myapplication.data.remote.dto.AiDtos;
 import com.myapp.myapplication.data.remote.dto.CoachDtos;
 import com.myapp.myapplication.data.remote.dto.ExamDtos;
+import com.myapp.myapplication.data.remote.dto.SceneDtos;
 import com.myapp.myapplication.data.remote.dto.SceneImageDtos;
 import com.myapp.myapplication.data.remote.dto.ScenePracticeDtos;
 import com.myapp.myapplication.data.remote.dto.SyncDtos;
@@ -15,15 +16,21 @@ import okhttp3.ResponseBody;
 import okhttp3.RequestBody;
 import retrofit2.Call;
 import retrofit2.http.Body;
+import retrofit2.http.DELETE;
 import retrofit2.http.GET;
 import retrofit2.http.Multipart;
 import retrofit2.http.POST;
+import retrofit2.http.PUT;
 import retrofit2.http.Part;
 import retrofit2.http.Query;
 import retrofit2.http.Streaming;
 import retrofit2.http.Path;
 
 public interface WordFlowApiService {
+
+    /** Released scenes only: the editorial console publishes into the learner's library. */
+    @GET("api/v1/scenes")
+    Call<ApiResponse<SceneDtos.Page>> publishedScenes(@Query("limit") int limit, @Query("offset") int offset);
 
     @POST("api/v1/scene-practice")
     Call<ApiResponse<ScenePracticeDtos.Event>> saveScenePractice(@Body ScenePracticeDtos.Completion event);
@@ -146,4 +153,28 @@ public interface WordFlowApiService {
     @POST("api/v1/coach/challenges/{id}/turns")
     Call<ApiResponse<CoachDtos.Turn>> coachTurn(@Path("id") String challengeId,
                                                @Body Map<String, Object> request);
+
+    /** P16: personal content (句库 / 笔记) cloud copy, browsable on the Web learner portal. */
+    @PUT("api/v1/sentences")
+    Call<ApiResponse<Map<String, Object>>> upsertSentence(@Body Map<String, Object> body);
+
+    @DELETE("api/v1/sentences/{id}")
+    Call<ApiResponse<Map<String, Object>>> deleteSentence(@Path("id") String id);
+
+    @PUT("api/v1/notes")
+    Call<ApiResponse<Map<String, Object>>> upsertNote(@Body Map<String, Object> body);
+
+    @DELETE("api/v1/notes/{id}")
+    Call<ApiResponse<Map<String, Object>>> deleteNote(@Path("id") String id);
+
+    /**
+     * P1-1: the account's cloud 句库, tombstoned rows included ({@code deleted_at > 0}) so the
+     * device can mirror cloud deletions. Response data: {@code {items:[...], total, server_time}}.
+     */
+    @GET("api/v1/sentences")
+    Call<ApiResponse<Map<String, Object>>> listSentences(@Query("include_deleted") boolean includeDeleted);
+
+    /** P1-1: the account's cloud 笔记, tombstoned rows included. Same page shape as sentences. */
+    @GET("api/v1/notes")
+    Call<ApiResponse<Map<String, Object>>> listNotes(@Query("include_deleted") boolean includeDeleted);
 }

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  通用入场动效：渐入 + 上移（复刻 React Bits / Motion Primitives 的 fade-up 范式）。
+  可用于页面标题、卡片、表单区块。minSdk 26，decelerate 插值器收尾平稳。
+  注意：duration 必须同时写在 <set> 与每个子动画上——只写在 <set> 上时，
+  部分系统版本会在子动画 initialize 前先取一次时长，导致补间退化成瞬变。
+-->
+<set xmlns:android="http://schemas.android.com/apk/res/android"
+    android:interpolator="@android:interpolator/decelerate_quad"
+    android:duration="360">
+    <alpha
+        android:duration="360"
+        android:fromAlpha="0"
+        android:toAlpha="1" />
+    <translate
+        android:duration="360"
+        android:fromYDelta="24dp"
+        android:toYDelta="0" />
+</set>

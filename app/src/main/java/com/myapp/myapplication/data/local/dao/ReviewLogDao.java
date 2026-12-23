@@ -44,6 +44,9 @@ public interface ReviewLogDao {
             "FROM review_log WHERE voided_at = 0 AND reviewed_at >= :startOfDayMs GROUP BY date ORDER BY date")
     LiveData<List<ReviewDay>> observeDailyTotals(long startOfDayMs);
 
+    @Query("SELECT COUNT(DISTINCT progress_id) FROM review_log WHERE voided_at = 0 AND reviewed_at >= :startOfDayMs")
+    LiveData<Integer> observeTodayReviewedCount(long startOfDayMs);
+
     @Query("SELECT COUNT(*) FROM review_log WHERE voided_at = 0 AND rating >= 3 AND reviewed_at >= :sinceMs")
     int countPassedSinceSync(long sinceMs);
 

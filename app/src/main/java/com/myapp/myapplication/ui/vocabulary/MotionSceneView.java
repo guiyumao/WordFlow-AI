@@ -121,6 +121,10 @@ public final class MotionSceneView extends View {
         invalidate();
     }
 
+    boolean hasImage() {
+        return bitmap != null && !bitmap.isRecycled();
+    }
+
     public int frame() {
         return frame;
     }

@@ -1,0 +1,1839 @@
+{
+  "784b10a6-c746-466d-b62a-914a25226831": {
+    "31869863673d37aa58b46d78": {
+      "data_version": "0-0-0-0",
+      "instance_id": "inst-f1f7b1fa6a32",
+      "payload": {
+        "definitions_version": "p14-defs-v1",
+        "generated_at": "2026-12-22T15:19:35.143000+00:00",
+        "range": {
+          "key": "30d",
+          "from": "2026-11-21",
+          "to": "2026-12-20",
+          "timezone": "UTC"
+        },
+        "filters": {},
+        "empty": true,
+        "metrics": {
+          "valid_answers": {
+            "value": 0,
+            "num": 0,
+            "den": null,
+            "sufficient": false
+          },
+          "first_independent_accuracy": {
+            "value": null,
+            "num": 0,
+            "den": 0,
+            "sufficient": false
+          },
+          "hinted_accuracy": {
+            "value": null,
+            "num": 0,
+            "den": 0,
+            "sufficient": false
+          },
+          "overall_accuracy": {
+            "value": null,
+            "num": 0,
+            "den": 0,
+            "sufficient": false
+          },
+          "scene_phase_accuracy": {
+            "phase_1": {
+              "attempts": 0,
+              "independent_correct": 0,
+              "independent_rate": null,
+              "sufficient": false
+            },
+            "phase_2": {
+              "attempts": 0,
+              "independent_correct": 0,
+              "independent_rate": null,
+              "sufficient": false
+            },
+            "num": 0,
+            "den": 0,
+            "value": null,
+            "sufficient": false
+          },
+          "wrong_remastery_rate": {
+            "value": null,
+            "num": 0,
+            "den": 0,
+            "sufficient": false
+          },
+          "review_completion_rate": {
+            "value": null,
+            "num": 0,
+            "den": 0,
+            "sufficient": false
+          },
+          "effective_study_minutes": {
+            "value": 0.0,
+            "seconds": 0,
+            "num": 0,
+            "den": null,
+            "sufficient": false
+          },
+          "new_words_distinct": {
+            "value": 0,
+            "num": 0,
+            "den": null,
+            "sufficient": false,
+            "words": []
+          },
+          "review_words_distinct": {
+            "value": 0,
+            "num": 0,
+            "den": null,
+            "sufficient": false,
+            "words": []
+          },
+          "vocab_learn_events": {
+            "value": 0,
+            "num": 0,
+            "den": null,
+            "sufficient": false
+          },
+          "vocab_review_events": {
+            "value": 0,
+            "num": 0,
+            "den": null,
+            "sufficient": false
+          },
+          "checkins_distinct_days": {
+            "value": 0,
+            "num": 0,
+            "den": null,
+            "sufficient": false
+          }
+        },
+        "summary": {
+          "valid_answers": 0,
+          "independent_correct": 0,
+          "hinted_correct": 0,
+          "wrong": 0,
+          "duration_sec": 0,
+          "vocab_review": 0,
+          "checkin_days": 0,
+          "vocab_learn": 0
+        },
+        "by_type": {},
+        "calendar": [
+          {
+            "date": "2026-11-21",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-11-22",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-11-23",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-11-24",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-11-25",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-11-26",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-11-27",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-11-28",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-11-29",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-11-30",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-01",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-02",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-03",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-04",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-05",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-06",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-07",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-08",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-09",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-10",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-11",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-12",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-13",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-14",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-15",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-16",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-17",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-18",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-19",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-20",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          }
+        ],
+        "heatmap": [],
+        "weak_words": [],
+        "scene_performance": [],
+        "exam_reading_breakdown": [],
+        "trends": [
+          {
+            "date": "2026-11-21",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-11-22",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-11-23",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-11-24",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-11-25",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-11-26",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-11-27",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-11-28",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-11-29",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-11-30",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-01",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-02",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-03",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-04",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-05",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-06",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-07",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-08",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-09",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-10",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-11",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-12",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-13",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-14",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-15",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-16",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-17",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-18",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-19",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-20",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          }
+        ],
+        "due_forecast": {
+          "sufficient": false,
+          "reason": "当前统计范围内没有带 due_at/stability 的复习调度记录，无法预测到期分布。",
+          "windows": [
+            {
+              "window": "7d",
+              "due": null
+            },
+            {
+              "window": "14d",
+              "due": null
+            },
+            {
+              "window": "30d",
+              "due": null
+            }
+          ],
+          "backlog": null,
+          "scheduled_cards": 0,
+          "retrievability_examples": [],
+          "generated_at": "2026-12-22T15:19:35.140000+00:00",
+          "model": "p14-fsrs-variant-1",
+          "assumptions": "项目未发现官方 FSRS 调度器，仅有 fsrs_state/difficulty/stability/due_at 字段；P14 采用固定参数的 p14-fsrs-variant-1 用于可解释模拟与预测，不等同于官方 FSRS-5/6 权重产物。"
+        },
+        "streak": {
+          "current": 0,
+          "longest": 0,
+          "last_checkin": null,
+          "today_checked": false
+        },
+        "goals": {
+          "date": "2026-12-20",
+          "daily_goal_minutes": 20,
+          "daily_new_words": 10,
+          "weekly_goal_answers": 30,
+          "today_minutes": 0.0,
+          "today_new_words": 0,
+          "today_minutes_completion": 0.0,
+          "week_answers": 0
+        },
+        "today": {
+          "date": "2026-12-20",
+          "summary": {
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "vocab_review": 0,
+            "checkin_days": 0,
+            "vocab_learn": 0
+          },
+          "metrics": {
+            "valid_answers": {
+              "value": 0,
+              "num": 0,
+              "den": null,
+              "sufficient": false
+            },
+            "first_independent_accuracy": {
+              "value": null,
+              "num": 0,
+              "den": 0,
+              "sufficient": false
+            },
+            "hinted_accuracy": {
+              "value": null,
+              "num": 0,
+              "den": 0,
+              "sufficient": false
+            },
+            "overall_accuracy": {
+              "value": null,
+              "num": 0,
+              "den": 0,
+              "sufficient": false
+            },
+            "scene_phase_accuracy": {
+              "phase_1": {
+                "attempts": 0,
+                "independent_correct": 0,
+                "independent_rate": null,
+                "sufficient": false
+              },
+              "phase_2": {
+                "attempts": 0,
+                "independent_correct": 0,
+                "independent_rate": null,
+                "sufficient": false
+              },
+              "num": 0,
+              "den": 0,
+              "value": null,
+              "sufficient": false
+            },
+            "wrong_remastery_rate": {
+              "value": null,
+              "num": 0,
+              "den": 0,
+              "sufficient": false
+            },
+            "review_completion_rate": {
+              "value": null,
+              "num": 0,
+              "den": 0,
+              "sufficient": false
+            },
+            "effective_study_minutes": {
+              "value": 0.0,
+              "seconds": 0,
+              "num": 0,
+              "den": null,
+              "sufficient": false
+            },
+            "new_words_distinct": {
+              "value": 0,
+              "num": 0,
+              "den": null,
+              "sufficient": false,
+              "words": []
+            },
+            "review_words_distinct": {
+              "value": 0,
+              "num": 0,
+              "den": null,
+              "sufficient": false,
+              "words": []
+            },
+            "vocab_learn_events": {
+              "value": 0,
+              "num": 0,
+              "den": null,
+              "sufficient": false
+            },
+            "vocab_review_events": {
+              "value": 0,
+              "num": 0,
+              "den": null,
+              "sufficient": false
+            },
+            "checkins_distinct_days": {
+              "value": 0,
+              "num": 0,
+              "den": null,
+              "sufficient": false
+            }
+          },
+          "calendar": []
+        },
+        "comparison": {
+          "previous_range": {
+            "from": "2026-10-22",
+            "to": "2026-11-20"
+          },
+          "current_answers": 0,
+          "previous_answers": 0,
+          "answers_delta": 0,
+          "current_independent_rate": null,
+          "previous_independent_rate": null,
+          "independent_rate_delta": null,
+          "trend_note": "样本不足，不做趋势判断",
+          "prediction_used": false
+        },
+        "fsrs_model": {
+          "model": "p14-fsrs-variant-1",
+          "note": "项目未发现官方 FSRS 调度器，仅有 fsrs_state/difficulty/stability/due_at 字段；P14 采用固定参数的 p14-fsrs-variant-1 用于可解释模拟与预测，不等同于官方 FSRS-5/6 权重产物。"
+        },
+        "cache": {
+          "hit": false,
+          "key": "31869863673d37aa58b46d78",
+          "data_version": "0-0-0-0",
+          "instance_id": "inst-f1f7b1fa6a32"
+        }
+      },
+      "stored_at": "2026-12-22T15:19:35.145000+00:00"
+    }
+  },
+  "91ec86cd-f323-4735-8816-92a84a67e674": {
+    "05c7350bd0db674846969cdb": {
+      "data_version": "3-1797952775290-0-0",
+      "instance_id": "inst-f1f7b1fa6a32",
+      "payload": {
+        "definitions_version": "p14-defs-v1",
+        "generated_at": "2026-12-22T15:19:40.041000+00:00",
+        "range": {
+          "key": "30d",
+          "from": "2026-11-21",
+          "to": "2026-12-20",
+          "timezone": "UTC"
+        },
+        "filters": {},
+        "empty": false,
+        "metrics": {
+          "valid_answers": {
+            "value": 3,
+            "num": 3,
+            "den": null,
+            "sufficient": true
+          },
+          "first_independent_accuracy": {
+            "value": 0.67,
+            "num": 2,
+            "den": 3,
+            "sufficient": true
+          },
+          "hinted_accuracy": {
+            "value": 0.0,
+            "num": 0,
+            "den": 3,
+            "sufficient": true
+          },
+          "overall_accuracy": {
+            "value": 0.67,
+            "num": 2,
+            "den": 3,
+            "sufficient": true
+          },
+          "scene_phase_accuracy": {
+            "phase_1": {
+              "attempts": 0,
+              "independent_correct": 0,
+              "independent_rate": null,
+              "sufficient": false
+            },
+            "phase_2": {
+              "attempts": 0,
+              "independent_correct": 0,
+              "independent_rate": null,
+              "sufficient": false
+            },
+            "num": 0,
+            "den": 0,
+            "value": null,
+            "sufficient": false
+          },
+          "wrong_remastery_rate": {
+            "value": null,
+            "num": 0,
+            "den": 0,
+            "sufficient": false
+          },
+          "review_completion_rate": {
+            "value": null,
+            "num": 0,
+            "den": 0,
+            "sufficient": false
+          },
+          "effective_study_minutes": {
+            "value": 1.33,
+            "seconds": 80,
+            "num": 80,
+            "den": null,
+            "sufficient": true
+          },
+          "new_words_distinct": {
+            "value": 0,
+            "num": 0,
+            "den": null,
+            "sufficient": false,
+            "words": []
+          },
+          "review_words_distinct": {
+            "value": 0,
+            "num": 0,
+            "den": null,
+            "sufficient": false,
+            "words": []
+          },
+          "vocab_learn_events": {
+            "value": 0,
+            "num": 0,
+            "den": null,
+            "sufficient": false
+          },
+          "vocab_review_events": {
+            "value": 0,
+            "num": 0,
+            "den": null,
+            "sufficient": false
+          },
+          "checkins_distinct_days": {
+            "value": 0,
+            "num": 0,
+            "den": null,
+            "sufficient": false
+          }
+        },
+        "summary": {
+          "valid_answers": 3,
+          "independent_correct": 2,
+          "hinted_correct": 0,
+          "wrong": 1,
+          "duration_sec": 80,
+          "vocab_review": 0,
+          "checkin_days": 0,
+          "vocab_learn": 0
+        },
+        "by_type": {
+          "answer": 3
+        },
+        "calendar": [
+          {
+            "date": "2026-11-21",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-11-22",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-11-23",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-11-24",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-11-25",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-11-26",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-11-27",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-11-28",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-11-29",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-11-30",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-01",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-02",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-03",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-04",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-05",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-06",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-07",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-08",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-09",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-10",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-11",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-12",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-13",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-14",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-15",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-16",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-17",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-18",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-19",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-20",
+            "has_data": true,
+            "events": 3,
+            "valid_answers": 3,
+            "independent_correct": 2,
+            "hinted_correct": 0,
+            "wrong": 1,
+            "duration_sec": 80,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": 0.67
+          }
+        ],
+        "heatmap": [
+          {
+            "topic": "vocab",
+            "attempts": 3,
+            "correct": 2,
+            "accuracy": 0.67,
+            "duration_sec": 80,
+            "level": 3,
+            "accessible_label": "vocab：作答 3 次，答对 2 次，正确率 67%"
+          }
+        ],
+        "weak_words": [
+          {
+            "word": "rain",
+            "attempts": 1,
+            "wrong": 1,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "accuracy": 0.0,
+            "drill_event_type": "answer",
+            "source": "event_rollup"
+          }
+        ],
+        "scene_performance": [],
+        "exam_reading_breakdown": [],
+        "trends": [
+          {
+            "date": "2026-11-21",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-11-22",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-11-23",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-11-24",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-11-25",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-11-26",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-11-27",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-11-28",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-11-29",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-11-30",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-01",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-02",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-03",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-04",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-05",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-06",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-07",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-08",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-09",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-10",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-11",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-12",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-13",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-14",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-15",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-16",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-17",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-18",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-19",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-20",
+            "valid_answers": 3,
+            "independent_rate": 0.67,
+            "review_events": 0,
+            "duration_sec": 80
+          }
+        ],
+        "due_forecast": {
+          "sufficient": false,
+          "reason": "当前统计范围内没有带 due_at/stability 的复习调度记录，无法预测到期分布。",
+          "windows": [
+            {
+              "window": "7d",
+              "due": null
+            },
+            {
+              "window": "14d",
+              "due": null
+            },
+            {
+              "window": "30d",
+              "due": null
+            }
+          ],
+          "backlog": null,
+          "scheduled_cards": 0,
+          "retrievability_examples": [],
+          "generated_at": "2026-12-22T15:19:40.039000+00:00",
+          "model": "p14-fsrs-variant-1",
+          "assumptions": "项目未发现官方 FSRS 调度器，仅有 fsrs_state/difficulty/stability/due_at 字段；P14 采用固定参数的 p14-fsrs-variant-1 用于可解释模拟与预测，不等同于官方 FSRS-5/6 权重产物。"
+        },
+        "streak": {
+          "current": 0,
+          "longest": 0,
+          "last_checkin": null,
+          "today_checked": false
+        },
+        "goals": {
+          "date": "2026-12-20",
+          "daily_goal_minutes": 20,
+          "daily_new_words": 10,
+          "weekly_goal_answers": 30,
+          "today_minutes": 1.33,
+          "today_new_words": 0,
+          "today_minutes_completion": 0.07,
+          "week_answers": 3
+        },
+        "today": {
+          "date": "2026-12-20",
+          "summary": {
+            "valid_answers": 3,
+            "independent_correct": 2,
+            "hinted_correct": 0,
+            "wrong": 1,
+            "duration_sec": 80,
+            "vocab_review": 0,
+            "checkin_days": 0,
+            "vocab_learn": 0
+          },
+          "metrics": {
+            "valid_answers": {
+              "value": 3,
+              "num": 3,
+              "den": null,
+              "sufficient": true
+            },
+            "first_independent_accuracy": {
+              "value": 0.67,
+              "num": 2,
+              "den": 3,
+              "sufficient": true
+            },
+            "hinted_accuracy": {
+              "value": 0.0,
+              "num": 0,
+              "den": 3,
+              "sufficient": true
+            },
+            "overall_accuracy": {
+              "value": 0.67,
+              "num": 2,
+              "den": 3,
+              "sufficient": true
+            },
+            "scene_phase_accuracy": {
+              "phase_1": {
+                "attempts": 0,
+                "independent_correct": 0,
+                "independent_rate": null,
+                "sufficient": false
+              },
+              "phase_2": {
+                "attempts": 0,
+                "independent_correct": 0,
+                "independent_rate": null,
+                "sufficient": false
+              },
+              "num": 0,
+              "den": 0,
+              "value": null,
+              "sufficient": false
+            },
+            "wrong_remastery_rate": {
+              "value": null,
+              "num": 0,
+              "den": 0,
+              "sufficient": false
+            },
+            "review_completion_rate": {
+              "value": null,
+              "num": 0,
+              "den": 0,
+              "sufficient": false
+            },
+            "effective_study_minutes": {
+              "value": 1.33,
+              "seconds": 80,
+              "num": 80,
+              "den": null,
+              "sufficient": true
+            },
+            "new_words_distinct": {
+              "value": 0,
+              "num": 0,
+              "den": null,
+              "sufficient": false,
+              "words": []
+            },
+            "review_words_distinct": {
+              "value": 0,
+              "num": 0,
+              "den": null,
+              "sufficient": false,
+              "words": []
+            },
+            "vocab_learn_events": {
+              "value": 0,
+              "num": 0,
+              "den": null,
+              "sufficient": false
+            },
+            "vocab_review_events": {
+              "value": 0,
+              "num": 0,
+              "den": null,
+              "sufficient": false
+            },
+            "checkins_distinct_days": {
+              "value": 0,
+              "num": 0,
+              "den": null,
+              "sufficient": false
+            }
+          },
+          "calendar": [
+            "2026-12-20"
+          ]
+        },
+        "comparison": {
+          "previous_range": {
+            "from": "2026-10-22",
+            "to": "2026-11-20"
+          },
+          "current_answers": 3,
+          "previous_answers": 0,
+          "answers_delta": 3,
+          "current_independent_rate": 0.67,
+          "previous_independent_rate": null,
+          "independent_rate_delta": null,
+          "trend_note": "样本不足，不做趋势判断",
+          "prediction_used": false
+        },
+        "fsrs_model": {
+          "model": "p14-fsrs-variant-1",
+          "note": "项目未发现官方 FSRS 调度器，仅有 fsrs_state/difficulty/stability/due_at 字段；P14 采用固定参数的 p14-fsrs-variant-1 用于可解释模拟与预测，不等同于官方 FSRS-5/6 权重产物。"
+        },
+        "cache": {
+          "hit": false,
+          "key": "05c7350bd0db674846969cdb",
+          "data_version": "3-1797952775290-0-0",
+          "instance_id": "inst-f1f7b1fa6a32"
+        }
+      },
+      "stored_at": "2026-12-22T15:19:40.044000+00:00"
+    }
+  }
+}

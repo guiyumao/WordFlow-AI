@@ -22,8 +22,10 @@ import androidx.lifecycle.ViewModelProvider;
 
 import com.myapp.myapplication.R;
 import com.myapp.myapplication.core.utils.TtsHelper;
+import com.myapp.myapplication.data.local.entity.SavedSentenceEntity;
 import com.myapp.myapplication.data.local.entity.WordCollectionEntity;
 import com.myapp.myapplication.data.local.entity.WordExampleEntity;
+import com.myapp.myapplication.data.local.entity.WordNoteEntity;
 import com.myapp.myapplication.data.local.entity.WordSenseEntity;
 import com.myapp.myapplication.data.local.pojo.WordDetailPojo;
 import com.myapp.myapplication.databinding.ActivityWordDetailBinding;
@@ -32,8 +34,10 @@ import com.myapp.myapplication.ui.coach.CoachDrillActivity;
 
 import java.util.ArrayList;
 import java.util.Collections;
+import java.util.HashMap;
 import java.util.HashSet;
 import java.util.List;
+import java.util.Map;
 import java.util.Set;
 import com.myapp.myapplication.core.theme.ThemeManager;
 
@@ -61,6 +65,9 @@ public class WordDetailActivity extends AppCompatActivity {
     private String currentPhonetic;
     private List<WordCollectionEntity> allCollections = Collections.emptyList();
     private Set<Long> assignedCollectionIds = new HashSet<>();
+    private final Map<String, String> savedSentenceByEn = new HashMap<>();
+    private WordNoteEntity currentNote;
+    private android.widget.Button noteButton;
 
     public static Intent newIntent(Context context, long wordId, String packId) {
         Intent intent = new Intent(context, WordDetailActivity.class);
@@ -173,6 +180,12 @@ public class WordDetailActivity extends AppCompatActivity {
         viewModel.observeCollectionIdsForWord(wordId).observe(this, ids ->
                 assignedCollectionIds = ids != null ? new HashSet<>(ids) : new HashSet<>()
         );
+
+        ((com.myapp.myapplication.WordFlowApp) getApplication()).getDatabase()
+                .wordNoteDao().observeForWord(wordId, packId).observe(this, note -> {
+                currentNote = note;
+                refreshNoteButton();
+        });
     }
 
     private com.myapp.myapplication.core.ai.MemoryLesson[] library;
@@ -260,7 +273,14 @@ public class WordDetailActivity extends AppCompatActivity {
         stats.setText("查看记忆曲线与真题考频");
         stats.setOnClickListener(v->startActivity(new Intent(this,InsightActivity.class).putExtra("pack",packId).putExtra("word",currentWordText)));
         binding.containerSenses.addView(stats);
-        renderExamples(detail.examples);
+
+        android.widget.Button noteBtn = new android.widget.Button(this);
+        noteBtn.setOnClickListener(v -> showNoteDialog());
+        binding.containerSenses.addView(noteBtn);
+        noteButton = noteBtn;
+        refreshNoteButton();
+
+        loadSavedSentences(() -> renderExamples(detail.examples));
         renderCoachPanel();
     }
 
@@ -678,9 +698,101 @@ public class WordDetailActivity extends AppCompatActivity {
             tvZh.setPadding(0, 6, 0, 0);
             card.addView(tvZh);
 
+            TextView saveBtn = new TextView(this);
+            saveBtn.setText(savedSentenceByEn.containsKey(ex.sentenceEn)
+                    ? "✓ 已收藏到句库" : "☆ 收藏到句库");
+            saveBtn.setTextColor(themeColor(R.attr.wfAccent));
+            saveBtn.setTextSize(12f);
+            saveBtn.setPadding(0, dp(10), 0, 0);
+            saveBtn.setOnClickListener(v -> toggleSentence(ex, saveBtn));
+            card.addView(saveBtn);
+
             card.setOnClickListener(v -> ttsHelper.speakUs(ex.sentenceEn));
             binding.containerExamples.addView(card);
         }
+    }
+
+    private void loadSavedSentences(Runnable after) {
+        var app = (com.myapp.myapplication.WordFlowApp) getApplication();
+        var db = app.getDatabase();
+        var pool = app.getAppExecutors();
+        pool.diskIO().execute(() -> {
+            List<SavedSentenceEntity> saved = db.savedSentenceDao().listForWord(wordId, packId);
+            pool.mainThread().execute(() -> {
+                savedSentenceByEn.clear();
+                for (SavedSentenceEntity e : saved) {
+                    savedSentenceByEn.put(e.sentenceEn, e.id);
+                }
+                if (after != null) {
+                    after.run();
+                }
+            });
+        });
+    }
+
+    private void toggleSentence(WordExampleEntity ex, TextView btn) {
+        var app = (com.myapp.myapplication.WordFlowApp) getApplication();
+        var db = app.getDatabase();
+        var pool = app.getAppExecutors();
+        if (savedSentenceByEn.containsKey(ex.sentenceEn)) {
+            String id = savedSentenceByEn.remove(ex.sentenceEn);
+            pool.diskIO().execute(() -> {
+                com.myapp.myapplication.worker.PersonalContentSync.queueSentenceDelete(db, id);
+                db.savedSentenceDao().deleteById(id);
+            });
+            btn.setText("☆ 收藏到句库");
+        } else {
+            SavedSentenceEntity entity = new SavedSentenceEntity(
+                    java.util.UUID.randomUUID().toString(), wordId, packId, currentWordText,
+                    ex.sentenceEn, ex.sentenceZh, System.currentTimeMillis(), 0);
+            savedSentenceByEn.put(ex.sentenceEn, entity.id);
+            pool.diskIO().execute(() -> db.savedSentenceDao().upsert(entity));
+            btn.setText("✓ 已收藏到句库");
+        }
+    }
+
+    private void refreshNoteButton() {
+        if (noteButton == null) {
+            return;
+        }
+        noteButton.setText(currentNote != null ? "✎ 编辑笔记（已记）" : "✎ 记笔记");
+    }
+
+    private void showNoteDialog() {
+        EditText input = new EditText(this);
+        input.setMinLines(3);
+        input.setHint("记下搭配、易混点或自己的记忆联想…");
+        if (currentNote != null) {
+            input.setText(currentNote.content);
+        }
+        new AlertDialog.Builder(this)
+                .setTitle(currentWordText + " · 笔记")
+                .setView(input)
+                .setPositiveButton("保存", (d, w) -> {
+                    String content = input.getText().toString().trim();
+                    var app = (com.myapp.myapplication.WordFlowApp) getApplication();
+                    var db = app.getDatabase();
+                    var pool = app.getAppExecutors();
+                    if (content.isEmpty()) {
+                        if (currentNote != null) {
+                            String id = currentNote.id;
+                            pool.diskIO().execute(() -> {
+                                com.myapp.myapplication.worker.PersonalContentSync.queueNoteDelete(db, id);
+                                db.wordNoteDao().deleteById(id);
+                            });
+                        }
+                        Toast.makeText(this, "笔记已清空", Toast.LENGTH_SHORT).show();
+                        return;
+                    }
+                    String id = currentNote != null ? currentNote.id
+                            : java.util.UUID.randomUUID().toString();
+                    WordNoteEntity note = new WordNoteEntity(id, wordId, packId, currentWordText,
+                            content, System.currentTimeMillis(), 0);
+                    pool.diskIO().execute(() -> db.wordNoteDao().upsert(note));
+                    Toast.makeText(this, "笔记已保存", Toast.LENGTH_SHORT).show();
+                })
+                .setNegativeButton("取消", null)
+                .show();
     }
 
     private void showCollectionDialog() {

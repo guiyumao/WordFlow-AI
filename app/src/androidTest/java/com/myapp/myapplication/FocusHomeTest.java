@@ -25,10 +25,28 @@ public class FocusHomeTest {
     private final Instrumentation device=InstrumentationRegistry.getInstrumentation();
     private final WordFlowApp app=(WordFlowApp)device.getTargetContext().getApplicationContext();
 
-    @Before public void isolated(){
+    private void isolated(){
         assumeTrue("true".equals(InstrumentationRegistry.getArguments().getString("focusUi")));
         assumeFalse(app.getSystemService(UserManager.class).isSystemUser());
         assumeFalse(com.myapp.myapplication.core.session.AccountSession.isLoggedIn(app));
+    }
+
+    @Before public void enableFocusMode() throws Exception {
+        isolated();
+        app.getSharedPreferences("home_" + com.myapp.myapplication.core.session.AccountScope.activeDatabaseName(app),0)
+                .edit().putBoolean("motion",false).putBoolean("guided",true).putBoolean("focusLayout",true).commit();
+        var ready=new java.util.concurrent.FutureTask<Void>(() -> {
+            var db=app.getDatabase();
+            var plan=db.learningPlanDao().getPlanSync();
+            String pack=plan==null?"KAOYAN_1":plan.activePackId;
+            long now=System.currentTimeMillis();
+            long id=db.wordDao().findWordIdByText("address");
+            db.userWordProgressDao().upsert(new com.myapp.myapplication.data.local.entity.UserWordProgressEntity(
+                    "focus-due",id,pack,true,false,2,com.myapp.myapplication.data.local.entity.UserWordProgressEntity.STATE_REVIEW,5,1,1,0,now-86400000,now-1000,0,now));
+            return null;
+        });
+        app.getAppExecutors().diskIO().execute(ready);
+        ready.get(60,java.util.concurrent.TimeUnit.SECONDS);
     }
 
     private void capture(String name) throws Exception {

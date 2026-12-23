@@ -16,6 +16,8 @@ public interface UserWordProgressDao {
         public String name;
         public int total;
         public int mastered;
+        /** 已在词书中留下学习进度（含新词学习/复习/重学）的词条数。 */
+        public int learned;
     }
 
     class DailyQueueCounts {
@@ -107,11 +109,16 @@ public interface UserWordProgressDao {
     LiveData<Integer> observeMasteredCount();
 
     @Query("SELECT pack.id AS packId, pack.name AS name, COUNT(pw.word_id) AS total, " +
-            "SUM(CASE WHEN progress.mastery_level >= 4 THEN 1 ELSE 0 END) AS mastered " +
+            "SUM(CASE WHEN progress.mastery_level >= 4 THEN 1 ELSE 0 END) AS mastered, " +
+            "COUNT(progress.id) AS learned " +
             "FROM vocabulary_pack pack LEFT JOIN pack_word pw ON pw.pack_id = pack.id " +
             "LEFT JOIN user_word_progress progress ON progress.pack_id = pw.pack_id AND progress.word_id = pw.word_id " +
             "GROUP BY pack.id ORDER BY pack.id")
     LiveData<List<PackTotals>> observePackTotals();
+
+    /** 累计学习：已有复习记录（reps > 0）的词条数，跨词书统计。 */
+    @Query("SELECT COUNT(*) FROM user_word_progress WHERE reps > 0")
+    LiveData<Integer> observeLearnedCount();
 
     @Query("SELECT * FROM user_word_progress WHERE sync_status = 1 ORDER BY updated_at, id LIMIT :limit")
     List<UserWordProgressEntity> getDirtyProgressSync(int limit);

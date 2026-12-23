@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools">
+    <!-- 仅 Debug 构建允许明文 HTTP，供本机/局域网开发服务器调试；Release 禁止明文。 -->
+    <!-- Android 16+（targetSdk 36/37）启用本地网络保护：访问 10.0.2.2 / 局域网后端需要该权限，
+         否则 OkHttp 连接会静默超时。Release 不声明，生产走 HTTPS 公网域名。 -->
+    <uses-permission android:name="android.permission.ACCESS_LOCAL_NETWORK" />
+    <application
+        android:usesCleartextTraffic="true"
+        tools:replace="android:usesCleartextTraffic" />
+</manifest>

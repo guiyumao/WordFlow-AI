@@ -1,0 +1,25 @@
+{
+  "generated_at": "2026-12-21T07:10:19.001589+00:00",
+  "result": {
+    "id": "P15-08",
+    "status": "PASS",
+    "title": "数据库迁移前备份、注入失败、恢复备份并重新升级 head（隔离 SQLite 副本）",
+    "detail": "{\"downgrade_0008_rc\": 0, \"before_revision\": \"0008\", \"prebackup_rc\": 0, \"backup_manifest_revision\": \"0008\", \"failed_upgrade_rc\": 1, \"failed_upgrade_revision\": \"0008\", \"failed_upgrade_tail\": \"(Background on this error at: https://sqlalche.me/e/21/e3q8)\", \"restore_rc\": 0, \"restored_revision\": \"0008\", \"counts_match_before\": true, \"clean_upgrade_rc\": 0, \"final_revision\": \"0009\", \"backup_missing_db_rc\": 2, \"bad_backup_dir_created\": false}"
+  },
+  "details": {
+    "downgrade_0008_rc": 0,
+    "before_revision": "0008",
+    "prebackup_rc": 0,
+    "backup_manifest_revision": "0008",
+    "failed_upgrade_rc": 1,
+    "failed_upgrade_revision": "0008",
+    "failed_upgrade_tail": "(Background on this error at: https://sqlalche.me/e/21/e3q8)",
+    "restore_rc": 0,
+    "restored_revision": "0008",
+    "counts_match_before": true,
+    "clean_upgrade_rc": 0,
+    "final_revision": "0009",
+    "backup_missing_db_rc": 2,
+    "bad_backup_dir_created": false
+  }
+}

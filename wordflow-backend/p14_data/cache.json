@@ -1,0 +1,3570 @@
+{
+  "72205500-00bd-4bc3-a1f2-8e9eab00fc83": {
+    "be9ca573c6efc0d5e980e5c5": {
+      "data_version": "0-0-0-0",
+      "instance_id": "inst-da2e0bfda10b",
+      "payload": {
+        "definitions_version": "p14-defs-v1",
+        "generated_at": "2026-12-22T10:14:18.431000+00:00",
+        "range": {
+          "key": "7d",
+          "from": "2026-12-16",
+          "to": "2026-12-22",
+          "timezone": "Asia/Shanghai"
+        },
+        "filters": {},
+        "empty": true,
+        "metrics": {
+          "valid_answers": {
+            "value": 0,
+            "num": 0,
+            "den": null,
+            "sufficient": false
+          },
+          "first_independent_accuracy": {
+            "value": null,
+            "num": 0,
+            "den": 0,
+            "sufficient": false
+          },
+          "hinted_accuracy": {
+            "value": null,
+            "num": 0,
+            "den": 0,
+            "sufficient": false
+          },
+          "overall_accuracy": {
+            "value": null,
+            "num": 0,
+            "den": 0,
+            "sufficient": false
+          },
+          "scene_phase_accuracy": {
+            "phase_1": {
+              "attempts": 0,
+              "independent_correct": 0,
+              "independent_rate": null,
+              "sufficient": false
+            },
+            "phase_2": {
+              "attempts": 0,
+              "independent_correct": 0,
+              "independent_rate": null,
+              "sufficient": false
+            },
+            "num": 0,
+            "den": 0,
+            "value": null,
+            "sufficient": false
+          },
+          "wrong_remastery_rate": {
+            "value": null,
+            "num": 0,
+            "den": 0,
+            "sufficient": false
+          },
+          "review_completion_rate": {
+            "value": null,
+            "num": 0,
+            "den": 0,
+            "sufficient": false
+          },
+          "effective_study_minutes": {
+            "value": 0.0,
+            "seconds": 0,
+            "num": 0,
+            "den": null,
+            "sufficient": false
+          },
+          "new_words_distinct": {
+            "value": 0,
+            "num": 0,
+            "den": null,
+            "sufficient": false,
+            "words": []
+          },
+          "review_words_distinct": {
+            "value": 0,
+            "num": 0,
+            "den": null,
+            "sufficient": false,
+            "words": []
+          },
+          "vocab_learn_events": {
+            "value": 0,
+            "num": 0,
+            "den": null,
+            "sufficient": false
+          },
+          "vocab_review_events": {
+            "value": 0,
+            "num": 0,
+            "den": null,
+            "sufficient": false
+          },
+          "checkins_distinct_days": {
+            "value": 0,
+            "num": 0,
+            "den": null,
+            "sufficient": false
+          }
+        },
+        "summary": {
+          "valid_answers": 0,
+          "independent_correct": 0,
+          "hinted_correct": 0,
+          "wrong": 0,
+          "duration_sec": 0,
+          "vocab_review": 0,
+          "checkin_days": 0,
+          "vocab_learn": 0
+        },
+        "by_type": {},
+        "calendar": [
+          {
+            "date": "2026-12-16",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-17",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-18",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-19",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-20",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-21",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-22",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          }
+        ],
+        "heatmap": [],
+        "weak_words": [],
+        "scene_performance": [],
+        "exam_reading_breakdown": [],
+        "trends": [
+          {
+            "date": "2026-12-16",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-17",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-18",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-19",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-20",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-21",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-22",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          }
+        ],
+        "due_forecast": {
+          "sufficient": false,
+          "reason": "当前统计范围内没有带 due_at/stability 的复习调度记录，无法预测到期分布。",
+          "windows": [
+            {
+              "window": "7d",
+              "due": null
+            },
+            {
+              "window": "14d",
+              "due": null
+            },
+            {
+              "window": "30d",
+              "due": null
+            }
+          ],
+          "backlog": null,
+          "scheduled_cards": 0,
+          "retrievability_examples": [],
+          "generated_at": "2026-12-22T10:14:18.429000+00:00",
+          "model": "p14-fsrs-variant-1",
+          "assumptions": "项目未发现官方 FSRS 调度器，仅有 fsrs_state/difficulty/stability/due_at 字段；P14 采用固定参数的 p14-fsrs-variant-1 用于可解释模拟与预测，不等同于官方 FSRS-5/6 权重产物。"
+        },
+        "streak": {
+          "current": 0,
+          "longest": 0,
+          "last_checkin": null,
+          "today_checked": false
+        },
+        "goals": {
+          "date": "2026-12-22",
+          "daily_goal_minutes": 20,
+          "daily_new_words": 10,
+          "weekly_goal_answers": 30,
+          "today_minutes": 0.0,
+          "today_new_words": 0,
+          "today_minutes_completion": 0.0,
+          "week_answers": 0
+        },
+        "today": {
+          "date": "2026-12-22",
+          "summary": {
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "vocab_review": 0,
+            "checkin_days": 0,
+            "vocab_learn": 0
+          },
+          "metrics": {
+            "valid_answers": {
+              "value": 0,
+              "num": 0,
+              "den": null,
+              "sufficient": false
+            },
+            "first_independent_accuracy": {
+              "value": null,
+              "num": 0,
+              "den": 0,
+              "sufficient": false
+            },
+            "hinted_accuracy": {
+              "value": null,
+              "num": 0,
+              "den": 0,
+              "sufficient": false
+            },
+            "overall_accuracy": {
+              "value": null,
+              "num": 0,
+              "den": 0,
+              "sufficient": false
+            },
+            "scene_phase_accuracy": {
+              "phase_1": {
+                "attempts": 0,
+                "independent_correct": 0,
+                "independent_rate": null,
+                "sufficient": false
+              },
+              "phase_2": {
+                "attempts": 0,
+                "independent_correct": 0,
+                "independent_rate": null,
+                "sufficient": false
+              },
+              "num": 0,
+              "den": 0,
+              "value": null,
+              "sufficient": false
+            },
+            "wrong_remastery_rate": {
+              "value": null,
+              "num": 0,
+              "den": 0,
+              "sufficient": false
+            },
+            "review_completion_rate": {
+              "value": null,
+              "num": 0,
+              "den": 0,
+              "sufficient": false
+            },
+            "effective_study_minutes": {
+              "value": 0.0,
+              "seconds": 0,
+              "num": 0,
+              "den": null,
+              "sufficient": false
+            },
+            "new_words_distinct": {
+              "value": 0,
+              "num": 0,
+              "den": null,
+              "sufficient": false,
+              "words": []
+            },
+            "review_words_distinct": {
+              "value": 0,
+              "num": 0,
+              "den": null,
+              "sufficient": false,
+              "words": []
+            },
+            "vocab_learn_events": {
+              "value": 0,
+              "num": 0,
+              "den": null,
+              "sufficient": false
+            },
+            "vocab_review_events": {
+              "value": 0,
+              "num": 0,
+              "den": null,
+              "sufficient": false
+            },
+            "checkins_distinct_days": {
+              "value": 0,
+              "num": 0,
+              "den": null,
+              "sufficient": false
+            }
+          },
+          "calendar": []
+        },
+        "comparison": {
+          "previous_range": {
+            "from": "2026-12-09",
+            "to": "2026-12-15"
+          },
+          "current_answers": 0,
+          "previous_answers": 0,
+          "answers_delta": 0,
+          "current_independent_rate": null,
+          "previous_independent_rate": null,
+          "independent_rate_delta": null,
+          "trend_note": "样本不足，不做趋势判断",
+          "prediction_used": false
+        },
+        "fsrs_model": {
+          "model": "p14-fsrs-variant-1",
+          "note": "项目未发现官方 FSRS 调度器，仅有 fsrs_state/difficulty/stability/due_at 字段；P14 采用固定参数的 p14-fsrs-variant-1 用于可解释模拟与预测，不等同于官方 FSRS-5/6 权重产物。"
+        },
+        "cache": {
+          "hit": false,
+          "key": "be9ca573c6efc0d5e980e5c5",
+          "data_version": "0-0-0-0",
+          "instance_id": "inst-da2e0bfda10b"
+        }
+      },
+      "stored_at": "2026-12-22T10:14:18.441000+00:00"
+    }
+  },
+  "dafb6743-c478-4293-bf77-53233187756b": {
+    "b8d32be379b500bc00cb49e8": {
+      "data_version": "0-0-0-0",
+      "instance_id": "inst-da2e0bfda10b",
+      "payload": {
+        "definitions_version": "p14-defs-v1",
+        "generated_at": "2026-12-22T15:25:46.507000+00:00",
+        "range": {
+          "key": "7d",
+          "from": "2026-12-16",
+          "to": "2026-12-22",
+          "timezone": "Asia/Shanghai"
+        },
+        "filters": {},
+        "empty": true,
+        "metrics": {
+          "valid_answers": {
+            "value": 0,
+            "num": 0,
+            "den": null,
+            "sufficient": false
+          },
+          "first_independent_accuracy": {
+            "value": null,
+            "num": 0,
+            "den": 0,
+            "sufficient": false
+          },
+          "hinted_accuracy": {
+            "value": null,
+            "num": 0,
+            "den": 0,
+            "sufficient": false
+          },
+          "overall_accuracy": {
+            "value": null,
+            "num": 0,
+            "den": 0,
+            "sufficient": false
+          },
+          "scene_phase_accuracy": {
+            "phase_1": {
+              "attempts": 0,
+              "independent_correct": 0,
+              "independent_rate": null,
+              "sufficient": false
+            },
+            "phase_2": {
+              "attempts": 0,
+              "independent_correct": 0,
+              "independent_rate": null,
+              "sufficient": false
+            },
+            "num": 0,
+            "den": 0,
+            "value": null,
+            "sufficient": false
+          },
+          "wrong_remastery_rate": {
+            "value": null,
+            "num": 0,
+            "den": 0,
+            "sufficient": false
+          },
+          "review_completion_rate": {
+            "value": null,
+            "num": 0,
+            "den": 0,
+            "sufficient": false
+          },
+          "effective_study_minutes": {
+            "value": 0.0,
+            "seconds": 0,
+            "num": 0,
+            "den": null,
+            "sufficient": false
+          },
+          "new_words_distinct": {
+            "value": 0,
+            "num": 0,
+            "den": null,
+            "sufficient": false,
+            "words": []
+          },
+          "review_words_distinct": {
+            "value": 0,
+            "num": 0,
+            "den": null,
+            "sufficient": false,
+            "words": []
+          },
+          "vocab_learn_events": {
+            "value": 0,
+            "num": 0,
+            "den": null,
+            "sufficient": false
+          },
+          "vocab_review_events": {
+            "value": 0,
+            "num": 0,
+            "den": null,
+            "sufficient": false
+          },
+          "checkins_distinct_days": {
+            "value": 0,
+            "num": 0,
+            "den": null,
+            "sufficient": false
+          }
+        },
+        "summary": {
+          "valid_answers": 0,
+          "independent_correct": 0,
+          "hinted_correct": 0,
+          "wrong": 0,
+          "duration_sec": 0,
+          "vocab_review": 0,
+          "checkin_days": 0,
+          "vocab_learn": 0
+        },
+        "by_type": {},
+        "calendar": [
+          {
+            "date": "2026-12-16",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-17",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-18",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-19",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-20",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-21",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-22",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          }
+        ],
+        "heatmap": [],
+        "weak_words": [],
+        "scene_performance": [],
+        "exam_reading_breakdown": [],
+        "trends": [
+          {
+            "date": "2026-12-16",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-17",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-18",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-19",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-20",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-21",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-22",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          }
+        ],
+        "due_forecast": {
+          "sufficient": false,
+          "reason": "当前统计范围内没有带 due_at/stability 的复习调度记录，无法预测到期分布。",
+          "windows": [
+            {
+              "window": "7d",
+              "due": null
+            },
+            {
+              "window": "14d",
+              "due": null
+            },
+            {
+              "window": "30d",
+              "due": null
+            }
+          ],
+          "backlog": null,
+          "scheduled_cards": 0,
+          "retrievability_examples": [],
+          "generated_at": "2026-12-22T15:25:46.504000+00:00",
+          "model": "p14-fsrs-variant-1",
+          "assumptions": "项目未发现官方 FSRS 调度器，仅有 fsrs_state/difficulty/stability/due_at 字段；P14 采用固定参数的 p14-fsrs-variant-1 用于可解释模拟与预测，不等同于官方 FSRS-5/6 权重产物。"
+        },
+        "streak": {
+          "current": 0,
+          "longest": 0,
+          "last_checkin": null,
+          "today_checked": false
+        },
+        "goals": {
+          "date": "2026-12-22",
+          "daily_goal_minutes": 20,
+          "daily_new_words": 10,
+          "weekly_goal_answers": 30,
+          "today_minutes": 0.0,
+          "today_new_words": 0,
+          "today_minutes_completion": 0.0,
+          "week_answers": 0
+        },
+        "today": {
+          "date": "2026-12-22",
+          "summary": {
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "vocab_review": 0,
+            "checkin_days": 0,
+            "vocab_learn": 0
+          },
+          "metrics": {
+            "valid_answers": {
+              "value": 0,
+              "num": 0,
+              "den": null,
+              "sufficient": false
+            },
+            "first_independent_accuracy": {
+              "value": null,
+              "num": 0,
+              "den": 0,
+              "sufficient": false
+            },
+            "hinted_accuracy": {
+              "value": null,
+              "num": 0,
+              "den": 0,
+              "sufficient": false
+            },
+            "overall_accuracy": {
+              "value": null,
+              "num": 0,
+              "den": 0,
+              "sufficient": false
+            },
+            "scene_phase_accuracy": {
+              "phase_1": {
+                "attempts": 0,
+                "independent_correct": 0,
+                "independent_rate": null,
+                "sufficient": false
+              },
+              "phase_2": {
+                "attempts": 0,
+                "independent_correct": 0,
+                "independent_rate": null,
+                "sufficient": false
+              },
+              "num": 0,
+              "den": 0,
+              "value": null,
+              "sufficient": false
+            },
+            "wrong_remastery_rate": {
+              "value": null,
+              "num": 0,
+              "den": 0,
+              "sufficient": false
+            },
+            "review_completion_rate": {
+              "value": null,
+              "num": 0,
+              "den": 0,
+              "sufficient": false
+            },
+            "effective_study_minutes": {
+              "value": 0.0,
+              "seconds": 0,
+              "num": 0,
+              "den": null,
+              "sufficient": false
+            },
+            "new_words_distinct": {
+              "value": 0,
+              "num": 0,
+              "den": null,
+              "sufficient": false,
+              "words": []
+            },
+            "review_words_distinct": {
+              "value": 0,
+              "num": 0,
+              "den": null,
+              "sufficient": false,
+              "words": []
+            },
+            "vocab_learn_events": {
+              "value": 0,
+              "num": 0,
+              "den": null,
+              "sufficient": false
+            },
+            "vocab_review_events": {
+              "value": 0,
+              "num": 0,
+              "den": null,
+              "sufficient": false
+            },
+            "checkins_distinct_days": {
+              "value": 0,
+              "num": 0,
+              "den": null,
+              "sufficient": false
+            }
+          },
+          "calendar": []
+        },
+        "comparison": {
+          "previous_range": {
+            "from": "2026-12-09",
+            "to": "2026-12-15"
+          },
+          "current_answers": 0,
+          "previous_answers": 0,
+          "answers_delta": 0,
+          "current_independent_rate": null,
+          "previous_independent_rate": null,
+          "independent_rate_delta": null,
+          "trend_note": "样本不足，不做趋势判断",
+          "prediction_used": false
+        },
+        "fsrs_model": {
+          "model": "p14-fsrs-variant-1",
+          "note": "项目未发现官方 FSRS 调度器，仅有 fsrs_state/difficulty/stability/due_at 字段；P14 采用固定参数的 p14-fsrs-variant-1 用于可解释模拟与预测，不等同于官方 FSRS-5/6 权重产物。"
+        },
+        "cache": {
+          "hit": false,
+          "key": "b8d32be379b500bc00cb49e8",
+          "data_version": "0-0-0-0",
+          "instance_id": "inst-da2e0bfda10b"
+        }
+      },
+      "stored_at": "2026-12-22T15:25:46.513000+00:00"
+    }
+  },
+  "833ad4a4-16a8-4c31-9cee-3507231396e2": {
+    "41c2fd9c67e2056ef5100570": {
+      "data_version": "0-0-0-0",
+      "instance_id": "inst-da2e0bfda10b",
+      "payload": {
+        "definitions_version": "p14-defs-v1",
+        "generated_at": "2026-12-22T15:28:48.484000+00:00",
+        "range": {
+          "key": "7d",
+          "from": "2026-12-16",
+          "to": "2026-12-22",
+          "timezone": "Asia/Shanghai"
+        },
+        "filters": {},
+        "empty": true,
+        "metrics": {
+          "valid_answers": {
+            "value": 0,
+            "num": 0,
+            "den": null,
+            "sufficient": false
+          },
+          "first_independent_accuracy": {
+            "value": null,
+            "num": 0,
+            "den": 0,
+            "sufficient": false
+          },
+          "hinted_accuracy": {
+            "value": null,
+            "num": 0,
+            "den": 0,
+            "sufficient": false
+          },
+          "overall_accuracy": {
+            "value": null,
+            "num": 0,
+            "den": 0,
+            "sufficient": false
+          },
+          "scene_phase_accuracy": {
+            "phase_1": {
+              "attempts": 0,
+              "independent_correct": 0,
+              "independent_rate": null,
+              "sufficient": false
+            },
+            "phase_2": {
+              "attempts": 0,
+              "independent_correct": 0,
+              "independent_rate": null,
+              "sufficient": false
+            },
+            "num": 0,
+            "den": 0,
+            "value": null,
+            "sufficient": false
+          },
+          "wrong_remastery_rate": {
+            "value": null,
+            "num": 0,
+            "den": 0,
+            "sufficient": false
+          },
+          "review_completion_rate": {
+            "value": null,
+            "num": 0,
+            "den": 0,
+            "sufficient": false
+          },
+          "effective_study_minutes": {
+            "value": 0.0,
+            "seconds": 0,
+            "num": 0,
+            "den": null,
+            "sufficient": false
+          },
+          "new_words_distinct": {
+            "value": 0,
+            "num": 0,
+            "den": null,
+            "sufficient": false,
+            "words": []
+          },
+          "review_words_distinct": {
+            "value": 0,
+            "num": 0,
+            "den": null,
+            "sufficient": false,
+            "words": []
+          },
+          "vocab_learn_events": {
+            "value": 0,
+            "num": 0,
+            "den": null,
+            "sufficient": false
+          },
+          "vocab_review_events": {
+            "value": 0,
+            "num": 0,
+            "den": null,
+            "sufficient": false
+          },
+          "checkins_distinct_days": {
+            "value": 0,
+            "num": 0,
+            "den": null,
+            "sufficient": false
+          }
+        },
+        "summary": {
+          "valid_answers": 0,
+          "independent_correct": 0,
+          "hinted_correct": 0,
+          "wrong": 0,
+          "duration_sec": 0,
+          "vocab_review": 0,
+          "checkin_days": 0,
+          "vocab_learn": 0
+        },
+        "by_type": {},
+        "calendar": [
+          {
+            "date": "2026-12-16",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-17",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-18",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-19",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-20",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-21",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-22",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          }
+        ],
+        "heatmap": [],
+        "weak_words": [],
+        "scene_performance": [],
+        "exam_reading_breakdown": [],
+        "trends": [
+          {
+            "date": "2026-12-16",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-17",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-18",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-19",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-20",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-21",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-22",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          }
+        ],
+        "due_forecast": {
+          "sufficient": false,
+          "reason": "当前统计范围内没有带 due_at/stability 的复习调度记录，无法预测到期分布。",
+          "windows": [
+            {
+              "window": "7d",
+              "due": null
+            },
+            {
+              "window": "14d",
+              "due": null
+            },
+            {
+              "window": "30d",
+              "due": null
+            }
+          ],
+          "backlog": null,
+          "scheduled_cards": 0,
+          "retrievability_examples": [],
+          "generated_at": "2026-12-22T15:28:48.482000+00:00",
+          "model": "p14-fsrs-variant-1",
+          "assumptions": "项目未发现官方 FSRS 调度器，仅有 fsrs_state/difficulty/stability/due_at 字段；P14 采用固定参数的 p14-fsrs-variant-1 用于可解释模拟与预测，不等同于官方 FSRS-5/6 权重产物。"
+        },
+        "streak": {
+          "current": 0,
+          "longest": 0,
+          "last_checkin": null,
+          "today_checked": false
+        },
+        "goals": {
+          "date": "2026-12-22",
+          "daily_goal_minutes": 20,
+          "daily_new_words": 10,
+          "weekly_goal_answers": 30,
+          "today_minutes": 0.0,
+          "today_new_words": 0,
+          "today_minutes_completion": 0.0,
+          "week_answers": 0
+        },
+        "today": {
+          "date": "2026-12-22",
+          "summary": {
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "vocab_review": 0,
+            "checkin_days": 0,
+            "vocab_learn": 0
+          },
+          "metrics": {
+            "valid_answers": {
+              "value": 0,
+              "num": 0,
+              "den": null,
+              "sufficient": false
+            },
+            "first_independent_accuracy": {
+              "value": null,
+              "num": 0,
+              "den": 0,
+              "sufficient": false
+            },
+            "hinted_accuracy": {
+              "value": null,
+              "num": 0,
+              "den": 0,
+              "sufficient": false
+            },
+            "overall_accuracy": {
+              "value": null,
+              "num": 0,
+              "den": 0,
+              "sufficient": false
+            },
+            "scene_phase_accuracy": {
+              "phase_1": {
+                "attempts": 0,
+                "independent_correct": 0,
+                "independent_rate": null,
+                "sufficient": false
+              },
+              "phase_2": {
+                "attempts": 0,
+                "independent_correct": 0,
+                "independent_rate": null,
+                "sufficient": false
+              },
+              "num": 0,
+              "den": 0,
+              "value": null,
+              "sufficient": false
+            },
+            "wrong_remastery_rate": {
+              "value": null,
+              "num": 0,
+              "den": 0,
+              "sufficient": false
+            },
+            "review_completion_rate": {
+              "value": null,
+              "num": 0,
+              "den": 0,
+              "sufficient": false
+            },
+            "effective_study_minutes": {
+              "value": 0.0,
+              "seconds": 0,
+              "num": 0,
+              "den": null,
+              "sufficient": false
+            },
+            "new_words_distinct": {
+              "value": 0,
+              "num": 0,
+              "den": null,
+              "sufficient": false,
+              "words": []
+            },
+            "review_words_distinct": {
+              "value": 0,
+              "num": 0,
+              "den": null,
+              "sufficient": false,
+              "words": []
+            },
+            "vocab_learn_events": {
+              "value": 0,
+              "num": 0,
+              "den": null,
+              "sufficient": false
+            },
+            "vocab_review_events": {
+              "value": 0,
+              "num": 0,
+              "den": null,
+              "sufficient": false
+            },
+            "checkins_distinct_days": {
+              "value": 0,
+              "num": 0,
+              "den": null,
+              "sufficient": false
+            }
+          },
+          "calendar": []
+        },
+        "comparison": {
+          "previous_range": {
+            "from": "2026-12-09",
+            "to": "2026-12-15"
+          },
+          "current_answers": 0,
+          "previous_answers": 0,
+          "answers_delta": 0,
+          "current_independent_rate": null,
+          "previous_independent_rate": null,
+          "independent_rate_delta": null,
+          "trend_note": "样本不足，不做趋势判断",
+          "prediction_used": false
+        },
+        "fsrs_model": {
+          "model": "p14-fsrs-variant-1",
+          "note": "项目未发现官方 FSRS 调度器，仅有 fsrs_state/difficulty/stability/due_at 字段；P14 采用固定参数的 p14-fsrs-variant-1 用于可解释模拟与预测，不等同于官方 FSRS-5/6 权重产物。"
+        },
+        "cache": {
+          "hit": false,
+          "key": "41c2fd9c67e2056ef5100570",
+          "data_version": "0-0-0-0",
+          "instance_id": "inst-da2e0bfda10b"
+        }
+      },
+      "stored_at": "2026-12-22T15:28:48.487000+00:00"
+    }
+  },
+  "5bf58977-fcce-4d33-9d31-cb0b8b94b860": {
+    "d8a8f5ad6b984a9cd3ee6555": {
+      "data_version": "0-0-0-0",
+      "instance_id": "inst-da2e0bfda10b",
+      "payload": {
+        "definitions_version": "p14-defs-v1",
+        "generated_at": "2026-12-22T15:29:35.273000+00:00",
+        "range": {
+          "key": "7d",
+          "from": "2026-12-16",
+          "to": "2026-12-22",
+          "timezone": "Asia/Shanghai"
+        },
+        "filters": {},
+        "empty": true,
+        "metrics": {
+          "valid_answers": {
+            "value": 0,
+            "num": 0,
+            "den": null,
+            "sufficient": false
+          },
+          "first_independent_accuracy": {
+            "value": null,
+            "num": 0,
+            "den": 0,
+            "sufficient": false
+          },
+          "hinted_accuracy": {
+            "value": null,
+            "num": 0,
+            "den": 0,
+            "sufficient": false
+          },
+          "overall_accuracy": {
+            "value": null,
+            "num": 0,
+            "den": 0,
+            "sufficient": false
+          },
+          "scene_phase_accuracy": {
+            "phase_1": {
+              "attempts": 0,
+              "independent_correct": 0,
+              "independent_rate": null,
+              "sufficient": false
+            },
+            "phase_2": {
+              "attempts": 0,
+              "independent_correct": 0,
+              "independent_rate": null,
+              "sufficient": false
+            },
+            "num": 0,
+            "den": 0,
+            "value": null,
+            "sufficient": false
+          },
+          "wrong_remastery_rate": {
+            "value": null,
+            "num": 0,
+            "den": 0,
+            "sufficient": false
+          },
+          "review_completion_rate": {
+            "value": null,
+            "num": 0,
+            "den": 0,
+            "sufficient": false
+          },
+          "effective_study_minutes": {
+            "value": 0.0,
+            "seconds": 0,
+            "num": 0,
+            "den": null,
+            "sufficient": false
+          },
+          "new_words_distinct": {
+            "value": 0,
+            "num": 0,
+            "den": null,
+            "sufficient": false,
+            "words": []
+          },
+          "review_words_distinct": {
+            "value": 0,
+            "num": 0,
+            "den": null,
+            "sufficient": false,
+            "words": []
+          },
+          "vocab_learn_events": {
+            "value": 0,
+            "num": 0,
+            "den": null,
+            "sufficient": false
+          },
+          "vocab_review_events": {
+            "value": 0,
+            "num": 0,
+            "den": null,
+            "sufficient": false
+          },
+          "checkins_distinct_days": {
+            "value": 0,
+            "num": 0,
+            "den": null,
+            "sufficient": false
+          }
+        },
+        "summary": {
+          "valid_answers": 0,
+          "independent_correct": 0,
+          "hinted_correct": 0,
+          "wrong": 0,
+          "duration_sec": 0,
+          "vocab_review": 0,
+          "checkin_days": 0,
+          "vocab_learn": 0
+        },
+        "by_type": {},
+        "calendar": [
+          {
+            "date": "2026-12-16",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-17",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-18",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-19",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-20",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-21",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-22",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          }
+        ],
+        "heatmap": [],
+        "weak_words": [],
+        "scene_performance": [],
+        "exam_reading_breakdown": [],
+        "trends": [
+          {
+            "date": "2026-12-16",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-17",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-18",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-19",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-20",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-21",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-22",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          }
+        ],
+        "due_forecast": {
+          "sufficient": false,
+          "reason": "当前统计范围内没有带 due_at/stability 的复习调度记录，无法预测到期分布。",
+          "windows": [
+            {
+              "window": "7d",
+              "due": null
+            },
+            {
+              "window": "14d",
+              "due": null
+            },
+            {
+              "window": "30d",
+              "due": null
+            }
+          ],
+          "backlog": null,
+          "scheduled_cards": 0,
+          "retrievability_examples": [],
+          "generated_at": "2026-12-22T15:29:35.270000+00:00",
+          "model": "p14-fsrs-variant-1",
+          "assumptions": "项目未发现官方 FSRS 调度器，仅有 fsrs_state/difficulty/stability/due_at 字段；P14 采用固定参数的 p14-fsrs-variant-1 用于可解释模拟与预测，不等同于官方 FSRS-5/6 权重产物。"
+        },
+        "streak": {
+          "current": 0,
+          "longest": 0,
+          "last_checkin": null,
+          "today_checked": false
+        },
+        "goals": {
+          "date": "2026-12-22",
+          "daily_goal_minutes": 20,
+          "daily_new_words": 10,
+          "weekly_goal_answers": 30,
+          "today_minutes": 0.0,
+          "today_new_words": 0,
+          "today_minutes_completion": 0.0,
+          "week_answers": 0
+        },
+        "today": {
+          "date": "2026-12-22",
+          "summary": {
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "vocab_review": 0,
+            "checkin_days": 0,
+            "vocab_learn": 0
+          },
+          "metrics": {
+            "valid_answers": {
+              "value": 0,
+              "num": 0,
+              "den": null,
+              "sufficient": false
+            },
+            "first_independent_accuracy": {
+              "value": null,
+              "num": 0,
+              "den": 0,
+              "sufficient": false
+            },
+            "hinted_accuracy": {
+              "value": null,
+              "num": 0,
+              "den": 0,
+              "sufficient": false
+            },
+            "overall_accuracy": {
+              "value": null,
+              "num": 0,
+              "den": 0,
+              "sufficient": false
+            },
+            "scene_phase_accuracy": {
+              "phase_1": {
+                "attempts": 0,
+                "independent_correct": 0,
+                "independent_rate": null,
+                "sufficient": false
+              },
+              "phase_2": {
+                "attempts": 0,
+                "independent_correct": 0,
+                "independent_rate": null,
+                "sufficient": false
+              },
+              "num": 0,
+              "den": 0,
+              "value": null,
+              "sufficient": false
+            },
+            "wrong_remastery_rate": {
+              "value": null,
+              "num": 0,
+              "den": 0,
+              "sufficient": false
+            },
+            "review_completion_rate": {
+              "value": null,
+              "num": 0,
+              "den": 0,
+              "sufficient": false
+            },
+            "effective_study_minutes": {
+              "value": 0.0,
+              "seconds": 0,
+              "num": 0,
+              "den": null,
+              "sufficient": false
+            },
+            "new_words_distinct": {
+              "value": 0,
+              "num": 0,
+              "den": null,
+              "sufficient": false,
+              "words": []
+            },
+            "review_words_distinct": {
+              "value": 0,
+              "num": 0,
+              "den": null,
+              "sufficient": false,
+              "words": []
+            },
+            "vocab_learn_events": {
+              "value": 0,
+              "num": 0,
+              "den": null,
+              "sufficient": false
+            },
+            "vocab_review_events": {
+              "value": 0,
+              "num": 0,
+              "den": null,
+              "sufficient": false
+            },
+            "checkins_distinct_days": {
+              "value": 0,
+              "num": 0,
+              "den": null,
+              "sufficient": false
+            }
+          },
+          "calendar": []
+        },
+        "comparison": {
+          "previous_range": {
+            "from": "2026-12-09",
+            "to": "2026-12-15"
+          },
+          "current_answers": 0,
+          "previous_answers": 0,
+          "answers_delta": 0,
+          "current_independent_rate": null,
+          "previous_independent_rate": null,
+          "independent_rate_delta": null,
+          "trend_note": "样本不足，不做趋势判断",
+          "prediction_used": false
+        },
+        "fsrs_model": {
+          "model": "p14-fsrs-variant-1",
+          "note": "项目未发现官方 FSRS 调度器，仅有 fsrs_state/difficulty/stability/due_at 字段；P14 采用固定参数的 p14-fsrs-variant-1 用于可解释模拟与预测，不等同于官方 FSRS-5/6 权重产物。"
+        },
+        "cache": {
+          "hit": false,
+          "key": "d8a8f5ad6b984a9cd3ee6555",
+          "data_version": "0-0-0-0",
+          "instance_id": "inst-da2e0bfda10b"
+        }
+      },
+      "stored_at": "2026-12-22T15:29:35.277000+00:00"
+    }
+  },
+  "ac0ca6fe-5906-4902-a815-17ae06eb9da3": {
+    "93abf6b993ede32215bb722f": {
+      "data_version": "0-0-0-0",
+      "instance_id": "inst-da2e0bfda10b",
+      "payload": {
+        "definitions_version": "p14-defs-v1",
+        "generated_at": "2026-12-22T15:30:59.117000+00:00",
+        "range": {
+          "key": "7d",
+          "from": "2026-12-16",
+          "to": "2026-12-22",
+          "timezone": "Asia/Shanghai"
+        },
+        "filters": {},
+        "empty": true,
+        "metrics": {
+          "valid_answers": {
+            "value": 0,
+            "num": 0,
+            "den": null,
+            "sufficient": false
+          },
+          "first_independent_accuracy": {
+            "value": null,
+            "num": 0,
+            "den": 0,
+            "sufficient": false
+          },
+          "hinted_accuracy": {
+            "value": null,
+            "num": 0,
+            "den": 0,
+            "sufficient": false
+          },
+          "overall_accuracy": {
+            "value": null,
+            "num": 0,
+            "den": 0,
+            "sufficient": false
+          },
+          "scene_phase_accuracy": {
+            "phase_1": {
+              "attempts": 0,
+              "independent_correct": 0,
+              "independent_rate": null,
+              "sufficient": false
+            },
+            "phase_2": {
+              "attempts": 0,
+              "independent_correct": 0,
+              "independent_rate": null,
+              "sufficient": false
+            },
+            "num": 0,
+            "den": 0,
+            "value": null,
+            "sufficient": false
+          },
+          "wrong_remastery_rate": {
+            "value": null,
+            "num": 0,
+            "den": 0,
+            "sufficient": false
+          },
+          "review_completion_rate": {
+            "value": null,
+            "num": 0,
+            "den": 0,
+            "sufficient": false
+          },
+          "effective_study_minutes": {
+            "value": 0.0,
+            "seconds": 0,
+            "num": 0,
+            "den": null,
+            "sufficient": false
+          },
+          "new_words_distinct": {
+            "value": 0,
+            "num": 0,
+            "den": null,
+            "sufficient": false,
+            "words": []
+          },
+          "review_words_distinct": {
+            "value": 0,
+            "num": 0,
+            "den": null,
+            "sufficient": false,
+            "words": []
+          },
+          "vocab_learn_events": {
+            "value": 0,
+            "num": 0,
+            "den": null,
+            "sufficient": false
+          },
+          "vocab_review_events": {
+            "value": 0,
+            "num": 0,
+            "den": null,
+            "sufficient": false
+          },
+          "checkins_distinct_days": {
+            "value": 0,
+            "num": 0,
+            "den": null,
+            "sufficient": false
+          }
+        },
+        "summary": {
+          "valid_answers": 0,
+          "independent_correct": 0,
+          "hinted_correct": 0,
+          "wrong": 0,
+          "duration_sec": 0,
+          "vocab_review": 0,
+          "checkin_days": 0,
+          "vocab_learn": 0
+        },
+        "by_type": {},
+        "calendar": [
+          {
+            "date": "2026-12-16",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-17",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-18",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-19",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-20",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-21",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-22",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          }
+        ],
+        "heatmap": [],
+        "weak_words": [],
+        "scene_performance": [],
+        "exam_reading_breakdown": [],
+        "trends": [
+          {
+            "date": "2026-12-16",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-17",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-18",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-19",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-20",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-21",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-22",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          }
+        ],
+        "due_forecast": {
+          "sufficient": false,
+          "reason": "当前统计范围内没有带 due_at/stability 的复习调度记录，无法预测到期分布。",
+          "windows": [
+            {
+              "window": "7d",
+              "due": null
+            },
+            {
+              "window": "14d",
+              "due": null
+            },
+            {
+              "window": "30d",
+              "due": null
+            }
+          ],
+          "backlog": null,
+          "scheduled_cards": 0,
+          "retrievability_examples": [],
+          "generated_at": "2026-12-22T15:30:59.117000+00:00",
+          "model": "p14-fsrs-variant-1",
+          "assumptions": "项目未发现官方 FSRS 调度器，仅有 fsrs_state/difficulty/stability/due_at 字段；P14 采用固定参数的 p14-fsrs-variant-1 用于可解释模拟与预测，不等同于官方 FSRS-5/6 权重产物。"
+        },
+        "streak": {
+          "current": 0,
+          "longest": 0,
+          "last_checkin": null,
+          "today_checked": false
+        },
+        "goals": {
+          "date": "2026-12-22",
+          "daily_goal_minutes": 20,
+          "daily_new_words": 10,
+          "weekly_goal_answers": 30,
+          "today_minutes": 0.0,
+          "today_new_words": 0,
+          "today_minutes_completion": 0.0,
+          "week_answers": 0
+        },
+        "today": {
+          "date": "2026-12-22",
+          "summary": {
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "vocab_review": 0,
+            "checkin_days": 0,
+            "vocab_learn": 0
+          },
+          "metrics": {
+            "valid_answers": {
+              "value": 0,
+              "num": 0,
+              "den": null,
+              "sufficient": false
+            },
+            "first_independent_accuracy": {
+              "value": null,
+              "num": 0,
+              "den": 0,
+              "sufficient": false
+            },
+            "hinted_accuracy": {
+              "value": null,
+              "num": 0,
+              "den": 0,
+              "sufficient": false
+            },
+            "overall_accuracy": {
+              "value": null,
+              "num": 0,
+              "den": 0,
+              "sufficient": false
+            },
+            "scene_phase_accuracy": {
+              "phase_1": {
+                "attempts": 0,
+                "independent_correct": 0,
+                "independent_rate": null,
+                "sufficient": false
+              },
+              "phase_2": {
+                "attempts": 0,
+                "independent_correct": 0,
+                "independent_rate": null,
+                "sufficient": false
+              },
+              "num": 0,
+              "den": 0,
+              "value": null,
+              "sufficient": false
+            },
+            "wrong_remastery_rate": {
+              "value": null,
+              "num": 0,
+              "den": 0,
+              "sufficient": false
+            },
+            "review_completion_rate": {
+              "value": null,
+              "num": 0,
+              "den": 0,
+              "sufficient": false
+            },
+            "effective_study_minutes": {
+              "value": 0.0,
+              "seconds": 0,
+              "num": 0,
+              "den": null,
+              "sufficient": false
+            },
+            "new_words_distinct": {
+              "value": 0,
+              "num": 0,
+              "den": null,
+              "sufficient": false,
+              "words": []
+            },
+            "review_words_distinct": {
+              "value": 0,
+              "num": 0,
+              "den": null,
+              "sufficient": false,
+              "words": []
+            },
+            "vocab_learn_events": {
+              "value": 0,
+              "num": 0,
+              "den": null,
+              "sufficient": false
+            },
+            "vocab_review_events": {
+              "value": 0,
+              "num": 0,
+              "den": null,
+              "sufficient": false
+            },
+            "checkins_distinct_days": {
+              "value": 0,
+              "num": 0,
+              "den": null,
+              "sufficient": false
+            }
+          },
+          "calendar": []
+        },
+        "comparison": {
+          "previous_range": {
+            "from": "2026-12-09",
+            "to": "2026-12-15"
+          },
+          "current_answers": 0,
+          "previous_answers": 0,
+          "answers_delta": 0,
+          "current_independent_rate": null,
+          "previous_independent_rate": null,
+          "independent_rate_delta": null,
+          "trend_note": "样本不足，不做趋势判断",
+          "prediction_used": false
+        },
+        "fsrs_model": {
+          "model": "p14-fsrs-variant-1",
+          "note": "项目未发现官方 FSRS 调度器，仅有 fsrs_state/difficulty/stability/due_at 字段；P14 采用固定参数的 p14-fsrs-variant-1 用于可解释模拟与预测，不等同于官方 FSRS-5/6 权重产物。"
+        },
+        "cache": {
+          "hit": false,
+          "key": "93abf6b993ede32215bb722f",
+          "data_version": "0-0-0-0",
+          "instance_id": "inst-da2e0bfda10b"
+        }
+      },
+      "stored_at": "2026-12-22T15:30:59.124000+00:00"
+    }
+  },
+  "7d80161f-97db-413d-8910-1f891d575ef8": {
+    "27a7f6bea84f767c5addef57": {
+      "data_version": "0-0-0-0",
+      "instance_id": "inst-da2e0bfda10b",
+      "payload": {
+        "definitions_version": "p14-defs-v1",
+        "generated_at": "2026-12-22T15:32:13.112000+00:00",
+        "range": {
+          "key": "7d",
+          "from": "2026-12-16",
+          "to": "2026-12-22",
+          "timezone": "Asia/Shanghai"
+        },
+        "filters": {},
+        "empty": true,
+        "metrics": {
+          "valid_answers": {
+            "value": 0,
+            "num": 0,
+            "den": null,
+            "sufficient": false
+          },
+          "first_independent_accuracy": {
+            "value": null,
+            "num": 0,
+            "den": 0,
+            "sufficient": false
+          },
+          "hinted_accuracy": {
+            "value": null,
+            "num": 0,
+            "den": 0,
+            "sufficient": false
+          },
+          "overall_accuracy": {
+            "value": null,
+            "num": 0,
+            "den": 0,
+            "sufficient": false
+          },
+          "scene_phase_accuracy": {
+            "phase_1": {
+              "attempts": 0,
+              "independent_correct": 0,
+              "independent_rate": null,
+              "sufficient": false
+            },
+            "phase_2": {
+              "attempts": 0,
+              "independent_correct": 0,
+              "independent_rate": null,
+              "sufficient": false
+            },
+            "num": 0,
+            "den": 0,
+            "value": null,
+            "sufficient": false
+          },
+          "wrong_remastery_rate": {
+            "value": null,
+            "num": 0,
+            "den": 0,
+            "sufficient": false
+          },
+          "review_completion_rate": {
+            "value": null,
+            "num": 0,
+            "den": 0,
+            "sufficient": false
+          },
+          "effective_study_minutes": {
+            "value": 0.0,
+            "seconds": 0,
+            "num": 0,
+            "den": null,
+            "sufficient": false
+          },
+          "new_words_distinct": {
+            "value": 0,
+            "num": 0,
+            "den": null,
+            "sufficient": false,
+            "words": []
+          },
+          "review_words_distinct": {
+            "value": 0,
+            "num": 0,
+            "den": null,
+            "sufficient": false,
+            "words": []
+          },
+          "vocab_learn_events": {
+            "value": 0,
+            "num": 0,
+            "den": null,
+            "sufficient": false
+          },
+          "vocab_review_events": {
+            "value": 0,
+            "num": 0,
+            "den": null,
+            "sufficient": false
+          },
+          "checkins_distinct_days": {
+            "value": 0,
+            "num": 0,
+            "den": null,
+            "sufficient": false
+          }
+        },
+        "summary": {
+          "valid_answers": 0,
+          "independent_correct": 0,
+          "hinted_correct": 0,
+          "wrong": 0,
+          "duration_sec": 0,
+          "vocab_review": 0,
+          "checkin_days": 0,
+          "vocab_learn": 0
+        },
+        "by_type": {},
+        "calendar": [
+          {
+            "date": "2026-12-16",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-17",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-18",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-19",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-20",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-21",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-22",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          }
+        ],
+        "heatmap": [],
+        "weak_words": [],
+        "scene_performance": [],
+        "exam_reading_breakdown": [],
+        "trends": [
+          {
+            "date": "2026-12-16",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-17",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-18",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-19",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-20",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-21",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-22",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          }
+        ],
+        "due_forecast": {
+          "sufficient": false,
+          "reason": "当前统计范围内没有带 due_at/stability 的复习调度记录，无法预测到期分布。",
+          "windows": [
+            {
+              "window": "7d",
+              "due": null
+            },
+            {
+              "window": "14d",
+              "due": null
+            },
+            {
+              "window": "30d",
+              "due": null
+            }
+          ],
+          "backlog": null,
+          "scheduled_cards": 0,
+          "retrievability_examples": [],
+          "generated_at": "2026-12-22T15:32:13.110000+00:00",
+          "model": "p14-fsrs-variant-1",
+          "assumptions": "项目未发现官方 FSRS 调度器，仅有 fsrs_state/difficulty/stability/due_at 字段；P14 采用固定参数的 p14-fsrs-variant-1 用于可解释模拟与预测，不等同于官方 FSRS-5/6 权重产物。"
+        },
+        "streak": {
+          "current": 0,
+          "longest": 0,
+          "last_checkin": null,
+          "today_checked": false
+        },
+        "goals": {
+          "date": "2026-12-22",
+          "daily_goal_minutes": 20,
+          "daily_new_words": 10,
+          "weekly_goal_answers": 30,
+          "today_minutes": 0.0,
+          "today_new_words": 0,
+          "today_minutes_completion": 0.0,
+          "week_answers": 0
+        },
+        "today": {
+          "date": "2026-12-22",
+          "summary": {
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "vocab_review": 0,
+            "checkin_days": 0,
+            "vocab_learn": 0
+          },
+          "metrics": {
+            "valid_answers": {
+              "value": 0,
+              "num": 0,
+              "den": null,
+              "sufficient": false
+            },
+            "first_independent_accuracy": {
+              "value": null,
+              "num": 0,
+              "den": 0,
+              "sufficient": false
+            },
+            "hinted_accuracy": {
+              "value": null,
+              "num": 0,
+              "den": 0,
+              "sufficient": false
+            },
+            "overall_accuracy": {
+              "value": null,
+              "num": 0,
+              "den": 0,
+              "sufficient": false
+            },
+            "scene_phase_accuracy": {
+              "phase_1": {
+                "attempts": 0,
+                "independent_correct": 0,
+                "independent_rate": null,
+                "sufficient": false
+              },
+              "phase_2": {
+                "attempts": 0,
+                "independent_correct": 0,
+                "independent_rate": null,
+                "sufficient": false
+              },
+              "num": 0,
+              "den": 0,
+              "value": null,
+              "sufficient": false
+            },
+            "wrong_remastery_rate": {
+              "value": null,
+              "num": 0,
+              "den": 0,
+              "sufficient": false
+            },
+            "review_completion_rate": {
+              "value": null,
+              "num": 0,
+              "den": 0,
+              "sufficient": false
+            },
+            "effective_study_minutes": {
+              "value": 0.0,
+              "seconds": 0,
+              "num": 0,
+              "den": null,
+              "sufficient": false
+            },
+            "new_words_distinct": {
+              "value": 0,
+              "num": 0,
+              "den": null,
+              "sufficient": false,
+              "words": []
+            },
+            "review_words_distinct": {
+              "value": 0,
+              "num": 0,
+              "den": null,
+              "sufficient": false,
+              "words": []
+            },
+            "vocab_learn_events": {
+              "value": 0,
+              "num": 0,
+              "den": null,
+              "sufficient": false
+            },
+            "vocab_review_events": {
+              "value": 0,
+              "num": 0,
+              "den": null,
+              "sufficient": false
+            },
+            "checkins_distinct_days": {
+              "value": 0,
+              "num": 0,
+              "den": null,
+              "sufficient": false
+            }
+          },
+          "calendar": []
+        },
+        "comparison": {
+          "previous_range": {
+            "from": "2026-12-09",
+            "to": "2026-12-15"
+          },
+          "current_answers": 0,
+          "previous_answers": 0,
+          "answers_delta": 0,
+          "current_independent_rate": null,
+          "previous_independent_rate": null,
+          "independent_rate_delta": null,
+          "trend_note": "样本不足，不做趋势判断",
+          "prediction_used": false
+        },
+        "fsrs_model": {
+          "model": "p14-fsrs-variant-1",
+          "note": "项目未发现官方 FSRS 调度器，仅有 fsrs_state/difficulty/stability/due_at 字段；P14 采用固定参数的 p14-fsrs-variant-1 用于可解释模拟与预测，不等同于官方 FSRS-5/6 权重产物。"
+        },
+        "cache": {
+          "hit": false,
+          "key": "27a7f6bea84f767c5addef57",
+          "data_version": "0-0-0-0",
+          "instance_id": "inst-da2e0bfda10b"
+        }
+      },
+      "stored_at": "2026-12-22T15:32:13.119000+00:00"
+    }
+  },
+  "1e5d547f-b457-42de-b523-75be4f84c93d": {
+    "739a3d5f079e29124276bc3c": {
+      "data_version": "0-0-0-0",
+      "instance_id": "inst-da2e0bfda10b",
+      "payload": {
+        "definitions_version": "p14-defs-v1",
+        "generated_at": "2026-12-22T15:33:01.507000+00:00",
+        "range": {
+          "key": "7d",
+          "from": "2026-12-16",
+          "to": "2026-12-22",
+          "timezone": "Asia/Shanghai"
+        },
+        "filters": {},
+        "empty": true,
+        "metrics": {
+          "valid_answers": {
+            "value": 0,
+            "num": 0,
+            "den": null,
+            "sufficient": false
+          },
+          "first_independent_accuracy": {
+            "value": null,
+            "num": 0,
+            "den": 0,
+            "sufficient": false
+          },
+          "hinted_accuracy": {
+            "value": null,
+            "num": 0,
+            "den": 0,
+            "sufficient": false
+          },
+          "overall_accuracy": {
+            "value": null,
+            "num": 0,
+            "den": 0,
+            "sufficient": false
+          },
+          "scene_phase_accuracy": {
+            "phase_1": {
+              "attempts": 0,
+              "independent_correct": 0,
+              "independent_rate": null,
+              "sufficient": false
+            },
+            "phase_2": {
+              "attempts": 0,
+              "independent_correct": 0,
+              "independent_rate": null,
+              "sufficient": false
+            },
+            "num": 0,
+            "den": 0,
+            "value": null,
+            "sufficient": false
+          },
+          "wrong_remastery_rate": {
+            "value": null,
+            "num": 0,
+            "den": 0,
+            "sufficient": false
+          },
+          "review_completion_rate": {
+            "value": null,
+            "num": 0,
+            "den": 0,
+            "sufficient": false
+          },
+          "effective_study_minutes": {
+            "value": 0.0,
+            "seconds": 0,
+            "num": 0,
+            "den": null,
+            "sufficient": false
+          },
+          "new_words_distinct": {
+            "value": 0,
+            "num": 0,
+            "den": null,
+            "sufficient": false,
+            "words": []
+          },
+          "review_words_distinct": {
+            "value": 0,
+            "num": 0,
+            "den": null,
+            "sufficient": false,
+            "words": []
+          },
+          "vocab_learn_events": {
+            "value": 0,
+            "num": 0,
+            "den": null,
+            "sufficient": false
+          },
+          "vocab_review_events": {
+            "value": 0,
+            "num": 0,
+            "den": null,
+            "sufficient": false
+          },
+          "checkins_distinct_days": {
+            "value": 0,
+            "num": 0,
+            "den": null,
+            "sufficient": false
+          }
+        },
+        "summary": {
+          "valid_answers": 0,
+          "independent_correct": 0,
+          "hinted_correct": 0,
+          "wrong": 0,
+          "duration_sec": 0,
+          "vocab_review": 0,
+          "checkin_days": 0,
+          "vocab_learn": 0
+        },
+        "by_type": {},
+        "calendar": [
+          {
+            "date": "2026-12-16",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-17",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-18",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-19",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-20",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-21",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-22",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          }
+        ],
+        "heatmap": [],
+        "weak_words": [],
+        "scene_performance": [],
+        "exam_reading_breakdown": [],
+        "trends": [
+          {
+            "date": "2026-12-16",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-17",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-18",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-19",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-20",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-21",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-22",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          }
+        ],
+        "due_forecast": {
+          "sufficient": false,
+          "reason": "当前统计范围内没有带 due_at/stability 的复习调度记录，无法预测到期分布。",
+          "windows": [
+            {
+              "window": "7d",
+              "due": null
+            },
+            {
+              "window": "14d",
+              "due": null
+            },
+            {
+              "window": "30d",
+              "due": null
+            }
+          ],
+          "backlog": null,
+          "scheduled_cards": 0,
+          "retrievability_examples": [],
+          "generated_at": "2026-12-22T15:33:01.506000+00:00",
+          "model": "p14-fsrs-variant-1",
+          "assumptions": "项目未发现官方 FSRS 调度器，仅有 fsrs_state/difficulty/stability/due_at 字段；P14 采用固定参数的 p14-fsrs-variant-1 用于可解释模拟与预测，不等同于官方 FSRS-5/6 权重产物。"
+        },
+        "streak": {
+          "current": 0,
+          "longest": 0,
+          "last_checkin": null,
+          "today_checked": false
+        },
+        "goals": {
+          "date": "2026-12-22",
+          "daily_goal_minutes": 20,
+          "daily_new_words": 10,
+          "weekly_goal_answers": 30,
+          "today_minutes": 0.0,
+          "today_new_words": 0,
+          "today_minutes_completion": 0.0,
+          "week_answers": 0
+        },
+        "today": {
+          "date": "2026-12-22",
+          "summary": {
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "vocab_review": 0,
+            "checkin_days": 0,
+            "vocab_learn": 0
+          },
+          "metrics": {
+            "valid_answers": {
+              "value": 0,
+              "num": 0,
+              "den": null,
+              "sufficient": false
+            },
+            "first_independent_accuracy": {
+              "value": null,
+              "num": 0,
+              "den": 0,
+              "sufficient": false
+            },
+            "hinted_accuracy": {
+              "value": null,
+              "num": 0,
+              "den": 0,
+              "sufficient": false
+            },
+            "overall_accuracy": {
+              "value": null,
+              "num": 0,
+              "den": 0,
+              "sufficient": false
+            },
+            "scene_phase_accuracy": {
+              "phase_1": {
+                "attempts": 0,
+                "independent_correct": 0,
+                "independent_rate": null,
+                "sufficient": false
+              },
+              "phase_2": {
+                "attempts": 0,
+                "independent_correct": 0,
+                "independent_rate": null,
+                "sufficient": false
+              },
+              "num": 0,
+              "den": 0,
+              "value": null,
+              "sufficient": false
+            },
+            "wrong_remastery_rate": {
+              "value": null,
+              "num": 0,
+              "den": 0,
+              "sufficient": false
+            },
+            "review_completion_rate": {
+              "value": null,
+              "num": 0,
+              "den": 0,
+              "sufficient": false
+            },
+            "effective_study_minutes": {
+              "value": 0.0,
+              "seconds": 0,
+              "num": 0,
+              "den": null,
+              "sufficient": false
+            },
+            "new_words_distinct": {
+              "value": 0,
+              "num": 0,
+              "den": null,
+              "sufficient": false,
+              "words": []
+            },
+            "review_words_distinct": {
+              "value": 0,
+              "num": 0,
+              "den": null,
+              "sufficient": false,
+              "words": []
+            },
+            "vocab_learn_events": {
+              "value": 0,
+              "num": 0,
+              "den": null,
+              "sufficient": false
+            },
+            "vocab_review_events": {
+              "value": 0,
+              "num": 0,
+              "den": null,
+              "sufficient": false
+            },
+            "checkins_distinct_days": {
+              "value": 0,
+              "num": 0,
+              "den": null,
+              "sufficient": false
+            }
+          },
+          "calendar": []
+        },
+        "comparison": {
+          "previous_range": {
+            "from": "2026-12-09",
+            "to": "2026-12-15"
+          },
+          "current_answers": 0,
+          "previous_answers": 0,
+          "answers_delta": 0,
+          "current_independent_rate": null,
+          "previous_independent_rate": null,
+          "independent_rate_delta": null,
+          "trend_note": "样本不足，不做趋势判断",
+          "prediction_used": false
+        },
+        "fsrs_model": {
+          "model": "p14-fsrs-variant-1",
+          "note": "项目未发现官方 FSRS 调度器，仅有 fsrs_state/difficulty/stability/due_at 字段；P14 采用固定参数的 p14-fsrs-variant-1 用于可解释模拟与预测，不等同于官方 FSRS-5/6 权重产物。"
+        },
+        "cache": {
+          "hit": false,
+          "key": "739a3d5f079e29124276bc3c",
+          "data_version": "0-0-0-0",
+          "instance_id": "inst-da2e0bfda10b"
+        }
+      },
+      "stored_at": "2026-12-22T15:33:01.513000+00:00"
+    }
+  },
+  "55839807-0ed0-463f-ab86-fcbf5ce32ca6": {
+    "f66891fdbc5d66b130d76eb0": {
+      "data_version": "0-0-0-0",
+      "instance_id": "inst-da2e0bfda10b",
+      "payload": {
+        "definitions_version": "p14-defs-v1",
+        "generated_at": "2026-12-22T15:33:59.946000+00:00",
+        "range": {
+          "key": "7d",
+          "from": "2026-12-16",
+          "to": "2026-12-22",
+          "timezone": "Asia/Shanghai"
+        },
+        "filters": {},
+        "empty": true,
+        "metrics": {
+          "valid_answers": {
+            "value": 0,
+            "num": 0,
+            "den": null,
+            "sufficient": false
+          },
+          "first_independent_accuracy": {
+            "value": null,
+            "num": 0,
+            "den": 0,
+            "sufficient": false
+          },
+          "hinted_accuracy": {
+            "value": null,
+            "num": 0,
+            "den": 0,
+            "sufficient": false
+          },
+          "overall_accuracy": {
+            "value": null,
+            "num": 0,
+            "den": 0,
+            "sufficient": false
+          },
+          "scene_phase_accuracy": {
+            "phase_1": {
+              "attempts": 0,
+              "independent_correct": 0,
+              "independent_rate": null,
+              "sufficient": false
+            },
+            "phase_2": {
+              "attempts": 0,
+              "independent_correct": 0,
+              "independent_rate": null,
+              "sufficient": false
+            },
+            "num": 0,
+            "den": 0,
+            "value": null,
+            "sufficient": false
+          },
+          "wrong_remastery_rate": {
+            "value": null,
+            "num": 0,
+            "den": 0,
+            "sufficient": false
+          },
+          "review_completion_rate": {
+            "value": null,
+            "num": 0,
+            "den": 0,
+            "sufficient": false
+          },
+          "effective_study_minutes": {
+            "value": 0.0,
+            "seconds": 0,
+            "num": 0,
+            "den": null,
+            "sufficient": false
+          },
+          "new_words_distinct": {
+            "value": 0,
+            "num": 0,
+            "den": null,
+            "sufficient": false,
+            "words": []
+          },
+          "review_words_distinct": {
+            "value": 0,
+            "num": 0,
+            "den": null,
+            "sufficient": false,
+            "words": []
+          },
+          "vocab_learn_events": {
+            "value": 0,
+            "num": 0,
+            "den": null,
+            "sufficient": false
+          },
+          "vocab_review_events": {
+            "value": 0,
+            "num": 0,
+            "den": null,
+            "sufficient": false
+          },
+          "checkins_distinct_days": {
+            "value": 0,
+            "num": 0,
+            "den": null,
+            "sufficient": false
+          }
+        },
+        "summary": {
+          "valid_answers": 0,
+          "independent_correct": 0,
+          "hinted_correct": 0,
+          "wrong": 0,
+          "duration_sec": 0,
+          "vocab_review": 0,
+          "checkin_days": 0,
+          "vocab_learn": 0
+        },
+        "by_type": {},
+        "calendar": [
+          {
+            "date": "2026-12-16",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-17",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-18",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-19",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-20",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-21",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          },
+          {
+            "date": "2026-12-22",
+            "has_data": false,
+            "events": 0,
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "review_events": 0,
+            "checkin": false,
+            "independent_rate": null
+          }
+        ],
+        "heatmap": [],
+        "weak_words": [],
+        "scene_performance": [],
+        "exam_reading_breakdown": [],
+        "trends": [
+          {
+            "date": "2026-12-16",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-17",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-18",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-19",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-20",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-21",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          },
+          {
+            "date": "2026-12-22",
+            "valid_answers": 0,
+            "independent_rate": null,
+            "review_events": 0,
+            "duration_sec": 0
+          }
+        ],
+        "due_forecast": {
+          "sufficient": false,
+          "reason": "当前统计范围内没有带 due_at/stability 的复习调度记录，无法预测到期分布。",
+          "windows": [
+            {
+              "window": "7d",
+              "due": null
+            },
+            {
+              "window": "14d",
+              "due": null
+            },
+            {
+              "window": "30d",
+              "due": null
+            }
+          ],
+          "backlog": null,
+          "scheduled_cards": 0,
+          "retrievability_examples": [],
+          "generated_at": "2026-12-22T15:33:59.945000+00:00",
+          "model": "p14-fsrs-variant-1",
+          "assumptions": "项目未发现官方 FSRS 调度器，仅有 fsrs_state/difficulty/stability/due_at 字段；P14 采用固定参数的 p14-fsrs-variant-1 用于可解释模拟与预测，不等同于官方 FSRS-5/6 权重产物。"
+        },
+        "streak": {
+          "current": 0,
+          "longest": 0,
+          "last_checkin": null,
+          "today_checked": false
+        },
+        "goals": {
+          "date": "2026-12-22",
+          "daily_goal_minutes": 20,
+          "daily_new_words": 10,
+          "weekly_goal_answers": 30,
+          "today_minutes": 0.0,
+          "today_new_words": 0,
+          "today_minutes_completion": 0.0,
+          "week_answers": 0
+        },
+        "today": {
+          "date": "2026-12-22",
+          "summary": {
+            "valid_answers": 0,
+            "independent_correct": 0,
+            "hinted_correct": 0,
+            "wrong": 0,
+            "duration_sec": 0,
+            "vocab_review": 0,
+            "checkin_days": 0,
+            "vocab_learn": 0
+          },
+          "metrics": {
+            "valid_answers": {
+              "value": 0,
+              "num": 0,
+              "den": null,
+              "sufficient": false
+            },
+            "first_independent_accuracy": {
+              "value": null,
+              "num": 0,
+              "den": 0,
+              "sufficient": false
+            },
+            "hinted_accuracy": {
+              "value": null,
+              "num": 0,
+              "den": 0,
+              "sufficient": false
+            },
+            "overall_accuracy": {
+              "value": null,
+              "num": 0,
+              "den": 0,
+              "sufficient": false
+            },
+            "scene_phase_accuracy": {
+              "phase_1": {
+                "attempts": 0,
+                "independent_correct": 0,
+                "independent_rate": null,
+                "sufficient": false
+              },
+              "phase_2": {
+                "attempts": 0,
+                "independent_correct": 0,
+                "independent_rate": null,
+                "sufficient": false
+              },
+              "num": 0,
+              "den": 0,
+              "value": null,
+              "sufficient": false
+            },
+            "wrong_remastery_rate": {
+              "value": null,
+              "num": 0,
+              "den": 0,
+              "sufficient": false
+            },
+            "review_completion_rate": {
+              "value": null,
+              "num": 0,
+              "den": 0,
+              "sufficient": false
+            },
+            "effective_study_minutes": {
+              "value": 0.0,
+              "seconds": 0,
+              "num": 0,
+              "den": null,
+              "sufficient": false
+            },
+            "new_words_distinct": {
+              "value": 0,
+              "num": 0,
+              "den": null,
+              "sufficient": false,
+              "words": []
+            },
+            "review_words_distinct": {
+              "value": 0,
+              "num": 0,
+              "den": null,
+              "sufficient": false,
+              "words": []
+            },
+            "vocab_learn_events": {
+              "value": 0,
+              "num": 0,
+              "den": null,
+              "sufficient": false
+            },
+            "vocab_review_events": {
+              "value": 0,
+              "num": 0,
+              "den": null,
+              "sufficient": false
+            },
+            "checkins_distinct_days": {
+              "value": 0,
+              "num": 0,
+              "den": null,
+              "sufficient": false
+            }
+          },
+          "calendar": []
+        },
+        "comparison": {
+          "previous_range": {
+            "from": "2026-12-09",
+            "to": "2026-12-15"
+          },
+          "current_answers": 0,
+          "previous_answers": 0,
+          "answers_delta": 0,
+          "current_independent_rate": null,
+          "previous_independent_rate": null,
+          "independent_rate_delta": null,
+          "trend_note": "样本不足，不做趋势判断",
+          "prediction_used": false
+        },
+        "fsrs_model": {
+          "model": "p14-fsrs-variant-1",
+          "note": "项目未发现官方 FSRS 调度器，仅有 fsrs_state/difficulty/stability/due_at 字段；P14 采用固定参数的 p14-fsrs-variant-1 用于可解释模拟与预测，不等同于官方 FSRS-5/6 权重产物。"
+        },
+        "cache": {
+          "hit": false,
+          "key": "f66891fdbc5d66b130d76eb0",
+          "data_version": "0-0-0-0",
+          "instance_id": "inst-da2e0bfda10b"
+        }
+      },
+      "stored_at": "2026-12-22T15:33:59.950000+00:00"
+    }
+  }
+}

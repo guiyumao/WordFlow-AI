@@ -1,0 +1,106 @@
+{
+  "counts": {
+    "p12_assets_total": 11,
+    "p12_asset_versions_total": 12,
+    "p12_assets_approved_current": 11,
+    "p12_scenes_total": 6,
+    "p12_scenes_published": 5,
+    "p12_scenes_published_clean": 5,
+    "p12_published_bindings": 20,
+    "p12_published_bindings_ok": 20,
+    "p12_published_scene_versions": [
+      1,
+      1,
+      1,
+      1,
+      1
+    ],
+    "p12_distinct_words": 3,
+    "p12_distinct_senses": 5,
+    "p12_stage_sentence_counts": {
+      "understand": 5,
+      "recall": 5,
+      "transfer": 5,
+      "review": 5
+    },
+    "p12_published_scene_titles": {
+      "p12-abort-video": "舰长，我们必须中止（Tears of Steel 授权测试片段）",
+      "p12-faults": "故障回退测试（故意损坏音频/视频，仅验收）",
+      "p12-same-phrase": "同一短语 · 两种例句与资源",
+      "p12-strong-wind": "强风 · 机场风向袋",
+      "p12-wind-usb": "绕线 · USB 线"
+    },
+    "legacy_scene_photos_entries": 58,
+    "legacy_scene_photos_present": 58,
+    "legacy_scene_photos_stage_counts": {
+      "second": 16,
+      "first": 42
+    },
+    "legacy_scene_photos_license_counts": {
+      "CC BY 3.0": 2,
+      "CC BY-SA 3.0": 15,
+      "CC BY-SA 4.0": 16,
+      "CC0": 10,
+      "CC BY 2.0": 9,
+      "Public domain": 3,
+      "CC BY-SA 2.0": 3
+    },
+    "legacy_clips": 6,
+    "legacy_clip_sentence_rows": 26,
+    "legacy_clips_total_bytes": 4080931,
+    "android_res_media_files": 5,
+    "vocab_manifest_packs": 6,
+    "vocab_manifest_declared_words": 22,
+    "vocab_manifest_total_shipped_words": 22,
+    "vocab_manifest_status": "SELF_AUTHORED_DEMO",
+    "vocab_manifest_target_status": "BLOCKED_EXTERNAL_SOURCE",
+    "vocab_word_rows_with_data_files": 0,
+    "vocab_actual_words_in_data_files": 0,
+    "word_heads_seen": 78,
+    "senses_seen": 6,
+    "collocations_seen": 6,
+    "backend_scene_cache_files": 16,
+    "backend_scene_cache_bytes": 2189392,
+    "backend_scene_cache_media_files": 11,
+    "backend_scene_cache_audit_index_entries": 11,
+    "backend_scene_cache_slots": 3
+  },
+  "issues": {
+    "missing_count": 0,
+    "mismatches_count": 0,
+    "corrupted_count": 0,
+    "duplicates_count": 2,
+    "unverified_authorization_count": 13,
+    "cache_issues_count": 0
+  },
+  "license": {
+    "p12_published_asset_licenses": {
+      "CC BY 3.0": 2,
+      "PROJECT_TEST_ASSET": 6,
+      "CC0-1.0": 4,
+      "CC BY-SA 3.0": 4,
+      "CC BY-SA 4.0": 4
+    },
+    "legacy_scene_photos_licenses": {
+      "CC BY 3.0": 2,
+      "CC BY-SA 3.0": 15,
+      "CC BY-SA 4.0": 16,
+      "CC0": 10,
+      "CC BY 2.0": 9,
+      "Public domain": 3,
+      "CC BY-SA 2.0": 3
+    },
+    "legacy_clip_film_license": "CC BY 3.0",
+    "p12_unverified_count": 0,
+    "legacy_unverified_scene_photos_count": 0,
+    "media_scene_cache_unverified_count": 8,
+    "android_res_unverified_count": 5,
+    "note": "legacy scene_photos/clips 有作者/许可/来源字段，但未绑定到 P12 sceneId/内容版本/义项/句子指纹，也未经过 P12 审核；不得当作 P12 已验证覆盖。"
+  },
+  "coverage": {
+    "published_scene_with_reliable_media_ratio": "5/5",
+    "published_binding_valid_ratio": "20/20",
+    "legacy_scene_photos_bound_to_p12": "0/58",
+    "legacy_clips_bound_to_p12": "0/6"
+  }
+}

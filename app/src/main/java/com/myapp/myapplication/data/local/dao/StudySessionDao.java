@@ -24,4 +24,11 @@ public interface StudySessionDao {
 
     @Query("SELECT COALESCE(SUM(duration_sec), 0) FROM study_session WHERE started_at >= :sinceMs")
     LiveData<Integer> observeTotalSecondsSince(long sinceMs);
+
+    @Query("SELECT COALESCE(SUM(duration_sec), 0) FROM study_session")
+    LiveData<Integer> observeTotalSeconds();
+
+    /** Most recent sessions of one module, used by instrumentation checks on session logging. */
+    @Query("SELECT * FROM study_session WHERE module_type = :moduleType ORDER BY started_at DESC LIMIT 5")
+    List<StudySessionEntity> recentByModuleSync(String moduleType);
 }

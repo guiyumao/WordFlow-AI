@@ -6,7 +6,10 @@ from tempfile import TemporaryDirectory
 # Tests use a new database and never make calls to the user's configured AI provider.
 # Set WF_TEST_DATABASE_URL to run the same suite against a real, disposable PostgreSQL
 # database (LAN/production verification); otherwise a throw-away SQLite file is used.
-_pg_url = os.environ.get("WF_TEST_DATABASE_URL", "").strip()
+_pg_url = (
+    os.environ.get("WF_TEST_DATABASE_URL", "").strip()
+    or os.environ.get("CLOUDBASE_TEST_DATABASE_URL", "").strip()
+)
 if _pg_url:
     os.environ["DATABASE_URL"] = _pg_url
     _workspace = None
@@ -26,6 +29,13 @@ def pytest_sessionstart(session):
     """
     if not _pg_url:
         return
+    from app.database.session import data_backend_name
+
+    # A CloudBase target is the migrated production dataset: never TRUNCATE it.
+    # Cloud tests there use qa_* fixtures and delete their own rows.
+    if data_backend_name() == "cloudbase":
+        return
+
     from alembic import command
     from alembic.config import Config
     from sqlalchemy import text

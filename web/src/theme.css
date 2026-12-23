@@ -183,6 +183,9 @@ a { color: var(--green-strong); text-underline-offset: .2em; overflow-wrap: anyw
 .between { justify-content: space-between; }
 .workspace { width: min(1080px, calc(100% - 40px)); margin: 1.4rem auto 4rem; }
 .page-kicker { margin-bottom: .85rem; color: var(--muted); font-weight: 600; font-size: .83rem; }
+.page-head { display: flex; align-items: center; justify-content: space-between; gap: .75rem; flex-wrap: wrap; margin-bottom: .85rem; }
+.page-head .page-kicker { margin-bottom: 0; }
+.refresh-data { white-space: nowrap; flex: 0 0 auto; }
 .page-kicker span { color: #57735e; margin: 0 .45rem; }
 .welcome, .study-welcome {
   position: relative;
@@ -349,7 +352,7 @@ a { color: var(--green-strong); text-underline-offset: .2em; overflow-wrap: anyw
 .study-buddy form { align-items: end; }
 .study-buddy form label { flex: 1 1 210px; }
 .practice-history { list-style: none; padding: 0; margin: .65rem 0 1rem; border-top: 1px solid var(--line); }
-.practice-history li { display: flex; justify-content: space-between; align-items: baseline; flex-wrap: wrap; gap: .25rem .75rem; padding: .7rem .18rem; border-bottom: 1px solid var(--line); }
+.practice-history li { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: .25rem .75rem; padding: .7rem .18rem; border-bottom: 1px solid var(--line); }
 .practice-history li b { font-weight: 670; }
 .practice-history .muted { overflow-wrap: anywhere; }
 @media (max-width: 440px) {
@@ -360,3 +363,317 @@ a { color: var(--green-strong); text-underline-offset: .2em; overflow-wrap: anyw
 .study-welcome > p:not(.eyebrow) { margin: .3rem 0 0; }
 .study-buddy h2 { margin: 0; }
 .study-buddy form { display: flex; flex-wrap: wrap; gap: .5rem; }
+
+/* P10 learner portal */
+.learner-tabs { margin: 0 0 1rem; }
+.learner-tabs button { padding-inline: .8rem; white-space: nowrap; }
+.learner-tabs button[aria-current="page"] { background: var(--green); border-color: var(--green); color: #fffdf7; }
+.learner-tabs button[aria-current="page"]:hover:not(:disabled) { background: var(--green-strong); color: #fffdf7; }
+.checkin-days { list-style: none; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: .4rem; padding: 0; margin: .75rem 0 0; }
+.checkin-days li { display: grid; justify-items: center; gap: .15rem; padding: .45rem .2rem; border: 1px solid var(--line); border-radius: .6rem; font-size: .8rem; background: var(--paper); }
+.checkin-days li.checked { background: var(--leaf); border-color: var(--green); color: var(--green-strong); font-weight: 650; }
+.practice-panel .masked { font-size: 1.14rem; line-height: 1.6; color: var(--ink); margin: .35rem 0; }
+.practice-panel .english { margin: .3rem 0 .1rem; }
+.practice-panel form { margin-top: .4rem; }
+.inline-list { list-style: none; padding: 0; margin: .5rem 0 0; display: grid; gap: .45rem; }
+.inline-list li { padding: .55rem .75rem; border: 1px solid var(--line); border-radius: .6rem; background: #fbfaf3; }
+.lesson small { display: block; color: var(--green); font-weight: 650; font-size: .78rem; }
+@media (max-width: 860px) { .scene-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+@media (max-width: 640px) { .scene-grid, .metrics { grid-template-columns: 1fr; } .learner-tabs button { flex: 1 1 40%; } }
+@media (prefers-reduced-motion: reduce) { button { transition: none; } }
+
+/* P11 personalized study */
+.p11 { display: grid; gap: 1rem; }
+.p11 .box { margin: 0; }
+.p11-quick { margin: .5rem 0; }
+.p11-form { display: grid; gap: .6rem; margin: .6rem 0; }
+.p11-form label { display: grid; gap: .25rem; font-size: .9rem; }
+.p11-task-head { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+.p11-tag { display: inline-block; padding: .1rem .5rem; border-radius: 999px; background: var(--leaf); color: var(--green-strong); font-size: .76rem; font-weight: 650; border: 1px solid var(--green); }
+.p11-tag.ghost { background: transparent; color: var(--ink); border-color: var(--line); font-weight: 500; }
+.p11-tasks li { display: grid; gap: .3rem; }
+.p11-tasks li.done { opacity: .72; }
+.p11-tasks li.done b { text-decoration: line-through; }
+.p11-deferred { margin-top: .6rem; }
+.p11-options { flex-wrap: wrap; }
+.p11-options button { text-align: left; }
+.p11-weak li { display: grid; gap: .3rem; }
+.p11-coach-resp { margin-top: .8rem; padding: .9rem 1rem; border: 1px solid var(--line); border-radius: .7rem; background: #fbfaf3; }
+.p11-exercise { margin-top: .5rem; padding: .6rem .8rem; border: 1px dashed var(--green); border-radius: .6rem; background: var(--paper); }
+.p11-metrics { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: .75rem; margin-top: .6rem; }
+.p11-metric { border: 1px solid var(--line); border-radius: .7rem; padding: .8rem .9rem; background: #fbfaf3; }
+.p11-metric h3, .p11-metric h4 { margin: 0 0 .3rem; display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+.p11-big { font-size: 1.35rem; font-weight: 700; margin: .2rem 0; color: var(--ink); }
+.p11-dim { margin-top: 1rem; }
+@media (max-width: 640px) { .p11-form input, .p11-form select { width: 100%; } }
+
+/* ============================================================
+ * 通用动效工具类（复刻 React Bits / Aceternity / Motion Primitives /
+ * Libraries.dev 经典范式，纯 CSS + Vue，零额外依赖）
+ * 延迟可用 style="--d:.08s" 覆盖
+ * ============================================================ */
+
+/* 1. 入场渐入上移 */
+.anim-fade-up {
+  opacity: 0;
+  animation: wfFadeUp .38s cubic-bezier(.22,.61,.36,1) forwards;
+  animation-delay: var(--d, 0s);
+}
+@keyframes wfFadeUp {
+  from { opacity: 0; transform: translateY(18px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+/* 2. 按压回弹 */
+.anim-press { transition: transform .18s cubic-bezier(.34,1.56,.64,1); }
+.anim-press:active { transform: scale(.965); }
+
+/* 3. 卡片悬浮抬升：hover 上移加深阴影，按下回弹 */
+.card-lift { transition: transform .22s ease, box-shadow .22s ease; }
+.card-lift:hover:not(:disabled) { transform: translateY(-4px); box-shadow: 0 14px 28px #3842321f, 0 3px 8px #38423212; }
+.card-lift:active { transform: translateY(-1px) scale(.99); }
+
+/* 4. AI 思考光球：三点错落弹跳（Thinking orbs） */
+.think-dots { display: inline-flex; align-items: center; gap: 8px; padding: 4px 2px; }
+.think-dot {
+  width: 9px; height: 9px; border-radius: 50%;
+  background: var(--green);
+  animation: wfThinkBounce 1.15s ease-in-out infinite;
+}
+.think-dot:nth-child(2) { animation-delay: .16s; background: var(--green-strong); }
+.think-dot:nth-child(3) { animation-delay: .32s; background: var(--control); }
+@keyframes wfThinkBounce {
+  0%, 60%, 100% { transform: translateY(0); opacity: .55; }
+  30%           { transform: translateY(-9px); opacity: 1; }
+}
+
+/* 5. 流光边框：高光沿边缘流动（Border beam） */
+.beam-border { position: relative; border-radius: .95rem; background: var(--paper); overflow: hidden; }
+.beam-border::before {
+  content: ""; position: absolute; inset: 0; border-radius: inherit; padding: 2px;
+  background: linear-gradient(120deg, transparent 20%, rgba(46,89,68,.5) 50%, transparent 80%);
+  background-size: 220% 100%; background-position: 120% 0;
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor; mask-composite: exclude;
+  animation: wfBeamFlow 2.4s linear infinite; pointer-events: none;
+}
+@keyframes wfBeamFlow { 0% { background-position: 120% 0; } 100% { background-position: -120% 0; } }
+
+/* 6. 按钮高光扫过 */
+.btn-sheen { position: relative; overflow: hidden; }
+.btn-sheen::after {
+  content: ""; position: absolute; top: 0; left: -80%; width: 62%; height: 100%;
+  background: linear-gradient(115deg, transparent, rgba(255,255,255,.46), transparent);
+  transform: skewX(-18deg); transition: left .34s ease; pointer-events: none;
+}
+.btn-sheen:active::after { left: 130%; }
+
+/* 既有可点卡片/按钮：补按压回弹，不改动结构、配色与尺寸 */
+.lesson { transition: transform .18s ease, box-shadow .2s ease, background-color .16s ease; }
+.lesson:active { transform: scale(.975); }
+.primary { transition: transform .18s cubic-bezier(.34,1.56,.64,1), background-color .16s ease, border-color .16s ease; }
+.primary:active:not(:disabled) { transform: scale(.97); }
+/* 同时挂了 anim-press 的主按钮，统一按 anim-press 的 .965 回弹 */
+.primary.anim-press:active { transform: scale(.965); }
+
+/* 减弱动效：关掉位移与过渡，但保留“不位移”的可见反馈（背景/描边/阴影/亮度），不动布局 */
+@media (prefers-reduced-motion: reduce) {
+  .anim-fade-up {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  .think-dot, .beam-border::before, .btn-sheen::after { animation: none !important; }
+  .beam-border::before { display: none; }
+  .beam-border { border: 1px solid var(--line); }
+  .anim-press, .card-lift, .lesson, .primary, .btn-sheen::after { transition: none !important; }
+  .anim-press:active, .card-lift:hover, .card-lift:active,
+  .lesson:active, .primary:active, .primary.anim-press:active { transform: none !important; }
+  .card-lift:hover:not(:disabled) { box-shadow: 0 10px 22px #38423222, 0 2px 6px #38423214; }
+  .btn-sheen:active::after { left: -80%; }
+  .anim-press:active, .primary.anim-press:active, .lesson:active { filter: brightness(.955); }
+  .lesson:hover:not(:disabled) { background: #e7eee1; }
+}
+
+/* ============================================================
+ * 产品介绍首屏（参考豆包官网落地页的结构：大标题 + 一句话价值 +
+ * 主次 CTA + 产品预览 + 分段功能卡 + 收尾 CTA）
+ * 色彩只复用 --green / --green-strong / --paper / --leaf / --muted / --line / --shadow
+ * ============================================================ */
+.intro-page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  padding-bottom: env(safe-area-inset-bottom);
+  background:
+    radial-gradient(880px 420px at 50% -6%, #eef4e7 0%, rgba(238, 244, 231, 0) 72%),
+    var(--paper);
+}
+.intro-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  width: min(1080px, 100%);
+  margin: 0 auto;
+  padding: 18px clamp(16px, 4vw, 40px);
+}
+.intro-skip {
+  min-height: 38px;
+  padding: .3rem .7rem;
+  border-color: transparent;
+  background: transparent;
+  color: var(--muted);
+  font-weight: 600;
+  font-size: .84rem;
+  text-decoration: underline;
+  text-underline-offset: .22em;
+}
+.intro-skip:hover:not(:disabled) { border-color: transparent; background: var(--leaf); color: var(--green-strong); }
+
+.intro-hero {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: clamp(26px, 6vw, 62px) clamp(16px, 4vw, 40px) clamp(18px, 3vw, 30px);
+  text-align: center;
+}
+.intro-hero h1 {
+  margin: .4rem 0 1rem;
+  font-family: "Songti SC", "Noto Serif CJK SC", Georgia, serif;
+  font-size: clamp(2.45rem, 7.6vw, 4.5rem);
+  font-weight: 700;
+  letter-spacing: -.045em;
+  line-height: 1.14;
+}
+.intro-lead {
+  max-width: 33em;
+  margin: 0 auto;
+  color: #415848;
+  font-size: clamp(.98rem, 2.2vw, 1.1rem);
+}
+.intro-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: .7rem;
+  margin: 1.55rem 0 .9rem;
+}
+.intro-actions .primary { min-width: 10.4rem; min-height: 48px; border-radius: .85rem; }
+.intro-ghost {
+  display: inline-flex;
+  align-items: center;
+  min-height: 48px;
+  padding: 0 1.15rem;
+  border: 1px solid var(--line);
+  border-radius: .85rem;
+  background: var(--paper);
+  color: var(--green-strong);
+  font-weight: 650;
+  text-decoration: none;
+  transition: border-color .16s ease, background-color .16s ease;
+}
+.intro-ghost:hover { border-color: var(--green); background: #edf2e5; }
+.intro-points {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: .45rem;
+  padding: 0;
+  margin: .5rem 0 0;
+  list-style: none;
+}
+.intro-points li {
+  padding: .3rem .72rem;
+  border: 1px solid #d5dfcc;
+  border-radius: 999px;
+  background: var(--leaf);
+  color: var(--green-strong);
+  font-size: .79rem;
+  font-weight: 650;
+}
+
+/* Product preview: a quiet mock of one lesson card, no screenshots or remote images. */
+.intro-shot {
+  width: min(600px, calc(100% - 32px));
+  margin: clamp(18px, 3.4vw, 34px) auto 0;
+  padding: clamp(18px, 3vw, 28px);
+  border: 1px solid var(--line);
+  border-radius: 1.2rem;
+  background: var(--paper);
+  box-shadow: 0 18px 40px #38423214, 0 2px 8px #3842320f;
+}
+.intro-shot-en {
+  margin: .1rem 0 .3rem;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.28rem, 3.2vw, 1.7rem);
+  line-height: 1.35;
+  color: var(--ink);
+}
+.intro-shot-zh { margin: 0 0 .85rem; color: var(--muted); font-size: .92rem; }
+.intro-shot-row { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .75rem; }
+.intro-shot-hint { color: var(--muted); font-size: .82rem; }
+
+.intro-features {
+  width: min(1080px, 100%);
+  margin: 0 auto;
+  padding: clamp(28px, 6vw, 64px) clamp(16px, 4vw, 40px) clamp(10px, 2vw, 18px);
+  scroll-margin-top: 1rem;
+}
+.intro-section-head { text-align: center; margin-bottom: clamp(16px, 2.6vw, 26px); }
+.intro-section-head h2 { margin: 0 0 .4rem; font-size: clamp(1.5rem, 3.6vw, 2.1rem); letter-spacing: -.03em; }
+.intro-section-head p { margin: 0 auto; max-width: 34em; color: var(--muted); }
+.intro-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .85rem; }
+.intro-card {
+  padding: clamp(16px, 2.5vw, 25px);
+  border: 1px solid var(--line);
+  border-radius: 1.05rem;
+  background: var(--paper);
+  box-shadow: var(--shadow);
+}
+.intro-no {
+  margin: 0;
+  color: var(--green);
+  font-size: .73rem;
+  font-weight: 760;
+  letter-spacing: .14em;
+}
+.intro-card h3 { margin: .3rem 0 .42rem; font-size: 1.14rem; }
+.intro-card > p:last-child { margin: 0; color: var(--muted); font-size: .9rem; }
+
+.intro-close {
+  width: min(1080px, 100%);
+  margin: 0 auto;
+  padding: clamp(24px, 5vw, 48px) clamp(16px, 4vw, 40px) clamp(28px, 6vw, 64px);
+}
+.intro-close-card {
+  display: grid;
+  justify-items: start;
+  gap: .55rem;
+  padding: clamp(22px, 4vw, 42px);
+  border: 1px solid #d0dac9;
+  border-radius: 1.2rem;
+  background: var(--leaf);
+}
+.intro-close-card h2 { margin: 0; font-size: clamp(1.4rem, 3.4vw, 2rem); letter-spacing: -.03em; }
+.intro-close-card p { margin: 0 0 .25rem; max-width: 34em; color: #415848; }
+.intro-close-card .primary { min-width: 9.6rem; min-height: 46px; border-radius: .8rem; }
+
+.intro-foot {
+  width: min(1080px, 100%);
+  margin: 0 auto;
+  padding: 0 clamp(16px, 4vw, 40px) clamp(22px, 4vw, 40px);
+  color: var(--muted);
+  font-size: .78rem;
+  text-align: center;
+}
+
+@media (max-width: 720px) {
+  .intro-hero { text-align: left; padding-top: 18px; }
+  .intro-lead { margin: 0; }
+  .intro-actions { justify-content: flex-start; }
+  .intro-actions .primary, .intro-ghost { flex: 1 1 9.5rem; justify-content: center; }
+  .intro-points { justify-content: flex-start; }
+  .intro-grid { grid-template-columns: 1fr; }
+  .intro-section-head { text-align: left; }
+  .intro-bar { padding: 14px 16px; }
+}

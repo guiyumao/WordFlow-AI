@@ -14,6 +14,16 @@ class Settings(BaseSettings):
     db_max_overflow: int = 5
     db_pool_recycle_sec: int = 1800
 
+    # CloudBase PostgreSQL gateway (SHARED instances have no TCP endpoint).
+    # DATABASE_URL=postgresql+cloudbase://<envId> switches data backend; env id is
+    # taken from the URL host, credentials are never part of the URL.
+    cloudbase_env_id: str = ""
+    cloudbase_api_key: str = Field(default="", repr=False)
+    cloudbase_gateway_url: str = ""
+    cloudbase_timeout_sec: float = 10.0
+    cloudbase_read_retries: int = 2
+    cloudbase_auto_migrate: bool = True
+
     # Optional shared secret for the pre-1.3 single-user deployment. The multi-user
     # deployment relies on per-user JWTs instead; leave this empty only for a local
     # development box. An empty value disables the X-Client-Token check entirely, so
@@ -75,12 +85,44 @@ class Settings(BaseSettings):
     # text/geometry scorer; the model never downloads itself.
     scene_clip_dir: str = ""
 
+    # P11 AI learning coach. Default is the deterministic offline mock: no paid model
+    # call is made unless another mode is explicitly configured and authorized.
+    p11_ai_mode: str = "mock"  # mock | replay | real
+    p11_ai_rate_limit: int = 20
+    p11_ai_rate_window_sec: int = 300
+    p11_ai_timeout_sec: float = 8.0
+
+    # P12 contextual media library (file-backed, no DB DDL).
+    p12_data_dir: str = "p12_data"
+
+    # P13 exam/reading/writing/speaking store (file-backed, isolated from legacy DB).
+    p13_data_dir: str = "p13_data"
+    p13_ai_mode: str = "mock"  # mock | real (real is refused unless explicitly authorized)
+    p13_import_max_bytes: int = 8 * 1024 * 1024
+    # P14 analytics/reports store (SQLite file inside p14_data_dir, no legacy DDL).
+    p14_data_dir: str = "p14_data"
+    p14_ai_mode: str = "mock"  # mock | real (real is refused unless explicitly authorized)
+    p14_ai_budget_usd: float = 0.0
+
     def model_post_init(self, __context):
         if self.llm_windows_key and self.llm_provider == "deepseek":
             if self.llm_base_url.rstrip("/") != "https://api.deepseek.com":
                 raise ValueError("DeepSeek 本机密钥只允许使用官方接口")
             from app.core.deepseek_key import read
             self.llm_api_key = read()
+
+    # P15 发布加固配置
+    cors_allowed_origins: str = (
+        "http://127.0.0.1:5173,http://localhost:5173,"
+        "http://127.0.0.1:4173,http://localhost:4173"
+    )
+    max_request_body_bytes: int = 32 * 1024 * 1024
+    rate_limit_enabled: bool = True
+    rate_limit_per_minute: int = 6000
+    auth_rate_limit_per_minute: int = 600
+    rate_limit_window_sec: int = 60
+    trust_proxy_headers: bool = False
+    security_headers_enabled: bool = True
 
     model_config = SettingsConfigDict(
         env_file=".env",

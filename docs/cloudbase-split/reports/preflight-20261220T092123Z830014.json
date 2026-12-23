@@ -1,0 +1,33 @@
+{
+  "title": "CloudBase 迁移预检",
+  "generated_at": "2026-12-20T09:21:23.830014+00:00",
+  "generated_at_stamp": "20261220T092123Z830014",
+  "status": "PASS",
+  "target": "cloudbase(env=large-thrush-d8gil8soie2e28e0e)",
+  "source": "无备份快照",
+  "alembic": "实际=空 head=0009",
+  "credential_status": "已设置",
+  "checks": {
+    "gateway_select_1": true,
+    "public_objects": {
+      "tables": [
+        "spatial_ref_sys"
+      ],
+      "sequences": []
+    },
+    "business_tables_present": 0,
+    "alembic_head": false,
+    "source_tables": 0,
+    "source_rows": 0,
+    "estimated_ddl_statements": 119,
+    "pending_insert_rows": 0,
+    "diff_plan": []
+  },
+  "errors": [],
+  "warnings": [
+    "未找到备份快照；请先运行 backup，preflight 跳过源行数统计"
+  ],
+  "notes": [
+    "diff_plan 中 target=null 表示云端 schema 尚未建立，无法逐表比对"
+  ]
+}

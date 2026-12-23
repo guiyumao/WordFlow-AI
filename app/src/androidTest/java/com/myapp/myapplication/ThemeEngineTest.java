@@ -117,7 +117,8 @@ public class ThemeEngineTest {
                 assertTrue(prefs.needsLegacyThemeMigration());
                 assertEquals(mode != null && !"invalid".equals(mode), prefs.migrateLegacyTheme(mode));
                 ThemePreferences reloaded = new ThemePreferences(isolated);
-                assertEquals("light".equals(mode) ? ThemeType.LIGHT : ThemeType.TECH, reloaded.theme());
+                assertEquals("light".equals(mode) ? ThemeType.LIGHT :
+                        "dark".equals(mode) ? ThemeType.TECH : ThemeType.FOREST, reloaded.theme());
                 assertEquals("system".equals(mode), reloaded.followSystem());
                 assertFalse(reloaded.needsLegacyThemeMigration());
                 assertFalse(reloaded.migrateLegacyTheme("light"));

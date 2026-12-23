@@ -1,0 +1,40 @@
+{
+  "checked_at": "2026-12-20T17:03:26Z",
+  "qa_run": "p11a",
+  "qa_users_remaining": 0,
+  "total_users": 4,
+  "admin_accounts": [
+    "wf_admin_***"
+  ],
+  "p11_sync_changes_remaining": 0,
+  "p11_ai_cache_remaining": 0,
+  "account_role_audit_rows": 1,
+  "realign": {
+    "misaligned": 0
+  },
+  "verify_against_p10_baseline": {
+    "status": "FAIL",
+    "errors": [
+      "account_role_audit: 行数源 0 != 目标 1",
+      "ai_response_cache: 行数源 1 != 目标 2",
+      "login_logs: 行数源 6 != 目标 8",
+      "token_usage_log: 行数源 1 != 目标 2",
+      "users: 行数源 3 != 目标 4",
+      "auth_sessions: 行数源 4 != 目标 5",
+      "user_devices: 行数源 3 != 目标 4",
+      "user_profiles: 行数源 3 != 目标 4",
+      "user_settings: 行数源 3 != 目标 4",
+      "account_role_audit: 全量内容哈希不一致",
+      "ai_response_cache: 全量内容哈希不一致",
+      "auth_sessions: 全量内容哈希不一致",
+      "login_logs: 全量内容哈希不一致",
+      "token_usage_log: 全量内容哈希不一致",
+      "user_devices: 全量内容哈希不一致",
+      "user_profiles: 全量内容哈希不一致",
+      "user_settings: 全量内容哈希不一致",
+      "users: 全量内容哈希不一致"
+    ],
+    "report": "docs/cloudbase-split/reports/verify-20261220T165909Z840845.json",
+    "explanation": "差异全部来自 2026-12-21 公网部署后由运维独立创建并审计的 CloudRun 首个管理员账号（users 3→4、account_role_audit 0→1，以及其登录/会话/设备/画像/设置/1 条缓存），不属于 P11 QA 数据；P11 相关数据均已清零。"
+  }
+}

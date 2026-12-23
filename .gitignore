@@ -53,6 +53,7 @@ wordflow-backend/.env.local
 /docs/*.docx
 /tools/pydeps/
 /wordflow-backend/backup/
+/docs/cloudbase-split/backup/
 /wordflow-backend/_probe/
 /wordflow-backend/probe_*.jpg
 /wordflow-backend/media/
@@ -66,3 +67,8 @@ wordflow-backend/.env.local
 *.class
 *.dex
 *.idsig
+
+# Local probe/debug artifacts (never committed or deployed)
+/wordflow-backend/_*
+/web/_*.out
+/web/_*.err

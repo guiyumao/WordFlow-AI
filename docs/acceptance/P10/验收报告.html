@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WordFlow AI · P10 可视化验收报告</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#1c2333;--muted:#5b6478;--line:#e3e7ef;--brand:#3b5bdb;--ok:#0f8a5f;--okbg:#e6f7ef;--bad:#c92a2a;--badbg:#fdecec;--blocked:#a15c00;--blockedbg:#fff4e0;--na:#4b5563;--nabg:#eef0f4}
+*{box-sizing:border-box}body{margin:0;font:15px/1.65 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(135deg,#1f2a5a,#3b5bdb);color:#fff;padding:32px 24px}
+header .wrap,main{max-width:1180px;margin:0 auto}header h1{margin:0 0 6px;font-size:26px}header p{margin:4px 0;opacity:.9}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:8px 16px;overflow:auto;white-space:nowrap}
+nav a{color:var(--brand);text-decoration:none;margin-right:16px;font-size:14px}nav a:hover{text-decoration:underline}
+main{padding:20px 16px 60px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:18px 0;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+h2{margin:0 0 12px;font-size:20px;border-left:4px solid var(--brand);padding-left:10px}
+h3{font-size:16px;margin:18px 0 8px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{background:#f8f9fc;font-weight:600;color:var(--muted);white-space:nowrap}
+.badge{display:inline-block;padding:1px 9px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.pass{background:var(--okbg);color:var(--ok)}.fail{background:var(--badbg);color:var(--bad)}.blocked{background:var(--blockedbg);color:var(--blocked)}.na{background:var(--nabg);color:var(--na)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.card{background:#fafbfe;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.card .k{font-size:12px;color:var(--muted)}.card .v{font-size:18px;font-weight:700;margin-top:2px}
+.note{background:#fff9e8;border:1px solid #f5e0a8;border-radius:10px;padding:10px 14px;font-size:14px;margin:10px 0}
+.okbox{background:#eefaf3;border:1px solid #b9e6cf;border-radius:10px;padding:10px 14px;font-size:14px;margin:10px 0}
+code{background:#f1f3f8;padding:1px 5px;border-radius:5px;font-size:13px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+figure{margin:0;background:#fafbfe;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+figure img{display:block;width:100%;height:auto;background:#eef1f6}
+figure.phone img{max-height:560px;object-fit:contain}
+figcaption{padding:8px 10px;font-size:13px;color:var(--muted)}figcaption b{color:var(--ink);display:block;margin-bottom:2px}
+ul{margin:6px 0;padding-left:20px}li{margin:3px 0}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:18px}@media(max-width:820px){.two{grid-template-columns:1fr}}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>WordFlow AI · P10 可视化验收报告</h1>
+<p>验收日期：2026-12-20 ｜ 工程：<code style="background:rgba(255,255,255,.18);color:#fff">C:\Users\wdx\AndroidStudioProjects\WordFlow-AI-P9</code>（基线 <code style="background:rgba(255,255,255,.18);color:#fff">a5cc316</code>）</p>
+<p>范围：Android 学堂线上场景同步 · 管理端场景生命周期 · 账号/缓存隔离 · Web 学习端与管理端 · CloudBase 数据一致性 · 24 项 E2E</p>
+</div></header>
+<nav>
+<a href="#summary">结论</a><a href="#features">新增与修复</a><a href="#tests">测试结果</a><a href="#e2e">24 项 E2E</a><a href="#cloud">云数据库</a><a href="#deliver">交付物</a><a href="#android">Android 截图</a><a href="#web">Web 截图</a><a href="#todo">未完成项</a>
+</nav>
+<main>
+
+<section id="summary">
+<h2>一、结论</h2>
+<div class="okbox"><b>P0 主链路已完成并在真实云端 + 模拟器 + 浏览器上闭环：</b>管理端发布 v1 → 改版 v2 → 回滚 v3 → 下架 → 重新上架；Android 学堂下拉刷新/节流/退避/分页/失败保留缓存/空列表与失败区分/冷启动离线/重试；账号 A→B→A 隔离与恢复；双端签到互通；双端场景练习记录互见。</div>
+<div class="note"><b>下一阶段完整发布：尚不具备。</b>Web 词汇/FSRS/计划/收藏跨端、AI 学习体验、管理端配图与数据面板未实现；24 项 E2E 中 <b>11 PASS · 2 BLOCKED · 11 NOT TESTED · 0 FAIL</b>；浏览器仅测 Chromium 引擎（系统 Chrome 159），Firefox/WebKit 与真机未测；Android Instrumentation 未运行。</div>
+<div class="cards">
+<div class="card"><div class="k">Android JVM 单测</div><div class="v">227 / 227</div><div class="k">41 classes · 0 fail · 0 skip</div></div>
+<div class="card"><div class="k">Android Lint</div><div class="v">0 errors</div><div class="k">634 warnings</div></div>
+<div class="card"><div class="k">后端 pytest</div><div class="v">205 passed</div><div class="k">13 skipped（既有 PG-only）</div></div>
+<div class="card"><div class="k">Web 真实后端浏览器</div><div class="v">20 / 20 PASS</div><div class="k">主流程 14 + 管理流程 6</div></div>
+<div class="card"><div class="k">云端 verify</div><div class="v">PASS</div><div class="k">errors=[] · 与基线一致</div></div>
+<div class="card"><div class="k">24 项 E2E</div><div class="v">11 PASS</div><div class="k">2 BLOCKED · 11 NOT TESTED</div></div>
+</div>
+</section>
+
+<section id="features">
+<h2>二、本次新增功能与修复缺陷</h2>
+<div class="two">
+<div>
+<h3>实际新增功能</h3>
+<ul>
+<li><b>Android 学堂同步</b>：下拉刷新（<code>PullRefreshScrollView</code>）、回前台按需刷新（5 分钟陈旧）、网络恢复自动补同步、15s 节流 + 2s→60s 指数退避、并发 in-flight 合并、200 条/页 × 最多 50 页整批替换、失败保留旧缓存、空列表 vs 失败明确区分、最近同步时间、重试按钮、磁盘缓存冷启动离线。</li>
+<li><b>缓存安全</b>：作用域 <code>{baseUrl}|{userId}</code>；退出登录/访客态 <code>wf_published_scenes</code> 清空；换服务器/换账号自动失效。</li>
+<li><b>按卡片身份打开</b>：<code>lesson_json</code> 携带 sceneId/version，<code>MemoryActivity.openLesson</code> 打开对应版本（保留同短语覆盖内置）。</li>
+<li><b>后端</b>：<code>unpublish</code>（reason 必填 422 42211，学习端隐藏）/ <code>relist</code>（版本不变恢复）及权限校验（403 40311）、offline 编辑 409。</li>
+<li><b>Web 学习端 <code>/learn</code></b>：今日签到（时区）、学习概览、已发布场景搜索、两阶段场景练习（UUID 幂等重试）、学习记录（分页 + /sync/pull 合并）、同步状态。</li>
+<li><b>Web 管理端</b>：下架/重新上架按钮、原因必填、后果确认文案；favicon 与标题。</li>
+<li><b>QA 治理</b>：按 run 创建/精确清理/0 residue 校验、夹具发布与负向校验脚本、序列对齐脚本。</li>
+<li><b>交付</b>：<code>-PwordflowP10QA=true</code> 隔离包、<code>Start-P10.cmd</code>/<code>Stop-P10.cmd</code>、<code>outputs/P10/</code>（APK×2、web-dist、SHA256SUMS、README）。</li>
+</ul>
+</div>
+<div>
+<h3>修复缺陷（11 项 + 5 项已知未修）</h3>
+<table>
+<tr><th>#</th><th>修复</th></tr>
+<tr><td>D1</td><td>退出登录残留上一账号线上场景磁盘缓存 → 作用域 + 退出清空</td></tr>
+<tr><td>D2</td><td>学堂仅进入页面同步一次 → 下拉/回前台/网络恢复/分页/退避</td></tr>
+<tr><td>D3</td><td>同短语卡片打开内置旧条目的回归保护（lesson_json 身份）</td></tr>
+<tr><td>D4/D5</td><td>两处单测夹具/断言修正（未放宽业务校验）</td></tr>
+<tr><td>D6</td><td>浏览器 W-06 网关 500 噪声与真实故障区分</td></tr>
+<tr><td>D7</td><td>浏览器脚本 A-ERR 点击超时 → 拆分 <code>p10-real-admin.mjs</code> 6/6 PASS</td></tr>
+<tr><td>D8</td><td>Web <code>/favicon.ico</code> 404 → 内联 data-URI favicon</td></tr>
+<tr><td>D9</td><td>清理后序列未对齐 → <code>_p10_realign.py</code> 后 verify PASS</td></tr>
+<tr><td>D10</td><td><code>Start-P10.cmd</code> 的 <code>timeout</code> 重定向报错 → <code>ping</code> 等待</td></tr>
+<tr><td>D11</td><td>CloudBase 网关 ConnectTimeout 抖动 → 重试 + 退避，不改业务</td></tr>
+</table>
+<p style="font-size:13px;color:var(--muted)">已知未修：U1 <code>MemoryActivity</code> 线上来源卡片头部文案仍显示「本地原创」（外观）；U2 同短语唯一约束（E2E-11 阻塞）；另见缺陷报告 U3–U5。</p>
+</div>
+</div>
+</section>
+
+<section id="tests">
+<h2>三、各端测试结果</h2>
+<table>
+<tr><th>端 / 项</th><th>命令或方式</th><th>结果</th></tr>
+<tr><td>Android JVM 单测</td><td><code>.\gradlew.bat :app:testDebugUnitTest</code></td><td><span class="badge pass">PASS</span> 227 tests / 41 classes / 0 fail / 0 error / 0 skip</td></tr>
+<tr><td>Android Lint</td><td><code>.\gradlew.bat :app:lintDebug</code></td><td><span class="badge pass">PASS</span> exit 0，0 errors / 634 warnings</td></tr>
+<tr><td>Android 构建</td><td><code>:app:assembleDebug</code> 与 <code>-PwordflowP10QA=true</code></td><td><span class="badge pass">PASS</span> debug 73,024,059 B（1.7.2 / 23）；isolated 72,836,759 B</td></tr>
+<tr><td>Android 模拟器实测</td><td>AVD Medium_Phone API 37，隔离包，真实云端 8019</td><td><span class="badge pass">PASS</span> 见第四节与 Android 截图</td></tr>
+<tr><td>Android Instrumentation</td><td>—</td><td><span class="badge na">NOT RUN</span> 本轮无仪器测试改动</td></tr>
+<tr><td>后端全量测试</td><td><code>.venv\Scripts\python.exe -m pytest tests -q</code></td><td><span class="badge pass">PASS</span> 205 passed, 13 skipped（含 P10 下架/上架/负向用例）</td></tr>
+<tr><td>Web 单测</td><td><code>npm test</code></td><td><span class="badge pass">PASS</span> 5 pass（纯逻辑，模拟/内存）</td></tr>
+<tr><td>Web 构建</td><td><code>npm run build</code></td><td><span class="badge pass">PASS</span> index 709 B + css 12,753 B + js 100,993 B</td></tr>
+<tr><td>Web 真实后端·主流程</td><td><code>node tests/p10-real-backend.mjs</code>（系统 Chrome 159 headless）</td><td><span class="badge pass">PASS</span> 首跑 16/18 → 修脚本后复跑 <b>14/14 PASS</b>（W-01…W-07×5、B-01…B-03）</td></tr>
+<tr><td>Web 真实后端·管理流程</td><td><code>node tests/p10-real-admin.mjs</code></td><td><span class="badge pass">PASS</span> <b>6/6 PASS</b>（S-01…S-06：下架→隐藏→重新上架→恢复）</td></tr>
+<tr><td>Firefox / WebKit</td><td>—</td><td><span class="badge na">NOT TESTED</span> 本机 Playwright 无浏览器二进制</td></tr>
+<tr><td>启停脚本</td><td><code>Stop-P10.cmd</code> / <code>Start-P10.cmd</code></td><td><span class="badge pass">PASS</span> 停止仅本项目 8019/4173；启动后 ready + <code>/login</code> 200</td></tr>
+</table>
+<p style="font-size:13px;color:var(--muted)">说明：Web 单测为模拟/纯逻辑；浏览器验收为真实 8019 云端后端 + 4173 preview，两类分开记录。测试期间 CloudBase 网关多次瞬断（ConnectTimeout），重试后全部成功。</p>
+</section>
+
+<section id="e2e">
+<h2>四、24 项端到端验收</h2>
+<p><span class="badge pass">PASS 11</span> <span class="badge fail">FAIL 0</span> <span class="badge blocked">BLOCKED 2</span> <span class="badge na">NOT TESTED 11</span></p>
+<table>
+<tr><th>编号</th><th>场景</th><th>状态</th><th>实测范围 / 原因</th></tr>
+<tr><td>E2E-01</td><td>Web 注册 → Android 登录 → 资料一致</td><td><span class="badge pass">PASS</span></td><td>接口级：<code>/auth/register</code> 创建后两端登录资料一致；Web 登录页无注册表单 UI</td></tr>
+<tr><td>E2E-02</td><td>Android 学单词评分 → Web 看记录与复习计划</td><td><span class="badge na">NOT TESTED</span></td><td>Web 无词汇/复习计划页面</td></tr>
+<tr><td>E2E-03</td><td>Web 收藏 → Android 同步 → 取消 → Web 更新</td><td><span class="badge na">NOT TESTED</span></td><td>Web 无收藏入口</td></tr>
+<tr><td>E2E-04</td><td>Android 签到 → Web 状态更新 → 重复签到</td><td><span class="badge pass">PASS</span></td><td>Android 签到 1 天；Web 今日签到→今日已签到；同日不重复计数；A/B 互不影响</td></tr>
+<tr><td>E2E-05</td><td>Web 改学习计划 → Android 同步计算</td><td><span class="badge na">NOT TESTED</span></td><td>Web 无计划编辑入口</td></tr>
+<tr><td>E2E-06</td><td>创建带图片场景 → 审核 → 发布 → 双端显示</td><td><span class="badge blocked">BLOCKED</span></td><td>发布链路已验；管理端不支持场景配图</td></tr>
+<tr><td>E2E-07</td><td>Android 线上场景 → 两阶段练习 → Web 记录 → 查库</td><td><span class="badge pass">PASS</span></td><td>独立答对 2/2；<code>scene_practice_events</code> 新增 <code>platform=android</code>；Web 学习记录可见</td></tr>
+<tr><td>E2E-08</td><td>Web 完成场景练习 → Android 查看历史</td><td><span class="badge pass">PASS</span></td><td>Android 云端记录列出安卓 3:01PM + Web 3:07PM + Web 3:19PM；B 看不到 A</td></tr>
+<tr><td>E2E-09</td><td>改版 v2 → 双端更新 → 回滚 v3 → 双端恢复</td><td><span class="badge pass">PASS</span></td><td>Android 下拉 v2 → 开 v2 → 回滚 v3 全链路；Web 端 v2/v3 未单独截图</td></tr>
+<tr><td>E2E-10</td><td>下架 → 双端缓存失效 → 重新上架</td><td><span class="badge pass">PASS</span></td><td>Android prefs 清空 + 空列表文案 + 上架恢复 v3；Web S-02…S-05 全过</td></tr>
+<tr><td>E2E-11</td><td>同短语两个场景分别点击内容版本对应</td><td><span class="badge blocked">BLOCKED</span></td><td><code>editorial_scenes.phrase_key</code> 唯一约束，未迁移</td></tr>
+<tr><td>E2E-12</td><td>Android 断网学习 → 恢复 → 自动上传无重复</td><td><span class="badge na">NOT TESTED</span></td><td>仅验断网拉取缓存与恢复补同步</td></tr>
+<tr><td>E2E-13</td><td>双端/双模拟器并发学习冲突</td><td><span class="badge na">NOT TESTED</span></td><td>未做并发写入冲突验证</td></tr>
+<tr><td>E2E-14</td><td>A → 退出 → B → 退出 → A 隔离与恢复</td><td><span class="badge pass">PASS</span></td><td>db 切换 <code>wordflow_ai_3659…</code> ↔ <code>wordflow_ai_5f8a…</code>，B 签到 0/游标 0/记录空，A 恢复签到与 3 条记录</td></tr>
+<tr><td>E2E-15</td><td>Token 过期自动刷新 / 失败安全退出</td><td><span class="badge na">NOT TESTED</span></td><td>未在设备上做过期实测</td></tr>
+<tr><td>E2E-16</td><td>服务器不可用 → 离线缓存 → 恢复 → 增量同步</td><td><span class="badge pass">PASS</span></td><td>Android：失败态 + 重试 + 缓存保留 + 冷启动离线 + 重试恢复；Web 离线未单独实测</td></tr>
+<tr><td>E2E-17</td><td>AI 场景生成/回放 → 练习 → 收藏 → 历史同步</td><td><span class="badge na">NOT TESTED</span></td><td>本轮未发起 AI 调用</td></tr>
+<tr><td>E2E-18</td><td>错词 → 薄弱词 → 再练 → 掌握度更新</td><td><span class="badge na">NOT TESTED</span></td><td>Web 端未实现</td></tr>
+<tr><td>E2E-19</td><td>旧 APK → 升级新版 → 数据保留</td><td><span class="badge na">NOT TESTED</span></td><td>未做覆盖安装实测</td></tr>
+<tr><td>E2E-20</td><td>八套主题切换 → 重启 → 正常</td><td><span class="badge na">NOT TESTED</span></td><td>未回归八主题矩阵</td></tr>
+<tr><td>E2E-21</td><td>学生访问管理功能 → 服务端拒绝</td><td><span class="badge pass">PASS</span></td><td>student 调 <code>/admin/scenes*</code> 403；浏览器落 <code>/learn</code></td></tr>
+<tr><td>E2E-22</td><td>编辑自审 → 拒绝</td><td><span class="badge pass">PASS</span></td><td><code>403 {"code":40311,"message":"需要审核发布权限"}</code></td></tr>
+<tr><td>E2E-23</td><td>重复提交同一同步请求只产生一次记录</td><td><span class="badge na">NOT TESTED</span></td><td>有幂等设计与既有单测，未在真实云端查库计数</td></tr>
+<tr><td>E2E-24</td><td>清理临时数据 → 与操作前基线一致</td><td><span class="badge pass">PASS</span></td><td>清理 → 序列对齐 → verify PASS errors=[] → probe 与基线一致</td></tr>
+</table>
+</section>
+
+<section id="cloud">
+<h2>五、云数据库验证</h2>
+<table>
+<tr><th>项</th><th>结果</th></tr>
+<tr><td>基线（源快照 <code>backup/20261220T092256Z202232/wordflow_backend.db</code>）</td><td>users 3、login_logs 6、auth_sessions 4、user_devices 3、user_profiles 3、user_settings 3、scene_practice_events 1，其余 editorial/sync/checkin 均为 0</td></tr>
+<tr><td>清理 run p10e2a</td><td>editorial_releases 3 / audit 15 / scenes 1；状态账号 4 + 超时孤儿 4；<code>0 residue</code></td></tr>
+<tr><td>清理 run p10e2b</td><td>editorial_releases 1 / audit 4 / scenes 1；状态账号 4 + 孤儿 1；<code>0 residue</code></td></tr>
+<tr><td>序列对齐</td><td><code>_p10_realign.py</code> → <code>misaligned: 0</code></td></tr>
+<tr><td>最终 verify</td><td><span class="badge pass">PASS</span> <code>{"status":"PASS","errors":[]}</code> — 报告 <code>docs/cloudbase-split/reports/verify-20261220T155254Z955389.md</code></td></tr>
+<tr><td>清理后 probe</td><td>users 3 · login_logs 6 · auth_sessions 4 · user_devices 3 · user_profiles 3 · user_settings 3 · scene_practice_events 1 · checkin 0 · editorial 三表 0 · sync_changes 0 · sync_operations 0 · QA 账号 []</td></tr>
+<tr><td>历史遗留</td><td><code>qa1430_k7m2</code> 属源快照 3 个 users 之一，保留不删；<code>_qa_web_accounts.json</code> 为 <code>{}</code></td></tr>
+<tr><td>Schema 迁移</td><td>本轮无结构变更（Alembic head 仍 0009）；沿用 <code>cloudbase_migrate.py</code> 与 alembic 迁移/回滚</td></tr>
+</table>
+</section>
+
+<section id="deliver">
+<h2>六、21 项交付物</h2>
+<table>
+<tr><th>#</th><th>交付物</th><th>位置 / 说明</th></tr>
+<tr><td>1–3</td><td>Android / Web / FastAPI 完整源码</td><td>项目根 <code>app\</code>、<code>web\</code>、<code>wordflow-backend\</code></td></tr>
+<tr><td>4</td><td>数据库迁移与回滚脚本</td><td>本轮无新 schema；沿用 <code>tools\cloudbase_migrate.py</code>、<code>alembic</code>（0001–0009）、<code>_p10_realign.py</code>；说明 <code>docs/development/P10/07_数据库迁移与回滚说明.md</code></td></tr>
+<tr><td>5</td><td>WordFlow-AI-P10-debug.apk</td><td><code>outputs\P10\WordFlow-AI-P10-debug.apk</code> · 73,024,059 B · <code>com.myapp.myapplication</code> 1.7.2/23 · SHA256 <code>94ee8d0f…c23b7c4</code></td></tr>
+<tr><td>6</td><td>WordFlow-AI-P10-isolated.apk</td><td><code>outputs\P10\WordFlow-AI-P10-isolated.apk</code> · 72,836,759 B · <code>com.myapp.myapplication.p10qa</code> · SHA256 <code>5c56b65e…0776c44</code></td></tr>
+<tr><td>7</td><td>Web 正式构建产物</td><td><code>outputs\P10\web-dist\</code>（与 <code>web\dist</code> 一致）</td></tr>
+<tr><td>8–9</td><td>一键启停脚本</td><td><code>Start-P10.cmd</code>、<code>Stop-P10.cmd</code>（项目根，已实测）</td></tr>
+<tr><td>10–14</td><td>环境配置、用户使用、管理员操作、同步能力矩阵、API 文档</td><td><code>docs\development\P10\02…06</code>（矩阵：22 项，完成 3 / 部分 4 / 未实现 15）</td></tr>
+<tr><td>15–17</td><td>24 项 E2E 报告、缺陷修复报告、数据一致性验证报告</td><td><code>docs\acceptance\P10\01…04</code></td></tr>
+<tr><td>18</td><td>真实页面截图与证据</td><td><code>docs\cloudbase-split\evidence\screenshots\p10-*.png</code>（30 张）+ <code>05_截图与证据索引.md</code></td></tr>
+<tr><td>19</td><td>HTML 可视化验收报告</td><td><code>docs\acceptance\P10\验收报告.html</code>（本文件）+ <code>screenshots\</code></td></tr>
+<tr><td>20</td><td>DEV_STATE 与交接文档</td><td><code>DEV_STATE.md</code>、<code>docs\cloudbase-split\04_ACCEPTANCE.md</code>、<code>05_HANDOVER.md</code> 追加 P10</td></tr>
+<tr><td>21</td><td>SHA256 校验值</td><td><code>outputs\P10\SHA256SUMS.txt</code></td></tr>
+</table>
+<div class="okbox">访问地址：Web <b>http://127.0.0.1:4173/login</b>（学生 → <code>/learn</code>，员工 → <code>/admin</code>）；后端 <b>http://127.0.0.1:8019</b>（<code>/api/v1/health</code>、<code>/api/v1/health/ready</code>）。交付物不含任何密码、Key、Token 或真实用户隐私。</div>
+</section>
+
+<section id="android">
+<h2>七、Android 模拟器实测截图（隔离包 · 真实云端）</h2>
+<div class="gallery">
+<figure class="phone"><img src="screenshots/p10-android-01-academy-v1.png" alt=""><figcaption><b>01 · 学堂 v1</b>「已发布 1 条 · 来自内容管理端 · 上次同步 15:29」，卡片「项目周会 / meet the deadline / 线上 v1」（E2E-07）</figcaption></figure>
+<figure class="phone"><img src="screenshots/p10-android-02-academy-v2-pullrefresh.png" alt=""><figcaption><b>02 · 下拉刷新拉到 v2</b>释义「在截止时间前完成」、线上 v2、15:32（E2E-09）</figcaption></figure>
+<figure class="phone"><img src="screenshots/p10-android-03-open-v2.png" alt=""><figcaption><b>03 · 点开 v2 卡片</b>按卡片身份打开 v2 场景记忆（E2E-09）</figcaption></figure>
+<figure class="phone"><img src="screenshots/p10-android-04-academy-rollback-v3.png" alt=""><figcaption><b>04 · 回滚生成 v3</b>内容=v1，显示「线上 v3 / 赶上截止时间」15:33（E2E-09）</figcaption></figure>
+<figure class="phone"><img src="screenshots/p10-android-05-academy-unpublished.png" alt=""><figcaption><b>05 · 下架后</b>「管理端暂未发布场景 · 上次同步 15:34」，卡片消失、prefs 清空（E2E-10）</figcaption></figure>
+<figure class="phone"><img src="screenshots/p10-android-06-academy-relisted.png" alt=""><figcaption><b>06 · 重新上架后</b>下拉刷新恢复「线上 v3」（E2E-10）</figcaption></figure>
+<figure class="phone"><img src="screenshots/p10-android-07-offline-cache-retry.png" alt=""><figcaption><b>07 · 后端停止</b>失败态「暂时连不上服务器，已显示上次同步的线上场景（1 条 · 上次同步 15:35）」+ 重试 + 缓存保留（E2E-16）</figcaption></figure>
+<figure class="phone"><img src="screenshots/p10-android-08-cold-start-offline-cache.png" alt=""><figcaption><b>08 · 离线冷启动</b>force-stop 后仍显示缓存卡与上次同步 15:35（E2E-16）</figcaption></figure>
+<figure class="phone"><img src="screenshots/p10-android-09-retry-recovered.png" alt=""><figcaption><b>09 · 重试恢复</b>后端恢复后点重试 →「已发布 1 条…上次同步 15:37」（E2E-16）</figcaption></figure>
+<figure class="phone"><img src="screenshots/p10-android-10a-logout-confirm.png" alt=""><figcaption><b>10a · 退出确认</b>同步中心「退出当前账号」二次确认（E2E-14）</figcaption></figure>
+<figure class="phone"><img src="screenshots/p10-android-10-after-logout-guest.png" alt=""><figcaption><b>10 · 退出后访客态</b>首页「今日签到 / 连续学习 0 天」，磁盘缓存清空（E2E-14）</figcaption></figure>
+<figure class="phone"><img src="screenshots/p10-android-11-studentB-cloud-records-empty.png" alt=""><figcaption><b>11 · 账号 B 云端记录</b>「暂无已同步的记录」，签到 0 天、游标 0（E2E-14）</figcaption></figure>
+<figure class="phone"><img src="screenshots/p10-android-11a-studentB-academy.png" alt=""><figcaption><b>11a · 账号 B 学堂</b>使用 B 自己的作用域缓存正常显示（E2E-14）</figcaption></figure>
+<figure class="phone"><img src="screenshots/p10-android-12-studentA-relogin-academy.png" alt=""><figcaption><b>12 · 重登账号 A</b>首页「已签到·看日历 / 连续学习 1 天」，学堂卡恢复（E2E-04/14）</figcaption></figure>
+<figure class="phone"><img src="screenshots/p10-android-13-cloud-records-android-and-web.png" alt=""><figcaption><b>13 · 云端记录双端互见</b>安卓 3:01PM + Web 3:07PM + Web 3:19PM，均「meet the deadline · 独立答对 2/2」（E2E-07/08）</figcaption></figure>
+<figure class="phone"><img src="screenshots/p10-android-14-resume-throttled.png" alt=""><figcaption><b>14 · 回前台节流</b>按 Home 再回前台，状态仍 15:45 未重复刷新</figcaption></figure>
+</div>
+</section>
+
+<section id="web">
+<h2>八、Web 真实后端浏览器截图（系统 Chrome 159 · 4173 preview）</h2>
+<h3>学生端 <code>/learn</code></h3>
+<div class="gallery">
+<figure><img src="screenshots/p10-web-01-learner-home-1280.png" alt=""><figcaption><b>W-01 · 学习中心 1280</b>签到卡 + 学习概览 + 最近练习（真实云端）</figcaption></figure>
+<figure><img src="screenshots/p10-web-02-learner-scenes-1280.png" alt=""><figcaption><b>W-02 · 场景练习</b>显示管理端已发布场景「项目周会 / meet the deadline」</figcaption></figure>
+<figure><img src="screenshots/p10-web-03-learner-result-1280.png" alt=""><figcaption><b>W-03 · 两阶段练习结果</b>回忆 deadline → 迁移 meet the deadline</figcaption></figure>
+<figure><img src="screenshots/p10-web-04-learner-records-1280.png" alt=""><figcaption><b>W-04 · 学习记录</b>显示刚保存的场景练习（网页端）</figcaption></figure>
+<figure><img src="screenshots/p10-web-05-learner-checkin-1280.png" alt=""><figcaption><b>W-05 · 每日签到</b>「今日签到」→「今日已签到」</figcaption></figure>
+<figure><img src="screenshots/p10-web-06-learner-360.png" alt=""><figcaption><b>W-07 @360</b>无横向溢出（scrollWidth=360）</figcaption></figure>
+<figure><img src="screenshots/p10-web-06-learner-768.png" alt=""><figcaption><b>W-07 @768</b>无横向溢出（scrollWidth=768）</figcaption></figure>
+<figure><img src="screenshots/p10-web-06-learner-1920.png" alt=""><figcaption><b>W-07 @1920</b>无横向溢出（scrollWidth=1920）</figcaption></figure>
+</div>
+<h3>管理端 <code>/admin</code> 下架 / 重新上架联动</h3>
+<div class="gallery">
+<figure><img src="screenshots/p10-web-07-admin-scene-1280.png" alt=""><figcaption><b>S-01 · 管理端场景列表</b>published 卡片含「下架（学习端隐藏）」</figcaption></figure>
+<figure><img src="screenshots/p10-web-08a-admin-unpublish-confirm-1280.png" alt=""><figcaption><b>S-02 · 下架确认弹窗</b>必填原因 + 后果说明</figcaption></figure>
+<figure><img src="screenshots/p10-web-08-admin-unpublished-1280.png" alt=""><figcaption><b>S-02/S-04 · 已下架</b>状态 offline，出现「重新上架」按钮</figcaption></figure>
+<figure><img src="screenshots/p10-web-09-learner-empty-after-unpublish-1280.png" alt=""><figcaption><b>S-03 · 下架后学生端</b>「管理端暂未发布线上场景（这是服务器返回的空列表，并非网络错误）。」</figcaption></figure>
+<figure><img src="screenshots/p10-web-10-learner-restored-1280.png" alt=""><figcaption><b>S-05 · 重新上架后学生端</b>恢复展示「项目周会 / meet the deadline」</figcaption></figure>
+<figure><img src="screenshots/p10-web-11-admin-relisted-1280.png" alt=""><figcaption><b>S-04 · 管理端重新上架</b>版本不变「线上版本 1」</figcaption></figure>
+</div>
+</section>
+
+<section id="todo">
+<h2>九、未完成项及原因</h2>
+<table>
+<tr><th>项</th><th>状态</th><th>原因</th></tr>
+<tr><td>22 项同步矩阵中 15 项（词书、计划、新词/复习目标、单词进度、FSRS、生词本、收藏、错词、AI 记录、学习日历、时长、真题、错题本、成就等）</td><td><span class="badge na">未实现</span></td><td>Web 端暂无对应页面；P10 优先 P0 同步与生命周期</td></tr>
+<tr><td>Web 词汇学习闭环（音标、发音、配图、四档评分、撤销）</td><td><span class="badge na">未做</span></td><td>同上</td></tr>
+<tr><td>管理端分类/难度/标签/封面/配图/批量导入导出/预览/版本 diff/数据面板/AI 用量</td><td><span class="badge na">未做</span></td><td>工作量与排期</td></tr>
+<tr><td>AI 新需求（跨端历史、Web 入口、重试/取消/缓存/结构化校验）</td><td><span class="badge na">未做</span></td><td>未发起付费调用；DeepSeek 配置保留</td></tr>
+<tr><td>E2E-11 同短语多场景</td><td><span class="badge blocked">BLOCKED</span></td><td><code>editorial_scenes.phrase_key</code> 唯一约束</td></tr>
+<tr><td>E2E-12/13/15/17/18/19/20/23</td><td><span class="badge na">NOT TESTED</span></td><td>断网补传/并发/Token 过期/旧包升级/八主题/幂等查库未排期</td></tr>
+<tr><td>Firefox / WebKit、Android Instrumentation、<code>npm ci</code> 干净安装、真机</td><td><span class="badge na">未测/未跑</span></td><td>本机 Playwright 无浏览器二进制；本轮无仪器测试改动</td></tr>
+<tr><td>已知外观缺陷 U1：线上来源卡片头部显示「本地原创」</td><td><span class="badge na">未修</span></td><td>仅文案，不阻塞功能</td></tr>
+</table>
+<p><b>是否具备日常使用与下一阶段发布条件：</b>日常使用<b>具备</b>（签到、场景练习跨端互通、管理端发布/改版/回滚/下架/上架、离线缓存与重试）；完整下一阶段发布<b>不具备</b>，建议优先：① 迁移解除 phrase_key 唯一约束（E2E-11）；② Web 词汇学习最小闭环（E2E-02/03/05/18）；③ 修复 U1 并补 E2E-12/15/23 实测；④ 补装 Playwright 浏览器二进制验证 Firefox/WebKit。</p>
+</section>
+
+<footer>WordFlow AI · P10 验收报告 · 生成于 2026-12-20 · 同级明细文档：00_验收总报告.md / 01_24项E2E验收报告.md / 02_缺陷修复报告.md / 03_测试报告.md / 04_数据一致性验证报告.md / 05_截图与证据索引.md</footer>
+</main>
+</body>
+</html>

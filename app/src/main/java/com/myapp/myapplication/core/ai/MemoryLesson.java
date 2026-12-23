@@ -14,6 +14,10 @@ public final class MemoryLesson {
     public static final String ALT_REFERENCE = "https://att-astrec.nict.go.jp/member/mutiyama/ALT/index.html";
 
     public String target, phrase, meaning, scene, first, firstZh, second, secondZh, tip, source;
+    /** Published-scene identity (0 for bundled / AI / offline cards). Stable across edits of other scenes. */
+    public int sceneId, version;
+    /** Release time of that version in epoch ms; 0 when unknown (bundled cards). */
+    public long publishedAt;
     public TextCredit[] textCredits;
     public AltCredit[] altCredits;
 

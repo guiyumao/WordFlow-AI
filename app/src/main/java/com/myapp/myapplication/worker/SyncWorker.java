@@ -73,25 +73,51 @@ public class SyncWorker extends Worker {
         try {
             if (isStopped()) return Result.retry();
             int status = new CheckinSync(db,api).run();
-            if (status != 200) return status == 408 || status == 429 || status >= 500
-                    ? Result.retry() : Result.failure();
+            if (status != 200) {
+                if (status == 408 || status == 429 || status >= 500) {
+                    // Retryable: record it so the 句库/笔记 status row shows the failure instead of
+                    // the previous "已同步" (the personal leg below is never reached on this path).
+                    PersonalContentSync.recordFailure(db, status);
+                    return Result.retry();
+                }
+                return Result.failure();
+            }
             var app = (com.myapp.myapplication.WordFlowApp)getApplicationContext();
             if (!epoch.equals(store.epoch()) || app.getDatabase() != db) return Result.success();
             app.getCheckInRepository().refreshSummary(null);
         } catch (Exception error) {
+            // CheckinSync blew up before the 句库/笔记 leg: offline / unreachable backend lands here.
+            PersonalContentSync.recordFailure(db, PersonalContentSync.STATUS_NETWORK_ERROR);
             return Result.retry();
         }
         for (int batch = 0; batch < 8 && !isStopped(); batch++) {
             try {
                 int status = sendBatch(db, api);
-                if (status == 0) return Result.success();
-                if (status >= 400) return status == 408 || status == 429 || status >= 500
-                        ? Result.retry() : Result.failure();
+                if (status == 0) return finishPersonal(db, api);
+                if (status >= 400) {
+                    if (status == 408 || status == 429 || status >= 500) {
+                        PersonalContentSync.recordFailure(db, status);
+                        return Result.retry();
+                    }
+                    return Result.failure();
+                }
             } catch (Exception error) {
+                PersonalContentSync.recordFailure(db, PersonalContentSync.STATUS_NETWORK_ERROR);
                 return Result.retry();
             }
         }
         return Result.retry();
+    }
+
+    /** P16: after progress/review batches are drained, push 句库/笔记 and replay local deletes. */
+    private Result finishPersonal(AppDatabase db, WordFlowApiService api) {
+        try {
+            int status = PersonalContentSync.run(db, api);
+            if (status == 200) return Result.success();
+            return status == 408 || status == 429 || status >= 500 ? Result.retry() : Result.failure();
+        } catch (Exception error) {
+            return Result.retry();
+        }
     }
 
     private int sendBatch(AppDatabase db, WordFlowApiService api) throws java.io.IOException {

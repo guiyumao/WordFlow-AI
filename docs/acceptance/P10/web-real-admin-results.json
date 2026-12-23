@@ -1,0 +1,42 @@
+{
+  "at": "2026-12-20T15:28:24.239Z",
+  "base": "http://127.0.0.1:4173",
+  "results": [
+    {
+      "id": "S-01",
+      "name": "学生端场景练习 tab 显示已发布场景",
+      "status": "PASS",
+      "detail": "项目周会 / meet the deadline"
+    },
+    {
+      "id": "S-02",
+      "name": "管理端下架（确认文案+必填原因）",
+      "status": "PASS",
+      "detail": "下架后 Android 与 Web 学习端立即不再展示该场景，版本历史保留，可重"
+    },
+    {
+      "id": "S-03",
+      "name": "下架后 Web 学习端不再展示旧内容",
+      "status": "PASS",
+      "detail": "管理端暂未发布线上场景（这是服务器返回的空列表，并非网络错误）。"
+    },
+    {
+      "id": "S-04",
+      "name": "管理端重新上架（版本不变）",
+      "status": "PASS",
+      "detail": "线上版本 1"
+    },
+    {
+      "id": "S-05",
+      "name": "重新上架后 Web 学习端恢复展示",
+      "status": "PASS",
+      "detail": "项目周会 / meet the deadline"
+    },
+    {
+      "id": "S-06",
+      "name": "学生端无页面脚本错误",
+      "status": "PASS",
+      "detail": ""
+    }
+  ]
+}

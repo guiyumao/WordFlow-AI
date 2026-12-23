@@ -1,0 +1,51 @@
+{
+  "base": "http://127.0.0.1:4178",
+  "api": "http://127.0.0.1:8038",
+  "generated_at": "2026-12-21T07:05:51.496Z",
+  "results": [
+    {
+      "id": "P15-14-login-desktop",
+      "status": "PASS",
+      "detail": "1366x768 登录页加载并截图"
+    },
+    {
+      "id": "P15-14-offline",
+      "status": "PASS",
+      "detail": "离线提示=Failed to fetch 表单保留=true"
+    },
+    {
+      "id": "P15-14-weak-network",
+      "status": "PASS",
+      "detail": "延迟请求=true 按钮=正在连接… 登录后token存在=true"
+    },
+    {
+      "id": "P15-14-learner-desktop",
+      "status": "PASS",
+      "detail": "登录后进入学习中心并截图"
+    },
+    {
+      "id": "P15-11-web-logout",
+      "status": "PASS",
+      "detail": "sessionStorage 清理=true"
+    },
+    {
+      "id": "P15-14-mobile",
+      "status": "PASS",
+      "detail": "390x844 横向溢出=false"
+    },
+    {
+      "id": "P15-14-cache-headers",
+      "status": "FAIL",
+      "detail": "html_cache=no-cache asset=/assets/index-DiQsPEa_.js asset_cache=no-cache"
+    },
+    {
+      "id": "P15-14-console",
+      "status": "PASS",
+      "detail": "pageerrors=0 console_errors=1 Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+    }
+  ],
+  "pageErrors": [],
+  "consoleErrors": [
+    "Failed to load resource: net::ERR_INTERNET_DISCONNECTED"
+  ]
+}

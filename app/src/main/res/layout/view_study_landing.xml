@@ -1,5 +1,5 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+<ScrollView xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent" android:layout_height="match_parent"
     android:background="?attr/wfBg" android:fillViewport="true" android:scrollbars="none">
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
@@ -19,7 +19,7 @@
             <TextView android:id="@+id/study_date" style="@style/WfStudyKicker" android:layout_width="match_parent"
                 android:layout_height="wrap_content" android:gravity="center" android:text="今日打卡"/>
             <ImageView android:layout_width="48dp" android:layout_height="48dp" android:layout_gravity="center"
-                android:layout_marginTop="10dp" android:src="@drawable/ic_focus_date" android:tint="?attr/wfAccent" android:importantForAccessibility="no"/>
+                android:layout_marginTop="10dp" android:src="@drawable/ic_focus_date" app:tint="?attr/wfAccent" android:importantForAccessibility="no"/>
             <TextView android:id="@+id/study_checkin" android:clickable="true" android:focusable="true" android:foreground="?attr/selectableItemBackground" android:textSize="15sp" android:layout_width="150dp" android:layout_height="52dp" android:layout_gravity="center"
                 android:layout_marginTop="5dp" android:background="@drawable/bg_study_paper" android:gravity="center" android:text="今日签到" android:textColor="?attr/wfTextPrimary" android:textAllCaps="false"/>
             <TextView android:id="@+id/study_checkin_meta" style="@style/WfStudyCopy" android:layout_width="match_parent"

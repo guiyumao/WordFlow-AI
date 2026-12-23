@@ -1,0 +1,42 @@
+[
+  {
+    "file": "self-test-loop.png",
+    "title": "wind the USB cable into a loop",
+    "caption": "语境 A：绕成圈并捆好的 USB 线",
+    "origin": "self_authored_test",
+    "author": "WordFlow P12 QA Fixture",
+    "license": "CC0-1.0",
+    "source": "local://p12/self-authored-test",
+    "basis": "PIL 本机绘制，仅用于 P12 验收；画面已明确标注 TEST ASSET"
+  },
+  {
+    "file": "self-test-spool.png",
+    "title": "wind the USB cable around the spool",
+    "caption": "语境 B：把 USB 线绕到线轴上",
+    "origin": "self_authored_test",
+    "author": "WordFlow P12 QA Fixture",
+    "license": "CC0-1.0",
+    "source": "local://p12/self-authored-test",
+    "basis": "PIL 本机绘制，仅用于 P12 验收；画面已明确标注 TEST ASSET"
+  },
+  {
+    "file": "self-test-admin-v1.png",
+    "title": "P12 Admin 场景 · 版本 1",
+    "caption": "管理端生命周期测试图 v1",
+    "origin": "self_authored_test",
+    "author": "WordFlow P12 QA Fixture",
+    "license": "CC0-1.0",
+    "source": "local://p12/self-authored-test",
+    "basis": "PIL 本机绘制，仅用于 P12 验收；画面已明确标注 TEST ASSET"
+  },
+  {
+    "file": "self-test-admin-v2.png",
+    "title": "P12 Admin 场景 · 版本 2",
+    "caption": "管理端生命周期测试图 v2",
+    "origin": "self_authored_test",
+    "author": "WordFlow P12 QA Fixture",
+    "license": "CC0-1.0",
+    "source": "local://p12/self-authored-test",
+    "basis": "PIL 本机绘制，仅用于 P12 验收；画面已明确标注 TEST ASSET"
+  }
+]

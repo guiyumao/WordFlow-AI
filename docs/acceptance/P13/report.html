@@ -1,0 +1,128 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WordFlow AI · P13/P14 验收报告（2026-12-21）</title>
+<style>
+:root{--ink:#172536;--muted:#5c6c7c;--line:#d7e1ea;--ok:#17663a;--okbg:#e7f5ec;--block:#8a4b00;--blockbg:#fff1dc;--bad:#8a1c1c;--badbg:#fdeaea;--blue:#1b5a9e}
+*{box-sizing:border-box}body{margin:0;font:15px/1.65 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;color:var(--ink);background:#f2f6fa}
+main{max-width:1120px;margin:0 auto;padding:28px 22px 60px}header{background:linear-gradient(135deg,#123a63,#1b5a9e);color:#fff;border-radius:14px;padding:24px 26px;margin-bottom:18px}
+h1{margin:0 0 6px;font-size:26px}header p{margin:4px 0;color:#d9e8f7}section{background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:14px 0}h2{margin:0 0 10px;font-size:19px;color:#123a63}h3{font-size:16px;margin:16px 0 8px}
+table{border-collapse:collapse;width:100%;font-size:14px}th,td{border:1px solid var(--line);padding:8px 9px;text-align:left;vertical-align:top}th{background:#f0f5fa}code{background:#eef3f8;padding:1px 5px;border-radius:4px;font-family:Consolas,monospace;font-size:12.5px;word-break:break-all}
+.badge{display:inline-block;padding:1px 8px;border-radius:20px;font-size:12px;font-weight:700;white-space:nowrap}.pass{color:var(--ok);background:var(--okbg)}.blocked{color:var(--block);background:var(--blockbg)}.fail{color:var(--bad);background:var(--badbg)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}.card{border:1px solid var(--line);border-radius:8px;padding:10px;background:#f9fbfd}.card b{font-size:20px;color:#123a63;display:block}.card small{color:var(--muted)}
+.gallery{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px}.gallery figure{margin:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#f8fafc}.gallery img{display:block;width:100%;height:178px;object-fit:cover;object-position:top;cursor:zoom-in;background:#e9eff5}.gallery figcaption{padding:6px 8px;font-size:12px;color:var(--muted)}
+.note{background:#fff7e8;border-left:4px solid #d58a16;padding:10px 12px;border-radius:6px;margin:10px 0}.muted{color:var(--muted);font-size:13px}details{margin-top:8px}summary{cursor:pointer;color:var(--blue);font-weight:600}
+#zoom{position:fixed;inset:0;background:rgba(8,18,30,.88);display:none;align-items:center;justify-content:center;z-index:9;padding:20px}#zoom img{max-width:100%;max-height:100%;border-radius:8px;background:#fff}#zoom.on{display:flex}@media(max-width:640px){main{padding:12px}table{font-size:12px}}
+</style></head><body><main>
+<header><p style="font-size:12px;letter-spacing:.12em;margin:0 0 4px">WORDFLOW AI · PHASE ACCEPTANCE</p><h1>P13 考试/阅读/写作/口语 + P14 学习分析与成就</h1><p>验收日期：2026-12-21 · 工程：<code>C:\Users\wdx\AndroidStudioProjects\WordFlow-AI-P9</code></p><p>结论：后端与 Web 主链路实测通过；<b>Android 原生 P13/P14 未实现</b>，因此 P13-03/P13-04 标 BLOCKED，不冒充完成。</p></header>
+
+<section><h2>一、总览</h2><div class="grid">
+<div class="card"><small>FastAPI 全量 pytest</small><b>238 passed</b><small>13 skipped（含未配置 PG 条件项）· 65.60s</small></div>
+<div class="card"><small>P13 + P14 定向 pytest</small><b>16 passed</b><small>test_p13.py 8 · test_p14.py 8</small></div>
+<div class="card"><small>Web 单测 / 构建</small><b>5 passed / build ✓</b><small>vue-tsc --noEmit && vite build</small></div>
+<div class="card"><small>真实浏览器 E2E</small><b>14 / 14 PASS</b><small>Chrome headless · 隔离 SQLite 8020 + preview 4173</small></div>
+<div class="card"><small>Android JVM / Debug APK</small><b>BUILD ✓（UP-TO-DATE）</b><small>仅既有 P11/P12 测试，无原生 P13/P14 代码</small></div>
+<div class="card"><small>Android P13/P14 真机/模拟器</small><b>未测试</b><small>Instrumentation、Lint、真实设备交互均未执行</small></div>
+</div>
+<div class="note">证据边界：所有 PASS 均来自本轮实际命令或浏览器操作。历史交接、旧截图和旧 APK 未作为本轮通过依据。真实付费模型、真实声学评估、PostgreSQL 隔离测试均未执行。</div></section>
+
+<section><h2>二、P13 端到端验收表</h2>
+<table><thead><tr><th style="width:86px">编号</th><th style="width:92px">状态</th><th>实际操作与证据</th></tr></thead><tbody>
+<tr><td>P13-01</td><td><span class="badge pass">PASS</span></td><td>管理端浏览器上传 <code>p13-original-json.json</code> / <code>p13-original-pdf.pdf</code> / <code>p13-original-docx.docx</code>，各自预览显示总题 2，修改 JSON 标题/题干后保存预览修正并确认保存为私有卷；再次上传已保存 DOCX 触发重复检测（<code>priv-…</code>）并 409 拒绝保存；上传 <code>p13-broken.pdf</code> 提示“PDF 文件损坏、加密或不支持…未保存任何题目”。</td></tr>
+<tr><td>P13-02</td><td><span class="badge pass">PASS</span></td><td>8 题可手算基准卷经 API 交卷并核对：全对 14.01、全错 0、部分 9.51、漏答 2；待审核 1、主观不评分 1、漏答 7、部分得分 1、错误 1。原始 JSON 证据：<code>docs/acceptance/P13/scoring-hand-check.json</code>。浏览器全对显示 4/4，错误一题显示 2/4。</td></tr>
+<tr><td>P13-03</td><td><span class="badge blocked">BLOCKED</span></td><td><b>Android 原生开卷 → 强制停止进程 → Web 继续 → 交卷 → Android 查看成绩未实现/未实测。</b>本轮仅实测 Web 整卷作答、刷新页面后点“继续/接管作答”恢复进度并交卷、成绩页复核；不等价于 Android 进程强制停止。</td></tr>
+<tr><td>P13-04</td><td><span class="badge blocked">BLOCKED</span></td><td>Web 实测：草稿保存、刷新恢复、交卷确认、重复交卷返回 <code>already_submitted=true</code> 且不新增成绩行。后端单测覆盖设备接管冲突、断网同步重放、超时提交与重试；<b>Android 离线中断、跨天、切换账号与倒计时结束整链路未实测</b>。</td></tr>
+<tr><td>P13-05</td><td><span class="badge pass">PASS</span></td><td>后端 <code>test_p13_05</code>：作答期间编辑发布新版后，旧答卷仍保留旧版题目/答案/评分；新开卷读取新版。管理端 Web 提供编辑新版、版本差异、回滚发布、下架；本轮浏览器脚本未单独执行版本切换场景。</td></tr>
+<tr><td>P13-06</td><td><span class="badge pass">PASS</span></td><td>浏览器完成：阅读点词 renewable → 离线词典释义 → 收藏到生词本 → 加入复习标记 → 保存原文引文批注；错题本显示首次/最近/正确答案，添加错因标签“概念混淆”，归档、恢复待复习，重练答对后连对 1，再次答错后恢复待复习且错 2 次。跨设备由后端测试覆盖。</td></tr>
+<tr><td>P13-07</td><td><span class="badge pass">PASS</span></td><td>浏览器完成：写草稿 → 保存 → 刷新恢复 → 提交并批改 → 单条建议采纳 → 撤销 → 修改后再提交 → 比较历史版本词数；原始版本保留。无模型/超时/错误结构由后端测试，反馈标明非官方分数。</td></tr>
+<tr><td>P13-08</td><td><span class="badge pass">PASS</span></td><td>浏览器文字模式发送句子得到文本评价：“仅基于文本转写内容评价表达；未接入真实声学评估服务，不报告发音或音素分数”，发音/音素分显示 null。CDP 拒绝麦克风后提示无法使用麦克风并回退文字会话，<code>权限拒绝=true</code>。另开上下文使用真实 MediaRecorder 本地录音→停止→服务端仅登记元数据 <code>server_audio_bytes=0</code>→删除录音元数据成功。</td></tr>
+<tr><td>P13-09</td><td><span class="badge pass">PASS</span></td><td>其他学生访问他人私有试卷 404、写作提交 404、口语会话 404；草稿接口只返回本人内容；学生角色访问管理端公开试卷/导入接口被服务端拒绝。</td></tr>
+<tr><td>P13-AI</td><td><span class="badge pass">PASS</span></td><td>mock 生成正常目标词候选题状态 candidate；无关目标词进入 pending_review；<code>paid_call=false</code>、<code>published=false</code>、<code>public_answer_modified=false</code>，均不自动改动公共题库。</td></tr>
+</tbody></table></section>
+
+<section><h2>三、P14 端到端验收表</h2>
+<table><thead><tr><th style="width:86px">编号</th><th style="width:92px">状态</th><th>实际操作与证据</th></tr></thead><tbody>
+<tr><td>P14-01</td><td><span class="badge pass">PASS</span></td><td>概览按 7d/时区取数；无事件账号返回空状态且不填演示值；筛选（词书 cet4）按账号写入本机并在刷新后保持，另一账号看到空筛选。</td></tr>
+<tr><td>P14-02</td><td><span class="badge pass">PASS</span></td><td>写入 6 条种子并重复上传 1 条、撤销 1 条后：有效作答 3，首次独立正确率 2/3=0.67，有效时长 120s=2.0 分钟；全量单测锁定 10 题口径（6 独立正确 + 2 提示后 + 2 错误 → 0.6 / 0.2 / 0.8）。</td></tr>
+<tr><td>P14-03</td><td><span class="badge pass">PASS</span></td><td>同 event_id 重复上传不重复计数；撤销后从统计排除；浏览器热力图下钻薄弱词并记录 1 次独立答对，API 概览仅 +1，再次刷新不新增事件。后端覆盖离线迟到、多设备重复与跨端撤销。</td></tr>
+<tr><td>P14-04</td><td><span class="badge pass">PASS</span></td><td><code>test_p14_02_14_day_dataset_and_p14_04_time_boundaries</code>：14 天数据、迟到上报保持原 local_date、跨月/闰日、未来时间 clamp 标记、重复撤销幂等、非法时区/类型 422。</td></tr>
+<tr><td>P14-05</td><td><span class="badge pass">PASS</span></td><td><code>test_p14_05</code> 锁定新卡稳定度 1.2、提前 1.41、按时 1.62、迟延 1.872、遗忘 0.567/12h/遗忘次数、撤销恢复、账号隔离；浏览器点击 Again 与撤销成功。模型明确标为 <code>p14-fsrs-variant-1</code>，非官方 FSRS-5/6 权重。</td></tr>
+<tr><td>P14-06</td><td><span class="badge pass">PASS</span></td><td>浏览器热力图有真实事件格；点击进入薄弱词训练，选择“我独立答对”后显示最近记录；确认不会因刷新重复写入。</td></tr>
+<tr><td>P14-07</td><td><span class="badge pass">PASS</span></td><td>浏览器点击今日挑战解锁一次（每日签到挑战自动补 checkin），已完成状态不可重复解锁；成就重新核验成功；偏好目标 45 分钟保存后刷新保持；后端测试覆盖撤销后重新核验和跨端只解锁一次。</td></tr>
+<tr><td>P14-08</td><td><span class="badge pass">PASS</span></td><td>浏览器生成周报、查看叙述、触发 CSV 与 PDF 下载（suggestedFilename 后缀校验）、生成分享链接；后端测试覆盖重算、删除、PDF 多页、CSV 公式注入前缀、主动分享与撤销。</td></tr>
+<tr><td>P14-09</td><td><span class="badge pass">PASS</span></td><td>分享由用户主动触发且不含账号；后端测试验证令牌隔离/撤销；管理端不返回用户名。</td></tr>
+<tr><td>P14-10</td><td><span class="badge pass">PASS（基准）</span></td><td>10k 事件：30 天查询中位 176.47ms，reconcile 248.57ms；100k 事件：查询中位 2989.68ms，reconcile 3256.16ms，一致。100k 单次约 3s，依赖缓存/后续预聚合；未做并发或更大规模压测。</td></tr>
+<tr><td>P14-管理端</td><td><span class="badge pass">PASS</span></td><td>学生角色请求 <code>/p14/admin/analytics</code> 返回 403；reviewer 页面展示活跃/事件/同步失败/AI 预算等聚合；内容使用或错误率在独立用户 &lt;5 时抑制并显示说明，页面无用户名。</td></tr>
+<tr><td>P14-Android</td><td><span class="badge blocked">BLOCKED</span></td><td>无 Android 原生 P14 页面与事件接入代码，未在模拟器/真机运行；不把 Web 通过当作 Android 通过。</td></tr>
+</tbody></table></section>
+
+<section><h2>四、评分基准与关键测试摘要</h2>
+<table><thead><tr><th>场景</th><th>预期</th><th>实测</th><th>要点</th></tr></thead><tbody>
+<tr><td>全对（含缺答案题与主观题）</td><td>14.01</td><td>14.01</td><td>2+2+3+4+2+1.005；pending_review=1、subjective_ungraded=1</td></tr>
+<tr><td>全错</td><td>0</td><td>0</td><td>缺答案题不判错</td></tr>
+<tr><td>部分得分</td><td>9.51</td><td>9.51</td><td>多选全对 3 + 填空部分 1.5 + 短答 2 + 单选 2 + 舍入题 1.01</td></tr>
+<tr><td>漏答</td><td>2</td><td>2</td><td>unanswered=7</td></tr>
+<tr><td>独立 9 题数据集（pytest）</td><td>7.33</td><td>7.33</td><td>修正缺答案后全对 19.0；全错 0；重复交卷幂等</td></tr>
+</tbody></table>
+<details open><summary>测试日志摘要</summary>
+<ul>
+<li>FastAPI 全量：<code>238 passed, 13 skipped, 104 warnings, 4 subtests passed in 65.60s</code> → <code>docs/acceptance/P13/pytest-full.log</code></li>
+<li>P13/P14 定向：<code>16 passed, 5 warnings in 15.49s</code> → 本文档与 <code>tests/test_p13.py</code>、<code>tests/test_p14.py</code></li>
+<li>Web：<code>npm test</code> 5 passed；<code>npm run build</code>（vue-tsc + vite build）成功，dist 约 278KB JS / 92KB gzip 前。</li>
+<li>浏览器 E2E：<code>14 PASS / 14 total</code> → <code>docs/acceptance/P13/e2e-browser-results.json</code>、<code>browser-e2e.log</code></li>
+<li>Android：<code>gradlew :app:testDebugUnitTest --offline</code> BUILD SUCCESSFUL（UP-TO-DATE）；<code>:app:assembleDebug --offline</code> BUILD SUCCESSFUL（10s）→ <code>android-jvm-test.log</code>、<code>android-assemble.log</code></li>
+<li>未运行：PostgreSQL 隔离测试、Android Lint、Android Instrumentation、真实付费模型、真实声学评估服务。</li>
+</ul></details></section>
+
+<section><h2>五、题库来源、权限与数据库变更</h2>
+<table><thead><tr><th>内容</th><th>来源类型</th><th>授权</th><th>可见范围</th></tr></thead><tbody>
+<tr><td>历史词书与考试体系（KAOYAN_1/KAOYAN_2/CET4/CET6/GENERAL 结构支持）</td><td>项目既有</td><td>沿用原状态</td><td>按原规则；本轮未新导入任何未授权真题</td></tr>
+<tr><td>P13 原创模拟卷（管理端）</td><td>ORIGINAL_MOCK</td><td>SELF_AUTHORED</td><td>公共，仅审核发布后可见</td></tr>
+<tr><td>JSON/PDF/DOCX 导入样例与“可手算基准卷”</td><td>USER_PRIVATE，自编测试素材</td><td>UNVERIFIED，人工确认后练习答案 practice_key</td><td>仅所属用户私有；他人访问 404</td></tr>
+<tr><td>AI 候选题</td><td>AI mock</td><td>待审核</td><td>仅候选区，不自动发布、不改公共答案</td></tr>
+</tbody></table>
+<p><b>数据库变更：</b>未改动业务数据库 DDL、无新增 Alembic 迁移。P13 使用 <code>p13_data/</code> JSON，P14 使用 <code>p14_data/</code> 独立 SQLite+JSON；升级前备份这两个目录，回滚时停止服务并覆盖目录/回退代码即可。pytest 与浏览器验收均使用临时/隔离目录，不触碰真实用户库与云端库。</p></section>
+
+<section><h2>六、Web 验收截图（可点击放大）</h2>
+<h3>P13 管理端与学习端</h3><div class="gallery">
+<figure><img src="screenshots/p13-admin-import-saved.png" alt="P13 管理端三格式导入保存"><figcaption>P13 管理端：JSON/PDF/DOCX 导入保存</figcaption></figure>
+<figure><img src="screenshots/p13-admin-duplicate-corrupt.png" alt="重复与损坏文件提示"><figcaption>P13 管理端：重复/损坏文件拒绝</figcaption></figure>
+<figure><img src="screenshots/p13-admin-published.png" alt="审核发布"><figcaption>P13 管理端：公共原创卷审核发布</figcaption></figure>
+<figure><img src="screenshots/p13-web-exam-result.png" alt="Web 考试结果"><figcaption>P13 Web：4/4 交卷成绩复核</figcaption></figure>
+<figure><img src="screenshots/p13-web-resume-wrong-result.png" alt="恢复后错误结果"><figcaption>P13 Web：刷新恢复后 2/4 结果</figcaption></figure>
+<figure><img src="screenshots/p13-web-reading.png" alt="阅读点词与批注"><figcaption>P13 Web：点词、收藏、复习与批注</figcaption></figure>
+<figure><img src="screenshots/p13-web-wrongbook.png" alt="错题本"><figcaption>P13 Web：错题本与错因标签</figcaption></figure>
+<figure><img src="screenshots/p13-web-writing-feedback.png" alt="写作反馈"><figcaption>P13 Web：写作按句反馈采纳/撤销</figcaption></figure>
+<figure><img src="screenshots/p13-web-speaking-permission-denied.png" alt="口语权限拒绝回退"><figcaption>P13 Web：麦克风拒绝回退文字训练</figcaption></figure>
+<figure><img src="screenshots/p13-web-speaking-text.png" alt="口语文字与录音"><figcaption>P13 Web：口语文本模式</figcaption></figure>
+</div>
+<h3 style="margin-top:20px">P14 学习分析与成就</h3><div class="gallery">
+<figure><img src="../P14/screenshots/p14-web-overview.png" alt="P14 概览"><figcaption>P14 Web：概览、指标卡与趋势</figcaption></figure>
+<figure><img src="../P14/screenshots/p14-web-heatmap-drill.png" alt="热力图与薄弱词"><figcaption>P14 Web：热力图下钻薄弱词训练</figcaption></figure>
+<figure><img src="../P14/screenshots/p14-web-report.png" alt="报告与分享"><figcaption>P14 Web：报告生成/导出/分享</figcaption></figure>
+<figure><img src="../P14/screenshots/p14-web-challenges-prefs.png" alt="挑战与偏好"><figcaption>P14 Web：挑战、成就与偏好</figcaption></figure>
+<figure><img src="../P14/screenshots/p14-web-empty-other-account.png" alt="空状态账号隔离"><figcaption>P14 Web：账号隔离与空状态</figcaption></figure>
+<figure><img src="../P14/screenshots/p14-admin-analytics.png" alt="P14 管理端"><figcaption>P14 管理端：k≥5 隐私聚合</figcaption></figure>
+</div>
+<p class="muted">Android 截图未提供：本轮未实现原生 P13/P14 页面，未在模拟器/真机运行；不以旧版 P11/P12 截图冒充。</p></section>
+
+<section><h2>七、交付物与 APK</h2>
+<ul>
+<li>功能说明与清单：<code>docs/development/P13/README.md</code>、<code>docs/development/P14/README.md</code></li>
+<li>导入样例：<code>docs/acceptance/P13/import-samples/</code>（JSON/PDF/DOCX + 3 个损坏样例）</li>
+<li>评分基准：<code>docs/acceptance/P13/scoring-hand-check.json</code></li>
+<li>E2E 结果：<code>docs/acceptance/P13/e2e-browser-results.json</code>；日志 <code>pytest-full.log</code>、<code>browser-e2e.log</code>、<code>android-jvm-test.log</code>、<code>android-assemble.log</code></li>
+<li>性能基准：<code>docs/development/P14/performance.json</code></li>
+<li>APK：<code>outputs/WordFlow-AI-app-debug-20261221.apk</code>（72,836,747 bytes）<br>SHA256：<code>3B77E4AC82FF0A8C6176F31A46EC2F9FEF3006F3150663CFB3975FC2D18EE9A3</code></li>
+</ul>
+<div class="note"><b>APK 使用说明与限制：</b>该 Debug APK 由当前 Android 工程 <code>:app:assembleDebug --offline</code> 构建，仅含既有 Android 功能；<b>不包含 P13/P14 原生页面</b>。安装命令：<code>adb install -r outputs\WordFlow-AI-app-debug-20261221.apk</code>。P13/P14 当前请通过 Web 端使用（构建后端并运行 <code>web</code>），Android 原生接入需后续阶段补齐。</div>
+</section>
+
+<section><h2>八、未完成与后续优先级</h2>
+<ol>
+<li>补齐 Android 原生 P13（整卷/阅读/错题/写作/口语）与 P14（分析/挑战/报告）及离线 Recovery、强制停止、音频焦点/释放、真机或模拟器验收；届时重跑 P13-03/P13-04 与 Android 截图。</li>
+<li>Android Lint、Instrumentation、PostgreSQL 隔离测试补跑；当前标 NOT TESTED。</li>
+<li>如需真实声学评估/付费模型，先取得明确授权并配置预算，再解锁发音/音素分与真实 AI 批改。</li>
+</ol></section>
+<p class="muted" style="text-align:center">WordFlow AI · 本报告由 2026-12-21 实测结果生成，未实测链路未标记 PASS。</p>
+</main><div id="zoom" onclick="this.classList.remove('on')"><img id="zoomed" alt="放大截图"></div>
+<script>document.querySelectorAll('.gallery img').forEach(function(im){im.addEventListener('click',function(){document.getElementById('zoomed').src=im.src;document.getElementById('zoom').classList.add('on')})});document.addEventListener('keydown',function(e){if(e.key==='Escape')document.getElementById('zoom').classList.remove('on')});</script>
+</body></html>

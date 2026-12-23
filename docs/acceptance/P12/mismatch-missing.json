@@ -1,0 +1,161 @@
+{
+  "generated_at": "2026-12-21T02:10:52+08:00",
+  "missing": [],
+  "mismatches": [],
+  "corrupted": [],
+  "duplicates": [
+    {
+      "scope": "p12_asset",
+      "sha256": "055f8d8d37865b67b6552254d653d07133b738ecde68dfb6dee51c49bf66a997",
+      "refs": [
+        "a-audio-strong-wind@v1",
+        "a-fault-audio@v1"
+      ],
+      "expected_test_copy": true,
+      "note": "故障回退验收专用副本（仅隔离测试库，不上公开资源）"
+    },
+    {
+      "scope": "p12_asset",
+      "sha256": "65cbf47f05cec4ccb22e2ef03f1af03fa4449b607c6a4537ca28bc810c1d0ec3",
+      "refs": [
+        "a-fault-video@v1",
+        "a-video-abort@v1"
+      ],
+      "expected_test_copy": true,
+      "note": "故障回退验收专用副本（仅隔离测试库，不上公开资源）"
+    }
+  ],
+  "unverified_authorization": [
+    {
+      "scope": "android_res_media",
+      "file": "app\\src\\main\\res\\raw\\learn_art.png",
+      "missing": [
+        "source",
+        "author",
+        "license",
+        "license_basis"
+      ]
+    },
+    {
+      "scope": "android_res_media",
+      "file": "app\\src\\main\\res\\raw\\lesson_art_0.jpg",
+      "missing": [
+        "source",
+        "author",
+        "license",
+        "license_basis"
+      ]
+    },
+    {
+      "scope": "android_res_media",
+      "file": "app\\src\\main\\res\\raw\\lesson_art_1.jpg",
+      "missing": [
+        "source",
+        "author",
+        "license",
+        "license_basis"
+      ]
+    },
+    {
+      "scope": "android_res_media",
+      "file": "app\\src\\main\\res\\raw\\lesson_art_2.jpg",
+      "missing": [
+        "source",
+        "author",
+        "license",
+        "license_basis"
+      ]
+    },
+    {
+      "scope": "android_res_media",
+      "file": "app\\src\\main\\res\\raw\\lesson_art_3.jpg",
+      "missing": [
+        "source",
+        "author",
+        "license",
+        "license_basis"
+      ]
+    },
+    {
+      "scope": "media_scene_cache",
+      "key": "re382a8287f213a9",
+      "missing": [
+        "license",
+        "source_url",
+        "author"
+      ]
+    },
+    {
+      "scope": "media_scene_cache",
+      "key": "r0ed07c830d617c2",
+      "missing": [
+        "license",
+        "source_url",
+        "author"
+      ]
+    },
+    {
+      "scope": "media_scene_cache",
+      "key": "raa58793239ebd42",
+      "missing": [
+        "license",
+        "source_url",
+        "author"
+      ]
+    },
+    {
+      "scope": "media_scene_cache",
+      "key": "rf639d4945af48b9",
+      "missing": [
+        "license",
+        "source_url",
+        "author"
+      ]
+    },
+    {
+      "scope": "media_scene_cache",
+      "key": "r6a7349dc12f3c59",
+      "missing": [
+        "license",
+        "source_url",
+        "author"
+      ]
+    },
+    {
+      "scope": "media_scene_cache",
+      "key": "r4a08b52f3c776c5",
+      "missing": [
+        "license",
+        "source_url",
+        "author"
+      ]
+    },
+    {
+      "scope": "media_scene_cache",
+      "key": "rfaad00bba5aad76",
+      "missing": [
+        "license",
+        "source_url",
+        "author"
+      ]
+    },
+    {
+      "scope": "media_scene_cache",
+      "key": "ra268802be9bf045",
+      "missing": [
+        "license",
+        "source_url",
+        "author"
+      ]
+    }
+  ],
+  "cache_issues": [],
+  "summary": {
+    "missing_count": 0,
+    "mismatches_count": 0,
+    "corrupted_count": 0,
+    "duplicates_count": 2,
+    "unverified_authorization_count": 13,
+    "cache_issues_count": 0
+  }
+}

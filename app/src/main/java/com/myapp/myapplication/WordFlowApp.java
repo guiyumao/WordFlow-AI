@@ -11,6 +11,7 @@ import com.myapp.myapplication.core.theme.ThemePreferences;
 import com.myapp.myapplication.data.repository.AIRepository;
 import com.myapp.myapplication.data.repository.CheckInRepository;
 import com.myapp.myapplication.data.repository.ExamRepository;
+import com.myapp.myapplication.data.repository.PublishedSceneRepository;
 import com.myapp.myapplication.data.repository.ReviewRepository;
 import com.myapp.myapplication.data.repository.SceneImageRepository;
 import com.myapp.myapplication.data.repository.SceneImageWarmup;
@@ -24,7 +25,7 @@ import com.myapp.myapplication.data.repository.VocabularyRepository;
 public class WordFlowApp extends Application {
 
     private AppExecutors appExecutors;
-    private AppDatabase database;
+    private volatile AppDatabase database;
     private SettingsRepository settingsRepository;
     private VocabularyRepository vocabularyRepository;
     private ReviewRepository reviewRepository;
@@ -34,6 +35,7 @@ public class WordFlowApp extends Application {
     private StudyPlanRepository studyPlanRepository;
     private SceneImageRepository sceneImageRepository;
     private SceneImageWarmup sceneImageWarmup;
+    private PublishedSceneRepository publishedSceneRepository;
 
     @Override
     public void onCreate() {
@@ -42,8 +44,9 @@ public class WordFlowApp extends Application {
         appExecutors = new AppExecutors();
         database = AppDatabase.getInstance(this);
         // Server URL / client token are cached off the main thread so no UI ever queries Room.
+        var settingsDao = database.userSettingDao();
         appExecutors.diskIO().execute(() ->
-                com.myapp.myapplication.core.network.RetrofitClient.warm(database.userSettingDao()));
+                com.myapp.myapplication.core.network.RetrofitClient.warm(settingsDao));
         settingsRepository = new SettingsRepository(database.userSettingDao(), appExecutors);
         vocabularyRepository = new VocabularyRepository(database, appExecutors);
         studyPlanRepository = new StudyPlanRepository(database, appExecutors);
@@ -53,6 +56,8 @@ public class WordFlowApp extends Application {
         checkInRepository = new CheckInRepository(database, appExecutors);
         sceneImageRepository = new SceneImageRepository(this, database, appExecutors);
         sceneImageWarmup = new SceneImageWarmup(this, database, appExecutors, sceneImageRepository);
+        publishedSceneRepository = new PublishedSceneRepository(this, database, appExecutors);
+        publishedSceneRepository.warm();
 
         ThemeManager.install(this);
         ThemePreferences preferences = ThemeManager.preferences(this);
@@ -161,16 +166,20 @@ public class WordFlowApp extends Application {
         return studyPlanRepository;
     }
 
+    public PublishedSceneRepository getPublishedSceneRepository() {
+        return publishedSceneRepository;
+    }
+
     /**
      * Rebuilds every repository against the Room file of the given account scope.
      * Used after login / logout / account switch; the UI is restarted by the caller so that
      * no fragment keeps a reference to the previous account's data.
      */
     public void rebuildForAccount(String userId) {
-        AppDatabase.switchToAccount(this, userId);
-        database = AppDatabase.getInstance(this);
+        database = AppDatabase.switchToAccount(this, userId, appExecutors.diskIO());
+        var settingsDao = database.userSettingDao();
         appExecutors.diskIO().execute(() ->
-                com.myapp.myapplication.core.network.RetrofitClient.warm(database.userSettingDao()));
+                com.myapp.myapplication.core.network.RetrofitClient.warm(settingsDao));
         settingsRepository = new SettingsRepository(database.userSettingDao(), appExecutors);
         vocabularyRepository = new VocabularyRepository(database, appExecutors);
         studyPlanRepository = new StudyPlanRepository(database, appExecutors);
@@ -180,6 +189,8 @@ public class WordFlowApp extends Application {
         checkInRepository = new CheckInRepository(database, appExecutors);
         sceneImageRepository = new SceneImageRepository(this, database, appExecutors);
         sceneImageWarmup = new SceneImageWarmup(this, database, appExecutors, sceneImageRepository);
+        publishedSceneRepository = new PublishedSceneRepository(this, database, appExecutors);
+        publishedSceneRepository.warm();
         vocabularyRepository.ensureSeeded();
         var seedDb = database;
         ensureVocabulary(seedDb);

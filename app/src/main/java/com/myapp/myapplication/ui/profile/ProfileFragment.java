@@ -21,6 +21,7 @@ import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatDelegate;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.work.BackoffPolicy;
 import androidx.work.ExistingWorkPolicy;
 import androidx.work.OneTimeWorkRequest;
 import androidx.work.WorkManager;
@@ -40,6 +41,7 @@ import com.myapp.myapplication.worker.CheckInReminder;
 import com.myapp.myapplication.worker.SyncWorker;
 
 import java.io.IOException;
+import java.util.concurrent.TimeUnit;
 
 public class ProfileFragment extends Fragment {
 
@@ -212,9 +214,12 @@ public class ProfileFragment extends Fragment {
                 Toast.makeText(requireContext(),"请先登录当前服务器",Toast.LENGTH_SHORT).show();
                 return;
             }
+            // 手动同步不设网络约束：局域网 / partialConnectivity 下系统判定「无外网」会把任务一直
+            // 取消掉，用户点了却没上传也没报错。这里改为立即尝试，失败由 SyncWorker 返回 retry，
+            // 退避 10s（只在重试时生效，不延迟首次执行）；账号/epoch/scope 校验仍在 SyncWorker 内。
             OneTimeWorkRequest req = new OneTimeWorkRequest.Builder(SyncWorker.class)
                     .setInputData(SyncWorker.input(requireContext()))
-                    .setConstraints(SyncWorker.networkRequired())
+                    .setBackoffCriteria(BackoffPolicy.LINEAR, 10L, TimeUnit.SECONDS)
                     .build();
             WorkManager.getInstance(requireContext()).enqueueUniqueWork(
                     SyncWorker.MANUAL_WORK, ExistingWorkPolicy.KEEP, req);

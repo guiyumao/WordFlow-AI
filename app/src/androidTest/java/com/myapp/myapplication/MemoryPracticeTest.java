@@ -93,6 +93,9 @@ public class MemoryPracticeTest {
                 assertTrue(((TextView)a.findViewById(R.id.title)).getText().toString().contains("1 / 2"));
                 a.findViewById(R.id.keep).performClick();
             });
+            var saved = new java.util.concurrent.CountDownLatch(1);
+            ((WordFlowApp)context.getApplicationContext()).getAppExecutors().diskIO().execute(saved::countDown);
+            assertTrue(saved.await(30,java.util.concurrent.TimeUnit.SECONDS));
             shot("result");
             var db = ((WordFlowApp)context.getApplicationContext()).getDatabase();
             Long id = db.wordDao().findWordIdByText("mitigate the risk");

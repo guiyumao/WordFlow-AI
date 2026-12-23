@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>WordFlow AI · P11 可视化验收报告</title>
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--ink:#1c2333;--muted:#5b6478;--line:#e3e7ef;--brand:#3b5bdb;--ok:#0f8a5f;--okbg:#e6f7ef;--bad:#c92a2a;--badbg:#fdecec;--blocked:#a15c00;--blockedbg:#fff4e0;--na:#4b5563;--nabg:#eef0f4}
+*{box-sizing:border-box}body{margin:0;font:15px/1.65 -apple-system,"Segoe UI","Microsoft YaHei",sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(135deg,#1f2a5a,#3b5bdb);color:#fff;padding:32px 24px}
+header .wrap,main{max-width:1180px;margin:0 auto}header h1{margin:0 0 6px;font-size:26px}header p{margin:4px 0;opacity:.9}
+nav{position:sticky;top:0;z-index:5;background:#fff;border-bottom:1px solid var(--line);padding:8px 16px;overflow:auto;white-space:nowrap}
+nav a{color:var(--brand);text-decoration:none;margin-right:16px;font-size:14px}nav a:hover{text-decoration:underline}
+main{padding:20px 16px 60px}
+section{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:20px 22px;margin:18px 0;box-shadow:0 1px 2px rgba(16,24,40,.04)}
+h2{margin:0 0 12px;font-size:20px;border-left:4px solid var(--brand);padding-left:10px}
+h3{font-size:16px;margin:18px 0 8px}
+table{width:100%;border-collapse:collapse;font-size:14px}th,td{border-bottom:1px solid var(--line);padding:7px 8px;text-align:left;vertical-align:top}
+th{background:#f8f9fc;font-weight:600;color:var(--muted);white-space:nowrap}
+.badge{display:inline-block;padding:1px 9px;border-radius:999px;font-size:12px;font-weight:700;white-space:nowrap}
+.pass{background:var(--okbg);color:var(--ok)}.fail{background:var(--badbg);color:var(--bad)}.blocked{background:var(--blockedbg);color:var(--blocked)}.na{background:var(--nabg);color:var(--na)}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px}
+.card{background:#fafbfe;border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.card .k{font-size:12px;color:var(--muted)}.card .v{font-size:18px;font-weight:700;margin-top:2px}
+.note{background:#fff9e8;border:1px solid #f5e0a8;border-radius:10px;padding:10px 14px;font-size:14px;margin:10px 0}
+.okbox{background:#eefaf3;border:1px solid #b9e6cf;border-radius:10px;padding:10px 14px;font-size:14px;margin:10px 0}
+code{background:#f1f3f8;padding:1px 5px;border-radius:5px;font-size:13px}
+.gallery{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:16px}
+figure{margin:0;background:#fafbfe;border:1px solid var(--line);border-radius:12px;overflow:hidden}
+figure img{display:block;width:100%;height:auto;background:#eef1f6;border-bottom:1px solid var(--line)}
+figure.phone img{max-height:560px;object-fit:contain}
+figcaption{padding:8px 10px;font-size:13px;color:var(--muted)}figcaption b{color:var(--ink);display:block;margin-bottom:2px}
+ul{margin:6px 0;padding-left:20px}li{margin:3px 0}
+footer{text-align:center;color:var(--muted);font-size:13px;padding:20px}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+<h1>WordFlow AI · P11 可视化验收报告</h1>
+<p>验收日期：2026-12-21 ｜ 工程：<code style="background:rgba(255,255,255,.18);color:#fff">C:\Users\wdx\AndroidStudioProjects\WordFlow-AI-P9</code>（基线 P10）</p>
+<p>范围：学习画像 · 每日学习计划与调整 · 薄弱项分析与专项训练 · AI 学习教练（mock）· 学习统计 · Web 学习端 · 云端实测 · 9 条必验链</p>
+</div></header>
+<nav>
+<a href="#summary">结论</a><a href="#chains">九条必验链</a><a href="#tests">测试结果</a><a href="#features">功能与页面</a><a href="#shots">截图</a><a href="#defects">缺陷修复</a><a href="#cloud">云端数据</a><a href="#deliver">交付物</a><a href="#todo">未完成项</a>
+</nav>
+<main>
+
+<section id="summary">
+<h2>一、结论</h2>
+<div class="okbox"><b>P11 后端与 Web 学习端已完成并通过云端实测 + 浏览器真实后端验收：9 条必验链 8 PASS · 1 BLOCKED · 0 FAIL。</b>学习画像、每日计划与全部调整动作、薄弱项分类与专项训练、AI 教练（默认 mock、脱敏、结构校验、降级/限流/取消）、7/30 天统计、Web 四子页均在真实云库与本机浏览器上验证通过。</div>
+<div class="note"><b>P11-04 为 BLOCKED：</b>「Android 错题 → Web 推荐原因与专项练习 → 回 Android 检查更新」的服务端与同步通道 9/9 通过（含 <code>/sync/pull</code> 拉到 <code>p11_plan</code>/<code>p11_drill</code>、专项练习不改 FSRS），但 Android 客户端仍是 P10 构建、没有 P11 界面；且宿主机 C 盘仅约 0.83 GB 可用，AVD <code>Medium_Phone</code> 启动报磁盘空间不足（退出码 1），模拟器实测未能执行。</div>
+<div class="cards">
+<div class="card"><div class="k">9 条必验链</div><div class="v">8 PASS</div><div class="k">1 BLOCKED · 0 FAIL</div></div>
+<div class="card"><div class="k">云端 HTTP 实测</div><div class="v">107 / 108 检查</div><div class="k">P11-04 整链 BLOCKED</div></div>
+<div class="card"><div class="k">浏览器真实后端</div><div class="v">33 / 33 PASS</div><div class="k">系统 Chrome 159 headless</div></div>
+<div class="card"><div class="k">后端 pytest</div><div class="v">215 passed</div><div class="k">P11 单测 11 passed · 13 skipped</div></div>
+<div class="card"><div class="k">Android JVM 回归</div><div class="v">227 / 227</div><div class="k">41 classes · 0 fail · 0 skip</div></div>
+<div class="card"><div class="k">模拟器实测</div><div class="v">BLOCKED</div><div class="k">宿主磁盘不足（0.83 GB 可用）</div></div>
+<div class="card"><div class="k">云端 QA 清理</div><div class="v">0 残留</div><div class="k">43 账号 · p11 行 384 · 缓存 8 已清</div></div>
+<div class="card"><div class="k">DB 变更</div><div class="v">无 DDL</div><div class="k">Alembic head 仍 0009</div></div>
+</div>
+</section>
+
+<section id="chains">
+<h2>二、九条必验链</h2>
+<table>
+<tr><th>编号</th><th>必验内容</th><th>结果</th><th>检查项</th><th>关键证据</th></tr>
+<tr><td>P11-01</td><td>新账号选词书 + 15 分钟首日计划；空词书/空候选明确提示</td><td><span class="badge pass">PASS</span></td><td>31/31</td><td>27 项画像指标元数据齐全；首日 10 个 CET4 新词（首词 <code>dissatisfy</code>）；上限为 0 时明确提示；不支持词书 42203；<code>memory_probability=null</code></td></tr>
+<tr><td>P11-02</td><td>40 到期 + 10 新词 + 5 重复薄弱，复习上限 20</td><td><span class="badge pass">PASS</span></td><td>9/9</td><td><code>(20, 5, 10)</code>，唯一 35/35，1050s/1800s，积压与顺延原因清晰，重复生成 v1→v1</td></tr>
+<tr><td>P11-03</td><td>改预算多次刷新保留已完成项、不重复建任务、全部调整动作</td><td><span class="badge pass">PASS</span></td><td>13/13</td><td>完成幂等；v1→v2→v3 保留已完成；replace/exclude/snooze/reduce/rest_day/restore_defaults 全部通过，最终 v11</td></tr>
+<tr><td>P11-04</td><td>Android 错题 → Web 推荐原因 + 专项练习 → 回 Android 检查更新</td><td><span class="badge blocked">BLOCKED</span></td><td>9/9（API/同步层）</td><td>Web 归因「反复遗忘」4 条证据；专项练习隐藏答案、不改 FSRS；Android <code>/sync/pull</code> 拉到 <code>p11_drill</code>/<code>p11_plan</code>；Android 界面与模拟器缺失</td></tr>
+<tr><td>P11-05</td><td>评分离线重试 / 撤销 / 重新提交，核对复习日志与 FSRS</td><td><span class="badge pass">PASS</span></td><td>7/7</td><td>重复上传不重复计数；撤销排除 1；重新提交 rating=3 → 有效 1、通过率 100%、reps=2 stability=2.5</td></tr>
+<tr><td>P11-06</td><td>空值 / 错误 JSON / 缺目标词 / 超时 / 限流仍可本地学习</td><td><span class="badge pass">PASS</span></td><td>12/12</td><td>42221/42222/42223；mock 首次生成；缓存复用；第 21 次 429/42901；关闭个性化 disabled；pytest 故障注入全部 downgrade→local_fallback 且计划/练习可用</td></tr>
+<tr><td>P11-07</td><td>切账号 / 关个性化 / 删历史 / 未完成请求 / 缓存隔离</td><td><span class="badge pass">PASS</span></td><td>13/13</td><td>A/B 历史/薄弱/计划/进度互不可见；关闭个性化互不影响；删历史只删本人；取消他人请求 404/40446；running 取消由 pytest 覆盖</td></tr>
+<tr><td>P11-08</td><td>固定输入重复生成可复现，与纯到期排序对比</td><td><span class="badge pass">PASS</span></td><td>5/5</td><td>两账号相同指纹 <code>dd3626df…</code>；规则排序 <code>['might','part']</code> ≠ 纯到期 <code>['might','state']</code>；不宣称学习效果提升</td></tr>
+<tr><td>P11-09</td><td>休息日 / 跨午夜 / 时区切换 / 旧任务补同步 / 旧客户端数据</td><td><span class="badge pass">PASS</span></td><td>9/9</td><td>23:50/00:10 两天独立计划并顺延 5 个未完成任务；指定与每周休息日生效；UTC+8/UTC/UTC+14 日期正确；旧数据不异常</td></tr>
+</table>
+<p class="note">合计 108 项检查，107 项通过；P11-04 的 9 项服务端/同步检查本身全部通过，整链因 Android 客户端界面缺失记为 BLOCKED。完整逐项结果见 <code>p11-live-results.json</code> 与 <code>01_九条E2E验收报告.md</code>。</p>
+</section>
+
+<section id="tests">
+<h2>三、测试结果</h2>
+<table>
+<tr><th>测试层</th><th>结果</th><th>说明</th></tr>
+<tr><td>后端 P11 单测 <code>pytest tests/test_p11.py -q</code></td><td><span class="badge pass">11 passed</span></td><td>5.35s；画像/计划/调整/休息日跨午夜时区/薄弱项与训练/故障注入/缓存隐私/限流取消/统计</td></tr>
+<tr><td>后端全量 <code>pytest tests -q</code></td><td><span class="badge pass">215 passed · 13 skipped</span></td><td>13 skipped 为既有 PG-only 用例</td></tr>
+<tr><td>Web 构建 <code>npm run build</code></td><td><span class="badge pass">成功</span></td><td><code>index-DMugVuwq.js</code> 131.96 kB、<code>index-DkSu4KK3.css</code> 14.26 kB；<code>npm test</code> 5 pass</td></tr>
+<tr><td>浏览器真实后端 <code>p11-real-backend.mjs</code></td><td><span class="badge pass">33 / 33 PASS</span></td><td>系统 Chrome 159 headless；1280×900 + 360/768/1920 宽度；0 脚本错误、0 失败请求</td></tr>
+<tr><td>云端 HTTP 实测 <code>_p11_e2e_http.py</code></td><td><span class="badge pass">8 PASS</span> <span class="badge blocked">1 BLOCKED</span></td><td>run <code>p11a</code>，隔离 QA 账号 + 云库，全部 UUID 操作 id，网关超时重试</td></tr>
+<tr><td>Android JVM 回归 <code>:app:testDebugUnitTest</code></td><td><span class="badge pass">BUILD SUCCESSFUL</span></td><td>41 classes / 227 tests / 0 fail / 0 skip（本轮未改 Android 源码）</td></tr>
+<tr><td>Android 模拟器实测</td><td><span class="badge blocked">BLOCKED</span></td><td><code>FATAL | Your device does not have enough disk space to run avd: Medium_Phone</code>，退出码 1；C 盘可用 869,179,392 B；证据 <code>emulator-blocked.log</code></td></tr>
+<tr><td>Instrumentation / 真机 / AI real / Firefox·WebKit</td><td><span class="badge na">未执行</span></td><td>P11 无 Android 界面；AI 未授权付费；仅 Chromium 引擎</td></tr>
+</table>
+</section>
+
+<section id="features">
+<h2>四、功能与页面</h2>
+<table>
+<tr><th>模块</th><th>已交付能力</th><th>关键接口 / 页面</th></tr>
+<tr><td>学习画像</td><td>7 维度 27 指标，带来源/样本数/窗口/计算时间；空数据「数据不足」；<code>memory_probability</code> 恒 null 不冒充</td><td><code>GET /api/v1/p11/profile</code>；Web 统计页「学习画像」</td></tr>
+<tr><td>每日学习计划</td><td>5/15/30 与自定义预算（5–180）；新词/复习上限；目标词书；优先级 到期→薄弱→未完成→新词；同词去重；预算上限顺延；空计划四类原因</td><td><code>POST /p11/plans/generate</code>、<code>GET /p11/plans/today</code>；Web「今日计划」</td></tr>
+<tr><td>计划调整</td><td>完成/撤销幂等、改预算保留已完成项、更换、暂不推荐、延期、减少任务（目标 <code>max(min(budget,total)*0.6, done)</code>）、休息日、恢复默认（<code>user_settings</code> 默认 45/20/60）</td><td><code>PATCH /p11/plans/{date}</code>、<code>POST …/tasks/{task_id}/complete</code></td></tr>
+<tr><td>薄弱项训练</td><td>7 类错因（单次证据待确认/低置信）；5 种题型（回忆/听写/场景填空/易混词辨析/错词重练）；隐藏答案；答错仅建议加入复习，<code>fsrs_modified=false</code>；复练历史</td><td><code>GET /p11/weak-items</code>、<code>POST /p11/drills</code>、<code>POST /p11/drills/{id}/submit</code>、<code>GET /p11/drills/history</code></td></tr>
+<tr><td>AI 学习教练</td><td>6 类建议；默认 mock 不付费；白名单脱敏事实；13 项结构/目标词/语言/长度/难度/答案校验；失败/超时/限流降级本地规则建议且不写缓存/正式记录；缓存与幂等；取消；历史与删除</td><td><code>POST /p11/coach/suggest</code>、<code>POST /p11/coach/requests/{id}/cancel</code>、<code>GET/DELETE /p11/coach/history</code></td></tr>
+<tr><td>学习统计</td><td>7/30 天 5 项指标（计划完成率、薄弱项变化、到期积压、学习负荷、评分活动），带分子/分母/定义/去重/来源/计算时间；无数据「数据不足」</td><td><code>GET /p11/stats?days=7|30</code>；Web「学习统计」</td></tr>
+</table>
+</section>
+
+<section id="shots">
+<h2>五、Web 页面截图（13 张）</h2>
+<div class="gallery">
+<figure><img src="screenshots/p11-web-01-plan-1280.png" alt="今日计划"><figcaption><b>01 · 今日计划（15 分钟）</b>规则版本与估算来源、任务理由、快捷预算</figcaption></figure>
+<figure><img src="screenshots/p11-web-02-plan-adjusted-1280.png" alt="计划调整后"><figcaption><b>02 · 调整后计划</b>改预算保留已完成项、任务不重复</figcaption></figure>
+<figure><img src="screenshots/p11-web-03-plan-rest-1280.png" alt="休息日"><figcaption><b>03 · 休息日</b>仅保留已完成项并说明原因</figcaption></figure>
+<figure><img src="screenshots/p11-web-04-weak-1280.png" alt="薄弱项"><figcaption><b>04 · 薄弱项训练</b>「反复遗忘」、置信度、证据、推荐模式</figcaption></figure>
+<figure><img src="screenshots/p11-web-05-drill-wrong-1280.png" alt="专项练习答错"><figcaption><b>05 · 专项练习答错</b>正确答案、加入复习提示、不改 FSRS</figcaption></figure>
+<figure><img src="screenshots/p11-web-06-drill-right-1280.png" alt="重练答对"><figcaption><b>06 · 重练答对</b>尝试 2 次、首次答对为否</figcaption></figure>
+<figure><img src="screenshots/p11-web-07-coach-1280.png" alt="AI 教练"><figcaption><b>07 · AI 学习教练</b>mock 模式说明、来源/校验明细、历史</figcaption></figure>
+<figure><img src="screenshots/p11-web-08-coach-disabled-1280.png" alt="关闭个性化"><figcaption><b>08 · 关闭个性化</b>未生成、不调用模型、计划与练习可用</figcaption></figure>
+<figure><img src="screenshots/p11-web-09-stats-1280.png" alt="学习统计 7 天"><figcaption><b>09 · 学习统计（7 天）</b>5 项指标卡片与口径说明</figcaption></figure>
+<figure><img src="screenshots/p11-web-10-stats-30d-1280.png" alt="学习统计 30 天"><figcaption><b>10 · 学习统计（30 天）</b>7→30 天重新计算</figcaption></figure>
+<figure class="phone"><img src="screenshots/p11-web-11-plan-360.png" alt="360 宽"><figcaption><b>11 · 今日计划 @360px</b>手机宽度无横向溢出</figcaption></figure>
+<figure><img src="screenshots/p11-web-11-plan-1920.png" alt="1920 宽"><figcaption><b>12 · 今日计划 @1920px</b>宽屏布局正常</figcaption></figure>
+<figure><img src="screenshots/p11-web-12-accountB-empty-1280.png" alt="账号 B 空态"><figcaption><b>13 · 账号 B 空状态</b>看不到账号 A 数据，统计显示数据不足</figcaption></figure>
+</div>
+</section>
+
+<section id="defects">
+<h2>六、缺陷修复摘要</h2>
+<table>
+<tr><th>#</th><th>问题</th><th>修复</th></tr>
+<tr><td>B-01</td><td>调整指定日期计划时被重新生成到服务器当天</td><td><code>AdjustBody</code> 增加 <code>tz/now_ms</code>，<code>generate_plan</code> 支持 <code>plan_date</code> 覆盖</td></tr>
+<tr><td>B-02</td><td>「减少今日任务」在常规计划下不删任何任务</td><td>目标改为 <code>max(int(min(budget,total)*0.6), done_sec)</code>，按 new→unfinished→weak→review 逆序移除</td></tr>
+<tr><td>B-03</td><td><code>weak_exercise</code> mock 例句为中文导致校验失败</td><td>改为含目标词的英文例句</td></tr>
+<tr><td>B-04</td><td>空计划没有原因提示</td><td>新增 <code>summary.empty_note</code> 四类原因与计划 <code>message</code>，Web 展示</td></tr>
+<tr><td>B-05/B-06/B-07</td><td>测试固定未来时间被 40091 拒绝；恢复默认断言硬编码；用例顺序耦合</td><td>改用真实当前时间 + 显式 now_ms/tz；默认回 <code>user_settings</code> 45/20/60；调整用例顺序</td></tr>
+<tr><td>W-01…W-06</td><td>类型重复、根元素语义、画像字段路径、空态原因、脚本定位与时序</td><td>修复后构建通过，浏览器验收 33/33 稳定复跑</td></tr>
+<tr><td>S-01…S-06</td><td>脚本布尔当状态、去重断言错误、固定 id 冲突、缓存来源误判、DOM 定位不符</td><td>布尔映射状态、subset 断言、UUID 唯一、允许 mock/cache、按实际 DOM 检查</td></tr>
+</table>
+<p>详见 <code>docs/acceptance/P11/02_缺陷修复报告.md</code>。</p>
+</section>
+
+<section id="cloud">
+<h2>七、云端数据清理与一致性</h2>
+<table>
+<tr><th>项目</th><th>清理前</th><th>清理后</th><th>说明</th></tr>
+<tr><td><code>qa_p11a_*</code> 账号（含孤儿）</td><td>43</td><td><b>0</b></td><td><code>_p10_qa_accounts.py cleanup p11a</code> → <code>clean: run p11a removed, 0 residue</code></td></tr>
+<tr><td><code>sync_changes</code> 中 <code>p11_%</code> 行</td><td>384</td><td><b>0</b></td><td>随账号清理删除，复查 0</td></tr>
+<tr><td><code>ai_response_cache</code> 中 <code>p11_%</code> 行</td><td>8</td><td><b>0</b></td><td>该表无 user_id，单独按 <code>task_type LIKE 'p11_%'</code> 删除</td></tr>
+<tr><td><code>_p10_realign.py</code></td><td>—</td><td><b>misaligned: 0</b></td><td>自增序列全部对齐</td></tr>
+<tr><td>对 2026-12-20 旧基线 verify</td><td>—</td><td><span class="badge blocked">FAIL</span></td><td>差异仅来自 2026-12-21 公网 CloudRun 部署后运维独立创建并审计的首个管理员账号（users 3→4、account_role_audit 0→1 及其登录/会话/设备/画像/设置/1 条缓存）；<b>非 P11 QA 数据，未改动该账号</b>；报告 <code>verify-20261220T165909Z840845</code></td></tr>
+</table>
+<p class="note">P11 自身数据 0 残留；本轮无 DDL 变更，Alembic head 仍为 0009。核对记录：<code>cloud-cleanup-check.json</code>；回滚步骤：<code>docs/development/P11/07_数据库变更与回滚说明.md</code>。</p>
+</section>
+
+<section id="deliver">
+<h2>八、交付物</h2>
+<table>
+<tr><th>类别</th><th>路径</th></tr>
+<tr><td>后端代码</td><td><code>wordflow-backend/app/services/p11/</code>（store/lexicon/rules/analysis/plan/drills/coach）、<code>app/api/v1/p11.py</code>、<code>router.py</code>、<code>core/config.py</code></td></tr>
+<tr><td>后端测试</td><td><code>wordflow-backend/tests/test_p11.py</code>（11 passed）、<code>tests/fixtures/p11_replay/daily_advice.json</code></td></tr>
+<tr><td>Web 页面</td><td><code>web/src/P11.vue</code>、<code>Learner.vue</code>（智能计划 tab）、<code>theme.css</code>；构建产物 <code>web/dist/</code></td></tr>
+<tr><td>验收脚本</td><td><code>wordflow-backend/_p11_e2e_http.py</code>、<code>web/tests/p11-real-backend.mjs</code></td></tr>
+<tr><td>开发文档</td><td><code>docs/development/P11/01_需求实现矩阵.md</code> … <code>07_数据库变更与回滚说明.md</code>（7 篇）</td></tr>
+<tr><td>验收文档</td><td><code>docs/acceptance/P11/00…05</code>（6 篇）+ 本 HTML + JSON 证据 + <code>screenshots/</code> 13 张 + <code>emulator-blocked.log</code></td></tr>
+<tr><td>交付包</td><td><code>outputs/P11/</code>（README、web-dist、SHA256SUMS、结果 JSON）</td></tr>
+<tr><td>状态更新</td><td><code>DEV_STATE.md</code>、<code>docs/cloudbase-split/04_ACCEPTANCE.md</code>、<code>docs/cloudbase-split/05_HANDOVER.md</code></td></tr>
+</table>
+</section>
+
+<section id="todo">
+<h2>九、未完成项与边界（如实）</h2>
+<ul>
+<li><b>Android P11 原生界面</b>：计划/薄弱项/教练/统计仅在 Web 学习端；P11-04 的 Android 界面检查更新未执行（服务端与同步通道 9/9 已通过）。</li>
+<li><b>模拟器实测</b>：AVD 启动因宿主 C 盘仅约 0.83 GB 可用失败（<code>emulator-blocked.log</code>）；未清理用户磁盘文件；Instrumentation 与真机未测。</li>
+<li><b>AI real 模式</b>：本轮未接付费模型、未发起任何付费请求；<code>real</code> 仅验证返回 <code>real_mode_requires_authorization</code> 并降级。</li>
+<li><b>记忆概率</b>：<code>memory_probability</code> 固定返回 <code>null</code> 并说明「练习正确率不能冒充记忆概率」。</li>
+<li><b>浏览器</b>：仅系统 Chrome 159（Chromium），Firefox/WebKit 未测；性能/压力测试未做。</li>
+</ul>
+</section>
+
+<footer>WordFlow AI · P11 可视化验收报告 · 生成于 2026-12-21 · 详细证据见 docs/acceptance/P11/</footer>
+</main>
+</body>
+</html>

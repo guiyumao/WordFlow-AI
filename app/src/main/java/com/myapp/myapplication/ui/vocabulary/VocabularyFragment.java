@@ -319,6 +319,20 @@ public class VocabularyFragment extends Fragment {
     private String currentPack = "KAOYAN_1";
     private List<com.myapp.myapplication.data.local.dao.UserWordProgressDao.PackTotals> totals;
 
+    private static long startOfDayMs() {
+        java.util.Calendar cal = java.util.Calendar.getInstance();
+        cal.set(java.util.Calendar.HOUR_OF_DAY, 0);
+        cal.set(java.util.Calendar.MINUTE, 0);
+        cal.set(java.util.Calendar.SECOND, 0);
+        cal.set(java.util.Calendar.MILLISECOND, 0);
+        return cal.getTimeInMillis();
+    }
+
+    private static int secondsToMin(Integer seconds) {
+        if (seconds == null) return 0;
+        return Math.max(0, Math.round(seconds / 60.0f));
+    }
+
     private void displayBook() {
         if(totals==null)return;
         binding.currentBook.setVisibility(View.GONE);
@@ -334,7 +348,11 @@ public class VocabularyFragment extends Fragment {
                 default -> currentPack.startsWith("KAOYAN_")?currentPack.replace("KAOYAN_","考研\n"):"词书";
             });
             binding.bookName.setText(pack.name + "  ▾");
-            binding.bookInfo.setText(getString(R.string.pack_mastered,pack.mastered,pack.total));
+            int learned = pack.learned;
+            int total = pack.total;
+            binding.bookInfo.setText("已学 " + learned + " / " + total + " 词");
+            binding.bookProgress.setMax(100);
+            binding.bookProgress.setProgress(total > 0 ? Math.min(100, learned * 100 / total) : 0);
             binding.currentBook.setVisibility(binding.etWordSearch.length()>0 || getResources().getConfiguration().screenHeightDp<555 ? View.GONE : View.VISIBLE);
             break;
         }
@@ -388,6 +406,19 @@ public class VocabularyFragment extends Fragment {
             totals=items;
             displayBook();
         });
+        long startOfDay = startOfDayMs();
+        app.getDatabase().reviewLogDao().observeTodayReviewedCount(startOfDay)
+                .observe(getViewLifecycleOwner(), count ->
+                        binding.statsTodayWords.setText(String.valueOf(count == null ? 0 : count)));
+        app.getDatabase().userWordProgressDao().observeLearnedCount()
+                .observe(getViewLifecycleOwner(), count ->
+                        binding.statsLearnedWords.setText(String.valueOf(count == null ? 0 : count)));
+        app.getDatabase().studySessionDao().observeTotalSecondsSince(startOfDay)
+                .observe(getViewLifecycleOwner(), seconds ->
+                        binding.statsTodayMin.setText(String.valueOf(secondsToMin(seconds))));
+        app.getDatabase().studySessionDao().observeTotalSeconds()
+                .observe(getViewLifecycleOwner(), seconds ->
+                        binding.statsTotalMin.setText(String.valueOf(secondsToMin(seconds))));
         binding.insights.setOnClickListener(v->startActivity(new android.content.Intent(requireContext(),InsightActivity.class).putExtra("pack",currentPack)));
         binding.storyShelf.setOnClickListener(v->startActivity(new android.content.Intent(requireContext(),StoryActivity.class).putExtra("pack",currentPack)));
         binding.dictation.setOnClickListener(v->startActivity(new android.content.Intent(requireContext(),DictationActivity.class)
@@ -397,7 +428,9 @@ public class VocabularyFragment extends Fragment {
         binding.phraseBook.setOnClickListener(v->LearnTopics.phrases(requireActivity(),currentPack));
         binding.weakWords.setOnClickListener(v->LearnTopics.hard(requireActivity(),currentPack));
         binding.continueBook.setOnClickListener(v->startActivity(WordStudyActivity.newIntent(requireContext(),currentPack,false)));
-        binding.changeBook.setOnClickListener(v->chooseBook());
+        binding.bookName.setOnClickListener(v->chooseBook());
+        binding.cover.setOnClickListener(v->chooseBook());
+        binding.wordbookEntry.setOnClickListener(v -> binding.cgListMode.check(R.id.chip_mode_wordbook));
         viewModel.observePacks().observe(getViewLifecycleOwner(), packs -> {
             if (packs != null && !packs.isEmpty() && (!packsRendered || binding.cgPacks.getChildCount()!=packs.size()+1)) {
                 renderPackChips(packs);
@@ -425,7 +458,31 @@ public class VocabularyFragment extends Fragment {
         viewModel.observeWordbookCount().observe(getViewLifecycleOwner(), count -> {
             int val = count != null ? count : 0;
             binding.chipModeWordbook.setText("生词本 " + val);
+            binding.wordbookEntry.setText("生词本 " + val);
         });
+
+        app.getDatabase().savedSentenceDao().observeCount()
+                .observe(getViewLifecycleOwner(), count -> {
+                    int val = count != null ? count : 0;
+                    binding.sentenceEntry.setText("句库 " + val + " 句");
+                });
+        app.getDatabase().wordNoteDao().observeCount()
+                .observe(getViewLifecycleOwner(), count -> {
+                    int val = count != null ? count : 0;
+                    binding.noteEntry.setText("笔记 " + val + " 条");
+                });
+        binding.sentenceEntry.setOnClickListener(v -> startActivity(
+                PersonalContentActivity.intentFor(requireContext(),
+                        PersonalContentActivity.TYPE_SENTENCE)));
+        binding.noteEntry.setOnClickListener(v -> startActivity(
+                PersonalContentActivity.intentFor(requireContext(),
+                        PersonalContentActivity.TYPE_NOTE)));
+        binding.audioReview.setOnClickListener(v -> startActivity(
+                AudioStudyActivity.intentFor(requireContext(), currentPack,
+                        AudioStudyActivity.MODE_REVIEW)));
+        binding.audioPreview.setOnClickListener(v -> startActivity(
+                AudioStudyActivity.intentFor(requireContext(), currentPack,
+                        AudioStudyActivity.MODE_PREVIEW)));
     }
 
     private void renderPackChips(List<VocabularyPackEntity> packs) {

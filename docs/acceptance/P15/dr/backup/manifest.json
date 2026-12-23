@@ -1,0 +1,86 @@
+{
+  "format": "wordflow-p15-local-backup-v1",
+  "created_at": "2026-12-22T15:19:41.232637+00:00",
+  "source_db": "wordflow.db",
+  "encrypted": false,
+  "sessions_included": false,
+  "db": {
+    "sqlite_path": "wordflow.db",
+    "integrity": "ok",
+    "foreign_key_violations": [],
+    "counts": {
+      "account_role_audit": 0,
+      "ai_conversation": 0,
+      "ai_conversation_message": 0,
+      "ai_response_cache": 0,
+      "ai_story": 0,
+      "alembic_version": 1,
+      "auth_sessions": 0,
+      "checkin_records": 0,
+      "editorial_releases": 0,
+      "editorial_scene_audit": 0,
+      "editorial_scenes": 0,
+      "exam_attempt": 0,
+      "exam_paper": 0,
+      "login_logs": 0,
+      "mastery_evidence": 0,
+      "review_log": 0,
+      "scene_challenge": 0,
+      "scene_challenge_turn": 0,
+      "scene_practice_events": 0,
+      "sync_changes": 0,
+      "sync_operations": 0,
+      "token_usage_log": 0,
+      "user_devices": 0,
+      "user_profiles": 4,
+      "user_saved_sentence": 0,
+      "user_settings": 4,
+      "user_word_note": 0,
+      "user_word_progress": 0,
+      "user_wrong_question": 0,
+      "users": 4
+    },
+    "index_count": 42,
+    "alembic_revision": "0010",
+    "redacted_tables": [
+      "auth_sessions",
+      "login_logs",
+      "token_usage_log",
+      "user_devices"
+    ],
+    "sha256": "267e65de0b0109706d93b999100322347082cf7db92931b979f1415b5bc1885c"
+  },
+  "file_groups": {
+    "p13": [
+      {
+        "rel": "papers.json",
+        "size": 13298,
+        "sha256": "60e397b30004b66a682a0cb2569eef17ebe01b4d1750e698b57c44bc640ea901"
+      },
+      {
+        "rel": "writing.json",
+        "size": 2960,
+        "sha256": "28532f2393cd06f09e7eec00e4b7ae427bedad2440b62623d9d229fbe84a1852"
+      }
+    ],
+    "p14": [
+      {
+        "rel": "cache.json",
+        "size": 53880,
+        "sha256": "1e3588fac2161b9125d1cdd4c11fd6564b85481b0f8c03dd02fb0c96584d86e9"
+      },
+      {
+        "rel": "events.sqlite",
+        "size": 40960,
+        "sha256": "c269db1cac1677c174b408d8ad20968b90fdd69bec1d8b6d1cb92b48e0179e78"
+      },
+      {
+        "rel": "instance.json",
+        "size": 95,
+        "sha256": "a5b807b3eac2ca115856f5495edeb2b0eebf868f395e4242174d0891356d9cf6"
+      }
+    ]
+  },
+  "file_count": 5,
+  "total_bytes": 553561
+}

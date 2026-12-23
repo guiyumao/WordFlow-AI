@@ -1,0 +1,138 @@
+{
+  "run": "p12a",
+  "at": "2026-12-20T18:07:24.175Z",
+  "base": "http://127.0.0.1:4173",
+  "api": "http://127.0.0.1:8019/api/v1",
+  "assetIds": {
+    "a-wind-windsock": "a-wind-windsock",
+    "a-wind-coil": "a-wind-coil",
+    "a-audio-strong-wind": "a-audio-strong-wind",
+    "a-audio-wind-usb": "a-audio-wind-usb",
+    "a-audio-abort": "a-audio-abort",
+    "a-video-abort": "a-video-abort",
+    "a-test-loop": "a-test-loop",
+    "a-test-spool": "a-test-spool",
+    "a-fault-audio": "a-fault-audio",
+    "a-fault-video": "a-fault-video"
+  },
+  "scenes": {
+    "p12-strong-wind": {
+      "active_version": 1
+    },
+    "p12-wind-usb": {
+      "active_version": 1
+    },
+    "p12-same-phrase": {
+      "active_version": 1
+    },
+    "p12-abort-video": {
+      "active_version": 1
+    },
+    "p12-faults": {
+      "active_version": 1
+    }
+  },
+  "results": [
+    {
+      "id": "SETUP",
+      "name": "seed assets/scenes via real API",
+      "status": "PASS",
+      "detail": "assets=10, scenes=5"
+    },
+    {
+      "id": "P12-02",
+      "name": "同短语不同例句按阶段绑定不同资源 ID",
+      "status": "PASS",
+      "detail": "{\"understand\":[\"a-test-loop@1\"],\"recall\":[\"a-test-spool@1\"],\"transfer\":[\"a-test-spool@1\"],\"review\":[\"a-test-loop@1\"]}"
+    },
+    {
+      "id": "P12-01",
+      "name": "strong wind 与 wind the USB cable 同词异义资源区分",
+      "status": "PASS",
+      "detail": "locked=true, reveal=true, distinct=true"
+    },
+    {
+      "id": "P12-04",
+      "name": "答题前隐藏、答题后展示相符媒体/来源（缺图/损坏/TTS/权限另行验证）",
+      "status": "PASS",
+      "detail": "hiddenFields=true, revealedWithSource=true"
+    },
+    {
+      "id": "P12-04b",
+      "name": "提示标记、四阶段、录音权限拒绝仍可完成文本训练且无声学评分",
+      "status": "PASS",
+      "detail": "hintFlag=true, rec=状态：denied, notice=未获得麦克风权限：可继续完成文本训练，不显示声学评分。"
+    },
+    {
+      "id": "P12-04c",
+      "name": "TTS 不可用时回退完整文字且不显示发音评分",
+      "status": "PASS",
+      "detail": "设备不支持浏览器 TTS；已保留完整文字，可完成文本训练，不显示发音评分。"
+    },
+    {
+      "id": "P12-04d",
+      "name": "视频海报/播放/倍速/字幕/授权来源，且缺图场景使用音频与文字",
+      "status": "PASS",
+      "detail": "poster=1, video={\"exists\":true,\"paused\":false,\"currentTime\":2.185421,\"duration\":5.625,\"playbackRate\":1,\"src\":\"blob:http://127.0.0.\"}, toggle=暂停, rateAfter=1.5, cards=audio,video"
+    },
+    {
+      "id": "P12-04e",
+      "name": "损坏音频与损坏视频被服务端校验拦截并回退文字/发音",
+      "status": "PASS",
+      "detail": "cards=0, noMedia=1, ttsFallbackBtn=true, fallback=音频回退：无可靠资源时回退到完整文字与设备 TTS/静默文字；TTS 失败不显示发音评分。, unavailable=部分媒体不可用，已自动回退： audio：媒体文件损坏或校验失败，已回退到文字/发音。（checksum_mismatch） video：媒体文件损坏或校验失败，已回退到文字/发音。（checksum_mismatch）"
+    },
+    {
+      "id": "P12-05",
+      "name": "快速切换 30 次、后台暂停、无音频叠播、错图与资源释放",
+      "status": "PASS",
+      "detail": "maxConcurrent=1, playingBefore=1, afterHide=0, afterSwitch={\"playingAudios\":0,\"videoPlaying\":0,\"liveObjectUrls\":0}, finalCards=a-audio-strong-wind,a-wind-windsock, memDeltaKB=679, hint=页面进入后台/失去音频焦点，已暂停音频与视频并释放播放。"
+    },
+    {
+      "id": "P12-06",
+      "name": "离线下载/断网回放/清理/低空间/校验失败重试/取消/Wi-Fi 限制",
+      "status": "PASS",
+      "detail": "offline=true, lowSpace=true, checksumRetry=true, cancel=true, wifiBlocked=true/true, wifiAllowed=true"
+    },
+    {
+      "id": "P12-06b",
+      "name": "账号退出/组件卸载中止迟到下载且不写入缓存",
+      "status": "PASS",
+      "detail": "index=[]"
+    },
+    {
+      "id": "P12-03",
+      "name": "管理端上传/审核/绑定/发布/改版/差异/回滚/下架与学习端展示",
+      "status": "PASS",
+      "detail": "v1=[\"1\"], v2Title=P12 管理端发布场景 v2, diffHasTitleBindings=true, rollbackTitle=P12 管理端发布场景, afterUnpublish=0"
+    },
+    {
+      "id": "P12-09",
+      "name": "P11 推荐项进入确切场景并跨端检查结果",
+      "status": "BLOCKED",
+      "detail": "P11 薄弱项为空（新 QA 学生）；P12 已接入 @open-p12 按钮与按词头打开场景，Android 端 P11/P12 原生界面未完成，无法完成双端实测。详见报告依赖缺口。"
+    },
+    {
+      "id": "WEB-MOBILE",
+      "name": "Web 390×844 小屏布局无水平溢出",
+      "status": "PASS",
+      "detail": "{\"sw\":390,\"iw\":390}"
+    },
+    {
+      "id": "P12-02b",
+      "name": "Web 同短语不同例句展示不同资源（self-test-loop vs self-test-spool）",
+      "status": "PASS",
+      "detail": "[\"a-test-spool\"]"
+    },
+    {
+      "id": "CONSOLE",
+      "name": "浏览器页面无未捕获异常",
+      "status": "PASS",
+      "detail": ""
+    }
+  ],
+  "notes": [
+    "strong-wind cards [{\"role\":\"audio\",\"asset\":\"a-audio-strong-wind\",\"version\":\"1\",\"text\":\"例句发音测试素材在线校验播放例句停止慢速重复：关设备 TTS 朗读项目自有测试素材来源：local://wordflow/p12/windows-sapi-test · 作者：Microsoft Zira Desktop (Windows SAPI) / WordFlow P12 test fixture · 许可：PROJECT_TEST_ASSET授权依据：Windows 本机 SAPI 合成语音，仅用于 P12 验收；项目自有测试音频，不上传公网。校验值：055f8d8d37865b67… · 离线键：p12:a-audio-strong-wind@1\"},{\"role\":\"image\",\"asset\":\"a-wind-windsock\",\"version\":\"1\",\"text\":\"语境图片在线校验替代文本：小机场被风吹起的风向袋已有授权素材来源：https://commons.wikimedia.org/wiki/File:Flugplatz-Windsack.jpg · 作者：Kreuzschnabel / Wikimedia Commons · 许可：CC BY-SA 3.0授权依据：app/src/main/assets/scene_photos/manifest.json：https://creativecommons.org/licenses/by-sa/3.0；Wikimedia 缩略图；未再裁剪或调色；例句「A strong wind lifted the windsock at the airfield.」校验值：4dad93eab96eaa90… · 离线键：p12:a-wind-windsock@1\"}]",
+    "offline chips 测试素材|离线缓存|项目自有测试素材|离线缓存|已有授权素材",
+    "admin uploaded asset a-16d560a68c"
+  ]
+}

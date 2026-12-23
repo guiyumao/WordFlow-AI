@@ -38,7 +38,7 @@ except RuntimeError as error:
         raise
 else:
     with engine.connect() as c:
-        assert c.execute(text("SELECT version_num FROM alembic_version")).scalar_one() == "0009"
+        assert c.execute(text("SELECT version_num FROM alembic_version")).scalar_one() == "0010"
         assert {"editorial_scenes", "editorial_releases", "editorial_scene_audit", "scene_practice_events"} <= set(inspect(c).get_table_names())
 """
 

@@ -1,0 +1,633 @@
+{
+  "at": "2026-12-20T16:41:49Z",
+  "run": "p11a",
+  "base": "http://127.0.0.1:8019/api/v1",
+  "now_ms": 1797784703708,
+  "coach_mode": "mock",
+  "chains": [
+    {
+      "id": "P11-01",
+      "title": "新账号选择词书和每日 15 分钟，生成首日计划；空词书明确提示",
+      "status": "PASS",
+      "checks": [
+        {
+          "name": "meta 暴露规则版本与估算来源",
+          "ok": true,
+          "detail": "p11-plan-v1"
+        },
+        {
+          "name": "新账号选择词书 CET4 与 15 分钟预算",
+          "ok": true,
+          "detail": "{'minutes': 15, 'new_cap': 10, 'review_cap': 40, 'target_book': 'CET4', 'target_exam': 'CET4'}"
+        },
+        {
+          "name": "空账号画像显示数据不足（不把没练过算成不会）",
+          "ok": true,
+          "detail": "数据不足：尚未同步任何词汇进度"
+        },
+        {
+          "name": "画像不把正确率冒充记忆概率（memory_probability=null）",
+          "ok": true,
+          "detail": "本轮不提供：练习正确率不能冒充记忆概率；请参考 FSRS 稳定性与到期时间"
+        },
+        {
+          "name": "画像指标 tracked_words 带来源/样本数/时间范围/计算时间",
+          "ok": true,
+          "detail": "{'days': 30, 'tz': 'Asia/Shanghai', 'from_date': '2026-11-22', 'to_date': '2026-12-21'}"
+        },
+        {
+          "name": "画像指标 due_now 带来源/样本数/时间范围/计算时间",
+          "ok": true,
+          "detail": "{'days': 30, 'tz': 'Asia/Shanghai', 'from_date': '2026-11-22', 'to_date': '2026-12-21'}"
+        },
+        {
+          "name": "画像指标 mastered 带来源/样本数/时间范围/计算时间",
+          "ok": true,
+          "detail": "{'days': 30, 'tz': 'Asia/Shanghai', 'from_date': '2026-11-22', 'to_date': '2026-12-21'}"
+        },
+        {
+          "name": "画像指标 repeated_forgetting_words 带来源/样本数/时间范围/计算时间",
+          "ok": true,
+          "detail": "{'days': 30, 'tz': 'Asia/Shanghai', 'from_date': '2026-11-22', 'to_date': '2026-12-21'}"
+        },
+        {
+          "name": "画像指标 reviews_in_window 带来源/样本数/时间范围/计算时间",
+          "ok": true,
+          "detail": "{'days': 30, 'tz': 'Asia/Shanghai', 'from_date': '2026-11-22', 'to_date': '2026-12-21'}"
+        },
+        {
+          "name": "画像指标 voided_reviews_in_window 带来源/样本数/时间范围/计算时间",
+          "ok": true,
+          "detail": "{'days': 30, 'tz': 'Asia/Shanghai', 'from_date': '2026-11-22', 'to_date': '2026-12-21'}"
+        },
+        {
+          "name": "画像指标 practice_pass_rate 带来源/样本数/时间范围/计算时间",
+          "ok": true,
+          "detail": "{'days': 30, 'tz': 'Asia/Shanghai', 'from_date': '2026-11-22', 'to_date': '2026-12-21'}"
+        },
+        {
+          "name": "画像指标 again_rate 带来源/样本数/时间范围/计算时间",
+          "ok": true,
+          "detail": "{'days': 30, 'tz': 'Asia/Shanghai', 'from_date': '2026-11-22', 'to_date': '2026-12-21'}"
+        },
+        {
+          "name": "画像指标 memory_probability 带来源/样本数/时间范围/计算时间",
+          "ok": true,
+          "detail": "{'days': 30, 'tz': 'Asia/Shanghai', 'from_date': '2026-11-22', 'to_date': '2026-12-21'}"
+        },
+        {
+          "name": "画像指标 hint_used_attempts 带来源/样本数/时间范围/计算时间",
+          "ok": true,
+          "detail": "{'days': 30, 'tz': 'Asia/Shanghai', 'from_date': '2026-11-22', 'to_date': '2026-12-21'}"
+        },
+        {
+          "name": "画像指标 hint_then_correct 带来源/样本数/时间范围/计算时间",
+          "ok": true,
+          "detail": "{'days': 30, 'tz': 'Asia/Shanghai', 'from_date': '2026-11-22', 'to_date': '2026-12-21'}"
+        },
+        {
+          "name": "画像指标 scene_practices 带来源/样本数/时间范围/计算时间",
+          "ok": true,
+          "detail": "{'days': 30, 'tz': 'Asia/Shanghai', 'from_date': '2026-11-22', 'to_date': '2026-12-21'}"
+        },
+        {
+          "name": "画像指标 scene_first_independent_rate 带来源/样本数/时间范围/计算时间",
+          "ok": true,
+          "detail": "{'days': 30, 'tz': 'Asia/Shanghai', 'from_date': '2026-11-22', 'to_date': '2026-12-21'}"
+        },
+        {
+          "name": "画像指标 scene_second_independent_rate 带来源/样本数/时间范围/计算时间",
+          "ok": true,
+          "detail": "{'days': 30, 'tz': 'Asia/Shanghai', 'from_date': '2026-11-22', 'to_date': '2026-12-21'}"
+        },
+        {
+          "name": "画像指标 exam_attempts 带来源/样本数/时间范围/计算时间",
+          "ok": true,
+          "detail": "{'days': 30, 'tz': 'Asia/Shanghai', 'from_date': '2026-11-22', 'to_date': '2026-12-21'}"
+        },
+        {
+          "name": "画像指标 unresolved_wrong_questions 带来源/样本数/时间范围/计算时间",
+          "ok": true,
+          "detail": "{'days': 30, 'tz': 'Asia/Shanghai', 'from_date': '2026-11-22', 'to_date': '2026-12-21'}"
+        },
+        {
+          "name": "画像指标 checkin_days 带来源/样本数/时间范围/计算时间",
+          "ok": true,
+          "detail": "{'days': 30, 'tz': 'Asia/Shanghai', 'from_date': '2026-11-22', 'to_date': '2026-12-21'}"
+        },
+        {
+          "name": "画像指标 daily_minutes 带来源/样本数/时间范围/计算时间",
+          "ok": true,
+          "detail": "{'days': 30, 'tz': 'Asia/Shanghai', 'from_date': '2026-11-22', 'to_date': '2026-12-21'}"
+        },
+        {
+          "name": "画像指标 daily_new_cap 带来源/样本数/时间范围/计算时间",
+          "ok": true,
+          "detail": "{'days': 30, 'tz': 'Asia/Shanghai', 'from_date': '2026-11-22', 'to_date': '2026-12-21'}"
+        },
+        {
+          "name": "画像指标 daily_review_cap 带来源/样本数/时间范围/计算时间",
+          "ok": true,
+          "detail": "{'days': 30, 'tz': 'Asia/Shanghai', 'from_date': '2026-11-22', 'to_date': '2026-12-21'}"
+        },
+        {
+          "name": "画像指标 target_book 带来源/样本数/时间范围/计算时间",
+          "ok": true,
+          "detail": "{'days': 30, 'tz': 'Asia/Shanghai', 'from_date': '2026-11-22', 'to_date': '2026-12-21'}"
+        },
+        {
+          "name": "生成首日计划（版本 1 / 状态 active）",
+          "ok": true,
+          "detail": "2026-12-21 v1 active"
+        },
+        {
+          "name": "首日计划全部为词表新词（CET4 按词频）",
+          "ok": true,
+          "detail": "tasks=10 first=dissatisfy"
+        },
+        {
+          "name": "每个任务带推荐理由与估算来源",
+          "ok": true,
+          "detail": "est_total=450s"
+        },
+        {
+          "name": "无候选/上限为 0 时为空计划并有明确提示",
+          "ok": true,
+          "detail": "新词上限与复习上限均为 0，未排入任何任务；请调高上限或恢复默认。"
+        },
+        {
+          "name": "不支持的词书返回明确校验错误",
+          "ok": true,
+          "detail": "不支持的词书：NOT_A_BOOK（可选 CET4, CET6, KAOYAN_1, KAOYAN_2, DAILY, IELTS）。"
+        },
+        {
+          "name": "账号仅见自己的数据（另一账号画像为空）",
+          "ok": true,
+          "detail": "由 P11-07 统一复核"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "P11-02",
+      "title": "40 到期 + 10 新词 + 5 重复薄弱，复习上限 20：优先级/去重/积压",
+      "status": "PASS",
+      "checks": [
+        {
+          "name": "40 到期 + 5 重复薄弱 + 10 新词，复习上限 20",
+          "ok": true,
+          "detail": "(20, 5, 10)"
+        },
+        {
+          "name": "排序：到期复习 → 薄弱项 → 未完成任务 → 新词",
+          "ok": true,
+          "detail": "['review', 'review', 'review']"
+        },
+        {
+          "name": "同一词多来源只出现一次",
+          "ok": true,
+          "detail": "unique=35/35 review_pool_ok=True"
+        },
+        {
+          "name": "到期积压与延期原因明确显示",
+          "ok": true,
+          "detail": "['到期复习超过上限 20 个，顺延到下次', '新词学习超过上限 10 个，顺延到下次']"
+        },
+        {
+          "name": "时间预算为上限且估算标注来源",
+          "ok": true,
+          "detail": "1050s / 1800s"
+        },
+        {
+          "name": "薄弱项带错因标签与建议练习模式",
+          "ok": true,
+          "detail": "薄弱项（反复遗忘）：近 90 天 3 条错因证据"
+        },
+        {
+          "name": "新词按词频排序且为真实词表项",
+          "ok": true,
+          "detail": "['dissatisfy', 'mechanics', 'outskirt', 'reservior', 'systematical', 'uptodate', 'the', 'be', 'and', 'of']"
+        },
+        {
+          "name": "每条任务有可解释理由",
+          "ok": true,
+          "detail": "到期复习：已到期 1 天，稳定性 1.0"
+        },
+        {
+          "name": "相同输入重复生成不重复建任务、不增版本",
+          "ok": true,
+          "detail": "v1 -> v1"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "P11-03",
+      "title": "修改预算并多次刷新：保留已完成项、不重复创建任务、全部调整动作",
+      "status": "PASS",
+      "checks": [
+        {
+          "name": "完成任务：进度 1/N 且版本 +1",
+          "ok": true,
+          "detail": "v1->v2"
+        },
+        {
+          "name": "重复标记完成幂等（不增版本、不重复任务）",
+          "ok": true,
+          "detail": "v2"
+        },
+        {
+          "name": "多次刷新：已完成项保留、版本不重复递增",
+          "ok": true,
+          "detail": "v2 done=1/35"
+        },
+        {
+          "name": "修改预算 30→45：版本 +1、保留已完成项、无重复任务",
+          "ok": true,
+          "detail": "v3 tasks=36"
+        },
+        {
+          "name": "更换推荐：新词被替换为词表另一候选并保留理由",
+          "ok": true,
+          "detail": "['a']"
+        },
+        {
+          "name": "暂不推荐：任务被移除",
+          "ok": true,
+          "detail": "dueword30"
+        },
+        {
+          "name": "暂不推荐在当日重新生成时不会回来",
+          "ok": true,
+          "detail": "v6"
+        },
+        {
+          "name": "延期：移除任务并记录延期原因",
+          "ok": true,
+          "detail": "{'word': 'dueword35', 'type': 'review', 'reason': '用户主动延期', 'postponed_at': 1797784711708, 'date': '2026-12-21'}"
+        },
+        {
+          "name": "减少今日任务：任务变少、已完成项保留、记录减少原因",
+          "ok": true,
+          "detail": "35 -> 25"
+        },
+        {
+          "name": "设为休息日：状态 rest，仅保留已完成任务",
+          "ok": true,
+          "detail": "tasks=1"
+        },
+        {
+          "name": "取消休息日：重新生成计划且预算保留",
+          "ok": true,
+          "detail": "tasks=36"
+        },
+        {
+          "name": "恢复默认：预算回到用户默认值",
+          "ok": true,
+          "detail": "{'minutes': 45, 'new_cap': 20, 'review_cap': 60, 'target_book': 'CET4', 'target_exam': 'CET4'}"
+        },
+        {
+          "name": "今日计划读取到最新版本与继续上次入口",
+          "ok": true,
+          "detail": "v11 next=dueword30"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "P11-04",
+      "title": "Android 错题 → Web 推荐原因与专项练习 → Android 同步更新",
+      "status": "BLOCKED",
+      "checks": [
+        {
+          "name": "Android 设备账号推送错题（progress + review_log）成功",
+          "ok": true,
+          "detail": "cursor=402"
+        },
+        {
+          "name": "Web 看到 Android 错题归因为「反复遗忘」并提供推荐练习",
+          "ok": true,
+          "detail": "[{'type': 'repeated_forgetting', 'label': '反复遗忘', 'count': 4, 'last_at': 1797784103708, 'details': ['FSRS lapses=3，reps=4，稳定性 0.7', '窗口内 rating=1 共 1 次；累计 lapses=3'], 'sources': ['review_log', 'user_word_progress']}]"
+        },
+        {
+          "name": "仅一次失败/一次遗忘的词标为待确认而非确定薄弱",
+          "ok": true,
+          "detail": "low"
+        },
+        {
+          "name": "Web 今日计划排入薄弱项并展示推荐原因",
+          "ok": true,
+          "detail": "薄弱项（反复遗忘）：近 90 天 4 条错因证据"
+        },
+        {
+          "name": "Web 创建易混词辨析专项练习（选项 4 个、隐藏答案）",
+          "ok": true,
+          "detail": "易混词辨析：请选择 state 的正确释义。"
+        },
+        {
+          "name": "答错展示正确答案、错因证据、加入复习提示且不改 FSRS",
+          "ok": true,
+          "detail": "已建议加入下次复习（仅记录建议；正式 FSRS 状态不变）"
+        },
+        {
+          "name": "重练结果：尝试次数累加、首次答对为否、本次答对为是",
+          "ok": true,
+          "detail": "{'attempts': 2, 'first_attempt': False, 'first_attempt_correct': False, 'this_attempt_correct': True, 'history': [{'attempt_no': 1, 'correct': False, 'at': 1797784704708}, {'attempt_no': 2, 'correct': True, 'at': 1797784705708}]}"
+        },
+        {
+          "name": "Android 同步游标可拉到 Web 产生的 P11 计划/练习变更",
+          "ok": true,
+          "detail": "{'cursor': [402, 406], 'types': ['p11_drill', 'p11_plan']}"
+        },
+        {
+          "name": "专项练习后 state 的 FSRS 字段未变化",
+          "ok": true,
+          "detail": "{'lapses': 3, 'stability': 0.7, 'reps': 4, 'due_at': 1797957503708}"
+        }
+      ],
+      "notes": [
+        "Android 客户端仍为 P10 构建，未包含 P11 计划/薄弱项/教练界面，因此无法在 Android 界面“检查更新”；本链已在 API 与双端同步通道层验证（Android 设备账号产生错题 → Web 查看推荐原因并完成专项练习 → Android 游标拉到 p11_* 变更）。完整界面级验收待 Android P11 页面开发后补测。"
+      ]
+    },
+    {
+      "id": "P11-05",
+      "title": "评分离线重试、撤销与重新提交：复习日志与 FSRS 状态",
+      "status": "PASS",
+      "checks": [
+        {
+          "name": "首次提交 rating=1：活动 1 次、通过率 0%",
+          "ok": true,
+          "detail": "1"
+        },
+        {
+          "name": "进度写入 FSRS 初始状态（reps=1 stability=1.0）",
+          "ok": true,
+          "detail": "pull 核对如下"
+        },
+        {
+          "name": "离线重试（相同记录重复上传）不重复计数",
+          "ok": true,
+          "detail": "changes=2 value=1"
+        },
+        {
+          "name": "撤销评分（voided_at>0）：不再计入有效评分与通过率",
+          "ok": true,
+          "detail": "{'value': 0, 'voided_excluded': 1}"
+        },
+        {
+          "name": "撤销后重新提交 rating=3：有效评分 1 次、通过率 100%、撤销记录保留",
+          "ok": true,
+          "detail": "{'value': 1, 'pass': 100.0, 'voided_excluded': 1}"
+        },
+        {
+          "name": "重新提交后 FSRS 状态与进度一致（reps=2 stability=2.5 due_at=+2d）",
+          "ok": true,
+          "detail": "{'reps': 2, 'stability': 2.5, 'due_at': 1797957503708, 'fsrs_state': 2}"
+        },
+        {
+          "name": "学习画像与统计口径一致（撤销与重复不计入）",
+          "ok": true,
+          "detail": "{'reviews': 1, 'voided': 1}"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "P11-06",
+      "title": "模型校验/限流/关闭个性化下仍可本地学习（含 pytest 故障注入证据）",
+      "status": "PASS",
+      "checks": [
+        {
+          "name": "请求校验：缺少目标词返回 42222",
+          "ok": true,
+          "detail": "该建议类型需要提供目标词。"
+        },
+        {
+          "name": "请求校验：不支持的 kind 返回 42221",
+          "ok": true,
+          "detail": "不支持的建议类型：nonsense"
+        },
+        {
+          "name": "默认 mock 模式生成今日建议（来源 mock 或校验通过的缓存、校验通过）",
+          "ok": true,
+          "detail": "{'source': 'cache', 'cached': True, 'summary': '今天建议先完成到期复习，再安排薄弱项与新词；预算 15 分钟，今天没有到期复习，可安心推进薄弱项与新词'}"
+        },
+        {
+          "name": "默认 mock 模式（无付费调用）语义：新目标词首次生成来源为 mock 且校验通过",
+          "ok": true,
+          "detail": "{'source': 'mock', 'summary': '短文围绕薄弱词 quizzify（（词库暂无释义））展开，篇幅约 35 词，难度控制在 B1。'}"
+        },
+        {
+          "name": "相同 request_id 幂等复用（reused/cached）",
+          "ok": true,
+          "detail": "{'reused': True, 'cached': True}"
+        },
+        {
+          "name": "不同 request_id 但事实相同：命中校验通过的缓存，不重复调用模型",
+          "ok": true,
+          "detail": "cache"
+        },
+        {
+          "name": "错因讲解围绕目标词并带错因证据",
+          "ok": true,
+          "detail": "state（n. 州；状态；情形；国家；政府；领土；国务；社会地位）被归为「反复遗忘」，依据：反复遗忘×3。"
+        },
+        {
+          "name": "薄弱专项题答案等于目标词（结构校验）",
+          "ok": true,
+          "detail": "请根据释义「n. 州；状态；情形；国家；政府；领土；国务；社会地位」写出英文单词，并用它造一个句子。"
+        },
+        {
+          "name": "超过频率上限（20 次/300 秒）返回 429/42901 并提示计划练习可用",
+          "ok": true,
+          "detail": "triggered_at=429 个性化建议请求过于频繁，请稍后再试；今日计划与练习仍可正常使用。"
+        },
+        {
+          "name": "限流后今日计划与专项练习仍可正常使用",
+          "ok": true,
+          "detail": "{'plan': 'active', 'drill': True}"
+        },
+        {
+          "name": "关闭个性化后 AI 建议直接返回 disabled（不调用模型、不保存）",
+          "ok": true,
+          "detail": "个性化建议已关闭；今日计划与已有练习不受影响。"
+        },
+        {
+          "name": "关闭个性化不影响今日计划与练习",
+          "ok": true,
+          "detail": "active"
+        }
+      ],
+      "notes": [
+        "空值/错误 JSON/缺失目标词/超时/上游异常/答案不符等降级路径通过自动化故障注入测试验证：pytest tests/test_p11.py::CoachTests::test_bad_model_outputs_degrade_do_not_store_and_keep_local_learning —— 均返回 degraded + local_fallback，不写缓存、不写历史，计划与练习仍可用（见 docs/acceptance/P11/03_测试报告.md）。实时云端 HTTP 不可注入上游故障，故不在本脚本重复。"
+      ]
+    },
+    {
+      "id": "P11-07",
+      "title": "切换账号、关闭个性化、删除历史、未完成请求、缓存与数据隔离",
+      "status": "PASS",
+      "checks": [
+        {
+          "name": "前置：P11-06 账号已关闭再开启个性化并可删除历史",
+          "ok": true,
+          "detail": "复用 s06"
+        },
+        {
+          "name": "账号B 生成建议",
+          "ok": true,
+          "detail": "['cache', 'cache']"
+        },
+        {
+          "name": "账号B 建议历史仅含自己的请求",
+          "ok": true,
+          "detail": "['p11-s07b-req-1', 'p11-s07b-req-2']"
+        },
+        {
+          "name": "切换账号隔离：A 看不到 B 的历史/薄弱项/计划/进度",
+          "ok": true,
+          "detail": "{'hist_a': 0, 'weak_a': 0, 'plan_a': None, 'words_a': 0}"
+        },
+        {
+          "name": "账号A 默认个性化开启（与 B 的状态互不影响）",
+          "ok": true,
+          "detail": "True"
+        },
+        {
+          "name": "A 关闭个性化后 A 被禁用，B 仍为开启",
+          "ok": true,
+          "detail": "{'a': 'disabled', 'b_enabled': True}"
+        },
+        {
+          "name": "A 关闭个性化后仍可生成今日计划与做练习",
+          "ok": true,
+          "detail": "active"
+        },
+        {
+          "name": "删除建议历史只删自己的（A 删 1 条后为空，B 仍有 2 条）",
+          "ok": true,
+          "detail": "{'a_deleted': 1, 'a_left': 0, 'b': 2}"
+        },
+        {
+          "name": "B 的历史仍可通过校验且属于 B 自己",
+          "ok": true,
+          "detail": "['cache', 'cache']"
+        },
+        {
+          "name": "A 不能取消/操作 B 的请求（404/40446）",
+          "ok": true,
+          "detail": "{'code': 40446, 'message': '建议请求不存在。', 'data': None}"
+        },
+        {
+          "name": "空 request_id 被拒绝（42223）",
+          "ok": true,
+          "detail": "缺少有效的 request_id（1–64 字符）。"
+        },
+        {
+          "name": "未完成请求（running）取消路径由 pytest 覆盖",
+          "ok": true,
+          "detail": "pytest CoachTests::test_rate_limit_and_cancel：running→cancelled，跨账号 404"
+        },
+        {
+          "name": "安全缓存不跨越账号泄露：B 的建议与历史一致、来源为 mock 或校验通过的缓存",
+          "ok": true,
+          "detail": "{'source': 'cache', 'cache_key_rule': 'sha256(kind|word|facts_hash|COACH_VERSION)'}"
+        }
+      ],
+      "notes": []
+    },
+    {
+      "id": "P11-08",
+      "title": "固定输入重复生成可复现，与单纯到期时间排序对照",
+      "status": "PASS",
+      "checks": [
+        {
+          "name": "两独立账号相同输入 → 完全相同的任务顺序/ID/估算",
+          "ok": true,
+          "detail": "{'fingerprint': 'dd3626df75f9727a7445f09d202c2b6d', 'tasks': 7}"
+        },
+        {
+          "name": "计划记录规则版本、候选来源与推荐理由",
+          "ok": true,
+          "detail": "优先级：到期复习 → 薄弱项 → 未完成任务 → 新词；同词去重；时间预算为上限，超时顺延"
+        },
+        {
+          "name": "规则排序：先按逾期天数、再按稳定性升序（复习上限 2）",
+          "ok": true,
+          "detail": "['might', 'part']"
+        },
+        {
+          "name": "与单纯到期时间排序对照结果不同（证明不是朴素到期排序）",
+          "ok": true,
+          "detail": "{'rule_order': ['might', 'part'], 'baseline_due_at_order': ['might', 'state']}"
+        },
+        {
+          "name": "同一账号重复生成可复现（版本与任务不变）",
+          "ok": true,
+          "detail": "v1"
+        }
+      ],
+      "notes": [
+        "本链只验证推荐规则可复现与可解释，合成数据不能也不应用于宣称学习效果提升。"
+      ]
+    },
+    {
+      "id": "P11-09",
+      "title": "休息日、跨午夜、时区切换、旧任务补同步和旧客户端数据",
+      "status": "PASS",
+      "checks": [
+        {
+          "name": "跨午夜前（23:50）生成当日计划",
+          "ok": true,
+          "detail": "2026-12-21 types=['new', 'review']"
+        },
+        {
+          "name": "跨午夜后（00:10）生成新一天计划并顺延未完成任务",
+          "ok": true,
+          "detail": "2026-12-22 unfinished=['dissatisfy', 'mechanics', 'outskirt', 'reservior', 'systematical']"
+        },
+        {
+          "name": "前一天计划保留不被覆盖",
+          "ok": true,
+          "detail": "2026-12-21"
+        },
+        {
+          "name": "指定日期休息日：status=rest、不排任务、保留日期提示",
+          "ok": true,
+          "detail": "2026-12-23 rest"
+        },
+        {
+          "name": "每周休息日（周一）生效",
+          "ok": true,
+          "detail": "2026-12-28 weekday=0"
+        },
+        {
+          "name": "同一时刻切换时区得到对应本地日期（UTC+8 23:50 / UTC 15:50 / UTC+14 次日 05:50）",
+          "ok": true,
+          "detail": "{'Asia/Shanghai': '2026-12-21', 'UTC': '2026-12-21', 'Pacific/Kiritimati': '2026-12-22'}"
+        },
+        {
+          "name": "Kiritimati 计划记录自己的时区",
+          "ok": true,
+          "detail": "Pacific/Kiritimati"
+        },
+        {
+          "name": "旧客户端数据（缺 word_text/updated_at=0/无 FSRS 状态）不导致接口异常",
+          "ok": true,
+          "detail": "{'weak_total': 0}"
+        },
+        {
+          "name": "多次补同步旧数据后计划仍可复现生成",
+          "ok": true,
+          "detail": "tasks=11"
+        }
+      ],
+      "notes": []
+    }
+  ],
+  "status_counts": {
+    "PASS": 8,
+    "FAIL": 0,
+    "BLOCKED": 1,
+    "NOT TESTED": 0
+  }
+}

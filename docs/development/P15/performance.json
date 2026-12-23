@@ -1,0 +1,97 @@
+{
+  "health": {
+    "n": 120,
+    "median_ms": 1.71,
+    "p95_ms": 2.08,
+    "max_ms": 2.71,
+    "error_rate": 0.0,
+    "mean_ms": 1.74
+  },
+  "p13_catalog": {
+    "n": 80,
+    "median_ms": 9.01,
+    "p95_ms": 11.28,
+    "max_ms": 12.04,
+    "error_rate": 0.0,
+    "mean_ms": 8.55
+  },
+  "p13_papers": {
+    "n": 80,
+    "median_ms": 6.48,
+    "p95_ms": 8.51,
+    "max_ms": 9.92,
+    "error_rate": 0.0,
+    "mean_ms": 6.34
+  },
+  "p14_overview_cached": {
+    "n": 80,
+    "median_ms": 10.25,
+    "p95_ms": 13.87,
+    "max_ms": 15.75,
+    "error_rate": 0.0,
+    "mean_ms": 10.61
+  },
+  "p14_reconcile": {
+    "n": 15,
+    "median_ms": 43.57,
+    "p95_ms": 52.86,
+    "max_ms": 58.06,
+    "error_rate": 0.0,
+    "mean_ms": 44.17
+  },
+  "p13_attempts_list": {
+    "n": 80,
+    "median_ms": 7.17,
+    "p95_ms": 8.32,
+    "max_ms": 8.96,
+    "error_rate": 0.0,
+    "mean_ms": 7.08
+  },
+  "server_ready_ms_runs": [
+    2400.1,
+    2300.7,
+    2292.6
+  ],
+  "web_dist": {
+    "files": [
+      {
+        "path": "assets/index-D_njvFBo.css",
+        "bytes": 31728,
+        "gzip_bytes": 6913,
+        "sha256": "7b08795d48d4927341cdedea116917fe6b62d40e1894bcbff459d5a87bca21bb"
+      },
+      {
+        "path": "assets/index-DiQsPEa_.js",
+        "bytes": 278016,
+        "gzip_bytes": 90428,
+        "sha256": "f692c70cb7a7016d87305ea6b350a62067bfee6c62e5fa314f865220cde7fc17"
+      },
+      {
+        "path": "index.html",
+        "bytes": 709,
+        "gzip_bytes": 492,
+        "sha256": "6716f2d5a181eea2d55682ffb2305bd8ff4290e05a4a07df18fce2d284af74e3"
+      }
+    ],
+    "total_bytes": 310453,
+    "total_gzip_bytes": 97833
+  },
+  "environment": {
+    "os": "Windows-11-10.0.26300-SP0",
+    "cpu_count": 20,
+    "python": "3.12.3",
+    "sqlite": "3.50.4",
+    "timestamp_utc": "2026-12-21T06:56:43.351554+00:00",
+    "deployment": "isolated production-mode uvicorn single worker + local SQLite + temporary data; fake secrets; mock AI",
+    "dataset": {
+      "users": 1,
+      "p14_events": 100,
+      "p13_private_papers": 1
+    },
+    "limitations": [
+      "本机回环网络，非真实公网/代理/PostgreSQL",
+      "未包含 TLS 终止与 CDN",
+      "未测 Android 冷热启动/滑动（无设备）"
+    ]
+  }
+}

@@ -35,7 +35,8 @@ public class AccountSwitchTest {
         assertEquals(AccountStore.get(app).scopeName(), app.getDatabase().getOpenHelper().getDatabaseName());
         FutureTask<Void> barrier = new FutureTask<>(() -> null);
         app.getAppExecutors().diskIO().execute(barrier);
-        barrier.get(10,TimeUnit.SECONDS);
+        // A fresh account imports all bundled lexicons on this queue, as in LexiconTest.
+        barrier.get(90,TimeUnit.SECONDS);
     }
     private void logout() throws Exception {
         Result<Boolean> result = new Result<>();

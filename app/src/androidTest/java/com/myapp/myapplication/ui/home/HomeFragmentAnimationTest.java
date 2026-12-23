@@ -6,6 +6,7 @@ import static org.junit.Assert.assertNotNull;
 import static org.junit.Assert.assertNull;
 import static org.junit.Assert.assertTrue;
 
+import android.content.Intent;
 import android.os.ParcelFileDescriptor;
 import android.os.SystemClock;
 import android.provider.Settings;
@@ -15,9 +16,11 @@ import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentManager;
 import androidx.navigation.fragment.NavHostFragment;
 import androidx.test.core.app.ActivityScenario;
+import androidx.test.core.app.ApplicationProvider;
 import androidx.test.ext.junit.runners.AndroidJUnit4;
 import androidx.test.platform.app.InstrumentationRegistry;
 
+import com.google.android.material.bottomnavigation.BottomNavigationView;
 import com.myapp.myapplication.MainActivity;
 import com.myapp.myapplication.R;
 
@@ -74,8 +77,16 @@ public class HomeFragmentAnimationTest {
         AtomicReference<View> flameRef = new AtomicReference<>();
         float[] scaleAfterDestroy = new float[2];
 
-        try (ActivityScenario<MainActivity> scenario = ActivityScenario.launch(MainActivity.class)) {
+        // A fresh install (connected tests reinstall the app) opens IntroActivity on top of
+        // MainActivity, which stops it and saves its FragmentManager state so navigation
+        // transactions are not executed. Passing a nav target marks the intent as a deep link,
+        // which keeps MainActivity in the foreground like any normal return visit.
+        Intent launch = new Intent(ApplicationProvider.getApplicationContext(), MainActivity.class)
+                .putExtra(MainActivity.EXTRA_NAV_TARGET, R.id.homeFragment);
+        try (ActivityScenario<MainActivity> scenario = ActivityScenario.launch(launch)) {
             scenario.onActivity(activity -> {
+                assertFalse("MainActivity must be resumed for navigation to run",
+                        activity.getSupportFragmentManager().isStateSaved());
                 NavHostFragment navHost = (NavHostFragment) activity.getSupportFragmentManager()
                         .findFragmentById(R.id.nav_host_fragment);
                 assertNotNull(navHost);
@@ -95,17 +106,36 @@ public class HomeFragmentAnimationTest {
             scenario.onActivity(activity -> {
                 HomeFragment home = homeRef.get();
                 View flame = flameRef.get();
-                assertTrue("The pulse must be in flight before navigation",
+                assertTrue("The pulse must be in flight before tab switch",
                         flame.getScaleX() > 1f && flame.getScaleY() > 1f);
                 FragmentManager manager = home.getParentFragmentManager();
-                NavHostFragment.findNavController(home).navigate(R.id.profileFragment);
+                // Drive the real bottom-navigation tab switch (NavigationUI pops/saves the
+                // home destination) instead of pushing profile on top with a bare navigate.
+                BottomNavigationView bottomNav = activity.findViewById(R.id.bottom_nav);
+                assertNotNull(bottomNav);
+                bottomNav.setSelectedItemId(R.id.profileFragment);
                 manager.executePendingTransactions();
+                assertEquals("Bottom-navigation tab switch should land on profile",
+                        R.id.profileFragment,
+                        NavHostFragment.findNavController(home).getCurrentDestination().getId());
             });
+
+            // FragmentContainerView defers removing the outgoing fragment's view to its
+            // effects pass, so view destruction lands a frame or two after the tab switch.
+            long deadline = System.nanoTime() + 2_000_000_000L;
+            boolean[] destroyed = new boolean[1];
+            while (System.nanoTime() < deadline) {
+                SystemClock.sleep(50);
+                scenario.onActivity(activity -> destroyed[0] = homeRef.get().getView() == null);
+                if (destroyed[0]) break;
+            }
 
             scenario.onActivity(activity -> {
                 View flame = flameRef.get();
+                assertTrue("Home view should be destroyed after leaving the tab", destroyed[0]);
                 assertNull(homeRef.get().getView());
-                assertFalse(flame.isAttachedToWindow());
+                assertFalse("Flame badge must be detached once home view is destroyed",
+                        flame.isAttachedToWindow());
                 scaleAfterDestroy[0] = flame.getScaleX();
                 scaleAfterDestroy[1] = flame.getScaleY();
             });

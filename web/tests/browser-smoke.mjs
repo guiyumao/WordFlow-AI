@@ -1,65 +1,157 @@
-/* Frontend-only error/privacy/layout checks using synthetic HTTP responses. Never bundled. */
+/* Frontend-only management-console checks using synthetic HTTP responses. Never bundled. */
 import assert from 'node:assert/strict';
 import {spawn} from 'node:child_process';
+import {existsSync} from 'node:fs';
 import {setTimeout as sleep} from 'node:timers/promises';
 const {chromium}=await import(process.env.WORDFLOW_PLAYWRIGHT||'playwright');
 const root='http://127.0.0.1:5418',server=spawn(process.execPath,['node_modules/vite/bin/vite.js','preview','--host','127.0.0.1','--port','5418','--strictPort'],{stdio:'ignore'});
-let browser;try{
- for(let i=0;i<80;i++){try{if((await fetch(root)).ok)break}catch{}await sleep(100)}
- browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH||undefined,args:['--no-sandbox']});
- for(const width of [390,1280]){const ctx=await browser.newContext({viewport:{width,height:850}}),page=await ctx.newPage();page.setDefaultTimeout(8000);const errors=[];page.on('pageerror',e=>errors.push(String(e)));
- const user={id:'stub-user',username:'qa-student',role:'student'};
- await page.route('**/api/v1/**',r=>{const p=new URL(r.request().url()).pathname;let code=0,data={},message='ok',status=200;
- if(p.endsWith('/auth/login'))data={user,access_token:'stubA',refresh_token:'stubR'};
- if(p.endsWith('/auth/me'))data={user};
- if(p.endsWith('/scenes')){status=503;code=503;message='模拟离线'}
- if(p.endsWith('/statistics/dashboard'))data={vocab:{tracked:3,mastered:1,total_reviews:7}};
- if(p.endsWith('/sync/status'))data={counts:{progress:3,review_logs:7,checkins:1},cursor:9};
- if(p.endsWith('/checkins'))data={today:'2026-12-20',checked_today:false,days:[]};
- if(p.endsWith('/scene-practice'))data={items:[],total:0};
- return r.fulfill({status,json:{code,data,message}})});
- await page.goto(root+'/admin');await page.getByLabel('用户名').fill('qa-student');await page.getByLabel('密码',{exact:true}).fill('fixture');await page.getByRole('button',{name:'登录 WordFlow'}).click();
- await page.getByText('403 / 没有权限').waitFor();await page.getByRole('button',{name:'回到学习工作台'}).click();
- await page.locator('.study-nav').getByRole('button',{name:/仪表盘/}).click();
- await page.getByText('已跟踪词汇',{exact:true}).locator('..').getByText('3',{exact:true}).waitFor();
- await page.locator('.study-nav').getByRole('button',{name:/学堂/}).click();
- await page.getByRole('button',{name:/场景速练/}).click();
- await page.getByText('发布库未加载：模拟离线',{exact:false}).waitFor();
- await page.getByLabel('搜索场景').fill('strong wind');await page.getByRole('button',{name:/内置课程.*strong wind/i}).first().click();
- assert.equal(await page.locator('.scene-photo').count(),0);await page.getByLabel('填写空缺的英文').fill('wind');await page.getByRole('button',{name:'检查答案'}).click();await page.locator('.scene-photo').waitFor();
- assert.equal(await page.locator('.scene-photo').evaluate(n=>n.complete&&n.naturalWidth>0),true);assert.ok((await page.locator('.scene-photo').getAttribute('src')).endsWith('wind_windsock.jpg'));await page.getByRole('button',{name:'进入第二个场景'}).click();
- await page.getByRole('button',{name:'查看答案'}).click();await page.getByRole('button',{name:'结束本次练习'}).click();await page.getByText('两轮练习已完成').waitFor();
- // Exercise P8 from the built site, not just the JSON catalog.
- const startBuiltIn=async phrase=>{
-   await page.getByRole("button",{name:"继续找场景"}).click();
-   await page.getByLabel('搜索场景').fill(phrase);
-   await page.getByRole('button',{name:new RegExp('内置课程.*'+phrase,'i')}).first().click();
- };
- const image=page.locator('.scene-photo');
- const reveal=()=>page.getByRole('button',{name:'查看答案'}).click();
- const next=()=>page.getByRole('button',{name:'进入第二个场景'}).click();
- const finish=()=>page.getByRole('button',{name:'结束本次练习'}).click();
- const loaded=async file=>{
-   await page.waitForFunction(({expected})=>{
-     const img=document.querySelector('.scene-photo');
-     return img?.complete && img.naturalWidth>0 && img.src.endsWith('/'+expected);
-   },{expected:file});
-   const credit=page.locator('figure').filter({has:image}).locator('figcaption');
-   assert.match(await credit.getByRole('link',{name:'原图'}).getAttribute('href'),/^https:\/\/commons\.wikimedia\.org\/wiki\/File:/);
-   assert.match(await credit.getByRole('link',{name:/CC BY/}).getAttribute('href'),/^https:\/\/creativecommons\.org\//);
- };
- await startBuiltIn('generate electricity');
- assert.equal(await image.count(),0);
- await reveal();await loaded('p8_solar_close.jpg');
- await next();assert.equal(await image.count(),0);
- await reveal();await loaded('p8_hydro_turbines.jpg');await finish();
- await startBuiltIn('link the two');
- assert.equal(await image.count(),0);
- await reveal();await loaded('p8_bridge_exterior.jpg');
- await next();assert.equal(await image.count(),0);
- await reveal();assert.equal(await image.count(),0);await finish();
- console.log('PASS P8 at '+width+'px: two exact photos after reveal, credits, no photo for the database sentence');
- const overflow=await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth);assert.equal(overflow,false);
- await page.getByRole('button',{name:'退出'}).click();await page.getByRole('button',{name:'登录 WordFlow'}).waitFor();assert.equal(await page.getByText('两轮练习已完成').count(),0);assert.deepEqual(errors,[]);console.log('PASS frontend contract, width '+width+', student 403, server error, correct wind image hidden prior to answer, both rounds, isolated logout, no overflow or JS crash');await ctx.close();
- }
+const USERS={
+  'qa-student':{id:'u-student',username:'qa-student',role:'student'},
+  'qa-editor':{id:'u-editor',username:'qa-editor',role:'content_editor'},
+  'qa-reviewer':{id:'u-reviewer',username:'qa-reviewer',role:'reviewer'},
+  'qa-admin':{id:'u-admin',username:'qa-admin',role:'admin'},
+  'qa-unknown':{id:'u-unknown',username:'qa-unknown',role:'wizard'},
+};
+const STAFF=new Set(['content_editor','reviewer','admin']);
+let browser;
+try{
+  let ready=false;
+  for(let i=0;i<80;i++){try{if((await fetch(root)).ok){ready=true;break}}catch{}await sleep(100)}
+  assert.equal(ready,true,'vite preview did not start; run npm run build first');
+  // Playwright's own browser download, a pinned binary, or a local Chrome/Edge.
+  const candidates=[process.env.CHROMIUM_PATH,chromium.executablePath(),
+    'C:/Program Files/Google/Chrome/Application/chrome.exe',
+    'C:/Program Files (x86)/Google/Chrome/Application/chrome.exe',
+    'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe',
+    '/usr/bin/chromium','/usr/bin/google-chrome'].filter(p=>p&&existsSync(p));
+  for(const executablePath of candidates){
+    try{browser=await chromium.launch({executablePath,args:['--no-sandbox']});break}catch{}
+  }
+  assert.ok(browser,'No Chromium-compatible browser found; set CHROMIUM_PATH or install Playwright browsers');
+  for(const width of [390,1280]){
+    const ctx=await browser.newContext({viewport:{width,height:850}}),page=await ctx.newPage();
+    page.setDefaultTimeout(8000);
+    const errors=[],requests=[];let current=null;
+    page.on('pageerror',e=>errors.push(String(e)));
+    page.on('request',r=>requests.push(new URL(r.url()).pathname));
+    const envelope=(data,message='ok',status=200,code=0)=>({status,json:{code,message,data}});
+    const reply=(r,data,message='ok',status=200,code=0)=>r.fulfill(envelope(data,message,status,code));
+    await page.route('**/api/v1/**',r=>{
+      const p=new URL(r.request().url()).pathname;
+      if(p==='/api/v1/auth/login'){
+        const body=r.request().postDataJSON()||{};
+        current=USERS[body.username]||null;
+        return current?reply(r,{user:current,access_token:'stubA',refresh_token:'stubR'}):reply(r,null,'账号或密码错误',401,401);
+      }
+      if(p==='/api/v1/auth/me')return current?reply(r,{user:current}):reply(r,null,'请先登录',401,401);
+      if(p==='/api/v1/auth/refresh')return current?reply(r,{user:current,access_token:'stubA',refresh_token:'stubR'}):reply(r,null,'会话已到期',401,401);
+      if(p==='/api/v1/auth/logout'){current=null;return reply(r,null)}
+      if(p.startsWith('/api/v1/admin/')){
+        if(!current||!STAFF.has(current.role))return reply(r,null,'没有权限',403,403);
+        if(p.startsWith('/api/v1/admin/scenes?')||p==='/api/v1/admin/scenes')return reply(r,{items:[],total:0});
+        if(p.endsWith('/versions')||p.endsWith('/audit'))return reply(r,{items:[]});
+        if(p==='/api/v1/admin/users')return reply(r,[]);
+        return reply(r,{});
+      }
+      return reply(r,null,'接口不存在',404,404);
+    });
+    await page.route('**/baseline/**',r=>r.fulfill({status:404,body:'not found'}));
+
+    const at=async path=>page.waitForFunction(p=>location.pathname===p,path);
+    const login=async name=>{
+      await page.getByLabel('用户名').fill(name);
+      await page.getByLabel('密码',{exact:true}).fill('fixture');
+      await page.getByRole('button',{name:'登录 WordFlow'}).click();
+    };
+    const logout=async()=>{
+      const deniedButton=page.getByRole('button',{name:'退出登录'});
+      if(await deniedButton.count())await deniedButton.click();
+      else await page.getByRole('button',{name:'退出',exact:true}).click();
+      await page.getByRole('button',{name:'登录 WordFlow'}).waitFor();
+    };
+    const noOverflow=async()=>assert.equal(await page.evaluate(()=>document.documentElement.scrollWidth>innerWidth),false);
+
+    // 1. Root while signed out is the management login page, with no registration copy.
+    await page.goto(root+'/');
+    await page.getByRole('button',{name:'登录 WordFlow'}).waitFor();
+    assert.match(await page.title(),/内容管理/);
+    assert.equal((await page.locator('body').innerText()).includes('注册'),false);
+    await noOverflow();
+
+    // 2. Student is refused with no learning entry and no management/learner requests.
+    requests.length=0;
+    await login('qa-student');
+    await page.getByText('403 / 仅限内容管理').waitFor();
+    await page.getByText('Web 管理端仅面向内容管理员，学习请使用 Android 应用',{exact:false}).waitFor();
+    assert.equal(requests.some(p=>p.startsWith('/baseline/')),false);
+    assert.equal(requests.some(p=>p==='/learn'||p.startsWith('/learn/')),false);
+    assert.equal(requests.some(p=>p.startsWith('/api/v1/admin/')),false);
+    assert.equal(await page.getByRole('button',{name:'退出登录'}).count(),1);
+    await noOverflow();
+    await logout();
+    await at('/login');
+
+    // 3. Staff land on /admin and only then load management data.
+    await login('qa-admin');
+    await at('/admin');
+    await page.getByRole('heading',{name:'场景内容工作台'}).waitFor();
+    assert.equal(requests.some(p=>p.startsWith('/api/v1/admin/scenes')),true);
+
+    // 4. Legacy entry paths redirect via replaceState for a signed-in staff member.
+    await page.evaluate("history.pushState({}, '', '/learn');window.dispatchEvent(new PopStateEvent('popstate'))");
+    await at('/admin');
+    await page.getByRole('heading',{name:'场景内容工作台'}).waitFor();
+    await page.evaluate("history.pushState({}, '', '/login');window.dispatchEvent(new PopStateEvent('popstate'))");
+    await at('/admin');
+    await page.evaluate("history.pushState({}, '', '/');window.dispatchEvent(new PopStateEvent('popstate'))");
+    await at('/admin');
+    await logout();
+
+    // 5. A fresh /learn load also lands in the console after a staff login.
+    await page.goto(root+'/learn');
+    await login('qa-admin');
+    await at('/admin');
+    await logout();
+
+    // 6. The other two editorial roles use the same console.
+    for(const name of ['qa-editor','qa-reviewer']){
+      await page.goto(root+'/');
+      await login(name);
+      await at('/admin');
+      await page.getByRole('heading',{name:'场景内容工作台'}).waitFor();
+      await logout();
+    }
+
+    // 7. An illegal role from session refresh gets a readable refusal, not the console.
+    await page.goto(root+'/login');
+    await login('qa-admin');
+    await at('/admin');
+    current={...USERS['qa-unknown']};
+    await page.evaluate("window.dispatchEvent(new PopStateEvent('popstate'))");
+    await page.getByText('账号角色不可识别').waitFor();
+    assert.equal(await page.getByRole('heading',{name:'场景内容工作台'}).count(),0);
+    const before=requests.length;
+    await sleep(200);
+    assert.equal(requests.slice(before).some(p=>p.startsWith('/api/v1/admin/')),false);
+    await logout();
+
+    // 8. An illegal role at login is refused by the client whitelist with a readable message.
+    await page.goto(root+'/login');
+    await login('qa-unknown');
+    await page.getByText('账号角色不可识别').waitFor();
+    assert.equal(await page.getByRole('button',{name:'登录 WordFlow'}).isVisible(),true);
+
+    // 9. Unknown paths show the 404 page and return to the management entry.
+    // Vite preview has no SPA catch-all, so drive the same path via popstate.
+    await page.goto(root+'/login');
+    await page.evaluate("history.pushState({}, '', '/no-such-page');window.dispatchEvent(new PopStateEvent('popstate'))");
+    await at('/no-such-page');
+    await page.getByText('没有这个页面').waitFor();
+    await page.getByRole('button',{name:'返回管理端入口'}).click();
+    await page.getByRole('button',{name:'登录 WordFlow'}).waitFor();
+    await noOverflow();
+    assert.deepEqual(errors,[]);
+    console.log(`PASS browser-smoke ${width}px: login/refusal/console/legacy redirect/logout/404, no learner requests or page errors`);
+    await ctx.close();
+  }
 }finally{await browser?.close();server.kill()}

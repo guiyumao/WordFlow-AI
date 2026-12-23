@@ -2,6 +2,7 @@ package com.myapp.myapplication.ui.account;
 
 import android.os.Bundle;
 import android.text.TextUtils;
+import android.view.animation.AnimationUtils;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
@@ -16,6 +17,9 @@ import com.myapp.myapplication.databinding.ActivityLoginBinding;
 
 public class LoginActivity extends AppCompatActivity {
 
+    /** 等系统窗口转场结束再播入场，避免动画被窗口淡入吞掉。 */
+    private static final long ENTRANCE_DELAY_MS = 200L;
+
     private ActivityLoginBinding binding;
 
     @Override
@@ -25,6 +29,7 @@ public class LoginActivity extends AppCompatActivity {
         binding = ActivityLoginBinding.inflate(getLayoutInflater());
         setContentView(binding.getRoot());
         ThemeManager.applyChrome(this);
+        playEntrance();
 
         binding.tvServerInfo.setText(AccountSession.currentServer(this));
         binding.btnGoRegister.setOnClickListener(v ->
@@ -42,6 +47,31 @@ public class LoginActivity extends AppCompatActivity {
                     }
                 }));
         binding.btnLogin.setOnClickListener(v -> submit());
+    }
+
+    /**
+     * 逐项入场：layoutAnimation 在窗口首帧就播完，正好被系统 Activity 转场盖住，
+     * 所以先隐藏表单容器，等转场结束再挂控制器重播；
+     * 「减少动态效果」开关打开或系统关闭动画时，直接显示静态内容。
+     */
+    private void playEntrance() {
+        boolean motion = ThemeManager.motionEnabled(this)
+                && android.animation.ValueAnimator.areAnimatorsEnabled();
+        // 无论哪条分支都先摘掉 XML 上的控制器，保证只播一次、播在可见的时候。
+        binding.formLogin.setLayoutAnimation(null);
+        if (!motion) {
+            return;
+        }
+        binding.formLogin.setAlpha(0f);
+        binding.formLogin.postDelayed(() -> {
+            if (isFinishing() || isDestroyed()) {
+                return;
+            }
+            binding.formLogin.setAlpha(1f);
+            binding.formLogin.setLayoutAnimation(
+                    AnimationUtils.loadLayoutAnimation(this, R.anim.wf_layout_fade_up));
+            binding.formLogin.scheduleLayoutAnimation();
+        }, ENTRANCE_DELAY_MS);
     }
 
     private void submit() {

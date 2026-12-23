@@ -21,9 +21,14 @@ def register_exception_handlers(app: FastAPI) -> None:
         )
 
     @app.exception_handler(Exception)
-    async def generic_error_handler(_: Request, exc: Exception) -> JSONResponse:
-        logging.getLogger(__name__).error("Unhandled backend error", exc_info=exc)
+    async def generic_error_handler(request: Request, exc: Exception) -> JSONResponse:
+        request_id = getattr(request.state, "request_id", "-")
+        logging.getLogger(__name__).error(
+            "Unhandled backend error method=%s path=%s request_id=%s",
+            request.method, request.url.path, request_id, exc_info=exc,
+        )
         return JSONResponse(
             status_code=500,
             content={"code": 50000, "message": "服务暂时不可用，请重试。", "data": None},
+            headers={"X-Request-Id": request_id},
         )

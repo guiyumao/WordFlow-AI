@@ -103,4 +103,11 @@
         <item name="android:background">?attr/selectableItemBackgroundBorderless</item>
         <item name="tint">?attr/wfTextPrimary</item>
     </style>
+    <!-- 词库页横滑功能条：收紧左右内边距，一屏能多露出一个入口，配合右缘渐隐提示可横滑 -->
+    <style name="WfStripButton" parent="Widget.Material3.Button.TextButton">
+        <item name="android:minWidth">0dp</item>
+        <item name="android:paddingStart">8dp</item>
+        <item name="android:paddingEnd">8dp</item>
+        <item name="android:textColor">?attr/wfAccent</item>
+    </style>
 </resources>

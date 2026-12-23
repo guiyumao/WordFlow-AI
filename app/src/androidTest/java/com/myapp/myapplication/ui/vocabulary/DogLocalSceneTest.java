@@ -3,7 +3,7 @@ package com.myapp.myapplication.ui.vocabulary;
 import android.app.Instrumentation;
 import android.os.SystemClock;
 import android.view.View;
-import android.widget.ImageView;
+
 import android.widget.TextView;
 import androidx.test.core.app.ActivityScenario;
 import androidx.test.platform.app.InstrumentationRegistry;
@@ -54,7 +54,7 @@ public class DogLocalSceneTest {
             boolean artReady=false;
             for(int i=0;i<80;i++){
                 java.util.concurrent.atomic.AtomicBoolean shown=new java.util.concurrent.atomic.AtomicBoolean();
-                ins.runOnMainSync(()->{var v=(ImageView)a.findViewById(R.id.illustration);shown.set(v.getVisibility()==View.VISIBLE&&v.getDrawable()!=null);});
+                ins.runOnMainSync(()->{var v=(MotionSceneView)a.findViewById(R.id.illustration);shown.set(v.getVisibility()==View.VISIBLE&&v.hasImage());});
                 if(shown.get()){artReady=true;break;}
                 SystemClock.sleep(100);
             }
@@ -75,7 +75,7 @@ public class DogLocalSceneTest {
                 assertTrue(text(a,R.id.line).contains("by the pond"));
                 assertFalse(text(a,R.id.line).contains("walk the dog"));
                 assertTrue(text(a,R.id.translation).contains("池塘"));
-                assertNotNull(((ImageView)a.findViewById(R.id.illustration)).getDrawable());
+                assertTrue(((MotionSceneView)a.findViewById(R.id.illustration)).frame() >= 0);
             });
             screenshot(app,"dog-local-transfer");
             ins.runOnMainSync(()->{

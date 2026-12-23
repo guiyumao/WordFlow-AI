@@ -345,7 +345,7 @@ public class LexiconTest {
                 screen.onActivity(a->ready.set(a.findViewById(R.id.currentBook)!=null && a.findViewById(R.id.currentBook).isShown()));
             }
             assertTrue(ready.get());
-            screen.onActivity(a->a.findViewById(R.id.changeBook).performClick());
+            screen.onActivity(a->a.findViewById(R.id.bookName).performClick());
             shot("books");
             var nodes=device.getUiAutomation().getRootInActiveWindow().findAccessibilityNodeInfosByText("IELTS");
             assertFalse(nodes.isEmpty());

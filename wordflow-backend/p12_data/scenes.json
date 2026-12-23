@@ -1,0 +1,1944 @@
+{
+  "schema_version": 1,
+  "scenes": {
+    "p12-strong-wind": {
+      "id": "p12-strong-wind",
+      "title": "强风 · 机场风向袋",
+      "word": "strong wind",
+      "sense_id": "wind_air_strong",
+      "meaning_zh": "强风",
+      "stages": {
+        "understand": {
+          "sentence": "A strong wind lifted the windsock at the airfield.",
+          "translation": "强风把机场的风向袋吹了起来。",
+          "answer": "强风",
+          "accepted_answers": [
+            "强风",
+            "大风"
+          ],
+          "prompt": "理解：句中「strong wind」在语境中的意思是什么？",
+          "hint": "和风力的大小有关，指风很强。",
+          "mask": "strong wind",
+          "sentence_fp": "d19152ab8dd04449"
+        },
+        "recall": {
+          "sentence": "A strong wind lifted the windsock at the airfield.",
+          "translation": "强风把机场的风向袋吹了起来。",
+          "answer": "strong wind",
+          "accepted_answers": [
+            "strong wind"
+          ],
+          "prompt": "回忆：根据被打码的句子与释义，写出目标短语。",
+          "hint": "两个单词：strong + wind。",
+          "mask": "strong wind",
+          "sentence_fp": "d19152ab8dd04449"
+        },
+        "transfer": {
+          "sentence": "A strong wind lifted the windsock at the airfield.",
+          "translation": "强风把机场的风向袋吹了起来。",
+          "answer": "strong wind",
+          "accepted_answers": [
+            "strong wind"
+          ],
+          "prompt": "迁移：补全被打码的句子，写出目标短语。",
+          "hint": "两个单词：strong + wind。",
+          "mask": "strong wind",
+          "sentence_fp": "d19152ab8dd04449"
+        },
+        "review": {
+          "sentence": "A strong wind lifted the windsock at the airfield.",
+          "translation": "强风把机场的风向袋吹了起来。",
+          "answer": "strong wind",
+          "accepted_answers": [
+            "strong wind",
+            "没记住"
+          ],
+          "prompt": "复盘：写出本场景目标短语（或输入“没记住”）。",
+          "hint": "回看本场景例句。",
+          "mask": "strong wind",
+          "sentence_fp": "d19152ab8dd04449"
+        }
+      },
+      "bindings": [
+        {
+          "binding_id": "b-8246b9ce18",
+          "stage": "understand",
+          "sentence_fp": "d19152ab8dd04449",
+          "asset_id": "a-wind-windsock",
+          "asset_version": 1,
+          "role": "image",
+          "order": 0,
+          "start_ms": null,
+          "end_ms": null,
+          "created_at": "2026-12-20T18:06:02+00:00",
+          "created_by": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c"
+        },
+        {
+          "binding_id": "b-3db7cf5c30",
+          "stage": "understand",
+          "sentence_fp": "d19152ab8dd04449",
+          "asset_id": "a-audio-strong-wind",
+          "asset_version": 1,
+          "role": "audio",
+          "order": 0,
+          "start_ms": null,
+          "end_ms": null,
+          "created_at": "2026-12-20T18:06:03+00:00",
+          "created_by": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c"
+        },
+        {
+          "binding_id": "b-493c58f21b",
+          "stage": "recall",
+          "sentence_fp": "d19152ab8dd04449",
+          "asset_id": "a-wind-windsock",
+          "asset_version": 1,
+          "role": "image",
+          "order": 0,
+          "start_ms": null,
+          "end_ms": null,
+          "created_at": "2026-12-20T18:06:03+00:00",
+          "created_by": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c"
+        },
+        {
+          "binding_id": "b-91e58d3e72",
+          "stage": "transfer",
+          "sentence_fp": "d19152ab8dd04449",
+          "asset_id": "a-wind-windsock",
+          "asset_version": 1,
+          "role": "image",
+          "order": 0,
+          "start_ms": null,
+          "end_ms": null,
+          "created_at": "2026-12-20T18:06:03+00:00",
+          "created_by": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c"
+        },
+        {
+          "binding_id": "b-14af18192f",
+          "stage": "review",
+          "sentence_fp": "d19152ab8dd04449",
+          "asset_id": "a-wind-windsock",
+          "asset_version": 1,
+          "role": "image",
+          "order": 0,
+          "start_ms": null,
+          "end_ms": null,
+          "created_at": "2026-12-20T18:06:03+00:00",
+          "created_by": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c"
+        }
+      ],
+      "status": "published",
+      "revision": 9,
+      "active_version": 1,
+      "releases": [
+        {
+          "version": 1,
+          "at": "2026-12-20T18:06:04+00:00",
+          "by": "4b28be21-3135-4b8a-99fd-3d7b886658c3",
+          "reason": "P12 QA 发布",
+          "restored_from": null,
+          "snapshot": {
+            "title": "强风 · 机场风向袋",
+            "word": "strong wind",
+            "sense_id": "wind_air_strong",
+            "meaning_zh": "强风",
+            "stages": {
+              "understand": {
+                "sentence": "A strong wind lifted the windsock at the airfield.",
+                "translation": "强风把机场的风向袋吹了起来。",
+                "answer": "强风",
+                "accepted_answers": [
+                  "强风",
+                  "大风"
+                ],
+                "prompt": "理解：句中「strong wind」在语境中的意思是什么？",
+                "hint": "和风力的大小有关，指风很强。",
+                "mask": "strong wind",
+                "sentence_fp": "d19152ab8dd04449"
+              },
+              "recall": {
+                "sentence": "A strong wind lifted the windsock at the airfield.",
+                "translation": "强风把机场的风向袋吹了起来。",
+                "answer": "strong wind",
+                "accepted_answers": [
+                  "strong wind"
+                ],
+                "prompt": "回忆：根据被打码的句子与释义，写出目标短语。",
+                "hint": "两个单词：strong + wind。",
+                "mask": "strong wind",
+                "sentence_fp": "d19152ab8dd04449"
+              },
+              "transfer": {
+                "sentence": "A strong wind lifted the windsock at the airfield.",
+                "translation": "强风把机场的风向袋吹了起来。",
+                "answer": "strong wind",
+                "accepted_answers": [
+                  "strong wind"
+                ],
+                "prompt": "迁移：补全被打码的句子，写出目标短语。",
+                "hint": "两个单词：strong + wind。",
+                "mask": "strong wind",
+                "sentence_fp": "d19152ab8dd04449"
+              },
+              "review": {
+                "sentence": "A strong wind lifted the windsock at the airfield.",
+                "translation": "强风把机场的风向袋吹了起来。",
+                "answer": "strong wind",
+                "accepted_answers": [
+                  "strong wind",
+                  "没记住"
+                ],
+                "prompt": "复盘：写出本场景目标短语（或输入“没记住”）。",
+                "hint": "回看本场景例句。",
+                "mask": "strong wind",
+                "sentence_fp": "d19152ab8dd04449"
+              }
+            },
+            "bindings": [
+              {
+                "binding_id": "b-8246b9ce18",
+                "stage": "understand",
+                "sentence_fp": "d19152ab8dd04449",
+                "asset_id": "a-wind-windsock",
+                "asset_version": 1,
+                "role": "image",
+                "order": 0,
+                "start_ms": null,
+                "end_ms": null,
+                "created_at": "2026-12-20T18:06:02+00:00",
+                "created_by": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c"
+              },
+              {
+                "binding_id": "b-3db7cf5c30",
+                "stage": "understand",
+                "sentence_fp": "d19152ab8dd04449",
+                "asset_id": "a-audio-strong-wind",
+                "asset_version": 1,
+                "role": "audio",
+                "order": 0,
+                "start_ms": null,
+                "end_ms": null,
+                "created_at": "2026-12-20T18:06:03+00:00",
+                "created_by": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c"
+              },
+              {
+                "binding_id": "b-493c58f21b",
+                "stage": "recall",
+                "sentence_fp": "d19152ab8dd04449",
+                "asset_id": "a-wind-windsock",
+                "asset_version": 1,
+                "role": "image",
+                "order": 0,
+                "start_ms": null,
+                "end_ms": null,
+                "created_at": "2026-12-20T18:06:03+00:00",
+                "created_by": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c"
+              },
+              {
+                "binding_id": "b-91e58d3e72",
+                "stage": "transfer",
+                "sentence_fp": "d19152ab8dd04449",
+                "asset_id": "a-wind-windsock",
+                "asset_version": 1,
+                "role": "image",
+                "order": 0,
+                "start_ms": null,
+                "end_ms": null,
+                "created_at": "2026-12-20T18:06:03+00:00",
+                "created_by": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c"
+              },
+              {
+                "binding_id": "b-14af18192f",
+                "stage": "review",
+                "sentence_fp": "d19152ab8dd04449",
+                "asset_id": "a-wind-windsock",
+                "asset_version": 1,
+                "role": "image",
+                "order": 0,
+                "start_ms": null,
+                "end_ms": null,
+                "created_at": "2026-12-20T18:06:03+00:00",
+                "created_by": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c"
+              }
+            ]
+          }
+        }
+      ],
+      "created_by": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c",
+      "created_at": "2026-12-20T18:06:02+00:00",
+      "updated_at": "2026-12-20T18:06:04+00:00",
+      "audit": [
+        {
+          "at": "2026-12-20T18:06:02+00:00",
+          "actor": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c",
+          "action": "scene_created"
+        },
+        {
+          "at": "2026-12-20T18:06:02+00:00",
+          "actor": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c",
+          "action": "binding_added",
+          "binding_id": "b-8246b9ce18",
+          "stage": "understand",
+          "role": "image",
+          "asset_id": "a-wind-windsock",
+          "asset_version": 1
+        },
+        {
+          "at": "2026-12-20T18:06:03+00:00",
+          "actor": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c",
+          "action": "binding_added",
+          "binding_id": "b-3db7cf5c30",
+          "stage": "understand",
+          "role": "audio",
+          "asset_id": "a-audio-strong-wind",
+          "asset_version": 1
+        },
+        {
+          "at": "2026-12-20T18:06:03+00:00",
+          "actor": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c",
+          "action": "binding_added",
+          "binding_id": "b-493c58f21b",
+          "stage": "recall",
+          "role": "image",
+          "asset_id": "a-wind-windsock",
+          "asset_version": 1
+        },
+        {
+          "at": "2026-12-20T18:06:03+00:00",
+          "actor": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c",
+          "action": "binding_added",
+          "binding_id": "b-91e58d3e72",
+          "stage": "transfer",
+          "role": "image",
+          "asset_id": "a-wind-windsock",
+          "asset_version": 1
+        },
+        {
+          "at": "2026-12-20T18:06:03+00:00",
+          "actor": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c",
+          "action": "binding_added",
+          "binding_id": "b-14af18192f",
+          "stage": "review",
+          "role": "image",
+          "asset_id": "a-wind-windsock",
+          "asset_version": 1
+        },
+        {
+          "at": "2026-12-20T18:06:03+00:00",
+          "actor": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c",
+          "action": "scene_submitted"
+        },
+        {
+          "at": "2026-12-20T18:06:04+00:00",
+          "actor": "4b28be21-3135-4b8a-99fd-3d7b886658c3",
+          "action": "scene_approve",
+          "reason": "P12 QA 内容审核通过"
+        },
+        {
+          "at": "2026-12-20T18:06:04+00:00",
+          "actor": "4b28be21-3135-4b8a-99fd-3d7b886658c3",
+          "action": "scene_published",
+          "version": 1,
+          "reason": "P12 QA 发布"
+        }
+      ],
+      "last_review_reason": "P12 QA 内容审核通过"
+    },
+    "p12-wind-usb": {
+      "id": "p12-wind-usb",
+      "title": "绕线 · USB 线",
+      "word": "wind the USB cable",
+      "sense_id": "wind_twist_cable",
+      "meaning_zh": "把 USB 线绕成圈",
+      "stages": {
+        "understand": {
+          "sentence": "Please wind the USB cable into a loop before you tie it.",
+          "translation": "请先把 USB 线绕成圈再捆好。",
+          "answer": "缠绕",
+          "accepted_answers": [
+            "缠绕",
+            "绕线",
+            "绕成圈"
+          ],
+          "prompt": "理解：句中「wind the USB cable」在语境中的意思是什么？",
+          "hint": "这里 wind 不是“风”，而是动作：把线绕起来。",
+          "mask": "wind the USB cable",
+          "sentence_fp": "481cc1b121eec4fa"
+        },
+        "recall": {
+          "sentence": "Please wind the USB cable into a loop before you tie it.",
+          "translation": "请先把 USB 线绕成圈再捆好。",
+          "answer": "wind the USB cable",
+          "accepted_answers": [
+            "wind the USB cable"
+          ],
+          "prompt": "回忆：根据被打码的句子与释义，写出目标短语。",
+          "hint": "三个词：wind + the + USB cable。",
+          "mask": "wind the USB cable",
+          "sentence_fp": "481cc1b121eec4fa"
+        },
+        "transfer": {
+          "sentence": "Please wind the USB cable into a loop before you tie it.",
+          "translation": "请先把 USB 线绕成圈再捆好。",
+          "answer": "wind the USB cable",
+          "accepted_answers": [
+            "wind the USB cable"
+          ],
+          "prompt": "迁移：补全被打码的句子，写出目标短语。",
+          "hint": "三个词：wind + the + USB cable。",
+          "mask": "wind the USB cable",
+          "sentence_fp": "481cc1b121eec4fa"
+        },
+        "review": {
+          "sentence": "Please wind the USB cable into a loop before you tie it.",
+          "translation": "请先把 USB 线绕成圈再捆好。",
+          "answer": "wind the USB cable",
+          "accepted_answers": [
+            "wind the USB cable",
+            "没记住"
+          ],
+          "prompt": "复盘：写出本场景目标短语（或输入“没记住”）。",
+          "hint": "回看本场景例句。",
+          "mask": "wind the USB cable",
+          "sentence_fp": "481cc1b121eec4fa"
+        }
+      },
+      "bindings": [
+        {
+          "binding_id": "b-fda60bb10d",
+          "stage": "understand",
+          "sentence_fp": "481cc1b121eec4fa",
+          "asset_id": "a-wind-coil",
+          "asset_version": 1,
+          "role": "image",
+          "order": 0,
+          "start_ms": null,
+          "end_ms": null,
+          "created_at": "2026-12-20T18:06:04+00:00",
+          "created_by": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c"
+        },
+        {
+          "binding_id": "b-ae15722805",
+          "stage": "understand",
+          "sentence_fp": "481cc1b121eec4fa",
+          "asset_id": "a-audio-wind-usb",
+          "asset_version": 1,
+          "role": "audio",
+          "order": 0,
+          "start_ms": null,
+          "end_ms": null,
+          "created_at": "2026-12-20T18:06:05+00:00",
+          "created_by": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c"
+        },
+        {
+          "binding_id": "b-96a4082892",
+          "stage": "recall",
+          "sentence_fp": "481cc1b121eec4fa",
+          "asset_id": "a-wind-coil",
+          "asset_version": 1,
+          "role": "image",
+          "order": 0,
+          "start_ms": null,
+          "end_ms": null,
+          "created_at": "2026-12-20T18:06:05+00:00",
+          "created_by": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c"
+        },
+        {
+          "binding_id": "b-645fe9e56a",
+          "stage": "transfer",
+          "sentence_fp": "481cc1b121eec4fa",
+          "asset_id": "a-wind-coil",
+          "asset_version": 1,
+          "role": "image",
+          "order": 0,
+          "start_ms": null,
+          "end_ms": null,
+          "created_at": "2026-12-20T18:06:05+00:00",
+          "created_by": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c"
+        },
+        {
+          "binding_id": "b-23e61bbcef",
+          "stage": "review",
+          "sentence_fp": "481cc1b121eec4fa",
+          "asset_id": "a-wind-coil",
+          "asset_version": 1,
+          "role": "image",
+          "order": 0,
+          "start_ms": null,
+          "end_ms": null,
+          "created_at": "2026-12-20T18:06:05+00:00",
+          "created_by": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c"
+        }
+      ],
+      "status": "published",
+      "revision": 9,
+      "active_version": 1,
+      "releases": [
+        {
+          "version": 1,
+          "at": "2026-12-20T18:06:06+00:00",
+          "by": "4b28be21-3135-4b8a-99fd-3d7b886658c3",
+          "reason": "P12 QA 发布",
+          "restored_from": null,
+          "snapshot": {
+            "title": "绕线 · USB 线",
+            "word": "wind the USB cable",
+            "sense_id": "wind_twist_cable",
+            "meaning_zh": "把 USB 线绕成圈",
+            "stages": {
+              "understand": {
+                "sentence": "Please wind the USB cable into a loop before you tie it.",
+                "translation": "请先把 USB 线绕成圈再捆好。",
+                "answer": "缠绕",
+                "accepted_answers": [
+                  "缠绕",
+                  "绕线",
+                  "绕成圈"
+                ],
+                "prompt": "理解：句中「wind the USB cable」在语境中的意思是什么？",
+                "hint": "这里 wind 不是“风”，而是动作：把线绕起来。",
+                "mask": "wind the USB cable",
+                "sentence_fp": "481cc1b121eec4fa"
+              },
+              "recall": {
+                "sentence": "Please wind the USB cable into a loop before you tie it.",
+                "translation": "请先把 USB 线绕成圈再捆好。",
+                "answer": "wind the USB cable",
+                "accepted_answers": [
+                  "wind the USB cable"
+                ],
+                "prompt": "回忆：根据被打码的句子与释义，写出目标短语。",
+                "hint": "三个词：wind + the + USB cable。",
+                "mask": "wind the USB cable",
+                "sentence_fp": "481cc1b121eec4fa"
+              },
+              "transfer": {
+                "sentence": "Please wind the USB cable into a loop before you tie it.",
+                "translation": "请先把 USB 线绕成圈再捆好。",
+                "answer": "wind the USB cable",
+                "accepted_answers": [
+                  "wind the USB cable"
+                ],
+                "prompt": "迁移：补全被打码的句子，写出目标短语。",
+                "hint": "三个词：wind + the + USB cable。",
+                "mask": "wind the USB cable",
+                "sentence_fp": "481cc1b121eec4fa"
+              },
+              "review": {
+                "sentence": "Please wind the USB cable into a loop before you tie it.",
+                "translation": "请先把 USB 线绕成圈再捆好。",
+                "answer": "wind the USB cable",
+                "accepted_answers": [
+                  "wind the USB cable",
+                  "没记住"
+                ],
+                "prompt": "复盘：写出本场景目标短语（或输入“没记住”）。",
+                "hint": "回看本场景例句。",
+                "mask": "wind the USB cable",
+                "sentence_fp": "481cc1b121eec4fa"
+              }
+            },
+            "bindings": [
+              {
+                "binding_id": "b-fda60bb10d",
+                "stage": "understand",
+                "sentence_fp": "481cc1b121eec4fa",
+                "asset_id": "a-wind-coil",
+                "asset_version": 1,
+                "role": "image",
+                "order": 0,
+                "start_ms": null,
+                "end_ms": null,
+                "created_at": "2026-12-20T18:06:04+00:00",
+                "created_by": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c"
+              },
+              {
+                "binding_id": "b-ae15722805",
+                "stage": "understand",
+                "sentence_fp": "481cc1b121eec4fa",
+                "asset_id": "a-audio-wind-usb",
+                "asset_version": 1,
+                "role": "audio",
+                "order": 0,
+                "start_ms": null,
+                "end_ms": null,
+                "created_at": "2026-12-20T18:06:05+00:00",
+                "created_by": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c"
+              },
+              {
+                "binding_id": "b-96a4082892",
+                "stage": "recall",
+                "sentence_fp": "481cc1b121eec4fa",
+                "asset_id": "a-wind-coil",
+                "asset_version": 1,
+                "role": "image",
+                "order": 0,
+                "start_ms": null,
+                "end_ms": null,
+                "created_at": "2026-12-20T18:06:05+00:00",
+                "created_by": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c"
+              },
+              {
+                "binding_id": "b-645fe9e56a",
+                "stage": "transfer",
+                "sentence_fp": "481cc1b121eec4fa",
+                "asset_id": "a-wind-coil",
+                "asset_version": 1,
+                "role": "image",
+                "order": 0,
+                "start_ms": null,
+                "end_ms": null,
+                "created_at": "2026-12-20T18:06:05+00:00",
+                "created_by": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c"
+              },
+              {
+                "binding_id": "b-23e61bbcef",
+                "stage": "review",
+                "sentence_fp": "481cc1b121eec4fa",
+                "asset_id": "a-wind-coil",
+                "asset_version": 1,
+                "role": "image",
+                "order": 0,
+                "start_ms": null,
+                "end_ms": null,
+                "created_at": "2026-12-20T18:06:05+00:00",
+                "created_by": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c"
+              }
+            ]
+          }
+        }
+      ],
+      "created_by": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c",
+      "created_at": "2026-12-20T18:06:04+00:00",
+      "updated_at": "2026-12-20T18:06:06+00:00",
+      "audit": [
+        {
+          "at": "2026-12-20T18:06:04+00:00",
+          "actor": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c",
+          "action": "scene_created"
+        },
+        {
+          "at": "2026-12-20T18:06:04+00:00",
+          "actor": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c",
+          "action": "binding_added",
+          "binding_id": "b-fda60bb10d",
+          "stage": "understand",
+          "role": "image",
+          "asset_id": "a-wind-coil",
+          "asset_version": 1
+        },
+        {
+          "at": "2026-12-20T18:06:05+00:00",
+          "actor": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c",
+          "action": "binding_added",
+          "binding_id": "b-ae15722805",
+          "stage": "understand",
+          "role": "audio",
+          "asset_id": "a-audio-wind-usb",
+          "asset_version": 1
+        },
+        {
+          "at": "2026-12-20T18:06:05+00:00",
+          "actor": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c",
+          "action": "binding_added",
+          "binding_id": "b-96a4082892",
+          "stage": "recall",
+          "role": "image",
+          "asset_id": "a-wind-coil",
+          "asset_version": 1
+        },
+        {
+          "at": "2026-12-20T18:06:05+00:00",
+          "actor": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c",
+          "action": "binding_added",
+          "binding_id": "b-645fe9e56a",
+          "stage": "transfer",
+          "role": "image",
+          "asset_id": "a-wind-coil",
+          "asset_version": 1
+        },
+        {
+          "at": "2026-12-20T18:06:05+00:00",
+          "actor": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c",
+          "action": "binding_added",
+          "binding_id": "b-23e61bbcef",
+          "stage": "review",
+          "role": "image",
+          "asset_id": "a-wind-coil",
+          "asset_version": 1
+        },
+        {
+          "at": "2026-12-20T18:06:06+00:00",
+          "actor": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c",
+          "action": "scene_submitted"
+        },
+        {
+          "at": "2026-12-20T18:06:06+00:00",
+          "actor": "4b28be21-3135-4b8a-99fd-3d7b886658c3",
+          "action": "scene_approve",
+          "reason": "P12 QA 内容审核通过"
+        },
+        {
+          "at": "2026-12-20T18:06:06+00:00",
+          "actor": "4b28be21-3135-4b8a-99fd-3d7b886658c3",
+          "action": "scene_published",
+          "version": 1,
+          "reason": "P12 QA 发布"
+        }
+      ],
+      "last_review_reason": "P12 QA 内容审核通过"
+    },
+    "p12-same-phrase": {
+      "id": "p12-same-phrase",
+      "title": "同一短语 · 两种例句与资源",
+      "word": "wind the USB cable",
+      "sense_id": "wind_twist_travel",
+      "meaning_zh": "把线绕成圈/绕到线轴上",
+      "stages": {
+        "understand": {
+          "sentence": "Please wind the USB cable into a loop before you tie it.",
+          "translation": "请先把 USB 线绕成圈再捆好。",
+          "answer": "wind the USB cable",
+          "accepted_answers": [
+            "wind the USB cable"
+          ],
+          "prompt": "理解：补全句子并写出目标短语。",
+          "hint": "先绕成圈再捆好。",
+          "mask": "wind the USB cable",
+          "sentence_fp": "481cc1b121eec4fa"
+        },
+        "recall": {
+          "sentence": "She likes to wind the USB cable around the spool before a trip.",
+          "translation": "旅行前她喜欢把 USB 线绕到线轴上。",
+          "answer": "wind the USB cable",
+          "accepted_answers": [
+            "wind the USB cable"
+          ],
+          "prompt": "回忆：根据被打码的句子与释义，写出目标短语。",
+          "hint": "注意两个句子的场景不同。",
+          "mask": "wind the USB cable",
+          "sentence_fp": "88e9a5548c02268c"
+        },
+        "transfer": {
+          "sentence": "She likes to wind the USB cable around the spool before a trip.",
+          "translation": "旅行前她喜欢把 USB 线绕到线轴上。",
+          "answer": "wind the USB cable",
+          "accepted_answers": [
+            "wind the USB cable"
+          ],
+          "prompt": "迁移：补全句子，写出目标短语。",
+          "hint": "和线轴 spool 搭配。",
+          "mask": "wind the USB cable",
+          "sentence_fp": "88e9a5548c02268c"
+        },
+        "review": {
+          "sentence": "Please wind the USB cable into a loop before you tie it.",
+          "translation": "请先把 USB 线绕成圈再捆好。",
+          "answer": "wind the USB cable",
+          "accepted_answers": [
+            "wind the USB cable",
+            "没记住"
+          ],
+          "prompt": "复盘：写出本场景目标短语。",
+          "hint": "回看例句。",
+          "mask": "wind the USB cable",
+          "sentence_fp": "481cc1b121eec4fa"
+        }
+      },
+      "bindings": [
+        {
+          "binding_id": "b-a932006dfe",
+          "stage": "understand",
+          "sentence_fp": "481cc1b121eec4fa",
+          "asset_id": "a-test-loop",
+          "asset_version": 1,
+          "role": "image",
+          "order": 0,
+          "start_ms": null,
+          "end_ms": null,
+          "created_at": "2026-12-20T18:06:07+00:00",
+          "created_by": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c"
+        },
+        {
+          "binding_id": "b-7e7381b566",
+          "stage": "recall",
+          "sentence_fp": "88e9a5548c02268c",
+          "asset_id": "a-test-spool",
+          "asset_version": 1,
+          "role": "image",
+          "order": 0,
+          "start_ms": null,
+          "end_ms": null,
+          "created_at": "2026-12-20T18:06:07+00:00",
+          "created_by": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c"
+        },
+        {
+          "binding_id": "b-6b7ae132c7",
+          "stage": "transfer",
+          "sentence_fp": "88e9a5548c02268c",
+          "asset_id": "a-test-spool",
+          "asset_version": 1,
+          "role": "image",
+          "order": 0,
+          "start_ms": null,
+          "end_ms": null,
+          "created_at": "2026-12-20T18:06:07+00:00",
+          "created_by": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c"
+        },
+        {
+          "binding_id": "b-6e810be6d5",
+          "stage": "review",
+          "sentence_fp": "481cc1b121eec4fa",
+          "asset_id": "a-test-loop",
+          "asset_version": 1,
+          "role": "image",
+          "order": 0,
+          "start_ms": null,
+          "end_ms": null,
+          "created_at": "2026-12-20T18:06:07+00:00",
+          "created_by": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c"
+        }
+      ],
+      "status": "published",
+      "revision": 8,
+      "active_version": 1,
+      "releases": [
+        {
+          "version": 1,
+          "at": "2026-12-20T18:06:08+00:00",
+          "by": "4b28be21-3135-4b8a-99fd-3d7b886658c3",
+          "reason": "P12 QA 发布",
+          "restored_from": null,
+          "snapshot": {
+            "title": "同一短语 · 两种例句与资源",
+            "word": "wind the USB cable",
+            "sense_id": "wind_twist_travel",
+            "meaning_zh": "把线绕成圈/绕到线轴上",
+            "stages": {
+              "understand": {
+                "sentence": "Please wind the USB cable into a loop before you tie it.",
+                "translation": "请先把 USB 线绕成圈再捆好。",
+                "answer": "wind the USB cable",
+                "accepted_answers": [
+                  "wind the USB cable"
+                ],
+                "prompt": "理解：补全句子并写出目标短语。",
+                "hint": "先绕成圈再捆好。",
+                "mask": "wind the USB cable",
+                "sentence_fp": "481cc1b121eec4fa"
+              },
+              "recall": {
+                "sentence": "She likes to wind the USB cable around the spool before a trip.",
+                "translation": "旅行前她喜欢把 USB 线绕到线轴上。",
+                "answer": "wind the USB cable",
+                "accepted_answers": [
+                  "wind the USB cable"
+                ],
+                "prompt": "回忆：根据被打码的句子与释义，写出目标短语。",
+                "hint": "注意两个句子的场景不同。",
+                "mask": "wind the USB cable",
+                "sentence_fp": "88e9a5548c02268c"
+              },
+              "transfer": {
+                "sentence": "She likes to wind the USB cable around the spool before a trip.",
+                "translation": "旅行前她喜欢把 USB 线绕到线轴上。",
+                "answer": "wind the USB cable",
+                "accepted_answers": [
+                  "wind the USB cable"
+                ],
+                "prompt": "迁移：补全句子，写出目标短语。",
+                "hint": "和线轴 spool 搭配。",
+                "mask": "wind the USB cable",
+                "sentence_fp": "88e9a5548c02268c"
+              },
+              "review": {
+                "sentence": "Please wind the USB cable into a loop before you tie it.",
+                "translation": "请先把 USB 线绕成圈再捆好。",
+                "answer": "wind the USB cable",
+                "accepted_answers": [
+                  "wind the USB cable",
+                  "没记住"
+                ],
+                "prompt": "复盘：写出本场景目标短语。",
+                "hint": "回看例句。",
+                "mask": "wind the USB cable",
+                "sentence_fp": "481cc1b121eec4fa"
+              }
+            },
+            "bindings": [
+              {
+                "binding_id": "b-a932006dfe",
+                "stage": "understand",
+                "sentence_fp": "481cc1b121eec4fa",
+                "asset_id": "a-test-loop",
+                "asset_version": 1,
+                "role": "image",
+                "order": 0,
+                "start_ms": null,
+                "end_ms": null,
+                "created_at": "2026-12-20T18:06:07+00:00",
+                "created_by": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c"
+              },
+              {
+                "binding_id": "b-7e7381b566",
+                "stage": "recall",
+                "sentence_fp": "88e9a5548c02268c",
+                "asset_id": "a-test-spool",
+                "asset_version": 1,
+                "role": "image",
+                "order": 0,
+                "start_ms": null,
+                "end_ms": null,
+                "created_at": "2026-12-20T18:06:07+00:00",
+                "created_by": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c"
+              },
+              {
+                "binding_id": "b-6b7ae132c7",
+                "stage": "transfer",
+                "sentence_fp": "88e9a5548c02268c",
+                "asset_id": "a-test-spool",
+                "asset_version": 1,
+                "role": "image",
+                "order": 0,
+                "start_ms": null,
+                "end_ms": null,
+                "created_at": "2026-12-20T18:06:07+00:00",
+                "created_by": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c"
+              },
+              {
+                "binding_id": "b-6e810be6d5",
+                "stage": "review",
+                "sentence_fp": "481cc1b121eec4fa",
+                "asset_id": "a-test-loop",
+                "asset_version": 1,
+                "role": "image",
+                "order": 0,
+                "start_ms": null,
+                "end_ms": null,
+                "created_at": "2026-12-20T18:06:07+00:00",
+                "created_by": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c"
+              }
+            ]
+          }
+        }
+      ],
+      "created_by": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c",
+      "created_at": "2026-12-20T18:06:06+00:00",
+      "updated_at": "2026-12-20T18:06:08+00:00",
+      "audit": [
+        {
+          "at": "2026-12-20T18:06:06+00:00",
+          "actor": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c",
+          "action": "scene_created"
+        },
+        {
+          "at": "2026-12-20T18:06:07+00:00",
+          "actor": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c",
+          "action": "binding_added",
+          "binding_id": "b-a932006dfe",
+          "stage": "understand",
+          "role": "image",
+          "asset_id": "a-test-loop",
+          "asset_version": 1
+        },
+        {
+          "at": "2026-12-20T18:06:07+00:00",
+          "actor": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c",
+          "action": "binding_added",
+          "binding_id": "b-7e7381b566",
+          "stage": "recall",
+          "role": "image",
+          "asset_id": "a-test-spool",
+          "asset_version": 1
+        },
+        {
+          "at": "2026-12-20T18:06:07+00:00",
+          "actor": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c",
+          "action": "binding_added",
+          "binding_id": "b-6b7ae132c7",
+          "stage": "transfer",
+          "role": "image",
+          "asset_id": "a-test-spool",
+          "asset_version": 1
+        },
+        {
+          "at": "2026-12-20T18:06:07+00:00",
+          "actor": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c",
+          "action": "binding_added",
+          "binding_id": "b-6e810be6d5",
+          "stage": "review",
+          "role": "image",
+          "asset_id": "a-test-loop",
+          "asset_version": 1
+        },
+        {
+          "at": "2026-12-20T18:06:07+00:00",
+          "actor": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c",
+          "action": "scene_submitted"
+        },
+        {
+          "at": "2026-12-20T18:06:08+00:00",
+          "actor": "4b28be21-3135-4b8a-99fd-3d7b886658c3",
+          "action": "scene_approve",
+          "reason": "P12 QA 内容审核通过"
+        },
+        {
+          "at": "2026-12-20T18:06:08+00:00",
+          "actor": "4b28be21-3135-4b8a-99fd-3d7b886658c3",
+          "action": "scene_published",
+          "version": 1,
+          "reason": "P12 QA 发布"
+        }
+      ],
+      "last_review_reason": "P12 QA 内容审核通过"
+    },
+    "p12-abort-video": {
+      "id": "p12-abort-video",
+      "title": "舰长，我们必须中止（Tears of Steel 授权测试片段）",
+      "word": "abort",
+      "sense_id": "abort_stop",
+      "meaning_zh": "中止；停止",
+      "stages": {
+        "understand": {
+          "sentence": "Captain! We have to abort!",
+          "translation": "舰长！我们必须中止！",
+          "answer": "中止",
+          "accepted_answers": [
+            "中止",
+            "终止",
+            "放弃"
+          ],
+          "prompt": "理解：句中「abort」在语境中的意思是什么？",
+          "hint": "紧急情况下停止任务。",
+          "mask": "abort",
+          "sentence_fp": "1b630b52f23aa6f0"
+        },
+        "recall": {
+          "sentence": "Captain! We have to abort!",
+          "translation": "舰长！我们必须中止！",
+          "answer": "abort",
+          "accepted_answers": [
+            "abort"
+          ],
+          "prompt": "回忆：根据被打码的句子与释义，写出目标短语。",
+          "hint": "短动词，以 a 开头。",
+          "mask": "abort",
+          "sentence_fp": "1b630b52f23aa6f0"
+        },
+        "transfer": {
+          "sentence": "Captain! We have to abort!",
+          "translation": "舰长！我们必须中止！",
+          "answer": "abort",
+          "accepted_answers": [
+            "abort"
+          ],
+          "prompt": "迁移：补全被打码的句子，写出目标短语。",
+          "hint": "短动词，以 a 开头。",
+          "mask": "abort",
+          "sentence_fp": "1b630b52f23aa6f0"
+        },
+        "review": {
+          "sentence": "Captain! We have to abort!",
+          "translation": "舰长！我们必须中止！",
+          "answer": "abort",
+          "accepted_answers": [
+            "abort",
+            "没记住"
+          ],
+          "prompt": "复盘：写出本场景目标短语（或输入“没记住”）。",
+          "hint": "回看本场景例句。",
+          "mask": "abort",
+          "sentence_fp": "1b630b52f23aa6f0"
+        }
+      },
+      "bindings": [
+        {
+          "binding_id": "b-be151fe0eb",
+          "stage": "understand",
+          "sentence_fp": "1b630b52f23aa6f0",
+          "asset_id": "a-video-abort",
+          "asset_version": 1,
+          "role": "video",
+          "order": 0,
+          "start_ms": 2000,
+          "end_ms": 4000,
+          "created_at": "2026-12-20T18:06:08+00:00",
+          "created_by": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c"
+        },
+        {
+          "binding_id": "b-5e94296d78",
+          "stage": "understand",
+          "sentence_fp": "1b630b52f23aa6f0",
+          "asset_id": "a-audio-abort",
+          "asset_version": 1,
+          "role": "audio",
+          "order": 0,
+          "start_ms": null,
+          "end_ms": null,
+          "created_at": "2026-12-20T18:06:09+00:00",
+          "created_by": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c"
+        },
+        {
+          "binding_id": "b-47455f5624",
+          "stage": "recall",
+          "sentence_fp": "1b630b52f23aa6f0",
+          "asset_id": "a-audio-abort",
+          "asset_version": 1,
+          "role": "audio",
+          "order": 0,
+          "start_ms": null,
+          "end_ms": null,
+          "created_at": "2026-12-20T18:06:09+00:00",
+          "created_by": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c"
+        },
+        {
+          "binding_id": "b-8bc76b9500",
+          "stage": "transfer",
+          "sentence_fp": "1b630b52f23aa6f0",
+          "asset_id": "a-audio-abort",
+          "asset_version": 1,
+          "role": "audio",
+          "order": 0,
+          "start_ms": null,
+          "end_ms": null,
+          "created_at": "2026-12-20T18:06:09+00:00",
+          "created_by": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c"
+        }
+      ],
+      "status": "published",
+      "revision": 8,
+      "active_version": 1,
+      "releases": [
+        {
+          "version": 1,
+          "at": "2026-12-20T18:06:10+00:00",
+          "by": "4b28be21-3135-4b8a-99fd-3d7b886658c3",
+          "reason": "P12 QA 发布",
+          "restored_from": null,
+          "snapshot": {
+            "title": "舰长，我们必须中止（Tears of Steel 授权测试片段）",
+            "word": "abort",
+            "sense_id": "abort_stop",
+            "meaning_zh": "中止；停止",
+            "stages": {
+              "understand": {
+                "sentence": "Captain! We have to abort!",
+                "translation": "舰长！我们必须中止！",
+                "answer": "中止",
+                "accepted_answers": [
+                  "中止",
+                  "终止",
+                  "放弃"
+                ],
+                "prompt": "理解：句中「abort」在语境中的意思是什么？",
+                "hint": "紧急情况下停止任务。",
+                "mask": "abort",
+                "sentence_fp": "1b630b52f23aa6f0"
+              },
+              "recall": {
+                "sentence": "Captain! We have to abort!",
+                "translation": "舰长！我们必须中止！",
+                "answer": "abort",
+                "accepted_answers": [
+                  "abort"
+                ],
+                "prompt": "回忆：根据被打码的句子与释义，写出目标短语。",
+                "hint": "短动词，以 a 开头。",
+                "mask": "abort",
+                "sentence_fp": "1b630b52f23aa6f0"
+              },
+              "transfer": {
+                "sentence": "Captain! We have to abort!",
+                "translation": "舰长！我们必须中止！",
+                "answer": "abort",
+                "accepted_answers": [
+                  "abort"
+                ],
+                "prompt": "迁移：补全被打码的句子，写出目标短语。",
+                "hint": "短动词，以 a 开头。",
+                "mask": "abort",
+                "sentence_fp": "1b630b52f23aa6f0"
+              },
+              "review": {
+                "sentence": "Captain! We have to abort!",
+                "translation": "舰长！我们必须中止！",
+                "answer": "abort",
+                "accepted_answers": [
+                  "abort",
+                  "没记住"
+                ],
+                "prompt": "复盘：写出本场景目标短语（或输入“没记住”）。",
+                "hint": "回看本场景例句。",
+                "mask": "abort",
+                "sentence_fp": "1b630b52f23aa6f0"
+              }
+            },
+            "bindings": [
+              {
+                "binding_id": "b-be151fe0eb",
+                "stage": "understand",
+                "sentence_fp": "1b630b52f23aa6f0",
+                "asset_id": "a-video-abort",
+                "asset_version": 1,
+                "role": "video",
+                "order": 0,
+                "start_ms": 2000,
+                "end_ms": 4000,
+                "created_at": "2026-12-20T18:06:08+00:00",
+                "created_by": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c"
+              },
+              {
+                "binding_id": "b-5e94296d78",
+                "stage": "understand",
+                "sentence_fp": "1b630b52f23aa6f0",
+                "asset_id": "a-audio-abort",
+                "asset_version": 1,
+                "role": "audio",
+                "order": 0,
+                "start_ms": null,
+                "end_ms": null,
+                "created_at": "2026-12-20T18:06:09+00:00",
+                "created_by": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c"
+              },
+              {
+                "binding_id": "b-47455f5624",
+                "stage": "recall",
+                "sentence_fp": "1b630b52f23aa6f0",
+                "asset_id": "a-audio-abort",
+                "asset_version": 1,
+                "role": "audio",
+                "order": 0,
+                "start_ms": null,
+                "end_ms": null,
+                "created_at": "2026-12-20T18:06:09+00:00",
+                "created_by": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c"
+              },
+              {
+                "binding_id": "b-8bc76b9500",
+                "stage": "transfer",
+                "sentence_fp": "1b630b52f23aa6f0",
+                "asset_id": "a-audio-abort",
+                "asset_version": 1,
+                "role": "audio",
+                "order": 0,
+                "start_ms": null,
+                "end_ms": null,
+                "created_at": "2026-12-20T18:06:09+00:00",
+                "created_by": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c"
+              }
+            ]
+          }
+        }
+      ],
+      "created_by": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c",
+      "created_at": "2026-12-20T18:06:08+00:00",
+      "updated_at": "2026-12-20T18:06:10+00:00",
+      "audit": [
+        {
+          "at": "2026-12-20T18:06:08+00:00",
+          "actor": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c",
+          "action": "scene_created"
+        },
+        {
+          "at": "2026-12-20T18:06:08+00:00",
+          "actor": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c",
+          "action": "binding_added",
+          "binding_id": "b-be151fe0eb",
+          "stage": "understand",
+          "role": "video",
+          "asset_id": "a-video-abort",
+          "asset_version": 1
+        },
+        {
+          "at": "2026-12-20T18:06:09+00:00",
+          "actor": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c",
+          "action": "binding_added",
+          "binding_id": "b-5e94296d78",
+          "stage": "understand",
+          "role": "audio",
+          "asset_id": "a-audio-abort",
+          "asset_version": 1
+        },
+        {
+          "at": "2026-12-20T18:06:09+00:00",
+          "actor": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c",
+          "action": "binding_added",
+          "binding_id": "b-47455f5624",
+          "stage": "recall",
+          "role": "audio",
+          "asset_id": "a-audio-abort",
+          "asset_version": 1
+        },
+        {
+          "at": "2026-12-20T18:06:09+00:00",
+          "actor": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c",
+          "action": "binding_added",
+          "binding_id": "b-8bc76b9500",
+          "stage": "transfer",
+          "role": "audio",
+          "asset_id": "a-audio-abort",
+          "asset_version": 1
+        },
+        {
+          "at": "2026-12-20T18:06:09+00:00",
+          "actor": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c",
+          "action": "scene_submitted"
+        },
+        {
+          "at": "2026-12-20T18:06:10+00:00",
+          "actor": "4b28be21-3135-4b8a-99fd-3d7b886658c3",
+          "action": "scene_approve",
+          "reason": "P12 QA 内容审核通过"
+        },
+        {
+          "at": "2026-12-20T18:06:10+00:00",
+          "actor": "4b28be21-3135-4b8a-99fd-3d7b886658c3",
+          "action": "scene_published",
+          "version": 1,
+          "reason": "P12 QA 发布"
+        }
+      ],
+      "last_review_reason": "P12 QA 内容审核通过"
+    },
+    "p12-faults": {
+      "id": "p12-faults",
+      "title": "故障回退测试（故意损坏音频/视频，仅验收）",
+      "word": "abort",
+      "sense_id": "abort_fault_test",
+      "meaning_zh": "中止（故障测试场景）",
+      "stages": {
+        "understand": {
+          "sentence": "Captain! We have to abort!",
+          "translation": "舰长！我们必须中止！",
+          "answer": "中止",
+          "accepted_answers": [
+            "中止",
+            "终止"
+          ],
+          "prompt": "理解：句中「abort」在语境中的意思是什么？",
+          "hint": "故障测试提示。",
+          "mask": "abort",
+          "sentence_fp": "1b630b52f23aa6f0"
+        },
+        "recall": {
+          "sentence": "Captain! We have to abort!",
+          "translation": "舰长！我们必须中止！",
+          "answer": "abort",
+          "accepted_answers": [
+            "abort"
+          ],
+          "prompt": "回忆：根据被打码的句子与释义，写出目标短语。",
+          "hint": "a 开头。",
+          "mask": "abort",
+          "sentence_fp": "1b630b52f23aa6f0"
+        },
+        "transfer": {
+          "sentence": "Captain! We have to abort!",
+          "translation": "舰长！我们必须中止！",
+          "answer": "abort",
+          "accepted_answers": [
+            "abort"
+          ],
+          "prompt": "迁移：补全被打码的句子，写出目标短语。",
+          "hint": "a 开头。",
+          "mask": "abort",
+          "sentence_fp": "1b630b52f23aa6f0"
+        },
+        "review": {
+          "sentence": "Captain! We have to abort!",
+          "translation": "舰长！我们必须中止！",
+          "answer": "abort",
+          "accepted_answers": [
+            "abort",
+            "没记住"
+          ],
+          "prompt": "复盘：写出本场景目标短语（或输入“没记住”）。",
+          "hint": "回看本场景例句。",
+          "mask": "abort",
+          "sentence_fp": "1b630b52f23aa6f0"
+        }
+      },
+      "bindings": [
+        {
+          "binding_id": "b-01a493b1e7",
+          "stage": "understand",
+          "sentence_fp": "1b630b52f23aa6f0",
+          "asset_id": "a-fault-audio",
+          "asset_version": 1,
+          "role": "audio",
+          "order": 0,
+          "start_ms": null,
+          "end_ms": null,
+          "created_at": "2026-12-20T18:06:10+00:00",
+          "created_by": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c"
+        },
+        {
+          "binding_id": "b-c03b67e961",
+          "stage": "understand",
+          "sentence_fp": "1b630b52f23aa6f0",
+          "asset_id": "a-fault-video",
+          "asset_version": 1,
+          "role": "video",
+          "order": 0,
+          "start_ms": 2000,
+          "end_ms": 4000,
+          "created_at": "2026-12-20T18:06:11+00:00",
+          "created_by": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c"
+        }
+      ],
+      "status": "published",
+      "revision": 6,
+      "active_version": 1,
+      "releases": [
+        {
+          "version": 1,
+          "at": "2026-12-20T18:06:11+00:00",
+          "by": "4b28be21-3135-4b8a-99fd-3d7b886658c3",
+          "reason": "P12 QA 发布",
+          "restored_from": null,
+          "snapshot": {
+            "title": "故障回退测试（故意损坏音频/视频，仅验收）",
+            "word": "abort",
+            "sense_id": "abort_fault_test",
+            "meaning_zh": "中止（故障测试场景）",
+            "stages": {
+              "understand": {
+                "sentence": "Captain! We have to abort!",
+                "translation": "舰长！我们必须中止！",
+                "answer": "中止",
+                "accepted_answers": [
+                  "中止",
+                  "终止"
+                ],
+                "prompt": "理解：句中「abort」在语境中的意思是什么？",
+                "hint": "故障测试提示。",
+                "mask": "abort",
+                "sentence_fp": "1b630b52f23aa6f0"
+              },
+              "recall": {
+                "sentence": "Captain! We have to abort!",
+                "translation": "舰长！我们必须中止！",
+                "answer": "abort",
+                "accepted_answers": [
+                  "abort"
+                ],
+                "prompt": "回忆：根据被打码的句子与释义，写出目标短语。",
+                "hint": "a 开头。",
+                "mask": "abort",
+                "sentence_fp": "1b630b52f23aa6f0"
+              },
+              "transfer": {
+                "sentence": "Captain! We have to abort!",
+                "translation": "舰长！我们必须中止！",
+                "answer": "abort",
+                "accepted_answers": [
+                  "abort"
+                ],
+                "prompt": "迁移：补全被打码的句子，写出目标短语。",
+                "hint": "a 开头。",
+                "mask": "abort",
+                "sentence_fp": "1b630b52f23aa6f0"
+              },
+              "review": {
+                "sentence": "Captain! We have to abort!",
+                "translation": "舰长！我们必须中止！",
+                "answer": "abort",
+                "accepted_answers": [
+                  "abort",
+                  "没记住"
+                ],
+                "prompt": "复盘：写出本场景目标短语（或输入“没记住”）。",
+                "hint": "回看本场景例句。",
+                "mask": "abort",
+                "sentence_fp": "1b630b52f23aa6f0"
+              }
+            },
+            "bindings": [
+              {
+                "binding_id": "b-01a493b1e7",
+                "stage": "understand",
+                "sentence_fp": "1b630b52f23aa6f0",
+                "asset_id": "a-fault-audio",
+                "asset_version": 1,
+                "role": "audio",
+                "order": 0,
+                "start_ms": null,
+                "end_ms": null,
+                "created_at": "2026-12-20T18:06:10+00:00",
+                "created_by": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c"
+              },
+              {
+                "binding_id": "b-c03b67e961",
+                "stage": "understand",
+                "sentence_fp": "1b630b52f23aa6f0",
+                "asset_id": "a-fault-video",
+                "asset_version": 1,
+                "role": "video",
+                "order": 0,
+                "start_ms": 2000,
+                "end_ms": 4000,
+                "created_at": "2026-12-20T18:06:11+00:00",
+                "created_by": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c"
+              }
+            ]
+          }
+        }
+      ],
+      "created_by": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c",
+      "created_at": "2026-12-20T18:06:10+00:00",
+      "updated_at": "2026-12-20T18:06:11+00:00",
+      "audit": [
+        {
+          "at": "2026-12-20T18:06:10+00:00",
+          "actor": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c",
+          "action": "scene_created"
+        },
+        {
+          "at": "2026-12-20T18:06:10+00:00",
+          "actor": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c",
+          "action": "binding_added",
+          "binding_id": "b-01a493b1e7",
+          "stage": "understand",
+          "role": "audio",
+          "asset_id": "a-fault-audio",
+          "asset_version": 1
+        },
+        {
+          "at": "2026-12-20T18:06:11+00:00",
+          "actor": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c",
+          "action": "binding_added",
+          "binding_id": "b-c03b67e961",
+          "stage": "understand",
+          "role": "video",
+          "asset_id": "a-fault-video",
+          "asset_version": 1
+        },
+        {
+          "at": "2026-12-20T18:06:11+00:00",
+          "actor": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c",
+          "action": "scene_submitted"
+        },
+        {
+          "at": "2026-12-20T18:06:11+00:00",
+          "actor": "4b28be21-3135-4b8a-99fd-3d7b886658c3",
+          "action": "scene_approve",
+          "reason": "P12 QA 内容审核通过"
+        },
+        {
+          "at": "2026-12-20T18:06:11+00:00",
+          "actor": "4b28be21-3135-4b8a-99fd-3d7b886658c3",
+          "action": "scene_published",
+          "version": 1,
+          "reason": "P12 QA 发布"
+        }
+      ],
+      "last_review_reason": "P12 QA 内容审核通过"
+    },
+    "p12-admin-ui": {
+      "id": "p12-admin-ui",
+      "title": "P12 管理端发布场景",
+      "word": "wind the USB cable",
+      "sense_id": "admin_ui_lifecycle",
+      "meaning_zh": "管理端生命周期验收",
+      "stages": {
+        "understand": {
+          "sentence": "Please wind the USB cable into a loop before you tie it.",
+          "translation": "请先把 USB 线绕成圈再捆好。",
+          "answer": "wind the USB cable",
+          "accepted_answers": [
+            "wind the USB cable"
+          ],
+          "prompt": "管理端验收 · understand",
+          "hint": "",
+          "mask": "wind the USB cable",
+          "sentence_fp": "481cc1b121eec4fa"
+        },
+        "recall": {
+          "sentence": "Please wind the USB cable into a loop before you tie it.",
+          "translation": "请先把 USB 线绕成圈再捆好。",
+          "answer": "wind the USB cable",
+          "accepted_answers": [
+            "wind the USB cable"
+          ],
+          "prompt": "管理端验收 · recall",
+          "hint": "",
+          "mask": "wind the USB cable",
+          "sentence_fp": "481cc1b121eec4fa"
+        },
+        "transfer": {
+          "sentence": "Please wind the USB cable into a loop before you tie it.",
+          "translation": "请先把 USB 线绕成圈再捆好。",
+          "answer": "wind the USB cable",
+          "accepted_answers": [
+            "wind the USB cable"
+          ],
+          "prompt": "管理端验收 · transfer",
+          "hint": "",
+          "mask": "wind the USB cable",
+          "sentence_fp": "481cc1b121eec4fa"
+        },
+        "review": {
+          "sentence": "Please wind the USB cable into a loop before you tie it.",
+          "translation": "请先把 USB 线绕成圈再捆好。",
+          "answer": "wind the USB cable",
+          "accepted_answers": [
+            "wind the USB cable"
+          ],
+          "prompt": "管理端验收 · review",
+          "hint": "",
+          "mask": "wind the USB cable",
+          "sentence_fp": "481cc1b121eec4fa"
+        }
+      },
+      "bindings": [
+        {
+          "binding_id": "b-4a7c0e919b",
+          "stage": "understand",
+          "sentence_fp": "481cc1b121eec4fa",
+          "asset_id": "a-16d560a68c",
+          "asset_version": 1,
+          "role": "image",
+          "order": 0,
+          "start_ms": null,
+          "end_ms": null,
+          "created_at": "2026-12-20T18:06:51+00:00",
+          "created_by": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c"
+        }
+      ],
+      "status": "unpublished",
+      "revision": 13,
+      "active_version": null,
+      "releases": [
+        {
+          "version": 1,
+          "at": "2026-12-20T18:06:57+00:00",
+          "by": "4b28be21-3135-4b8a-99fd-3d7b886658c3",
+          "reason": "",
+          "restored_from": null,
+          "snapshot": {
+            "title": "P12 管理端发布场景",
+            "word": "wind the USB cable",
+            "sense_id": "admin_ui_lifecycle",
+            "meaning_zh": "管理端生命周期验收",
+            "stages": {
+              "understand": {
+                "sentence": "Please wind the USB cable into a loop before you tie it.",
+                "translation": "请先把 USB 线绕成圈再捆好。",
+                "answer": "wind the USB cable",
+                "accepted_answers": [
+                  "wind the USB cable"
+                ],
+                "prompt": "管理端验收 · understand",
+                "hint": "",
+                "mask": "wind the USB cable",
+                "sentence_fp": "481cc1b121eec4fa"
+              },
+              "recall": {
+                "sentence": "Please wind the USB cable into a loop before you tie it.",
+                "translation": "请先把 USB 线绕成圈再捆好。",
+                "answer": "wind the USB cable",
+                "accepted_answers": [
+                  "wind the USB cable"
+                ],
+                "prompt": "管理端验收 · recall",
+                "hint": "",
+                "mask": "wind the USB cable",
+                "sentence_fp": "481cc1b121eec4fa"
+              },
+              "transfer": {
+                "sentence": "Please wind the USB cable into a loop before you tie it.",
+                "translation": "请先把 USB 线绕成圈再捆好。",
+                "answer": "wind the USB cable",
+                "accepted_answers": [
+                  "wind the USB cable"
+                ],
+                "prompt": "管理端验收 · transfer",
+                "hint": "",
+                "mask": "wind the USB cable",
+                "sentence_fp": "481cc1b121eec4fa"
+              },
+              "review": {
+                "sentence": "Please wind the USB cable into a loop before you tie it.",
+                "translation": "请先把 USB 线绕成圈再捆好。",
+                "answer": "wind the USB cable",
+                "accepted_answers": [
+                  "wind the USB cable"
+                ],
+                "prompt": "管理端验收 · review",
+                "hint": "",
+                "mask": "wind the USB cable",
+                "sentence_fp": "481cc1b121eec4fa"
+              }
+            },
+            "bindings": [
+              {
+                "binding_id": "b-4a7c0e919b",
+                "stage": "understand",
+                "sentence_fp": "481cc1b121eec4fa",
+                "asset_id": "a-16d560a68c",
+                "asset_version": 1,
+                "role": "image",
+                "order": 0,
+                "start_ms": null,
+                "end_ms": null,
+                "created_at": "2026-12-20T18:06:51+00:00",
+                "created_by": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c"
+              }
+            ]
+          }
+        },
+        {
+          "version": 2,
+          "at": "2026-12-20T18:07:12+00:00",
+          "by": "4b28be21-3135-4b8a-99fd-3d7b886658c3",
+          "reason": "",
+          "restored_from": null,
+          "snapshot": {
+            "title": "P12 管理端发布场景 v2",
+            "word": "wind the USB cable",
+            "sense_id": "admin_ui_lifecycle",
+            "meaning_zh": "管理端生命周期验收",
+            "stages": {
+              "understand": {
+                "sentence": "Please wind the USB cable into a loop before you tie it.",
+                "translation": "请先把 USB 线绕成圈再捆好。",
+                "answer": "wind the USB cable",
+                "accepted_answers": [
+                  "wind the USB cable"
+                ],
+                "prompt": "管理端验收 · understand",
+                "hint": "",
+                "mask": "wind the USB cable",
+                "sentence_fp": "481cc1b121eec4fa"
+              },
+              "recall": {
+                "sentence": "Please wind the USB cable into a loop before you tie it.",
+                "translation": "请先把 USB 线绕成圈再捆好。",
+                "answer": "wind the USB cable",
+                "accepted_answers": [
+                  "wind the USB cable"
+                ],
+                "prompt": "管理端验收 · recall",
+                "hint": "",
+                "mask": "wind the USB cable",
+                "sentence_fp": "481cc1b121eec4fa"
+              },
+              "transfer": {
+                "sentence": "Please wind the USB cable into a loop before you tie it.",
+                "translation": "请先把 USB 线绕成圈再捆好。",
+                "answer": "wind the USB cable",
+                "accepted_answers": [
+                  "wind the USB cable"
+                ],
+                "prompt": "管理端验收 · transfer",
+                "hint": "",
+                "mask": "wind the USB cable",
+                "sentence_fp": "481cc1b121eec4fa"
+              },
+              "review": {
+                "sentence": "Please wind the USB cable into a loop before you tie it.",
+                "translation": "请先把 USB 线绕成圈再捆好。",
+                "answer": "wind the USB cable",
+                "accepted_answers": [
+                  "wind the USB cable"
+                ],
+                "prompt": "管理端验收 · review",
+                "hint": "",
+                "mask": "wind the USB cable",
+                "sentence_fp": "481cc1b121eec4fa"
+              }
+            },
+            "bindings": [
+              {
+                "binding_id": "b-3b6e69425d",
+                "stage": "understand",
+                "sentence_fp": "481cc1b121eec4fa",
+                "asset_id": "a-16d560a68c",
+                "asset_version": 2,
+                "role": "image",
+                "order": 0,
+                "start_ms": null,
+                "end_ms": null,
+                "created_at": "2026-12-20T18:07:06+00:00",
+                "created_by": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c"
+              }
+            ]
+          }
+        },
+        {
+          "version": 3,
+          "at": "2026-12-20T18:07:15+00:00",
+          "by": "4b28be21-3135-4b8a-99fd-3d7b886658c3",
+          "reason": "回滚到 v1",
+          "restored_from": 1,
+          "snapshot": {
+            "title": "P12 管理端发布场景",
+            "word": "wind the USB cable",
+            "sense_id": "admin_ui_lifecycle",
+            "meaning_zh": "管理端生命周期验收",
+            "stages": {
+              "understand": {
+                "sentence": "Please wind the USB cable into a loop before you tie it.",
+                "translation": "请先把 USB 线绕成圈再捆好。",
+                "answer": "wind the USB cable",
+                "accepted_answers": [
+                  "wind the USB cable"
+                ],
+                "prompt": "管理端验收 · understand",
+                "hint": "",
+                "mask": "wind the USB cable",
+                "sentence_fp": "481cc1b121eec4fa"
+              },
+              "recall": {
+                "sentence": "Please wind the USB cable into a loop before you tie it.",
+                "translation": "请先把 USB 线绕成圈再捆好。",
+                "answer": "wind the USB cable",
+                "accepted_answers": [
+                  "wind the USB cable"
+                ],
+                "prompt": "管理端验收 · recall",
+                "hint": "",
+                "mask": "wind the USB cable",
+                "sentence_fp": "481cc1b121eec4fa"
+              },
+              "transfer": {
+                "sentence": "Please wind the USB cable into a loop before you tie it.",
+                "translation": "请先把 USB 线绕成圈再捆好。",
+                "answer": "wind the USB cable",
+                "accepted_answers": [
+                  "wind the USB cable"
+                ],
+                "prompt": "管理端验收 · transfer",
+                "hint": "",
+                "mask": "wind the USB cable",
+                "sentence_fp": "481cc1b121eec4fa"
+              },
+              "review": {
+                "sentence": "Please wind the USB cable into a loop before you tie it.",
+                "translation": "请先把 USB 线绕成圈再捆好。",
+                "answer": "wind the USB cable",
+                "accepted_answers": [
+                  "wind the USB cable"
+                ],
+                "prompt": "管理端验收 · review",
+                "hint": "",
+                "mask": "wind the USB cable",
+                "sentence_fp": "481cc1b121eec4fa"
+              }
+            },
+            "bindings": [
+              {
+                "binding_id": "b-4a7c0e919b",
+                "stage": "understand",
+                "sentence_fp": "481cc1b121eec4fa",
+                "asset_id": "a-16d560a68c",
+                "asset_version": 1,
+                "role": "image",
+                "order": 0,
+                "start_ms": null,
+                "end_ms": null,
+                "created_at": "2026-12-20T18:06:51+00:00",
+                "created_by": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c"
+              }
+            ]
+          }
+        }
+      ],
+      "created_by": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c",
+      "created_at": "2026-12-20T18:06:50+00:00",
+      "updated_at": "2026-12-20T18:07:17+00:00",
+      "audit": [
+        {
+          "at": "2026-12-20T18:06:50+00:00",
+          "actor": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c",
+          "action": "scene_created"
+        },
+        {
+          "at": "2026-12-20T18:06:51+00:00",
+          "actor": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c",
+          "action": "binding_added",
+          "binding_id": "b-4a7c0e919b",
+          "stage": "understand",
+          "role": "image",
+          "asset_id": "a-16d560a68c",
+          "asset_version": 1
+        },
+        {
+          "at": "2026-12-20T18:06:53+00:00",
+          "actor": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c",
+          "action": "scene_submitted"
+        },
+        {
+          "at": "2026-12-20T18:06:55+00:00",
+          "actor": "4b28be21-3135-4b8a-99fd-3d7b886658c3",
+          "action": "scene_approve",
+          "reason": "审核通过"
+        },
+        {
+          "at": "2026-12-20T18:06:57+00:00",
+          "actor": "4b28be21-3135-4b8a-99fd-3d7b886658c3",
+          "action": "scene_published",
+          "version": 1,
+          "reason": ""
+        },
+        {
+          "at": "2026-12-20T18:07:03+00:00",
+          "actor": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c",
+          "action": "scene_edited",
+          "stale_bindings": []
+        },
+        {
+          "at": "2026-12-20T18:07:05+00:00",
+          "actor": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c",
+          "action": "binding_removed",
+          "binding_id": "b-4a7c0e919b",
+          "stage": "understand",
+          "asset_id": "a-16d560a68c"
+        },
+        {
+          "at": "2026-12-20T18:07:06+00:00",
+          "actor": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c",
+          "action": "binding_added",
+          "binding_id": "b-3b6e69425d",
+          "stage": "understand",
+          "role": "image",
+          "asset_id": "a-16d560a68c",
+          "asset_version": 2
+        },
+        {
+          "at": "2026-12-20T18:07:08+00:00",
+          "actor": "3a852e2e-c649-4e71-83c0-2016a4e7ac7c",
+          "action": "scene_submitted"
+        },
+        {
+          "at": "2026-12-20T18:07:10+00:00",
+          "actor": "4b28be21-3135-4b8a-99fd-3d7b886658c3",
+          "action": "scene_approve",
+          "reason": "审核通过"
+        },
+        {
+          "at": "2026-12-20T18:07:12+00:00",
+          "actor": "4b28be21-3135-4b8a-99fd-3d7b886658c3",
+          "action": "scene_published",
+          "version": 2,
+          "reason": ""
+        },
+        {
+          "at": "2026-12-20T18:07:15+00:00",
+          "actor": "4b28be21-3135-4b8a-99fd-3d7b886658c3",
+          "action": "scene_rollback",
+          "version": 3,
+          "restored_from": 1,
+          "reason": "回滚到 v1"
+        },
+        {
+          "at": "2026-12-20T18:07:17+00:00",
+          "actor": "4b28be21-3135-4b8a-99fd-3d7b886658c3",
+          "action": "scene_unpublished",
+          "from_version": 3,
+          "reason": "P12 管理端下架验收"
+        }
+      ],
+      "last_review_reason": "审核通过"
+    }
+  }
+}

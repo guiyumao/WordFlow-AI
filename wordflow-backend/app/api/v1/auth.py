@@ -21,7 +21,7 @@ from app.core.security import (
     verify_password,
     InvalidToken,
 )
-from app.database.session import get_db
+from app.database.session import data_backend_name, get_db
 from app.models.all_models import (
     AIConversationModel,
     AIStoryModel,
@@ -455,6 +455,8 @@ def diagnostics(_: UserModel = Depends(require_admin), db: Session = Depends(get
             "app_env": settings.app_env,
             "app_version": settings.app_version,
             "database": db.get_bind().dialect.name,
+            "data_backend": data_backend_name(),
+            "driver": db.get_bind().dialect.driver,
             "database_version": db_version.split(",")[0],
             "users": db.query(UserModel).filter(UserModel.status == "active").count(),
             "devices": db.query(UserDeviceModel).filter(UserDeviceModel.status == "active").count(),

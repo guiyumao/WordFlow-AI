@@ -57,9 +57,8 @@ def get_dashboard_stats(user: UserModel = Depends(get_current_user), db: Session
         weak_points.append("近期词汇复习正确率低于 75%，建议适当降低每日新词上限，优先清理到期复习。")
     if unresolved > 0:
         weak_points.append(f"当前有 {unresolved} 道真题错题待巩固，建议前往「错题本」重练。")
-    if not weak_points:
-        weak_points.append("暂无足够记录进行综合诊断。" if total_reviews < 5
-                           else f"已同步 {total_reviews} 次评分，掌握和简单占 {retention_rate:g}%。")
+    if not weak_points and total_reviews >= 5:
+        weak_points.append(f"已同步 {total_reviews} 次评分，掌握和简单占 {retention_rate:g}%。")
 
     return {
         "code": 0,

@@ -1,0 +1,92 @@
+{
+  "at": "2026-12-20T15:51:55.145Z",
+  "base": "http://127.0.0.1:4173",
+  "browser": "159.0.8154.110",
+  "engine": "chromium (system Chrome via playwright channel)",
+  "results": [
+    {
+      "id": "W-01",
+      "name": "学生登录落到 /learn 学习中心",
+      "status": "PASS",
+      "detail": "签到区=true 概览=true"
+    },
+    {
+      "id": "W-02",
+      "name": "学习中心显示管理端已发布场景（真实云端）",
+      "status": "PASS",
+      "detail": "项目周会 / meet the deadline"
+    },
+    {
+      "id": "W-03",
+      "name": "Web 两阶段场景练习（回忆 deadline → 迁移 meet the deadline）",
+      "status": "PASS",
+      "detail": "SCENE PRACTICE /  / 项目周会 / 返回场景列表"
+    },
+    {
+      "id": "W-04",
+      "name": "Web 学习记录显示刚保存的场景练习（网页端）",
+      "status": "PASS",
+      "detail": "meet the deadline"
+    },
+    {
+      "id": "W-05",
+      "name": "Web 每日签到（真实云端）",
+      "status": "PASS",
+      "detail": "今日签到 → 今日已签到"
+    },
+    {
+      "id": "W-07@360",
+      "name": "360px 宽度学习端无横向溢出",
+      "status": "PASS",
+      "detail": "scrollWidth=360 innerWidth=360"
+    },
+    {
+      "id": "W-07@390",
+      "name": "390px 宽度学习端无横向溢出",
+      "status": "PASS",
+      "detail": "scrollWidth=390 innerWidth=390"
+    },
+    {
+      "id": "W-07@768",
+      "name": "768px 宽度学习端无横向溢出",
+      "status": "PASS",
+      "detail": "scrollWidth=768 innerWidth=768"
+    },
+    {
+      "id": "W-07@1280",
+      "name": "1280px 宽度学习端无横向溢出",
+      "status": "PASS",
+      "detail": "scrollWidth=1280 innerWidth=1280"
+    },
+    {
+      "id": "W-07@1920",
+      "name": "1920px 宽度学习端无横向溢出",
+      "status": "PASS",
+      "detail": "scrollWidth=1920 innerWidth=1920"
+    },
+    {
+      "id": "W-06",
+      "name": "学生A 页面无脚本错误 / 无非网关请求失败",
+      "status": "PASS",
+      "detail": "faults=0 failed=0 网关500重试=0 "
+    },
+    {
+      "id": "B-01",
+      "name": "账号B 登录后进入自己的学习中心",
+      "status": "PASS",
+      "detail": "学生B /learn"
+    },
+    {
+      "id": "B-02",
+      "name": "账号B 看不到账号A 的场景练习记录",
+      "status": "PASS",
+      "detail": "账号B 记录为空（未串号）"
+    },
+    {
+      "id": "B-03",
+      "name": "账号B 退出回到登录页",
+      "status": "PASS",
+      "detail": "/login"
+    }
+  ]
+}

@@ -1,0 +1,208 @@
+{
+  "at": "2026-12-20T16:49:47.517Z",
+  "base": "http://127.0.0.1:4173",
+  "api": "http://127.0.0.1:8019/api/v1",
+  "run": "p11a",
+  "browser": "159.0.8154.110",
+  "engine": "chromium (system Chrome via playwright channel)",
+  "results": [
+    {
+      "id": "SETUP",
+      "name": "隔离 QA 账号与合成数据准备完成",
+      "status": "PASS",
+      "detail": "A=qa_p11a_ui_a_e0fbb2 B=qa_p11a_ui_b_e004e5（合成进度 5 条 / 复习评分 1 条）"
+    },
+    {
+      "id": "UI-01",
+      "name": "学习端出现「智能计划」入口与 P11 导航",
+      "status": "PASS",
+      "detail": "今日计划/薄弱项训练/AI 学习教练/学习统计"
+    },
+    {
+      "id": "UI-02",
+      "name": "今日计划页展示规则版本与可配置估算说明",
+      "status": "PASS",
+      "detail": "p11-plan-v1 / configurable_default_v1 / 非实测时长"
+    },
+    {
+      "id": "UI-03",
+      "name": "5/15/30 快捷计划：15 分钟生成今日计划（到期/薄弱/新词按优先级）",
+      "status": "PASS",
+      "detail": "tasks=15 今日任务 0 / 15"
+    },
+    {
+      "id": "UI-04",
+      "name": "任务列表显示推荐理由与估算时长",
+      "status": "PASS",
+      "detail": "到期复习：已到期 3 天，稳定性 1.0"
+    },
+    {
+      "id": "UI-05",
+      "name": "完成任务：进度 +1、任务标记已完成",
+      "status": "PASS",
+      "detail": "今日任务 1 / 15"
+    },
+    {
+      "id": "UI-06",
+      "name": "修改预算 15→30 分钟：保留已完成项、任务不重复",
+      "status": "PASS",
+      "detail": "done=1 tasks=15 version=TODAY · v2"
+    },
+    {
+      "id": "UI-07",
+      "name": "暂不推荐：任务被移除并提示原因",
+      "status": "PASS",
+      "detail": "state removed=true"
+    },
+    {
+      "id": "UI-08",
+      "name": "减少今日任务：任务数减少且已完成项保留",
+      "status": "PASS",
+      "detail": "14 -> 8"
+    },
+    {
+      "id": "UI-09",
+      "name": "设为休息日：仅保留已完成项并说明",
+      "status": "PASS",
+      "detail": "1 项任务，其中已完成 1 项"
+    },
+    {
+      "id": "UI-10",
+      "name": "恢复默认：预算回到默认并重新生成计划",
+      "status": "PASS",
+      "detail": "45 分钟"
+    },
+    {
+      "id": "UI-11",
+      "name": "薄弱项页展示错因标签/证据/待确认与推荐模式",
+      "status": "PASS",
+      "detail": "state 反复遗忘 薄弱项 · 置信度 high n. 州；状态；情形；国家；政府；领土；国务；社会地位 证据 4 条：反复遗忘×4 推荐：错词重练 回忆 听"
+    },
+    {
+      "id": "UI-12",
+      "name": "创建错词重练专项练习（显示题型/释义/提示且不暴露答案）",
+      "status": "PASS",
+      "detail": "DRILL · 错词重练 /  / state steit / 结束练习"
+    },
+    {
+      "id": "UI-13",
+      "name": "答错：展示正确答案、加入复习提示与 fsrs_modified=false",
+      "status": "PASS",
+      "detail": "correct=state"
+    },
+    {
+      "id": "UI-14",
+      "name": "重练：首次答对=否、本次答对、尝试 2 次",
+      "status": "PASS",
+      "detail": "已尝试 2 次 · 首次答对：否"
+    },
+    {
+      "id": "UI-15",
+      "name": "AI 教练页说明模型模式与脱敏/校验规则",
+      "status": "PASS",
+      "detail": "当前模型模式：mock（默认离线模拟，不发送付费请求）。只向模型发送白名单脱敏事实，不发送账号、密码或令牌；输出需通过结构、目标词、语言、长度与难度校验，不合格"
+    },
+    {
+      "id": "UI-16",
+      "name": "缺少目标词时前端阻止提交并提示",
+      "status": "PASS",
+      "detail": "该建议类型需要先填写目标单词"
+    },
+    {
+      "id": "UI-17",
+      "name": "错因讲解：展示讲解/建议/例句/校验明细与来源标记",
+      "status": "PASS",
+      "detail": "已生成来源：校验通过的缓存命中缓存校验通过已保存到历史 /  / 命中已验证缓存，未重复调用模型。"
+    },
+    {
+      "id": "UI-18",
+      "name": "AI 建议写入历史列表",
+      "status": "PASS",
+      "detail": "history=1"
+    },
+    {
+      "id": "UI-19",
+      "name": "删除全部建议历史",
+      "status": "PASS",
+      "detail": "历史清空并提示条数"
+    },
+    {
+      "id": "UI-20",
+      "name": "关闭个性化后：明确提示已关闭、建议未生成（不调用模型）",
+      "status": "PASS",
+      "detail": "未生成来源：未调用模型 / "
+    },
+    {
+      "id": "UI-21",
+      "name": "统计页 7 天窗口：计划完成/薄弱项变化/到期积压/学习负荷/评分活动",
+      "status": "PASS",
+      "detail": "学习统计（7 天）"
+    },
+    {
+      "id": "UI-22",
+      "name": "每个指标带分子/分母、定义、去重口径、来源与计算时间",
+      "status": "PASS",
+      "detail": "分子 0 / 分母 0"
+    },
+    {
+      "id": "UI-23",
+      "name": "学习画像：数据充分/数据不足标记与来源/样本数/时间范围/计算时间",
+      "status": "PASS",
+      "detail": "学习画像（7 天 · 2026-12-15 ~ 2026-12-21 · 计算于 12/21 00:48）"
+    },
+    {
+      "id": "UI-24",
+      "name": "切换 30 天窗口重新计算",
+      "status": "PASS",
+      "detail": "7d → 30d"
+    },
+    {
+      "id": "UI-25@360",
+      "name": "360px 宽度 P11 页面无横向溢出",
+      "status": "PASS",
+      "detail": "scrollWidth=360 innerWidth=360"
+    },
+    {
+      "id": "UI-25@768",
+      "name": "768px 宽度 P11 页面无横向溢出",
+      "status": "PASS",
+      "detail": "scrollWidth=768 innerWidth=768"
+    },
+    {
+      "id": "UI-25@1920",
+      "name": "1920px 宽度 P11 页面无横向溢出",
+      "status": "PASS",
+      "detail": "scrollWidth=1920 innerWidth=1920"
+    },
+    {
+      "id": "UI-26",
+      "name": "学生A 页面无脚本错误 / 无非网关请求失败",
+      "status": "PASS",
+      "detail": "faults=0 failed=0 网关500重试=0 "
+    },
+    {
+      "id": "UI-27",
+      "name": "账号B：今日计划为空（看不到 A 的计划）",
+      "status": "PASS",
+      "detail": "今天还没有学习计划"
+    },
+    {
+      "id": "UI-28",
+      "name": "账号B：薄弱项为空（看不到 A 的错题）",
+      "status": "PASS",
+      "detail": "已确认薄弱 0 · 待确认 0"
+    },
+    {
+      "id": "UI-29",
+      "name": "账号B：AI 建议历史为空",
+      "status": "PASS",
+      "detail": "空历史"
+    },
+    {
+      "id": "UI-30",
+      "name": "账号B：统计显示数据不足而非借用 A 的数据",
+      "status": "PASS",
+      "detail": "45 处数据不足"
+    }
+  ]
+}

@@ -48,7 +48,7 @@ public final class ScenePracticeDtos {
 
     private static String normalize(String value) {
         return value == null ? "" : value.toLowerCase(Locale.ROOT).replace('’', '\'')
-                .replaceAll("(?U)\\s+", " ").trim().replaceAll("[.!?。！？]+$", "").trim();
+                .replaceAll("[\\s\\p{Z}\u0085]+", " ").trim().replaceAll("[.!?。！？]+$", "").trim();
     }
 
     private static String limit(String value, int maximum) {

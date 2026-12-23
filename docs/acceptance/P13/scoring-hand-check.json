@@ -1,0 +1,968 @@
+{
+  "cases": {
+    "allRight": 14.01,
+    "allWrong": 0,
+    "partial": 9.51,
+    "missing": 2,
+    "allRightPending": 1,
+    "allRightUngraded": 1,
+    "partialPartial": 1,
+    "partialWrong": 1,
+    "missingUnanswered": 7
+  },
+  "allRight": {
+    "scoring_version": "p13-score-v1",
+    "rounding": "half_up_2dp",
+    "score": 14.01,
+    "auto_max_score": 14.01,
+    "paper_total_score": 22.01,
+    "correct_count": 6,
+    "wrong_count": 0,
+    "partial_count": 0,
+    "unanswered_count": 0,
+    "pending_review_count": 1,
+    "subjective_ungraded_count": 1,
+    "answered_count": 8,
+    "total_questions": 8,
+    "questions": [
+      {
+        "question_id": "h1",
+        "type": "single_choice",
+        "user_answer": "A",
+        "correct_answer": "A",
+        "knowledge_point": "",
+        "max_score": 2,
+        "awarded": 2,
+        "answer_status": "practice_key",
+        "explanation_status": "verified",
+        "evidence_status": "none",
+        "is_correct": true,
+        "explanation": "H1 explained",
+        "evidence": null,
+        "status": "correct",
+        "stem": "H1",
+        "section_type": "READING",
+        "options": [
+          {
+            "key": "A",
+            "text": "a"
+          },
+          {
+            "key": "B",
+            "text": "b"
+          }
+        ]
+      },
+      {
+        "question_id": "h2",
+        "type": "single_choice",
+        "user_answer": "B",
+        "correct_answer": "B",
+        "knowledge_point": "",
+        "max_score": 2,
+        "awarded": 2,
+        "answer_status": "practice_key",
+        "explanation_status": "verified",
+        "evidence_status": "none",
+        "is_correct": true,
+        "explanation": "H2 explained",
+        "evidence": null,
+        "status": "correct",
+        "stem": "H2",
+        "section_type": "READING",
+        "options": [
+          {
+            "key": "A",
+            "text": "a"
+          },
+          {
+            "key": "B",
+            "text": "b"
+          }
+        ]
+      },
+      {
+        "question_id": "h3",
+        "type": "multi_choice",
+        "user_answer": [
+          "A",
+          "C"
+        ],
+        "correct_answer": [
+          "A",
+          "C"
+        ],
+        "knowledge_point": "",
+        "max_score": 3,
+        "awarded": 3,
+        "answer_status": "practice_key",
+        "explanation_status": "verified",
+        "evidence_status": "none",
+        "is_correct": true,
+        "explanation": "H3 explained",
+        "evidence": null,
+        "status": "correct",
+        "stem": "H3",
+        "section_type": "READING",
+        "options": [
+          {
+            "key": "A",
+            "text": "a"
+          },
+          {
+            "key": "B",
+            "text": "b"
+          },
+          {
+            "key": "C",
+            "text": "c"
+          }
+        ]
+      },
+      {
+        "question_id": "h4",
+        "type": "fill_blank",
+        "user_answer": [
+          "wind",
+          "renewable"
+        ],
+        "correct_answer": [
+          "wind",
+          "renewable"
+        ],
+        "knowledge_point": "",
+        "max_score": 4,
+        "awarded": 4,
+        "answer_status": "practice_key",
+        "explanation_status": "verified",
+        "evidence_status": "none",
+        "is_correct": true,
+        "explanation": "H4 explained",
+        "evidence": null,
+        "status": "correct",
+        "stem": "H4 wind ___",
+        "section_type": "READING",
+        "options": []
+      },
+      {
+        "question_id": "h5",
+        "type": "short_answer",
+        "user_answer": "mitigate",
+        "correct_answer": [
+          "mitigate",
+          "alleviate"
+        ],
+        "knowledge_point": "",
+        "max_score": 2,
+        "awarded": 2,
+        "answer_status": "practice_key",
+        "explanation_status": "verified",
+        "evidence_status": "none",
+        "is_correct": true,
+        "explanation": "H5 explained",
+        "evidence": null,
+        "status": "correct",
+        "stem": "H5 mitigate",
+        "section_type": "READING",
+        "options": []
+      },
+      {
+        "question_id": "h6",
+        "type": "single_choice",
+        "user_answer": "A",
+        "correct_answer": "",
+        "knowledge_point": "",
+        "max_score": 3,
+        "awarded": 0,
+        "answer_status": "unverified",
+        "explanation_status": "pending_review",
+        "evidence_status": "none",
+        "is_correct": null,
+        "explanation": "",
+        "evidence": null,
+        "status": "pending_review",
+        "note": "缺可靠答案或答案未核实，不自动判错",
+        "stem": "H6 missing answer",
+        "section_type": "READING",
+        "options": [
+          {
+            "key": "A",
+            "text": "a"
+          },
+          {
+            "key": "B",
+            "text": "b"
+          }
+        ]
+      },
+      {
+        "question_id": "h7",
+        "type": "single_choice",
+        "user_answer": "A",
+        "correct_answer": "A",
+        "knowledge_point": "",
+        "max_score": 1.01,
+        "awarded": 1.01,
+        "answer_status": "practice_key",
+        "explanation_status": "verified",
+        "evidence_status": "none",
+        "is_correct": true,
+        "explanation": "H7 explained",
+        "evidence": null,
+        "status": "correct",
+        "stem": "H7 rounding",
+        "section_type": "READING",
+        "options": [
+          {
+            "key": "A",
+            "text": "a"
+          },
+          {
+            "key": "B",
+            "text": "b"
+          }
+        ]
+      },
+      {
+        "question_id": "h8",
+        "type": "subjective",
+        "user_answer": "essay",
+        "correct_answer": "",
+        "knowledge_point": "",
+        "max_score": 5,
+        "awarded": 0,
+        "answer_status": "unverified",
+        "explanation_status": "pending_review",
+        "evidence_status": "none",
+        "is_correct": null,
+        "explanation": "",
+        "evidence": null,
+        "status": "subjective_ungraded",
+        "note": "主观题未自动评分，不判错",
+        "stem": "H8 essay",
+        "section_type": "READING",
+        "options": []
+      }
+    ],
+    "submitted_at": "2026-12-21T06:34:20+00:00",
+    "elapsed_sec": 0,
+    "timed_out": false,
+    "paper_version": 1
+  },
+  "allWrong": {
+    "scoring_version": "p13-score-v1",
+    "rounding": "half_up_2dp",
+    "score": 0,
+    "auto_max_score": 14.01,
+    "paper_total_score": 22.01,
+    "correct_count": 0,
+    "wrong_count": 6,
+    "partial_count": 0,
+    "unanswered_count": 0,
+    "pending_review_count": 1,
+    "subjective_ungraded_count": 1,
+    "answered_count": 8,
+    "total_questions": 8,
+    "questions": [
+      {
+        "question_id": "h1",
+        "type": "single_choice",
+        "user_answer": "B",
+        "correct_answer": "A",
+        "knowledge_point": "",
+        "max_score": 2,
+        "awarded": 0,
+        "answer_status": "practice_key",
+        "explanation_status": "verified",
+        "evidence_status": "none",
+        "is_correct": false,
+        "explanation": "H1 explained",
+        "evidence": null,
+        "status": "wrong",
+        "stem": "H1",
+        "section_type": "READING",
+        "options": [
+          {
+            "key": "A",
+            "text": "a"
+          },
+          {
+            "key": "B",
+            "text": "b"
+          }
+        ]
+      },
+      {
+        "question_id": "h2",
+        "type": "single_choice",
+        "user_answer": "A",
+        "correct_answer": "B",
+        "knowledge_point": "",
+        "max_score": 2,
+        "awarded": 0,
+        "answer_status": "practice_key",
+        "explanation_status": "verified",
+        "evidence_status": "none",
+        "is_correct": false,
+        "explanation": "H2 explained",
+        "evidence": null,
+        "status": "wrong",
+        "stem": "H2",
+        "section_type": "READING",
+        "options": [
+          {
+            "key": "A",
+            "text": "a"
+          },
+          {
+            "key": "B",
+            "text": "b"
+          }
+        ]
+      },
+      {
+        "question_id": "h3",
+        "type": "multi_choice",
+        "user_answer": [
+          "B"
+        ],
+        "correct_answer": [
+          "A",
+          "C"
+        ],
+        "knowledge_point": "",
+        "max_score": 3,
+        "awarded": 0,
+        "answer_status": "practice_key",
+        "explanation_status": "verified",
+        "evidence_status": "none",
+        "is_correct": false,
+        "explanation": "H3 explained",
+        "evidence": null,
+        "status": "wrong",
+        "stem": "H3",
+        "section_type": "READING",
+        "options": [
+          {
+            "key": "A",
+            "text": "a"
+          },
+          {
+            "key": "B",
+            "text": "b"
+          },
+          {
+            "key": "C",
+            "text": "c"
+          }
+        ]
+      },
+      {
+        "question_id": "h4",
+        "type": "fill_blank",
+        "user_answer": [
+          "x",
+          "y"
+        ],
+        "correct_answer": [
+          "wind",
+          "renewable"
+        ],
+        "knowledge_point": "",
+        "max_score": 4,
+        "awarded": 0,
+        "answer_status": "practice_key",
+        "explanation_status": "verified",
+        "evidence_status": "none",
+        "is_correct": false,
+        "explanation": "H4 explained",
+        "evidence": null,
+        "status": "wrong",
+        "stem": "H4 wind ___",
+        "section_type": "READING",
+        "options": []
+      },
+      {
+        "question_id": "h5",
+        "type": "short_answer",
+        "user_answer": "no",
+        "correct_answer": [
+          "mitigate",
+          "alleviate"
+        ],
+        "knowledge_point": "",
+        "max_score": 2,
+        "awarded": 0,
+        "answer_status": "practice_key",
+        "explanation_status": "verified",
+        "evidence_status": "none",
+        "is_correct": false,
+        "explanation": "H5 explained",
+        "evidence": null,
+        "status": "wrong",
+        "stem": "H5 mitigate",
+        "section_type": "READING",
+        "options": []
+      },
+      {
+        "question_id": "h6",
+        "type": "single_choice",
+        "user_answer": "A",
+        "correct_answer": "",
+        "knowledge_point": "",
+        "max_score": 3,
+        "awarded": 0,
+        "answer_status": "unverified",
+        "explanation_status": "pending_review",
+        "evidence_status": "none",
+        "is_correct": null,
+        "explanation": "",
+        "evidence": null,
+        "status": "pending_review",
+        "note": "缺可靠答案或答案未核实，不自动判错",
+        "stem": "H6 missing answer",
+        "section_type": "READING",
+        "options": [
+          {
+            "key": "A",
+            "text": "a"
+          },
+          {
+            "key": "B",
+            "text": "b"
+          }
+        ]
+      },
+      {
+        "question_id": "h7",
+        "type": "single_choice",
+        "user_answer": "B",
+        "correct_answer": "A",
+        "knowledge_point": "",
+        "max_score": 1.01,
+        "awarded": 0,
+        "answer_status": "practice_key",
+        "explanation_status": "verified",
+        "evidence_status": "none",
+        "is_correct": false,
+        "explanation": "H7 explained",
+        "evidence": null,
+        "status": "wrong",
+        "stem": "H7 rounding",
+        "section_type": "READING",
+        "options": [
+          {
+            "key": "A",
+            "text": "a"
+          },
+          {
+            "key": "B",
+            "text": "b"
+          }
+        ]
+      },
+      {
+        "question_id": "h8",
+        "type": "subjective",
+        "user_answer": "essay",
+        "correct_answer": "",
+        "knowledge_point": "",
+        "max_score": 5,
+        "awarded": 0,
+        "answer_status": "unverified",
+        "explanation_status": "pending_review",
+        "evidence_status": "none",
+        "is_correct": null,
+        "explanation": "",
+        "evidence": null,
+        "status": "subjective_ungraded",
+        "note": "主观题未自动评分，不判错",
+        "stem": "H8 essay",
+        "section_type": "READING",
+        "options": []
+      }
+    ],
+    "submitted_at": "2026-12-21T06:34:20+00:00",
+    "elapsed_sec": 0,
+    "timed_out": false,
+    "paper_version": 1
+  },
+  "partial": {
+    "scoring_version": "p13-score-v1",
+    "rounding": "half_up_2dp",
+    "score": 9.51,
+    "auto_max_score": 14.01,
+    "paper_total_score": 22.01,
+    "correct_count": 4,
+    "wrong_count": 1,
+    "partial_count": 1,
+    "unanswered_count": 0,
+    "pending_review_count": 1,
+    "subjective_ungraded_count": 1,
+    "answered_count": 8,
+    "total_questions": 8,
+    "questions": [
+      {
+        "question_id": "h1",
+        "type": "single_choice",
+        "user_answer": "A",
+        "correct_answer": "A",
+        "knowledge_point": "",
+        "max_score": 2,
+        "awarded": 2,
+        "answer_status": "practice_key",
+        "explanation_status": "verified",
+        "evidence_status": "none",
+        "is_correct": true,
+        "explanation": "H1 explained",
+        "evidence": null,
+        "status": "correct",
+        "stem": "H1",
+        "section_type": "READING",
+        "options": [
+          {
+            "key": "A",
+            "text": "a"
+          },
+          {
+            "key": "B",
+            "text": "b"
+          }
+        ]
+      },
+      {
+        "question_id": "h2",
+        "type": "single_choice",
+        "user_answer": "A",
+        "correct_answer": "B",
+        "knowledge_point": "",
+        "max_score": 2,
+        "awarded": 0,
+        "answer_status": "practice_key",
+        "explanation_status": "verified",
+        "evidence_status": "none",
+        "is_correct": false,
+        "explanation": "H2 explained",
+        "evidence": null,
+        "status": "wrong",
+        "stem": "H2",
+        "section_type": "READING",
+        "options": [
+          {
+            "key": "A",
+            "text": "a"
+          },
+          {
+            "key": "B",
+            "text": "b"
+          }
+        ]
+      },
+      {
+        "question_id": "h3",
+        "type": "multi_choice",
+        "user_answer": [
+          "A",
+          "C"
+        ],
+        "correct_answer": [
+          "A",
+          "C"
+        ],
+        "knowledge_point": "",
+        "max_score": 3,
+        "awarded": 3,
+        "answer_status": "practice_key",
+        "explanation_status": "verified",
+        "evidence_status": "none",
+        "is_correct": true,
+        "explanation": "H3 explained",
+        "evidence": null,
+        "status": "correct",
+        "stem": "H3",
+        "section_type": "READING",
+        "options": [
+          {
+            "key": "A",
+            "text": "a"
+          },
+          {
+            "key": "B",
+            "text": "b"
+          },
+          {
+            "key": "C",
+            "text": "c"
+          }
+        ]
+      },
+      {
+        "question_id": "h4",
+        "type": "fill_blank",
+        "user_answer": [
+          "wind",
+          "wrong"
+        ],
+        "correct_answer": [
+          "wind",
+          "renewable"
+        ],
+        "knowledge_point": "",
+        "max_score": 4,
+        "awarded": 1.5,
+        "answer_status": "practice_key",
+        "explanation_status": "verified",
+        "evidence_status": "none",
+        "is_correct": false,
+        "explanation": "H4 explained",
+        "evidence": null,
+        "status": "partial",
+        "note": "部分得分：答对 1/2 空",
+        "stem": "H4 wind ___",
+        "section_type": "READING",
+        "options": []
+      },
+      {
+        "question_id": "h5",
+        "type": "short_answer",
+        "user_answer": "mitigate",
+        "correct_answer": [
+          "mitigate",
+          "alleviate"
+        ],
+        "knowledge_point": "",
+        "max_score": 2,
+        "awarded": 2,
+        "answer_status": "practice_key",
+        "explanation_status": "verified",
+        "evidence_status": "none",
+        "is_correct": true,
+        "explanation": "H5 explained",
+        "evidence": null,
+        "status": "correct",
+        "stem": "H5 mitigate",
+        "section_type": "READING",
+        "options": []
+      },
+      {
+        "question_id": "h6",
+        "type": "single_choice",
+        "user_answer": "A",
+        "correct_answer": "",
+        "knowledge_point": "",
+        "max_score": 3,
+        "awarded": 0,
+        "answer_status": "unverified",
+        "explanation_status": "pending_review",
+        "evidence_status": "none",
+        "is_correct": null,
+        "explanation": "",
+        "evidence": null,
+        "status": "pending_review",
+        "note": "缺可靠答案或答案未核实，不自动判错",
+        "stem": "H6 missing answer",
+        "section_type": "READING",
+        "options": [
+          {
+            "key": "A",
+            "text": "a"
+          },
+          {
+            "key": "B",
+            "text": "b"
+          }
+        ]
+      },
+      {
+        "question_id": "h7",
+        "type": "single_choice",
+        "user_answer": "A",
+        "correct_answer": "A",
+        "knowledge_point": "",
+        "max_score": 1.01,
+        "awarded": 1.01,
+        "answer_status": "practice_key",
+        "explanation_status": "verified",
+        "evidence_status": "none",
+        "is_correct": true,
+        "explanation": "H7 explained",
+        "evidence": null,
+        "status": "correct",
+        "stem": "H7 rounding",
+        "section_type": "READING",
+        "options": [
+          {
+            "key": "A",
+            "text": "a"
+          },
+          {
+            "key": "B",
+            "text": "b"
+          }
+        ]
+      },
+      {
+        "question_id": "h8",
+        "type": "subjective",
+        "user_answer": "essay",
+        "correct_answer": "",
+        "knowledge_point": "",
+        "max_score": 5,
+        "awarded": 0,
+        "answer_status": "unverified",
+        "explanation_status": "pending_review",
+        "evidence_status": "none",
+        "is_correct": null,
+        "explanation": "",
+        "evidence": null,
+        "status": "subjective_ungraded",
+        "note": "主观题未自动评分，不判错",
+        "stem": "H8 essay",
+        "section_type": "READING",
+        "options": []
+      }
+    ],
+    "submitted_at": "2026-12-21T06:34:20+00:00",
+    "elapsed_sec": 0,
+    "timed_out": false,
+    "paper_version": 1
+  },
+  "missing": {
+    "scoring_version": "p13-score-v1",
+    "rounding": "half_up_2dp",
+    "score": 2,
+    "auto_max_score": 14.01,
+    "paper_total_score": 22.01,
+    "correct_count": 1,
+    "wrong_count": 0,
+    "partial_count": 0,
+    "unanswered_count": 7,
+    "pending_review_count": 0,
+    "subjective_ungraded_count": 0,
+    "answered_count": 1,
+    "total_questions": 8,
+    "questions": [
+      {
+        "question_id": "h1",
+        "type": "single_choice",
+        "user_answer": "A",
+        "correct_answer": "A",
+        "knowledge_point": "",
+        "max_score": 2,
+        "awarded": 2,
+        "answer_status": "practice_key",
+        "explanation_status": "verified",
+        "evidence_status": "none",
+        "is_correct": true,
+        "explanation": "H1 explained",
+        "evidence": null,
+        "status": "correct",
+        "stem": "H1",
+        "section_type": "READING",
+        "options": [
+          {
+            "key": "A",
+            "text": "a"
+          },
+          {
+            "key": "B",
+            "text": "b"
+          }
+        ]
+      },
+      {
+        "question_id": "h2",
+        "type": "single_choice",
+        "user_answer": "",
+        "correct_answer": "B",
+        "knowledge_point": "",
+        "max_score": 2,
+        "awarded": 0,
+        "answer_status": "practice_key",
+        "explanation_status": "verified",
+        "evidence_status": "none",
+        "is_correct": null,
+        "explanation": "H2 explained",
+        "evidence": null,
+        "status": "unanswered",
+        "note": "未作答，不计错",
+        "stem": "H2",
+        "section_type": "READING",
+        "options": [
+          {
+            "key": "A",
+            "text": "a"
+          },
+          {
+            "key": "B",
+            "text": "b"
+          }
+        ]
+      },
+      {
+        "question_id": "h3",
+        "type": "multi_choice",
+        "user_answer": [],
+        "correct_answer": [
+          "A",
+          "C"
+        ],
+        "knowledge_point": "",
+        "max_score": 3,
+        "awarded": 0,
+        "answer_status": "practice_key",
+        "explanation_status": "verified",
+        "evidence_status": "none",
+        "is_correct": null,
+        "explanation": "H3 explained",
+        "evidence": null,
+        "status": "unanswered",
+        "note": "未作答，不计错",
+        "stem": "H3",
+        "section_type": "READING",
+        "options": [
+          {
+            "key": "A",
+            "text": "a"
+          },
+          {
+            "key": "B",
+            "text": "b"
+          },
+          {
+            "key": "C",
+            "text": "c"
+          }
+        ]
+      },
+      {
+        "question_id": "h4",
+        "type": "fill_blank",
+        "user_answer": [],
+        "correct_answer": [
+          "wind",
+          "renewable"
+        ],
+        "knowledge_point": "",
+        "max_score": 4,
+        "awarded": 0,
+        "answer_status": "practice_key",
+        "explanation_status": "verified",
+        "evidence_status": "none",
+        "is_correct": null,
+        "explanation": "H4 explained",
+        "evidence": null,
+        "status": "unanswered",
+        "note": "未作答，不计错",
+        "stem": "H4 wind ___",
+        "section_type": "READING",
+        "options": []
+      },
+      {
+        "question_id": "h5",
+        "type": "short_answer",
+        "user_answer": [],
+        "correct_answer": [
+          "mitigate",
+          "alleviate"
+        ],
+        "knowledge_point": "",
+        "max_score": 2,
+        "awarded": 0,
+        "answer_status": "practice_key",
+        "explanation_status": "verified",
+        "evidence_status": "none",
+        "is_correct": null,
+        "explanation": "H5 explained",
+        "evidence": null,
+        "status": "unanswered",
+        "note": "未作答，不计错",
+        "stem": "H5 mitigate",
+        "section_type": "READING",
+        "options": []
+      },
+      {
+        "question_id": "h6",
+        "type": "single_choice",
+        "user_answer": "",
+        "correct_answer": "",
+        "knowledge_point": "",
+        "max_score": 3,
+        "awarded": 0,
+        "answer_status": "unverified",
+        "explanation_status": "pending_review",
+        "evidence_status": "none",
+        "is_correct": null,
+        "explanation": "",
+        "evidence": null,
+        "status": "unanswered",
+        "note": "未作答，不计错",
+        "stem": "H6 missing answer",
+        "section_type": "READING",
+        "options": [
+          {
+            "key": "A",
+            "text": "a"
+          },
+          {
+            "key": "B",
+            "text": "b"
+          }
+        ]
+      },
+      {
+        "question_id": "h7",
+        "type": "single_choice",
+        "user_answer": "",
+        "correct_answer": "A",
+        "knowledge_point": "",
+        "max_score": 1.01,
+        "awarded": 0,
+        "answer_status": "practice_key",
+        "explanation_status": "verified",
+        "evidence_status": "none",
+        "is_correct": null,
+        "explanation": "H7 explained",
+        "evidence": null,
+        "status": "unanswered",
+        "note": "未作答，不计错",
+        "stem": "H7 rounding",
+        "section_type": "READING",
+        "options": [
+          {
+            "key": "A",
+            "text": "a"
+          },
+          {
+            "key": "B",
+            "text": "b"
+          }
+        ]
+      },
+      {
+        "question_id": "h8",
+        "type": "subjective",
+        "user_answer": "",
+        "correct_answer": "",
+        "knowledge_point": "",
+        "max_score": 5,
+        "awarded": 0,
+        "answer_status": "unverified",
+        "explanation_status": "pending_review",
+        "evidence_status": "none",
+        "is_correct": null,
+        "explanation": "",
+        "evidence": null,
+        "status": "unanswered",
+        "note": "未作答，不计错",
+        "stem": "H8 essay",
+        "section_type": "READING",
+        "options": []
+      }
+    ],
+    "submitted_at": "2026-12-21T06:34:20+00:00",
+    "elapsed_sec": 0,
+    "timed_out": false,
+    "paper_version": 1
+  }
+}

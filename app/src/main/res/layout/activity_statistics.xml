@@ -35,7 +35,7 @@
                 <Button android:id="@+id/dashboard_calendar" style="@style/WfStudyLink"
                     android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="看日历"/>
             </LinearLayout>
-            <LinearLayout android:id="@+id/dashboard_checkin_week" android:layout_width="match_parent"
+            <LinearLayout android:id="@+id/dashboard_checkin_week" android:orientation="horizontal" android:layout_width="match_parent"
                 android:layout_height="wrap_content" android:minHeight="52dp"/>
         </LinearLayout>
 

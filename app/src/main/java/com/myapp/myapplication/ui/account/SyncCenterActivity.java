@@ -6,6 +6,7 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AlertDialog;
 import androidx.appcompat.app.AppCompatActivity;
+import androidx.work.BackoffPolicy;
 import androidx.work.ExistingWorkPolicy;
 import androidx.work.OneTimeWorkRequest;
 import androidx.work.WorkManager;
@@ -19,6 +20,7 @@ import com.myapp.myapplication.core.theme.ThemeManager;
 import com.myapp.myapplication.databinding.ActivityAccountSyncBinding;
 
 import java.util.Map;
+import java.util.concurrent.TimeUnit;
 import com.myapp.myapplication.core.ui.WfBottomSheet;
 import com.myapp.myapplication.data.remote.api.AuthApi;
 import com.myapp.myapplication.data.remote.dto.AuthDtos;
@@ -198,9 +200,12 @@ public class SyncCenterActivity extends AppCompatActivity {
     }
 
     private void enqueueManualSync() {
+        // 手动同步不设网络约束：局域网 / partialConnectivity 下系统判定「无外网」会把任务一直
+        // 取消掉，用户点了却没上传也没报错。这里改为立即尝试，失败由 SyncWorker 返回 retry，
+        // 退避 10s（只在重试时生效，不延迟首次执行）；账号/epoch/scope 校验仍在 SyncWorker 内。
         OneTimeWorkRequest request = new OneTimeWorkRequest.Builder(SyncWorker.class)
                 .setInputData(SyncWorker.input(this))
-                    .setConstraints(SyncWorker.networkRequired())
+                .setBackoffCriteria(BackoffPolicy.LINEAR, 10L, TimeUnit.SECONDS)
                 .build();
         WorkManager.getInstance(this).enqueueUniqueWork(SyncWorker.MANUAL_WORK,
                 ExistingWorkPolicy.REPLACE, request);

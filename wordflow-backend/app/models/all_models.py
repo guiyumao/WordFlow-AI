@@ -375,3 +375,41 @@ class WrongQuestionModel(Base):
     ai_diagnosis: Mapped[str] = mapped_column(Text, default="")
     is_resolved: Mapped[bool] = mapped_column(Boolean, default=False)
     updated_at: Mapped[int] = mapped_column(MILLIS, default=0)
+
+
+class UserSavedSentenceModel(Base):
+    """句库：用户收藏的例句（云端副本，对应 Android saved_sentence 表）。
+
+    删除用 deleted_at 墓碑保留，供多端同步删除；Web 浏览只展示未删除记录。
+    """
+
+    __tablename__ = "user_saved_sentence"
+
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    user_id: Mapped[str] = mapped_column(String(36), index=True, default=LEGACY_SCOPE)
+    word_id: Mapped[int] = mapped_column(Integer, default=0)
+    pack_id: Mapped[str] = mapped_column(String(32), default="")
+    word_text: Mapped[str] = mapped_column(String(128), default="")
+    sentence_en: Mapped[str] = mapped_column(Text, default="")
+    sentence_zh: Mapped[str] = mapped_column(Text, default="")
+    created_at: Mapped[int] = mapped_column(MILLIS, default=0)
+    updated_at: Mapped[int] = mapped_column(MILLIS, default=0)
+    deleted_at: Mapped[int] = mapped_column(MILLIS, default=0)
+
+
+class UserWordNoteModel(Base):
+    """学习笔记：每用户每词一条（对应 Android word_note 表），删除用墓碑保留。"""
+
+    __tablename__ = "user_word_note"
+    __table_args__ = (
+        UniqueConstraint("user_id", "word_id", "pack_id", name="uq_user_word_note"),
+    )
+
+    id: Mapped[str] = mapped_column(String(64), primary_key=True)
+    user_id: Mapped[str] = mapped_column(String(36), index=True, default=LEGACY_SCOPE)
+    word_id: Mapped[int] = mapped_column(Integer, default=0)
+    pack_id: Mapped[str] = mapped_column(String(32), default="")
+    word_text: Mapped[str] = mapped_column(String(128), default="")
+    content: Mapped[str] = mapped_column(Text, default="")
+    updated_at: Mapped[int] = mapped_column(MILLIS, default=0)
+    deleted_at: Mapped[int] = mapped_column(MILLIS, default=0)

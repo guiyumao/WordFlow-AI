@@ -53,7 +53,9 @@ def test_published_snapshots_remain_private_until_release_and_rollback_is_audite
         assert student.get(public).status_code == 404
         first = data(action(reviewer, approved, "publish"))
         assert action(reviewer, approved, "publish").status_code == 409
-        assert data(student.get(public)) == {"id": row["id"], "version": 1, "content": old}
+        detail = data(student.get(public))
+        assert (detail["id"], detail["version"], detail["content"]) == (row["id"], 1, old)
+        assert isinstance(detail["published_at"], int) and detail["published_at"] > 0
         new = {**old, "meaning": "为文件夹标记编号"}
         draft = data(writer.patch(path, json={"revision": first["revision"], "content": new}))
         assert data(student.get(public))["content"] == old
@@ -66,7 +68,8 @@ def test_published_snapshots_remain_private_until_release_and_rollback_is_audite
         assert action(reviewer, second, "rollback", version=900, reason="恢复首版").status_code == 422
         third = data(action(reviewer, second, "rollback", version=1, reason="检索口径改回首版"))
         assert third["published_version"] == 3
-        assert data(student.get(public)) == {"id": row["id"], "version": 3, "content": old}
+        restored = data(student.get(public))
+        assert (restored["id"], restored["version"], restored["content"]) == (row["id"], 3, old)
         releases = data(reviewer.get(path + "/versions"))["items"]
         assert [x["version"] for x in releases] == [3, 2, 1]
         assert releases[0]["restored_from"] == 1
@@ -105,3 +108,52 @@ def test_roles_own_submissions_conflicts_and_validation():
         assert first["published_version"] == 1
         assert data(student.get("/api/v1/scenes?q=%25"))["total"] == 0
         assert data(student.get("/api/v1/scenes?q=label%20the%20crates"))["total"] == 1
+
+def test_unpublish_hides_release_from_learners_and_relist_restores_same_version():
+    """P10: 下架/重新上架不改版本号、不删历史；列表与详情同步隐藏/恢复；审计留痕。"""
+    with TestClient(app) as client:
+        student, writer, reviewer, admin = (role(client, x) for x in ("student", "content_editor", "reviewer", "admin"))
+        old = example("trays")
+        row = data(writer.post("/api/v1/admin/scenes", json={"content": old}))
+        path = f"/api/v1/admin/scenes/{row['id']}"
+        public = f"/api/v1/scenes/{row['id']}"
+        submitted = data(action(writer, row, "submit"))
+        approved = data(action(reviewer, submitted, "approve"))
+        live = data(action(reviewer, approved, "publish"))
+        assert data(student.get("/api/v1/scenes?q=label%20the%20trays"))["total"] == 1
+        item = data(student.get("/api/v1/scenes?q=label%20the%20trays"))["items"][0]
+        assert (item["id"], item["version"]) == (row["id"], 1) and item["published_at"] > 0
+
+        # Only reviewers/admins may take a scene down; a reason is mandatory and audited.
+        assert action(writer, live, "unpublish", reason="x").status_code == 403
+        assert action(reviewer, live, "unpublish").status_code == 422
+        offline = data(action(reviewer, live, "unpublish", reason="配图与例句不符，先下架"))
+        assert offline["status"] == "offline" and offline["published_version"] == 1
+        assert data(student.get("/api/v1/scenes?q=label%20the%20trays"))["total"] == 0
+        assert all(i["id"] != row["id"] for i in data(student.get("/api/v1/scenes?limit=200"))["items"])
+        assert student.get(public).status_code == 404
+        # An offline scene cannot be edited or published until it is re-listed.
+        assert reviewer.patch(path, json={"revision": offline["revision"], "content": old}).status_code == 403
+        assert writer.patch(path, json={"revision": offline["revision"], "content": old}).status_code == 409
+        assert action(reviewer, offline, "publish").status_code == 409
+
+        listed = data(action(reviewer, offline, "relist"))
+        assert listed["status"] == "published" and listed["published_version"] == 1
+        back = data(student.get(public))
+        assert (back["id"], back["version"], back["content"]) == (row["id"], 1, old)
+        assert data(student.get("/api/v1/scenes?q=label%20the%20trays"))["total"] == 1
+        assert len(data(admin.get(path + "/versions"))["items"]) == 1
+        assert action(reviewer, listed, "relist").status_code == 409
+        trail = data(admin.get(path + "/audit"))["items"]
+        assert [a["action"] for a in trail[:2]] == ["relist", "unpublish"]
+        assert trail[1]["reason"] == "配图与例句不符，先下架"
+        assert (trail[1]["from_status"], trail[1]["to_status"]) == ("published", "offline")
+
+        # Rollback still works after a re-list and hides nothing by accident.
+        edited = data(writer.patch(path, json={"revision": listed["revision"], "content": {**old, "tip": "换一个提示"}}))
+        submitted = data(action(writer, edited, "submit"))
+        approved = data(action(reviewer, submitted, "approve"))
+        second = data(action(reviewer, approved, "publish"))
+        rolled = data(action(reviewer, second, "rollback", version=1, reason="回到首版"))
+        assert rolled["published_version"] == 3
+        assert data(student.get(public))["content"] == old

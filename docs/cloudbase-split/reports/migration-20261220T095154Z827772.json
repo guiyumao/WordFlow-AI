@@ -1,0 +1,414 @@
+{
+  "title": "CloudBase 全量迁移报告",
+  "generated_at": "2026-12-20T09:51:54.827772+00:00",
+  "generated_at_stamp": "20261220T095154Z827772",
+  "status": "FAIL",
+  "target": "cloudbase(env=large-thrush-d8gil8soie2e28e0e)",
+  "source": "wordflow_backend.db",
+  "alembic": "",
+  "steps": [
+    {
+      "step": "schema",
+      "result": {
+        "title": "CloudBase Schema 步骤",
+        "generated_at": "",
+        "status": "already-at-head",
+        "target": "",
+        "source": "",
+        "alembic": "0009 -> 0009",
+        "revision_before": "0009",
+        "head": "0009",
+        "existing_business_tables": 27,
+        "ddl_estimated_statements": 119,
+        "gateway_note": "网关一次仅接受一条语句；每条约一次 HTTP 往返，无跨语句事务。",
+        "reset_schema_requested": false,
+        "hardening_defaults_requested": false,
+        "executed": true,
+        "statements": [],
+        "hardening": {
+          "applicable": true,
+          "tables": 27,
+          "sequences": 6,
+          "default_privileges": false
+        },
+        "created_with_immediate_hardening": [],
+        "revision_after": "0009"
+      }
+    },
+    {
+      "step": "data",
+      "result": {
+        "executed": true,
+        "replace_rows": false,
+        "source_counts": {
+          "account_role_audit": 0,
+          "ai_conversation": 0,
+          "ai_response_cache": 1,
+          "ai_story": 0,
+          "exam_attempt": 0,
+          "exam_paper": 0,
+          "login_logs": 6,
+          "mastery_evidence": 0,
+          "review_log": 0,
+          "scene_challenge": 1,
+          "sync_changes": 0,
+          "token_usage_log": 1,
+          "user_word_progress": 0,
+          "user_wrong_question": 0,
+          "users": 3,
+          "ai_conversation_message": 0,
+          "auth_sessions": 4,
+          "checkin_records": 0,
+          "editorial_scenes": 0,
+          "scene_challenge_turn": 1,
+          "scene_practice_events": 1,
+          "sync_operations": 0,
+          "user_devices": 3,
+          "user_profiles": 3,
+          "user_settings": 3,
+          "editorial_releases": 0,
+          "editorial_scene_audit": 0
+        },
+        "target_counts_before": {
+          "account_role_audit": 0,
+          "ai_conversation": 0,
+          "ai_response_cache": 1,
+          "ai_story": 0,
+          "exam_attempt": 0,
+          "exam_paper": 0,
+          "login_logs": 6,
+          "mastery_evidence": 0,
+          "review_log": 0,
+          "scene_challenge": 1,
+          "sync_changes": 0,
+          "token_usage_log": 1,
+          "user_word_progress": 0,
+          "user_wrong_question": 0,
+          "users": 3,
+          "ai_conversation_message": 0,
+          "auth_sessions": 4,
+          "checkin_records": 0,
+          "editorial_scenes": 0,
+          "scene_challenge_turn": 1,
+          "scene_practice_events": 1,
+          "sync_operations": 0,
+          "user_devices": 3,
+          "user_profiles": 3,
+          "user_settings": 3,
+          "editorial_releases": 0,
+          "editorial_scene_audit": 0
+        },
+        "missing_target_tables": [],
+        "tables": [
+          {
+            "table": "account_role_audit",
+            "rows": 0,
+            "statements": 0,
+            "changed_rows": 0,
+            "elapsed_ms": 0.0
+          },
+          {
+            "table": "ai_conversation",
+            "rows": 0,
+            "statements": 0,
+            "changed_rows": 0,
+            "elapsed_ms": 0.0
+          },
+          {
+            "table": "ai_response_cache",
+            "rows": 1,
+            "statements": 1,
+            "changed_rows": 0,
+            "bind_count": 4,
+            "mode": "DO NOTHING",
+            "elapsed_ms": 105.19
+          },
+          {
+            "table": "ai_story",
+            "rows": 0,
+            "statements": 0,
+            "changed_rows": 0,
+            "elapsed_ms": 0.0
+          },
+          {
+            "table": "exam_attempt",
+            "rows": 0,
+            "statements": 0,
+            "changed_rows": 0,
+            "elapsed_ms": 0.0
+          },
+          {
+            "table": "exam_paper",
+            "rows": 0,
+            "statements": 0,
+            "changed_rows": 0,
+            "elapsed_ms": 0.0
+          },
+          {
+            "table": "login_logs",
+            "rows": 6,
+            "statements": 1,
+            "changed_rows": 0,
+            "bind_count": 36,
+            "mode": "DO NOTHING",
+            "elapsed_ms": 114.25
+          },
+          {
+            "table": "mastery_evidence",
+            "rows": 0,
+            "statements": 0,
+            "changed_rows": 0,
+            "elapsed_ms": 0.0
+          },
+          {
+            "table": "review_log",
+            "rows": 0,
+            "statements": 0,
+            "changed_rows": 0,
+            "elapsed_ms": 0.0
+          },
+          {
+            "table": "scene_challenge",
+            "rows": 1,
+            "statements": 1,
+            "changed_rows": 0,
+            "bind_count": 11,
+            "mode": "DO NOTHING",
+            "elapsed_ms": 128.83
+          },
+          {
+            "table": "sync_changes",
+            "rows": 0,
+            "statements": 0,
+            "changed_rows": 0,
+            "elapsed_ms": 0.0
+          },
+          {
+            "table": "token_usage_log",
+            "rows": 1,
+            "statements": 1,
+            "changed_rows": 0,
+            "bind_count": 7,
+            "mode": "DO NOTHING",
+            "elapsed_ms": 89.09
+          },
+          {
+            "table": "user_word_progress",
+            "rows": 0,
+            "statements": 0,
+            "changed_rows": 0,
+            "elapsed_ms": 0.0
+          },
+          {
+            "table": "user_wrong_question",
+            "rows": 0,
+            "statements": 0,
+            "changed_rows": 0,
+            "elapsed_ms": 0.0
+          },
+          {
+            "table": "users",
+            "rows": 3,
+            "statements": 1,
+            "changed_rows": 0,
+            "bind_count": 30,
+            "mode": "DO NOTHING",
+            "elapsed_ms": 99.53
+          },
+          {
+            "table": "ai_conversation_message",
+            "rows": 0,
+            "statements": 0,
+            "changed_rows": 0,
+            "elapsed_ms": 0.0
+          },
+          {
+            "table": "auth_sessions",
+            "rows": 4,
+            "statements": 1,
+            "changed_rows": 0,
+            "bind_count": 32,
+            "mode": "DO NOTHING",
+            "elapsed_ms": 95.23
+          },
+          {
+            "table": "checkin_records",
+            "rows": 0,
+            "statements": 0,
+            "changed_rows": 0,
+            "elapsed_ms": 0.0
+          },
+          {
+            "table": "editorial_scenes",
+            "rows": 0,
+            "statements": 0,
+            "changed_rows": 0,
+            "elapsed_ms": 0.0
+          },
+          {
+            "table": "scene_challenge_turn",
+            "rows": 1,
+            "statements": 1,
+            "changed_rows": 0,
+            "bind_count": 6,
+            "mode": "DO NOTHING",
+            "elapsed_ms": 113.4
+          },
+          {
+            "table": "scene_practice_events",
+            "rows": 1,
+            "statements": 1,
+            "changed_rows": 0,
+            "bind_count": 9,
+            "mode": "DO NOTHING",
+            "elapsed_ms": 101.0
+          },
+          {
+            "table": "sync_operations",
+            "rows": 0,
+            "statements": 0,
+            "changed_rows": 0,
+            "elapsed_ms": 0.0
+          },
+          {
+            "table": "user_devices",
+            "rows": 3,
+            "statements": 1,
+            "changed_rows": 0,
+            "bind_count": 27,
+            "mode": "DO NOTHING",
+            "elapsed_ms": 120.01
+          },
+          {
+            "table": "user_profiles",
+            "rows": 3,
+            "statements": 1,
+            "changed_rows": 0,
+            "bind_count": 24,
+            "mode": "DO NOTHING",
+            "elapsed_ms": 95.42
+          },
+          {
+            "table": "user_settings",
+            "rows": 3,
+            "statements": 1,
+            "changed_rows": 0,
+            "bind_count": 33,
+            "mode": "DO NOTHING",
+            "elapsed_ms": 101.24
+          },
+          {
+            "table": "editorial_releases",
+            "rows": 0,
+            "statements": 0,
+            "changed_rows": 0,
+            "elapsed_ms": 0.0
+          },
+          {
+            "table": "editorial_scene_audit",
+            "rows": 0,
+            "statements": 0,
+            "changed_rows": 0,
+            "elapsed_ms": 0.0
+          }
+        ],
+        "total_rows_planned": 27,
+        "total_statements": 11,
+        "sequences": {
+          "executed": true,
+          "sequences": [
+            {
+              "table": "account_role_audit",
+              "column": "id",
+              "max": 0,
+              "statement": null,
+              "state": {
+                "available": true,
+                "last_value": 1,
+                "is_called": false
+              },
+              "aligned": true,
+              "executed": true
+            },
+            {
+              "table": "login_logs",
+              "column": "id",
+              "max": 6,
+              "statement": null,
+              "state": {
+                "available": true,
+                "last_value": 7,
+                "is_called": false
+              },
+              "aligned": true,
+              "executed": true
+            },
+            {
+              "table": "sync_changes",
+              "column": "seq",
+              "max": 0,
+              "statement": null,
+              "state": {
+                "available": true,
+                "last_value": 1,
+                "is_called": false
+              },
+              "aligned": true,
+              "executed": true
+            },
+            {
+              "table": "token_usage_log",
+              "column": "id",
+              "max": 1,
+              "statement": null,
+              "state": {
+                "available": true,
+                "last_value": 2,
+                "is_called": false
+              },
+              "aligned": true,
+              "executed": true
+            },
+            {
+              "table": "editorial_scenes",
+              "column": "id",
+              "max": 0,
+              "statement": null,
+              "state": {
+                "available": true,
+                "last_value": 1,
+                "is_called": false
+              },
+              "aligned": true,
+              "executed": true
+            },
+            {
+              "table": "editorial_scene_audit",
+              "column": "id",
+              "max": 0,
+              "statement": null,
+              "state": {
+                "available": true,
+                "last_value": 1,
+                "is_called": false
+              },
+              "aligned": true,
+              "executed": true
+            }
+          ]
+        },
+        "elapsed_ms": 3823.58
+      }
+    }
+  ],
+  "errors": [
+    "ValueError: invalid literal for int() with base 10: 'register'"
+  ],
+  "warnings": [],
+  "notes": [
+    "结构来源 = Alembic 0001-0009；cloudbase_migrations 账本保持不写。",
+    "日志仅记录 SQL 前 120 字符、参数个数与 request_id，不记录参数值。",
+    "schema 步骤完成后已立即逐表 REVOKE + RLS + 序列 REVOKE",
+    "失败后可直接重跑 apply --apply：DDL/DML 均为逐语句执行，DO NOTHING 保证幂等。"
+  ]
+}

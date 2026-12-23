@@ -1,0 +1,14 @@
+CREATE TABLE mastery_evidence (id VARCHAR(64) NOT NULL, user_id VARCHAR(36) DEFAULT 'legacy' NOT NULL, word_id INTEGER NOT NULL, word_text VARCHAR(128) DEFAULT '' NOT NULL, dimension VARCHAR(16) NOT NULL, outcome BOOLEAN DEFAULT false NOT NULL, hint_used BOOLEAN DEFAULT false NOT NULL, answered_text VARCHAR(256) DEFAULT '' NOT NULL, detail TEXT DEFAULT '{}' NOT NULL, created_at BIGINT DEFAULT '0' NOT NULL, PRIMARY KEY (id));
+CREATE INDEX ix_mastery_evidence_user_id ON mastery_evidence (user_id);
+CREATE INDEX ix_mastery_evidence_word_id ON mastery_evidence (word_id);
+CREATE INDEX ix_mastery_evidence_word_text ON mastery_evidence (word_text);
+CREATE INDEX ix_mastery_evidence_dimension ON mastery_evidence (dimension);
+CREATE TABLE scene_challenge (id VARCHAR(64) NOT NULL, user_id VARCHAR(36) DEFAULT 'legacy' NOT NULL, scenario VARCHAR(32) NOT NULL, role_name VARCHAR(64) DEFAULT '' NOT NULL, place VARCHAR(64) DEFAULT '' NOT NULL, cefr_level VARCHAR(8) DEFAULT 'B1' NOT NULL, target_words_json TEXT DEFAULT '[]' NOT NULL, tasks_json TEXT DEFAULT '[]' NOT NULL, status VARCHAR(16) DEFAULT 'active' NOT NULL, created_at BIGINT DEFAULT '0' NOT NULL, finished_at BIGINT DEFAULT '0' NOT NULL, PRIMARY KEY (id));
+CREATE INDEX ix_scene_challenge_user_id ON scene_challenge (user_id);
+CREATE TABLE scene_challenge_turn (id VARCHAR(64) NOT NULL, challenge_id VARCHAR(64) NOT NULL, sender VARCHAR(8) DEFAULT 'USER' NOT NULL, text TEXT DEFAULT '' NOT NULL, evaluation_json TEXT DEFAULT '{}' NOT NULL, created_at BIGINT DEFAULT '0' NOT NULL, PRIMARY KEY (id), FOREIGN KEY(challenge_id) REFERENCES scene_challenge (id) ON DELETE CASCADE);
+CREATE INDEX ix_scene_challenge_turn_challenge_id ON scene_challenge_turn (challenge_id);
+UPDATE alembic_version SET version_num='0005' WHERE alembic_version.version_num = '0004';
+ALTER TABLE mastery_evidence ADD COLUMN attempt_id VARCHAR(64) DEFAULT '' NOT NULL;
+ALTER TABLE mastery_evidence ADD COLUMN answered_at BIGINT DEFAULT '0' NOT NULL;
+CREATE UNIQUE INDEX uq_mastery_attempt ON mastery_evidence (user_id, attempt_id) WHERE attempt_id <> '';
+UPDATE alembic_version SET version_num='0006' WHERE alembic_version.version_num = '0005';

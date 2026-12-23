@@ -14,6 +14,7 @@ import androidx.navigation.ui.NavigationUI;
 
 import com.myapp.myapplication.databinding.ActivityMainBinding;
 import com.myapp.myapplication.ui.checkin.CheckInCalendarActivity;
+import com.myapp.myapplication.ui.intro.IntroActivity;
 import com.myapp.myapplication.worker.CheckInReminder;
 import com.myapp.myapplication.core.theme.ThemeManager;
 
@@ -77,7 +78,13 @@ public class MainActivity extends AppCompatActivity {
         });
         immersiveHome(immersive);
         setupNavigation();
+        // Deep links are read before handleDeepLink() consumes their extras.
+        final boolean deepLinked = IntroActivity.isDeepLink(getIntent());
         handleDeepLink(getIntent());
+        // First ordinary launch opens the product introduction on top; it closes back to this host.
+        if (savedInstanceState == null && !deepLinked && IntroActivity.shouldShow(this, getIntent())) {
+            startActivity(new Intent(this, IntroActivity.class));
+        }
     }
 
     @Override

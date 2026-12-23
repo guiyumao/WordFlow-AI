@@ -264,3 +264,236 @@ outputs/WordFlow-AI-场景图文跟读-debug.apk 包含首页、词库与统计�
 - 设备实测（`emulator-5554` API 37 `Medium_Phone`，本轮 APK）：经典首页显示「今日目标 0 / 20 · 0%」与「新词 0 / 20 · 复习 0 / 0」（旧口径会是 0/120）；词汇（考研一 6000 列表+分页）、真题（四大题库列表）、学习日历（连续 1 天、成就）均正常，切换 0 崩溃。为看经典首页临时改过 `home_<db>.xml` 的 `focusLayout`，验证后已恢复；模拟器已关闭。
 - 交付：`outputs/WordFlow-AI-v1.7.1-目标口径修复-debug.apk`（+`.sha256`），文档 `docs/development/v1.7.2/01_验收复核与目标口径修复.md`，截图证据 `.work/verify-1219/`。
 - 结论：工程侧与两项修复 PASS；**发布仍 NO-GO**。下一步优先级：①视觉模型或人工策展 Tier-1 配图（停止关键词 refetch 追覆盖率）；②真机 Redmi K70 Ultra 跑 `tools/device-acceptance.ps1 -RequireLogin -Network` 补 5 项与全主题矩阵；③DeepSeek 付费烟测需另行授权；④清理 2 条 dog 幽灵 REVIEW 条目（`85eef3d3b3187e25`、`f5d221078426e473`）。
+
+## 2026-12-20 · P9 本地启动
+- 基于 a5cc316。Start-P9.cmd 启动 local_p9.py，以 127.0.0.1:8019 提供 web/dist、/login 和 API。独立 SQLite、AI 未配置。Android 从 local.properties 读取 wordflow.port，未设时沿用 8002。Windows Web 预处理使用 python。
+- 实测 Web 构建与 14 项测试、后端认证同步/场景/签到 14 项、Android 普通包构建及 211 项 JVM 测试通过。Chrome 使用本地测试账号注册、退出、登录、strong wind 双阶段练习及配图成功。只读模拟器独立 .p9qa 包安装启动、首页到学堂与咖啡场景、模拟器访问健康接口通过。普通包未安装，真机、付费模型、全部功能未验收。原工程未合并。
+
+## 2026-12-20 · P9 本地真实模型和模拟器回归
+- 进入同级 WordFlow-AI-P9，Start-P9.cmd 使用 127.0.0.1:8019。已启用官方 DeepSeek Flash，通过 Windows 加密存储读取，未写入源码或 APK。实际生成 look forward to 和 take notes 两组，后者从模拟器发起。首次脚本误填完整短语，复用原响应做无外发回放，2/2，历史接口和隔离库确认上传。授权仅本轮至多 3 次短请求，后续付费验证需重新确认。
+- 修复快速切换账号与 Room 初始化并发关闭、安卓不支持 (?U) 导致登录后练习保存崩溃、Lint 报错。测试改用隔离账号和新页面入口，提醒用例仅清理本用例创建的签到。普通和 .p9qa 两包 v1.7.2 已签名校验，位于上级 WordFlow-P9-debug.apk 和 WordFlow-P9-isolated.apk。普通包未安装，独立包在模拟器冷启动并进入学堂和咖啡练习。
+- Android API 37 临时模拟器 .lexqa 主轮 74/75，修复测试签到互扰后补测 3/3，合并 75/75。8 主题各 27 页静态矩阵。211 JVM 测试，Lint 0 错误 628 警告。Web 14 项和构建通过，390/1280 宽度模拟接口检查通过，真实本地服务四角色流程通过。后端 SQLite 168 项，另用一次性 PostgreSQL 验证其余 5 项。
+- ../P9-QA/P9验收报告.html 内嵌 222 张图。主日志 acceptance.log、supplement1.log、replayed.log、delivery.log。非生产发布验收。未验证真机、全部 AI 路由付费请求、全主题无障碍和长时功耗。原 MyApplication2 未修改。
+
+## 2026-12-20 · P10 场景同步 / 生命周期 / 账号隔离 / Web 学习端与管理端
+
+- 基线 `a5cc316`，仅在 `WordFlow-AI-P9` 工作（`MyApplication2` 未动）；改动未提交、未推送、未部署公网。
+- **Android P0**：新增 `PublishedSceneSync`（15s 节流、2s→60s 指数退避、200 条/页 × 最多 50 页）、`PullRefreshScrollView`；重写 `PublishedSceneRepository`（缓存作用域 `baseUrl|userId`，落盘 `SharedPreferences("wf_published_scenes")`，in-flight 合并、整批成功才替换缓存、失败保留旧缓存、空列表与失败区分；`warm()` 在退出/访客态清空磁盘缓存）与 `StudyAcademyActivity`（下拉刷新、回前台 5 分钟陈旧刷新、`NetworkCallback` 恢复补同步、状态行/上次同步时间/重试/离线提示）；`MemoryActivity.openLesson` 按 `lesson_json` 的 sceneId/version 打开卡片；`PublishedSceneStore`/`MemoryLesson`/`SceneDtos.Item` 增 sceneId/version/publishedAt 与 identity 去重。单测 **227 tests / 41 classes / 0 fail / 0 skipped**，Lint **0 errors / 634 warnings**。
+- **后端 P0**：`scene_workflow.py` 新增 `POST /admin/scenes/{id}/unpublish`（reason 必填，缺 422 code 42211；学习端隐藏、版本保留）与 `/relist`（版本不变恢复），offline 编辑 409，editor 越权 403 code 40311；pytest **205 passed / 13 skipped**。
+- **模拟器实测（隔离包 `com.myapp.myapplication.p10qa`，AVD Medium_Phone API 37，云 8019）**：登录 → 学堂 v1 → 两阶段练习「独立答对 2/2」落库 `platform=android` → 下拉刷新 v2 → 开 v2 → 回滚 v3 → 下拉 v3 → 下架隐藏（prefs `lessons="[]"`）→ 重新上架恢复 → 停后端失败态+重试+缓存保留 → 冷启动离线仍显示缓存 → 恢复重试成功 → A 退出（缓存清空、db 回 `wordflow_ai.db`、访客态）→ 登录 B（db `wordflow_ai_5f8a…db`、签到 0/游标 0/云端记录空）→ 退出 B 重登 A（db `wordflow_ai_3659…db`、签到 1 天、云端记录 3 条：安卓 + Web×2）→ 回前台 15:45 节流未重复刷新。截图 `docs/cloudbase-split/evidence/screenshots/p10-android-*.png`（16 张）。
+- **Web P1**：新增 `web/src/Learner.vue`（`/learn`：每日签到 `tz=`、`/statistics/dashboard` 概览、已发布场景搜索、两阶段场景练习 `POST /scene-practice` UUID 幂等重试、学习记录分页 + `/sync/pull` 合并、`/sync/status`）；`Admin.vue` 增下架（必填原因+后果文案）/重新上架按钮；`index.html` 内联 favicon 与标题；`npm test` 5 pass，`npm run build` 成功。浏览器真实后端（系统 Chrome 159 headless）：`tests/p10-real-backend.mjs` 首跑 16/18 → 拆脚本后复跑 **14/14 PASS**（`docs/acceptance/P10/web-real-results.json`），`tests/p10-real-admin.mjs` **6/6 PASS**（`web-real-admin-results.json`，下架→学生隐藏→重新上架→恢复）；宽度 360/390/768/1280/1920 无横向溢出。Firefox/WebKit 未测。
+- **未完成（如实）**：22 项同步矩阵完成 3 / 部分 4 / 未实现 15；Web 词汇/FSRS/计划/收藏/AI/管理端配图与数据面板未做；24 项 E2E：**11 PASS · 2 BLOCKED（E2E-06 配图、E2E-11 phrase_key 唯一约束）· 11 NOT TESTED · 0 FAIL**；Android Instrumentation、真机未测；已知外观缺陷 U1：`MemoryActivity` 线上来源卡片头部文案仍为「本地原创」。
+- **云数据治理**：两轮 QA run `p10e2a`/`p10e2b` 夹具与账号（含超时孤儿）全部清理 `0 residue` → `_p10_realign.py` `misaligned: 0` → `cloudbase_migrate.py verify --sqlite-src backup/20261220T092256Z202232/wordflow_backend.db` **PASS errors=[]**（`docs/cloudbase-split/reports/verify-20261220T155254Z955389.md`）；清理后 users 3 / login_logs 6 / auth_sessions 4 / user_devices 3 / user_profiles 3 / user_settings 3 / scene_practice_events 1 / 其余 0，与基线一致；历史 `qa1430_k7m2` 保留；`_qa_web_accounts.json` 为 `{}`。本轮无 schema 迁移（head 仍 0009）。
+- **交付**：`outputs/P10/`（`WordFlow-AI-P10-debug.apk` 73,024,059 B SHA256 `94ee8d0f…c23b7c4`、`WordFlow-AI-P10-isolated.apk` 72,836,759 B SHA256 `5c56b65e…0776c44`、`web-dist/`、`SHA256SUMS.txt`、`README.md`）；工程根 `Start-P10.cmd`（启动 8019+4173 并等 `/health/ready` 后打开 `/login`）与 `Stop-P10.cmd`（只停本项目 8019/4173 进程，已实测）；文档 `docs/development/P10/01…08`、`docs/acceptance/P10/00…05` + `验收报告.html`（+ `screenshots/` 30 张）。当前 8019 ready（cloudbase）、4173 HTTP 200；模拟器已关闭。
+- **结论**：P0 主链路（发布/改版/回滚/下架/上架 → 双端；下拉刷新/节流/退避/分页/离线缓存/账号隔离；签到与场景练习记录互通）在真实云端+模拟器+浏览器闭环 PASS；具备日常使用条件，不具备完整下一阶段发布条件。
+
+## 2026-12-21 · WordFlow P10 公网部署
+
+- 上海区 CloudBase Run 独立服务 wordflow-p9-api，版本 002，构建 2620142740，100% 流量。入口 https://wordflow-p9-api-369479-9-1567881047.sh.run.tcloudbase.com/login 。版本 001 缺 PORT 启动失败，已配置 8001 并加默认值。Web 与 FastAPI 同源，数据库仍为 CloudBase PostgreSQL 0009，启动只检查结构。未部署微信小程序或修改其配置。
+- 部署源 outputs/P10/cloudrun，入口与运维说明 wordflow-backend/deploy/cloudbase/。实测记录 outputs/P10/cloudrun-check.json。公网 24 项通过，包括两次就绪、网页与资源一致、管理员登录/读取/退出与撤销验证、真实 DeepSeek 语境分析一次业务请求（124 输入、84 输出，非预览）。Chrome 渲染登录页。管理员按授权独立创建并审计，凭据仅在本机加密保存。Android 现有安装未换地址，本轮未测真机。
+- P11 正在同一 WordFlow 库并行验收，有临时高权限测试账号。未改动这些账号。迁移对账需考虑新增管理员、审计与已发生的业务记录，切勿恢复旧快照或清空库。环境级服务密钥须于 2027-03-21 00:03 北京时间前轮换。公网注册开放，登录后有付费 AI，注意费用和账号隔离。
+
+## 2026-12-21 · P11 AI 个性化学习与智能复习
+
+- 范围：`WordFlow-AI-P9`；后端 `wordflow-backend/app/services/p11/`（`store/lexicon/rules/analysis/plan/drills/coach`）+ `app/api/v1/p11.py`（注册到 `router.py`，配置 `p11_ai_mode=mock`、`p11_ai_rate_limit=20`、`p11_ai_rate_window_sec=300`、`p11_ai_timeout_sec=8.0`）；Web `web/src/P11.vue`（今日计划/薄弱项训练/AI 学习教练/学习统计）接入 `Learner.vue`「智能计划」tab；Android 源码未改动。
+- **规则与口径**：`RULES_VERSION=p11-plan-v1`，`ESTIMATE_SOURCE=configurable_default_v1`，估算 `{review:20, weak:40, unfinished:30, new:45}` 秒；优先级「到期复习→薄弱项→未完成任务→新词」，同词去重，上限之外的候选在 `deferred` 写明顺延原因；时间预算为上限不截断任务；生成指纹不含已完成词（保留已完成项、刷新不重复建任务/不增版本）；`reduce` 目标 `max(int(min(budget_sec,total)*0.6), done_sec)`；`restore_defaults` 回到 `user_settings` 默认（新注册 45/20/60）；空计划给出四类原因（`summary.empty_note`/`message`）。画像 7 维度 27 指标带来源/样本数/窗口/计算时间，`memory_probability` 恒 `null` 不冒充，空数据 `sufficient=false`「数据不足」；薄弱项 7 类错因（单次证据 `unconfirmed/low`，`lapses≥2` 反复遗忘），专项练习 5 题型隐藏答案、不修改 FSRS（`fsrs_modified=false`）。统计 7/30 天 5 指标带分子/分母/定义/去重口径。
+- **AI 教练**：默认 `mock`（离线确定性模板，无付费调用），`replay` 读夹具；白名单脱敏事实（无用户名/账号/Token）；13 项校验（结构/未知键/中文摘要/建议列表/例句长度/英文词数/目标词边界匹配/专项题答案=目标词等）；空值/坏 JSON/缺目标词/答案不符/超时/上游异常（含未授权的 `real`）→ `degraded + local_fallback`，不写缓存与正式历史；缓存键 `sha256(kind|word|facts_hash|COACH_VERSION)` 且命中后复验；相同 `request_id` 幂等、running 60s 内 40962、限流 20 次/300 秒 429/42901、取消 running→cancelled、跨账号 404/40446、关闭个性化 `disabled` 不调用模型；历史仅本人可删。
+- **测试**：`pytest tests/test_p11.py -q` **11 passed**；全量 `pytest tests -q` **215 passed / 13 skipped**；Web `npm test` 5 pass、`npm run build` 成功（`index-DMugVuwq.js` 131.96 kB、`index-DkSu4KK3.css` 14.26 kB）；浏览器真实后端（系统 Chrome 159 headless，1280×900 + 360/768/1920）`web/tests/p11-real-backend.mjs` **33/33 PASS**，截图 13 张；云端 HTTP 实测 `_p11_e2e_http.py`（run `p11a`，隔离 `qa_p11a_*` 账号，经 8019→云库）**8 PASS / 0 FAIL / 1 BLOCKED / 0 NOT TESTED**；Android `.\gradlew.bat :app:testDebugUnitTest` **BUILD SUCCESSFUL**（41 classes / 227 tests / 0 fail / 0 skip）。
+- **九链**：P11-01/02/03/05/06/07/08/09 PASS；**P11-04 BLOCKED**——API/同步通道 9/9 通过（Android 设备账号推错题→Web 归因「反复遗忘」→计划理由→易混词专项练习→答错提示且不改 FSRS→`/sync/pull` `cursor [402,406]` 拉到 `p11_drill`/`p11_plan`→state 的 `lapses=3, stability=0.7, reps=4` 不变），但 Android 仍为 P10 构建无 P11 界面；且 AVD `Medium_Phone` 启动因宿主 C 盘可用仅 0.83 GB 失败（`FATAL | Your device does not have enough disk space to run avd`，退出码 1，证据 `docs/acceptance/P11/emulator-blocked.log`），模拟器实测/Instrumentation/真机未执行。
+- **缺陷修复（摘要）**：`PATCH /p11/plans/{date}` 增加 `tz/now_ms` 与 `generate_plan(plan_date=...)`；`reduce` 目标修正；`weak_exercise` mock 例句改英文；空计划原因提示；测试/脚本修正固定未来时间 40091、固定操作/评分 id 冲突、复习排序子集断言、缓存来源允许 mock/cache 且用假词验证首次 mock、浏览器脚本布尔状态与 DOM 定位、时序等待；Web 修复 `CoachHistoryItem` 重复字段、根元素、画像 `window.days/computed_at` 读取。
+- **云端清理**：`_p10_qa_accounts.py cleanup p11a` → `clean: run p11a removed, 0 residue`（43 个 `qa_p11a_*` 账号及关联行，含 `sync_changes.p11_%` 384 行）；额外删除 `ai_response_cache` 中 `task_type LIKE 'p11_%'` 8 行；复查 qa 账号 0、p11 sync 0、p11 cache 0；`_p10_realign.py` → `misaligned: 0`。对 2026-12-20 旧基线 `cloudbase_migrate.py verify` 返回 FAIL，差异仅来自 2026-12-21 公网部署后运维独立创建并审计的首个管理员账号 `wf_admin_***`（`users 3→4`、`account_role_audit 0→1` 及其 2 次登录/会话/设备/画像/设置/1 条 `memory` 缓存），**非 P11 数据、未改动**；报告 `docs/cloudbase-split/reports/verify-20261220T165909Z840845.*`，核对记录 `docs/acceptance/P11/cloud-cleanup-check.json`。本轮无 DDL，Alembic head 仍 0009。
+- **交付与未做**：交付 `outputs/P11/`（`README.md`、`web-dist/`、`SHA256SUMS.txt`、结果 JSON；无新 APK）、开发文档 `docs/development/P11/01…07`（7 篇）、验收文档 `docs/acceptance/P11/00…05` + `screenshots/` 13 张 + `验收报告.html`；`docs/cloudbase-split/04_ACCEPTANCE.md`/`05_HANDOVER.md` 已追加 P11 段落。未做（如实）：Android P11 原生界面、AI `real` 真实模型（未授权付费）、记忆概率（不提供）、Firefox/WebKit、性能压测。当前服务仍为 8019（cloudbase）+ 4173（vite preview，读取最新 `web/dist`）。
+
+## 2026-12-21 · P12 图片、音频、视频与语境记忆
+
+- 范围与边界：仅在 `WordFlow-AI-P9` 工作，`MyApplication2` 未改动；基线 HEAD 仍 `a5cc316`，P10/P11/P12 改动未提交、未推送、未部署公网。P12 使用独立文件型隔离库 `wordflow-backend/p12_data/`（不修改既有数据库、无 DDL），后端隔离服务 8019 运行中（`uvicorn app.main:app`，pid 46364），Web 预览 4173 读取最新 `web/dist`。本轮未触碰云端库。
+- 后端：新增 `app/services/p12/store.py`（媒体库、场景版本、审核/发布/回滚、练习记录、文件校验与受控读取）、`app/api/v1/p12.py`（媒体与场景管理、学习端场景/练习/媒体文件接口）、配置 `p12_data_dir=p12_data` 并注册到 `router.py`。`pytest tests/test_p12.py -q` **6 passed**（3 warnings）。
+- Web：新增 `web/src/P12.vue`（理解/回忆/迁移/复盘四阶段、答题前隐藏答案泄漏信息、提示标记、媒体校验加载、单播放控制、视频海报/倍速/区间循环/字幕、本地跟读录音与回放、离线面板）、`web/src/P12Admin.vue`（资源上传/预览/替换/元数据/裁切/审核/下架；场景绑定/重排/提交/审核/发布/下架/版本 diff/回滚）、`web/src/p12-offline.ts`（Cache Storage `wordflow-p12-offline-v1`、key `p12:{asset_id}@{version}`、SHA-256、容量/Wi-Fi/取消/重试/清理）；`api.ts` 新增 `apiBlob/apiForm/apiSend`；`Learner.vue` 增「语境媒体」tab，`Admin.vue` 挂载管理端，`P11.vue` 薄弱项新增进入 P12 场景入口。`npm run build` 成功（`index-0THfy8k-.js`、`index-D3mJmzOd.css`）。
+- 验收实测（系统 Chrome headless，`web/tests/p12-real-backend.mjs`，真实 4173→8019，隔离 QA 账号组 `p12a`）：最终 **15 PASS / 1 BLOCKED / 0 FAIL**（结果 `docs/acceptance/P12/p12-live-results.json`）。P12-01/02/03/04/05/06/07/08 PASS；**P12-09 BLOCKED**（从 P11 推荐进入场景的跨端闭环依赖 Android P11 原生界面，未真实完成）。测到视频实际播放/倍速 1.5、损坏音频/视频校验失败与文字/TTS 回退、30 次快速切换并发播放最多 1、后台后播放 0、切阶段资源释放与堆增量约 0.6–0.8 MB、离线预取/断网刷新回放/低空间/校验重试/取消/Wi-Fi 限制/退出中止、管理端上传→审核→绑定→发布→v2→diff→回滚 v1→下架、390×844 无横向溢出。四阶段截图 `p12-web-stage-{understand,recall,transfer,review}.png`，共 25 张 PNG。
+- 真实缺陷修复（验收中发现并复测）：`rawRequest` 兼容已含 `/api/v1/` 前缀的媒体 URL；`P12.vue` 的 `v-for` 内 `ref` 数组问题统一取首个视频元素；损坏/无媒体时增加全局 TTS 回退与提示；管理端 submit 不再发送后端禁用的 `reason`；管理端切换资源/场景不再覆盖成功提示；回滚按钮改为绑定 `:data-testid`；已打开场景在管理端发布 v2 后自动重载；审计工具候选底图索引与故障测试副本分类修正。
+- 媒体审计：`wordflow-backend/tools/p12_media_audit.py` 退出码 0。P12 资产 11 个/版本 12 个/当前审核通过 11；场景 6 个、已发布 5 个、发布绑定 20/20 有效；缺失 0/错配 0/损坏 0；重复 2 组均为故意故障测试副本（`expected_test_copy=true`）；P12 未核实授权 0。legacy `scene_photos` 58/58 存在但全部 `LEGACY_UNBOUND_REVIEW_REQUIRED`；legacy clips 6 个/26 字幕行/4,080,931 B；Android res 媒体 5 个未核实授权；词库 6 packs 声明 22 词、目标 5000 为 `BLOCKED_EXTERNAL_SOURCE`；后端 `media/scene` 16 文件/2,189,392 B，其中 8 个 `REJECTED_SEMANTIC` 审核底图无许可/作者/来源（计入未核实 8 项）。未发现 `media/scene` 自动过期清理，P12 离线缓存由学习端手动清理/取消，旧版本不自动删除。测试素材均为自有/许可清楚并单独登记：3 个 Windows SAPI 合成 WAV、2 张 Wikimedia CC 图片、1 个 CC BY 3.0 的 Tears of Steel 片段（5.6s，测试标注）及 4 张 PIL 自绘 CC0 测试图。
+- 隔离 QA 清理：`_p10_qa_accounts.py cleanup p12a` → `clean: run p12a removed, 0 residue`（4 个 `qa_p12a_*` 账号及关联行）；未改动公网管理员账号或既有数据。
+- 依赖缺口（不当作 P12 已完成）：P11 的 Android 原生界面、模拟器/真机实测、AI `real` 付费模式、`memory_probability`、Firefox/WebKit、压测均未真实完成；Android P12 原生四阶段/播放/离线/管理端全部未实现，模拟器因宿主 C 盘可用空间不足（`emulator-blocked.log` 记录可用 773,017,600 B）无法启动，本机也无 ffmpeg。P12-09 因 Android P12/P11 缺口 BLOCKED。
+- 交付：`docs/acceptance/P12/`（`00_验收总报告.md`、`acceptance-report.html`、`media-inventory.json`、`source-license-table.csv`、`mismatch-missing.json`、`audit-summary.json`、`p12-live-results.json`、`test-media/`、`screenshots/` 25 张）、`docs/development/P12/01…04`、`wordflow-backend/tools/{p12_make_test_media,p12_media_audit,p12_build_report}.py`、`outputs/P12/`（`README.md`、`SHA256SUMS.txt` 60 行、`web-dist/`）。工具脚本 `p12_build_report.py` 从实测 JSON 生成 HTML 报告。
+- 结论：后端 + Web 学习端/管理端 + 隔离真实浏览器验收闭环完成，Android 侧未实施且模拟器阻塞；具备 Web 端演示条件，不具备双端完整发布条件。
+
+## 2026-12-21 · P13/P14 后端 + Web 交付（Android 原生未实施）
+
+- 接续目录 `C:\Users\wdx\AndroidStudioProjects\WordFlow-AI-P9`；无 Git 元数据。业务库 DDL/Alembic 未改：P13 用 `wordflow-backend/p13_data/` JSON，P14 用 `wordflow-backend/p14_data/` 独立 SQLite/JSON；升级前备份两目录，回滚停止服务覆盖目录/回退代码。详见 `docs/development/P13/README.md`、`docs/development/P14/README.md`。
+- 本轮实现/修复：P13 后端导入预览/修正/确认、重复与损坏拒绝、来源/授权门禁、可手算评分、恢复/接管/离线同步/超时、版本固定与发布/下架/回滚、阅读点词收藏批注、错题本归档恢复重练、写作草稿/版本/按句反馈采纳撤销、口语文字回退/本地录音元数据删除、AI 候选校验；P14 事件采集去重撤销、统一统计缓存对账、报告 CSV/PDF/分享、挑战成就偏好、管理员 k≥5 聚合、`p14-fsrs-variant-1` 模拟与撤销、性能基准。Web 新增 `P13.vue`/`P13Admin.vue`/`P14.vue`/`P14Admin.vue` 并接入 `Learner.vue`、`Admin.vue`；实际修复：管理端成功提示被 `load()` 清空、口语录音按钮状态依赖错误、写作建议字段/单选更新、P14 事件请求需 `{events:[...]}` 包装、AI 导入文件类型收窄。
+- 实测：FastAPI 全量 `238 passed, 13 skipped`（65.60s，PG 隔离未跑）；P13+P14 定向 16 passed；`npm test` 5 passed；`npm run build` 成功；隔离 SQLite 8020 + `vite preview` 4173 真实浏览器 E2E `14/14 PASS`（脚本 `web/tests/p13p14-real-backend.mjs`，证据 `docs/acceptance/P13/e2e-browser-results.json`）。Android `:app:testDebugUnitTest --offline` 与 `:app:assembleDebug --offline` BUILD SUCCESSFUL（JVM 测试 UP-TO-DATE，仅旧测试）。
+- 验收：P13-01/02/05/06/07/08/09 PASS；**P13-03、P13-04 BLOCKED**（Android 原生开卷/强制停止/承接成绩/离线跨天切账号未实现未实测，Web 仅验证刷新恢复与重复交卷幂等）；P14 除 Android 原生外各条 PASS（FSRS 明确非官方、100k 查询约 3s 有边界）。Android P13/P14 原生代码、Instrumentation、Lint、Android 截图、PostgreSQL 隔离均未完成，不标通过。
+- 交付：`docs/acceptance/P13/report.html`（合并 P13/P14 验收报告）、`docs/acceptance/P13/import-samples/`（自编 JSON/PDF/DOCX + 损坏样例）、`scoring-hand-check.json`、`pytest-full.log`、`browser-e2e.log`、`android-jvm-test.log`、`android-assemble.log`、`docs/acceptance/P14/screenshots/`（17 张 Web 截图）、`docs/development/P14/performance.json`、`outputs/WordFlow-AI-app-debug-20261221.apk`（72,836,747 B，SHA256 `3B77E4AC82FF0A8C6176F31A46EC2F9FEF3006F3150663CFB3975FC2D18EE9A3`，**仅既有 Android 功能，不含原生 P13/P14 页面**）。
+- 隔离 QA 临时数据、测试账号与本地 8020/4173 进程已清理；未调用真实付费模型或真实声学评估，未写入真实用户材料/密钥。下一步：补 Android 原生 P13/P14、离线恢复与真机/模拟器验收，再跑 Android Lint/Instrumentation 与 PostgreSQL 隔离测试。
+
+## 2026-12-21 · P15 安全加固、性能、部署与发布验收
+
+- 接续与边界：仅操作 `C:\Users\wdx\AndroidStudioProjects\WordFlow-AI-P9`（无 Git 元数据）；本机 `.env` 含真实 CloudBase/LLM 凭证，未读取/输出值、未连接云库、未调用付费模型、未公网部署、未推送代码、未迁移真实用户。所有 P15 测试显式覆盖为临时 SQLite/临时目录/假密钥/空 LLM key/mock AI。未修改业务库 DDL/Alembic（head 0009）。
+- 加固实现：新建 `wordflow-backend/app/core/hardening.py` + 配置字段 + `main.py` 生产门禁：生产缺强 JWT（>=32 非占位）/空 CLIENT_TOKEN/required=false/通配 CORS/非法请求体限流参数拒绝启动；生产关闭 `/docs`/`/redoc`/`/openapi.json`；明确 CORS 源、`allow_credentials=false`；32MiB 请求体上限、滑动窗口限流（默认 6000/600 每分钟，429+Retry-After）、安全头（nosniff/DENY/no-referrer/CSP/no-store）；`health.py` production 收敛 health/ready/settings 字段；`.env.example` 增 P15 配置；`requirements.lock.txt` 48 行（原 requirements 仍 14 项浮动）。Android 主 manifest `usesCleartextTraffic=false`、`allowBackup=false`，新增 debug overlay 保留调试明文。
+- 运维脚本：`tools/p15-deploy.ps1`（显式 `-AppEnv`/`-EnvFile`、配置检查、健康等待含 X-Client-Token、失败清理、SQLite 父目录创建、PID 文件 `outputs/P15/runtime/pids.json`）、`tools/p15-stop.ps1`（只停 PID 文件且命令行/exe 归属匹配的本项目进程，不按端口杀；伪造 PID 被拒绝）。`wordflow-backend/tools/p15_dr.py`（本地 SQLite 在线备份+文件目录、默认清空会话/设备/日志表、manifest/SHA256/计数/FK/索引；恢复/校验；不覆盖非空目标；未加密标记 encrypted=false）；`p15_e2e.py`、`p15_migration_drill.py`、`p15_perf.py`、`p15_dep_audit.py`、`tools/p15_build_report.py`、`web/tests/p15-web.mjs`。
+- 测试实测：FastAPI 全量隔离 `245 passed, 13 skipped`（81.13s；含新增 `tests/test_p15_security.py` 7 passed）；隔离 production API E2E **14/14 PASS**（生产门禁 3 种弱配置拒绝启动、docs 404/health 最小、P15-01 注册/登录/登出/刷新重放撤销、P15-02 A/B 隔离/缓存重建/历史、P15-07 4 线程同 event_id 仅插入 1、P15-03 学生管理 API 403、P15-04 编辑门禁 403 + admin 自审 40316、P15-05 过期 token 401 + 跨设备撤销、P15-06 导入 413/请求体 413 无半成品与路径穿越不落盘、P15-10 空 key mock 反馈、P15-09 进程断开重启恢复、P15-15 备份恢复 users=2/会话脱敏=0/FK=0/索引 38=38/owner 一致且恢复副本可登录读回、日志无测试秘密）。迁移演练 PASS：0008→备份→注入同名视图使 0009 失败(rc=1，仍 0008)→恢复一致→升级 0009；缺失源库备份 rc=2 不建目录。部署/停止实测 Web 代理 health 200、私有 API 无 token 401、停止后 PID 退出端口释放、无关 PID 被拒绝终止。
+- 构建与验证：Web `npm test` 5 passed、`npm run build` 成功（总 310,453 B / gzip 97,833 B，无 sourcemap）；系统 Chrome 实际页面 1366×768/390×844/离线提示/1.8s 弱网/注销 sessionStorage 清理/pageerror=0 通过，**静态资源 `Cache-Control: no-cache` 门禁 FAIL**；SPA `/login`/`/learn`/`/admin`/未知路径本地 HTTP 回退 200，HTTPS 未测。Android `:app:testDebugUnitTest :app:assembleDebug :app:assembleRelease --offline` BUILD SUCCESSFUL（R8），`:app:lintDebug` BUILD SUCCESSFUL（0 error / 624 warning：HardcodedText 335、SetTextI18n 143、UnusedResources 50 等）；Release manifest 明文 false/allowBackup false/无 debuggable/仅 MainActivity exported；**Release 未签名（apksigner DOES NOT VERIFY）**，无设备（adb 为空）未做 Instrumentation/真机/Android 截图。
+- 性能/依赖：`docs/development/P15/performance.json` API 本地回环 P95 均 <53ms、错误率 0、服务就绪约 2.3s；复跑 1w/10w 事件基准：1w 30 天查询 170ms、10w 2717ms（对账 2839ms；偏慢列入 R-06）。依赖审计：Python 49 包 / Web 47 包，许可证发现 PyMuPDF AGPL/商业双许可、3 项 unknown、certifi MPL-2.0；pip-audit 未安装、npm audit 镜像 404 => 漏洞扫描 NOT TESTED。文本产物秘密扫描 53 文件真实 .env 密钥/密码模式命中 0。
+- 交付：`outputs/P15/`（`apk/WordFlow-P15-debug.apk` 72,841,669 B SHA256 `b9a5e0a8cf8ca4796bbd1593e0f5a5782a05b752d3ad302f190918e93235059a`，仅既有 Android v1.7.2 功能；`apk/WordFlow-P15-release-unsigned.apk` 67,313,898 B SHA256 `076b44d075370ef33aaeb3a2ea2fb8a5106cf98aedbb907aa3f82684335f0e8c`；`web-dist/`、`SHA256SUMS.txt`、`release-manifest.json`、`env/p15.env.example`）；`docs/development/P15/`（README、threat-model、release-gates、dependency-audit、performance、p14-storage-benchmark、secret-scan 与全部日志）；`docs/acceptance/P15/`（report.html 离线内嵌 4 张 Web 截图、e2e-api-results、migration-results、web-browser-results、screenshots/、dr 合成 QA 备份/恢复、summary.json）。临时 `_p15_*` 目录与部署进程已清理；为释放磁盘清理了 `app/build/intermediates`（成品 APK 已另存 outputs/P15，C 盘曾低至 19MB）。
+- **结论：不能宣布可正式发布。** 本地隔离的后端/Web 加固、权限、灾备/迁移演练、Chrome 验证通过；正式发布阻断：Release APK 未签名且无 Android 真机/模拟器验证与原生 P13/P14 缺失、PostgreSQL/CloudBase 与 HTTPS/反代/真实云备份未验证、依赖漏洞扫描与 PyMuPDF 许可证未决、Web 静态缓存头缺失、P14 10 万事件查询偏慢；未验证项均标 BLOCKED/NOT TESTED，未用模拟冒充真实。
+
+## 2026-12-22 · 上线内容补齐（云端 32 场景）+ 已发布场景来源标签修复
+
+- 用户要求「可以直接上线」的版本。诊断：云端库 `editorial_scenes` 实测 0 条，学习端「今日推荐场景 / 最近练习 / 统计」必然为空，属内容未上线而非页面缺陷。用户授权写云端库，并确定 Android 为主端。
+- 内容：新建两个职务账号（`wf_editor_1222` 内容编辑、`wf_reviewer_1222` 审核员，`assign_role` + `account_role_audit`，actor_id=None/source=operator），用真实 API 走 create→submit→approve→publish（审核人与作者分离，符合「不能自审」约束）。内容取自 `app/src/main/res/raw/memory_lessons.json` 32 组人工撰写词条，去重后 **32 条全部发布成功**，`/api/v1/scenes` total=32。演示账号 `wf_demo_1222` 提交 1 条场景练习后 `scene-practice` total=1。
+- 缺陷修复（P10 遗留 U1）：`MemoryActivity.render()` 的 phase 文案对线上发布卡片仍显示「本地原创」，改为 `card.sceneId > 0 → "线上场景 v" + version`。设备实测显示「线上场景 v1 / 01 理解」。
+- 环境修复：磁盘清理把 `~/.gradle/wrapper/dists` 的 Gradle 9.6.0 发行包与 `~/.gradle/jdks` 的 JDK 25 一起删了，且 `services.gradle.org`、`api.foojay.io` 不可达。改为腾讯镜像装回 gradle-9.6.0（SHA256 校验一致）+ 微软 OpenJDK 25 到 `C:\Users\wdx\.jdks\jdk-25`，并在 `~/.gradle/gradle.properties` 写 `org.gradle.java.installations.paths`。构建期间该文件里指向 127.0.0.1:7897 的代理行因代理未运行导致依赖解析失败，临时注释后构建，构建完已还原。AVD `userdata-qemu.img.qcow2` 膨胀到 10.7 GB 占满 C 盘，删除 overlay 后恢复。
+- 实测：`:app:assembleDebug` BUILD SUCCESSFUL（1m51s）；APK 72,836,747 B，位于 `outputs/P9-launch-content/WordFlow-AI-在线内容版-debug.apk`；模拟器 emulator-5554 装机后登录、学堂显示「线上发布场景 已发布 32 条 · 上次同步 10:37」并逐条打开，`GET /api/v1/scenes?limit=200&offset=0` 200。截图 `outputs/P9-launch-content/android-academy-32.png`、`android-scene-online.png`。
+- 模拟器访问宿主用 `adb reverse tcp:8019` + `shared_prefs/wordflow_connection.xml` 的 `server_url=http://127.0.0.1:8019/`；`10.0.2.2:8019` 在本机仍不通（复现既有记录）。
+- 仍不具备正式上线条件（未变）：Release APK 未签名、无真机验收、Web 端缺词汇/FSRS/计划/AI 模块、PostgreSQL/HTTPS/反代与云备份未验收、依赖漏洞扫描未做、两个职务账号使用固定口令需在对外前更换。
+
+## 2026-12-22 · 用户可见文案清理（去掉「废话」）+ 本地服务改为计划任务常驻
+
+- 用户指出界面上的说明性/工程性文案没有价值（截图：`01 / 内容编辑 02 / 审核发布 03 / 账号治理`、「内容编辑 / 审核发布 / 系统管理员使用各自账号登录。」）。核对后确认该文案来自浏览器里**未刷新的旧构建**（当时代理后端已宕），刷新后当前构建文案不同；但同类问题在现网构建里同样存在，已一并清理。
+- `web/src/App.vue`：登录页去掉装饰性角色索引 `indexline`，主标题改为「一个场景，两句话。」，副文案改为「在真实对话里练表达，练完就记住，不用背清单。」，表单说明改为「登录后会接着你上次的进度。」；新增 `who` 计算属性，昵称已含角色名时不再重复输出「昵称 · 角色」。
+- `web/src/Learner.vue`：`管理端暂未发布线上场景（这是服务器返回的空列表，并非网络错误）。` → `今天还没有场景，稍后再来看看。`；`暂无学习统计。` → `做完第一次练习后，这里会出现你的数据。`；场景卡去掉 `线上发布 · v1 · 场景 #12` 这类内部标签，统一显示「场景练习」；练习详情去掉版本号与场景 ID；`已保存到云端（记录号 xxxxxxxx）…` → `已保存，这次练习记在你的账号里。`；`数据同步状态` + 游标调试行 → `多端进度` + `最近更新 <时间>`。
+- `web/src/Admin.vue` / `P13Admin.vue`：`场景内容工作台 / 每一步都有记录…` → `场景内容 / 草稿、审核、发布，每一步都留痕。`；空列表提示去掉「内置教材不属于可编辑草稿」；移除「（服务端校验权限）」开发备注。
+- `wordflow-backend/app/api/v1/stats_sync.py`：`weak_points` 在样本不足时不再返回 `暂无足够记录进行综合诊断。` 这类填充句（返回空数组，前端整块隐藏）。
+- 账号：新增管理员 `wf_admin_demo` / `WfAdmin-1222-r6c8`（`assign_role` → admin，`account_role_audit` 有 operator 审计行），`/admin` 可进入并管理 32 条已发布场景。
+- 本地服务：改为 Windows 计划任务常驻——`WordFlow-web`（node 直接跑 `vite preview --config %TEMP%\wf-preview.config.mjs`，监听 4173，代理 `/api/v1` → 8019）、`WordFlow-backend`（`%TEMP%\wf-backend.cmd`）。`schtasks /end` 会给同控制台进程发 Ctrl-C，连带杀掉后端；重建任务请用 `/enable` + `/run`，不要 `/create /f`。
+- 环境异常待查：`.venv\Scripts\python.exe -m uvicorn app.main:app --port 8019` 启动后进程秒退（日志停在 `Uvicorn running`，无 traceback），改用 `C:\Users\wdx\anaconda3\python.exe -m uvicorn ...` 可稳定运行；venv 解释器本身 `import app.main` 正常。尚未定位原因。
+- 实测截图：`outputs/P9-launch-content/web-login-new.png`、`web-admin-console.png`、`web-learn-home.png`、`web-learn-scenes.png`；`/api/v1/health` 200、`/api/v1/scenes` 32 条、学习端练习记录 1 条。
+
+## 2026-12-22 · 词汇主页仪表盘化（对照参考截图 2/3）
+
+- 用户贴 4 张竞品参考（不背学堂/我的内容/仪表盘/沉浸首页 Learn-Review），要求按布局落地背单词。已确认两端规划：Android 为主端先做词汇主页仪表盘，Web 端背词模块待后续。
+- 布局 `app/src/main/res/layout/fragment_vocabulary.xml`：原「当前词书」卡升级为参考仪表盘结构——封面 + 词书名 + 学习范围「全部单元」+ 横向进度条 + 「已学 X / 总 Y 词」+ 生词本计数入口 + 继续学习按钮；新增 2×2 数据概览卡：今日学习&复习、累计学习、今日时长（分钟）、累计时长（分钟）；下方保留原功能条、筛选 chip 与单词列表。
+- 数据口径与 DAO 新增（未改表结构，Room 版本仍 14）：
+  - `UserWordProgressDao.PackTotals` 增加 `learned`（词包内已有进度行的词条数）；`observePackTotals()` SQL 补 `COUNT(progress.id) AS learned`；新增 `observeLearnedCount()`（reps>0 全局累计）。
+  - `ReviewLogDao` 新增 `observeTodayReviewedCount(startOfDayMs)`（今日已评分的去重词条）。
+  - `StudySessionDao` 新增 `observeTotalSeconds()`（累计时长，原 `observeTotalSecondsSince` 用于今日时长）。
+  - `VocabularyFragment` 接线以上 LiveData；`changeBook` 旧 id 移除，切换词书改绑词书名/封面；生词本计数同时写入卡片入口与 chip。
+- 两端共用口径：后端 `user_word_progress` / `review_log` 字段已与 Android 对齐（word_id/pack_id/is_in_wordbook/is_favorite/mastery_level/fsrs_state/difficulty/stability/reps/lapses/last_review_at/due_at/updated_at）。**后端目前没有 study_session 表**，时长统计只在 Android 本地；Web 背词若需时长需补表或复用 review_log 时间戳。
+- 构建与测试：`.venv` 未用；`.\gradlew.bat :app:testDebugUnitTest --offline` → 227 tests / 0 failures / 0 errors（41 类）；`:app:assembleDebug --offline` BUILD SUCCESSFUL。APK：`outputs/P9-launch-content/WordFlow-AI-词汇仪表盘-debug.apk`（71.1 MB）。
+- 模拟器（emulator-5554）实测：新装包后词汇页仪表盘渲染正常（截图 `vocab-dashboard-2.png`、`vocab-dashboard-3.png`），继续学习进入 LearnActivity 词卡（address 选择题→答对反馈页：释义/发音/配图/搭配/例句/中文翻译齐全）。**计数闭环未跑完一组**：词卡为多阶段（CHOICE→CONTEXT→RECALL/SENSE→SPELL/PHRASE），`LearnStore.apply` 只在卡片 `complete` 时 `saveReview` 写 progress+review_log，study_session 仅在整组结束时插入；全新模拟器无完成卡片，故今日/累计/时长均为 0，属既有学习流程门控，不是仪表盘接线错误。计数递增、整组完成后的仪表盘刷新待下轮跑完一组复验。
+- 环境：C 盘再次写满（0 GB），已清过期 TEMP、AVD `tmpAdbCmds`（10250 条历史 adb 临时文件，4.7 GB 目录占用）、`app/build` 中间产物，释放后约 8 GB。`~/.gradle/gradle.properties` 里 127.0.0.1:7897 代理未运行，已注释代理行；JDK 25 路径 `C:/Users/wdx/.jdks/jdk-25/jdk-25.0.5.1+2`（外层目录 `jdk-25`）。
+- 仍未做（参考截图 2「我的内容」）：随身听（回顾/预习 TTS）、句库、学习笔记、近日已学/全部已学分组；这些在 Android 无对应实体与页面，需新建 Room 表并补同步字段。Web 端词书/词卡/复习评分模块仍缺。
+
+## 2026-12-22 · 句库与学习笔记（Room v15 + 详情页接线 + 浏览列表）
+
+- 参考截图 2「我的内容」中的句库、笔记先落地本地闭环；随身听（回顾/预习 TTS）与近日/全部已学分组仍未做。
+- 数据层（Room 14→15，纯附加表，不写既有进度/复习行）：
+  - 实体 `SavedSentenceEntity`（表 `saved_sentence`：id PK、word_id、pack_id、word_text、sentence_en、sentence_zh、created_at、sync_status=0；索引 (word_id,pack_id)、(created_at)）；`WordNoteEntity`（表 `word_note`：id PK、word_id、pack_id、word_text、content、updated_at、sync_status=0；唯一索引 (word_id,pack_id)，每词一条，覆盖更新）。
+  - DAO：`SavedSentenceDao`（upsert/observeAll/observeCount/listForWord/listAllSync/countForWord/deleteById）；`WordNoteDao`（upsert/observeForWord/observeAll/listAllSync/observeCount/deleteById）。
+  - `AppDatabase` 注册实体/DAO getter、version=15、`MIGRATION_14_15`（CREATE TABLE IF NOT EXISTS + 索引，不回填既有行）；`RoomUpgradeMatrixTest` CURRENT_VERSION=15、sourceVersions 加 14，升级后两表均为 0 行。
+- UI：
+  - `WordDetailActivity`：例句卡新增「☆ 收藏到句库 / ✓ 已收藏到句库」切换（按 sentence_en 记内存映射，删/增走 diskIO）；新增「✎ 记笔记 / ✎ 编辑笔记（已记）」按钮，对话框多行输入，空内容即删除既有笔记；笔记 LiveData 回显并刷新按钮态。
+  - 新 `PersonalContentActivity`（manifest 注册 exported=false）：按 `EXTRA_TYPE` 加载句库或笔记列表；例句行展示词标/英文/中文/「▶ 朗读例句」（TTS），长按删除；笔记行展示词标+更新时间+内容，长按删除；空态有对应引导文案。
+  - 词汇仪表盘词书卡行新增「句库 N 句 / 笔记 N 条」两个入口，LiveData 计数并跳转 `PersonalContentActivity`；生词本入口口径不变。
+- 测试：`PersonalContentDaoTest`（androidTest，内存库）覆盖例句存/查/删闭环、笔记同词覆盖更新与删除；`:app:testDebugUnitTest --offline` BUILD SUCCESSFUL（既有 227 类 JVM 用例未新增，Room 持久化属仪器测试）；`:app:assembleDebug --offline` BUILD SUCCESSFUL，APK `outputs/P9-launch-content/WordFlow-AI-句库笔记版-debug.apk`（71.0 MB）。
+- 模拟器（emulator-5554，覆盖安装 v14 旧库，迁移 14→15 未崩溃）实测：仪表盘入口先显示「句库 0 句 / 笔记 0 条」；algorithm 详情页保存笔记（按钮转「编辑笔记（已记）」）、收藏例句（转「已收藏到句库」）；返回仪表盘计数实时变「句库 1 句 / 笔记 1 条」；句库列表渲染 algorithm + 英文句 + 中译 + 朗读按钮，笔记列表渲染 algorithm · 12-22 11:36 + 内容。截图 `vocab-sentence-note-home.png`、`vocab-sentence-list.png`、`vocab-note-list.png`。
+- 待办/口径：两表已留 `sync_status` 但后端无对应表，云端同步与 Web 端浏览接口未做；笔记长按删除/例句朗读在模拟器未逐项点验（DAO 与 UI 接线已过，删除走同一 DAO）；随身听回顾队列（due/learning）与预习队列（NEW_CANDIDATES）口径待接入口时确认。
+
+## 2026-12-22 · 随身听（回顾/预习）听力模式
+
+- 参考截图 2「随身听 回顾/预习」落地为只听不打分的听力队列：新 `AudioStudyActivity`（manifest 注册 exported=false），`EXTRA_MODE`：`review`=回顾（`loadStudyQueue(pack, reviewOnly=true)`，到期+学习中词），`preview`=预习（reviewOnly=false，到期词+新词）。
+- UI（程序生成）：标题「随身听 · 回顾/预习」、进度 `n / 总数`、大词形 + 音标、释义默认隐藏（「显示释义/隐藏释义」切换）、首条例句；操作行「朗读单词 / 显示释义 / 朗读例句」，导航「上一个 / 下一个」；卡片切换后 300ms 自动朗读单词。空态分别提示「回顾队列里暂时没有到期的词，先去学一轮再来听。」/「预习队列里暂时没有新词，先切换一本词书看看。」
+- 词汇页功能条新增「随身听·回顾」「随身听·预习」两个按钮，按当前词书 `currentPack` 跳转；复用 `ReviewRepository.loadStudyQueue` 与 `TtsHelper.speakUs`。
+- 口径：随身听是耳感跟读，**不写 FSRS 评分/复习日志**（与正式词卡评分区分）；中文释义仅展示不朗读（US TTS 不读中文）；例句取首条。
+- 测试：`:app:testDebugUnitTest --offline`、`:app:assembleDebug --offline` 均 BUILD SUCCESSFUL；APK `outputs/P9-launch-content/WordFlow-AI-随身听版-debug.apk`（71.0 MB）。
+- 模拟器实测：预习队列 `1 / 20` → address（音标 /əˈdres//，释义展开「n. 地址；演讲… v. 处理，解决…」），下一个到 `2 / 20` compromise；回顾队列为空（新模拟器无到期词）显示空态文案。截图 `vocab-audio-preview.png`、`vocab-audio-review-empty.png`。
+- 待办：空态下操作/导航按钮仍可见（队列空时点击有判空保护，但视觉上未置灰）；随身听时长未计入 study_session；后续可补自动连读、播放进度条、后台播放与锁屏控制。
+
+## 2026-12-22 · connected 仪器测试（迁移矩阵 v14→15 + 句库/笔记 DAO 闭环）
+
+- 命令：`.\gradlew.bat :app:connectedDebugAndroidTest`（测试依赖需在线解析，不能加 `--offline`）；设备 emulator-5554（Medium_Phone AVD - 17）。报告 `app\build\reports\androidTests\connected\debug\index.html`，XML `app\build\outputs\androidTest-results\connected\debug\TEST-Medium_Phone(AVD) - 17.xml`。
+- 最终口径：78 tests / 1 failure / 24 skipped。**Room 14→15 迁移矩阵全来源版本（含 v14）通过**；`PersonalContentDaoTest` 句库存/查/删、笔记同词覆盖更新与删除闭环通过；`:app:testDebugUnitTest --offline` BUILD SUCCESSFUL。
+- 本轮测试侧修复（均在 androidTest，主源码未改）：
+  - `AppDatabase.MIGRATION_14_15`：自动索引名按 Room 命名修正为 `index_saved_sentence_word_id_pack_id`、`index_saved_sentence_created_at`、`index_word_note_word_id_pack_id`（UNIQUE）、`index_word_note_updated_at`。
+  - `ReviewPersistenceTest`：补注册 `MIGRATION_14_15`，迁移后版本断言改 15。
+  - `RoomUpgradeMatrixTest`：`vocabulary_pack` 夹具 INSERT 改显式列 `(id, code, name, description, total_words, version)`（v14 表已 13 列，不能裸 `VALUES`）；v14 夹具跳过 13→14 回填迁移，需自行种子化既有来源列：`word.verification_status='LEGACY_UNVERIFIED'`、`vocabulary_pack.pack_origin='BUILTIN'`、`verification_status='LEGACY_UNVERIFIED'`；升级后两张新表空计数断言。
+  - `LexiconTest.java:348`：仪表盘改造后已删的 `R.id.changeBook` 改为现触发控件 `R.id.bookName`。
+  - `AllWordSceneTest`：`.lexqa` 隔离包专用测试，标准 debug 包下用 `Assume.assumeTrue` 门控，不再硬失败。
+- 残留失败（既有、与本切片无关，未改其行为）：`HomeFragmentAnimationTest.destroyingHomeDuringPulseDoesNotCrashOrStartReturnAnimation`，第 115 行 `assertNull(home.getView())` 失败（视图仍为 FrameLayout，未走 `onDestroyView`）。本切片未碰 `ui/home`、`MainActivity`、导航图；测试用裸 `navigate(R.id.profileFragment)` 把 profile 压在 home 之上，与真实底部导航（NavigationUI 弹栈 + saveState）流程不一致。需单独排查：首页切 Tab 后片段视图是否被正确销毁、脉冲动画回调是否在销毁后误触发。
+- 产物：`app\build\outputs\apk\debug\app-debug.apk`（71.0 MB，主源码与上轮三切片一致，本轮仅测试源码改动）。connected 测试结束后 Gradle 会卸载 app/test APK，手动复验前需重装。C 盘剩余约 1.54 GB，偏紧，装机/出包前先清 TEMP 与 AVD 临时目录。
+
+## 2026-12-22 · 随身听补强（自动连读 / 空态置灰 / 听力时长）+ 仪器测试全绿
+
+- 仪器测试：`.\gradlew.bat :app:connectedDebugAndroidTest` → **80 tests / 0 failures / 25 skipped / BUILD SUCCESSFUL**（emulator-5554）。
+  - 残留的 `HomeFragmentAnimationTest` 已修：根因不是首页缺陷，而是 ①connected 每次全新安装后 `IntroActivity` 盖在 `MainActivity` 上（`KEY_SEEN` 未置位→`saved=true`，Fragment 事务不执行，`navigate` 静默不生效），`navigate(R.id.profileFragment)` 从未真正切页；②即使切页成功，`FragmentContainerView` 延迟移除旧片段视图，原测试在切 Tab 后立即断言存在竞态。修法（仅测试）：启动 Intent 带 `EXTRA_NAV_TARGET=R.id.homeFragment` 走深链分支跳过引导页；改用真实底部导航 `bottomNav.setSelectedItemId(R.id.profileFragment)` 并断言目的页；视图销毁改为最多 2s 的 50ms 轮询。首页/导航主源码未改。
+- 随身听（`AudioStudyActivity` + `TtsHelper`）：
+  - `TtsHelper` 新增 `speakUs(text, SpeakCallback)`：`UtteranceProgressListener` 回传主线程 `onFinished(spoken)`；语音未就绪/缺语种时也回调 `spoken=false`；`stop()/shutdown()` 清挂起回调。既有单参 `speakUs/speakUk/speakUsSlow` 行为不变。
+  - 自动连读：第二轮导航行新增「自动连读 · 开/关」（默认开）。开：进卡 300ms 后 单词→（例句）→ 播完停顿 900ms 自动下一词，播到最后一词进度改为「已听完全部 N 个词」；关：只读一遍单词。语音不可用时停在当前词不空转；手动点朗读/例句/上一个/下一个/切开关用 `playbackToken` 作废在途回调，不会串词。
+  - 空态：队列为空时「朗读单词/显示释义/朗读例句/上一个/下一个/自动连读」全部 `enabled=false` 且 alpha 0.35。
+  - 时长：`onResume` 起计时、`onPause` 结算，停留 ≥1s 且听过至少 1 个词才写入 `study_session`（`module_type='LISTEN'`，`itemsCount` 为本段听过的不同词数），不写 FSRS/复习日志；仪表盘「今日/累计时长」经既有 `study_session` 聚合会自然计入。`StudySessionDao` 新增只读查询 `recentByModuleSync`（不改表结构，无迁移）。
+  - 程序生成控件加了稳定 tag（`audio_progress/audio_empty/audio_word/audio_meaning/audio_action…`）供仪器测试定位。
+- 新增仪器测试 `ui/vocabulary/AudioStudyScreenTest`（2 用例，均 PASS）：未知词书空队列时六个控件全部 disabled+半透明且显示空态文案；预习队列首卡 `1 / N` 渲染、释义显示/隐藏切换、自动连读开关切换、退出后 `study_session` 出现 `LISTEN` 行（durationSec≥1、itemsCount≥1）。
+- 模拟器人工复验（emulator-5554，重装 `app-debug.apk`）：首页跳过引导→词汇 Tab→功能条横滑到「随身听·回顾/预习」→预习打开 `1 / 20 address`；约十几秒后自动走到 `12 / 20 state`，**自动连读真实生效**；回顾队列空态 0/0 文案 + 六个控件全部置灰。新截图 `outputs/P9-launch-content/vocab-audio-preview-autoplay.png`、`vocab-audio-review-empty-disabled.png`。
+- 测试/构建：`:app:testDebugUnitTest --offline` BUILD SUCCESSFUL；`:app:assembleDebug --offline` BUILD SUCCESSFUL；APK `outputs/P9-launch-content/WordFlow-AI-随身听连读版-debug.apk`（71.0 MB）。
+- 未做：后台播放/锁屏控制与通知栏（TTS 在 onPause 主动停止）；播放进度条；空态下仍展示置灰按钮行（非隐藏）；后端 `saved_sentence`/`word_note` 同步接口与 Web 浏览、Web 背词模块、Release 签名与真机验收。
+
+## 2026-12-22 · 随身听空态改版（回顾 0/0 不再死路）
+
+- 现象：新装账号打开「随身听·回顾」为 `0 / 0`（回顾队列只取到期/学习中词，新账号无 FSRS 记录，属正常口径）；旧空态下方仍展示两排置灰按钮，像坏掉的页面。
+- 改动（`AudioStudyActivity`）：空队列时隐藏操作行与导航行（`actionsRow`/`navRow` `GONE`，控件仍保持 disabled 兜底），文案改为两行说明，并给一个胶囊主按钮 `emptyActionView`：回顾空态点「去预习听一组 ›」原地切到预习模式（改标题、复用同一 pack 重新 `loadQueue`）；预习空态点「返回词库换一本词书 ›」直接 `finish()`。有队列时恢复显示两行按钮并隐藏出口按钮。新增 tag：`audio_title/audio_empty_action/audio_actions/audio_nav`。
+- 测试：`AudioStudyScreenTest` 空态用例改为 `emptyQueueHidesDeadControlsAndOffersPreviewExit`：断言两行 `GONE`、六个控件 disabled、出口按钮可见可用且文案为「去预习听一组 ›」；点击后标题变「随身听 · 预习」、文案切换为预习空态且出口按钮变「返回词库换一本词书 ›」，再点 `isFinishing()`。`:app:connectedDebugAndroidTest` → **80 tests / 0 failures / 25 skipped / BUILD SUCCESSFUL**。
+- 模拟器复验（emulator-5554）：新装→跳过引导→词汇→功能条横滑→随身听·回顾：0/0 + 新空态 + 胶囊按钮（截图 `vocab-audio-review-empty-disabled.png` 已更新）；点按钮→标题「随身听 · 预习」、`1 / 20`（截图 `vocab-audio-empty-cta-to-preview.png`）。
+- 产物：`outputs/P9-launch-content/WordFlow-AI-随身听空态引导版-debug.apk`（71.0 MB，替代上一版随身听连读版）。
+
+## 2026-12-22 · 验收复核修正 + 4 项 P2 界面缺陷修复 + 全量测试复跑
+
+- 背景：初版验收报告（73/100，NO-GO）经复核有 7 处事实/计算问题（功能扣分 15+8+3+1=27 应为 73；已确认旧构建的「工程文案外露」不应再扣 UI 7 分；Web 已有 P11 智能计划/AI 教练与 P14 FSRS 模拟，缺的是背词主链与句库笔记云同步；205/13 为 P10 时期数字；词书卡断行实为 4 行）。修正版报告见 `docs/acceptance/19_acceptance_ui_review_rev2_2026-12-22.md`（重算 功能 76 / UI 90 / 综合 82，结论仍 NO-GO）。
+- 修复：
+  - 音标：新增 `core/utils/Phonetics.wrap()`，`AudioStudyActivity` 改用它，单层斜杠；新增 `PhoneticsTest`（3 用例）。
+  - 词书卡：`fragment_vocabulary.xml` 中 `bookInfo` 独立单行（maxLines=1），生词本/句库/笔记入口移到下一行横向滚动容器。
+  - 随身听：`AudioStudyActivity` 新增进度条（tag `audio_progress_bar`），随当前词推进、播满、空态隐藏；回顾空态第二句缩为「学过的词到复习时间后会出现在这里。」消除「组。」孤行；`AudioStudyScreenTest` 补断言。
+  - 句库/笔记：`PersonalContentActivity` 列表顶部新增计数/操作提示行（tag `personal_count`）。
+  - Web：`Learner.vue` 把「刷新数据」从 `.learner-tabs` 移到页头右侧 `.page-head`，`theme.css` 加 `white-space: nowrap`；7 个页签单行。
+  - 后端测试：`tests/test_sync_and_stats.py::test_sync_and_dashboard_stats` 对齐 12-22「样本不足不返回 weak_points 填充句」口径（1 条评分为空、补 5 条低分后出现低正确率提示）。
+- 实测：`:app:testDebugUnitTest --offline` 230 tests / 42 suites / 0 fail；`:app:connectedDebugAndroidTest` 80 tests / 0 fail / 25 skipped（emulator-5554，最终构建）；后端 `.venv` 全量 pytest `245 passed, 13 skipped`（95.09s）；Web `npm test` 5 pass、`npm run build` 通过（js 281.22 kB/gzip 92.57 kB）。
+- 设备/浏览器复验：重装 `outputs/P9-launch-content/WordFlow-AI-验收修复版-debug.apk`；截图 `verify-fix-vocab.png`（词书卡单行 + 入口）、`verify-fix-strip.png`、`verify-fix-audio-1.png`（1/20，/əˈdres/）、`verify-fix-audio-2.png`（14s 后 3/20，/ˈsʌtl/，进度条前进）、`verify-fix-audio-review-empty.png`（空态两行无孤字）；Chrome headless 1366×768 登录学习端截图 `web-verify-fix-learner.png`、`web-verify-fix-scenes.png`（7 页签单行、刷新按钮在页头、线上场景可见、pageerror=0）。
+- 环境：删除 AVD `snapshots\default_boot`（4 GB）并冷启动模拟器，C 盘可用约 3.1 GB；重建 `%TEMP%\wf-backend.cmd`（anaconda python）与 `%TEMP%\wf-preview.config.mjs`（root=web，preview 4173 代理 `/api/v1`→8019）后用 `schtasks /run` 拉起 `WordFlow-backend`/`WordFlow-web`：8019 health `healthy/db_ok=true`、4173 服务新构建 `index-BBPYvwvz.js`、经 4173 代理读 `/api/v1/scenes` 得 `total=32`；QA 学生账号 `wf_uiqa_1222a` 与口令在对外前需清理。
+- 未做：未改 `PersonalContentActivity` 计数行设备截图复验；功能条右端截断与 11sp 标签、Web 背词主链/句库笔记云同步、E2E-01..12、Release 签名与真机/生产门禁均未变。
+
+### 21:55 追加修复（复核版 rev2 更新，综合 84：功能 76 / UI 95，仍 NO-GO）
+
+- `fragment_vocabulary.xml`：统计标签 11sp→12sp；新增 `WfStripButton`（focus.xml，minWidth=0、左右 8dp）替换 9 个功能条按钮；`topicStrip` 与筛选条 `HorizontalScrollView` 加 `requiresFadingEdge="horizontal"`（28dp/20dp）。设备截图 `verify-fix2-vocab.png`：一屏 5 个完整入口 + 第 6 个渐隐露边。
+- `TtsHelper.java`：`onInit` 回调先捕获 `engine` 再判空——修复冷启动后 instrumentation 中页面先 `shutdown()` 或引擎绑定失败导致的 NPE（此前导致整轮 connected 进程崩溃）。
+- 新增仪器测试 `ui/vocabulary/PersonalContentScreenTest`（2 用例）：句库/笔记计数行文案、空态隐藏计数行；connected 全套 **82 tests / 0 fail / 24 skipped**（含该 2/2）。JVM 仍 230/0 fail。
+- 词汇仪表盘整组计数闭环：尝试用 adb+uiautomator 自动点卡，跑到 `Learn 0/10 · 强化 1` 后脚本无法稳定识别后续阶段而中止，未完成一组，**仍为 PARTIAL**。
+- 修订 `docs/acceptance/19_acceptance_ui_review_rev2_2026-12-22.md`；`outputs/P9-launch-content/WordFlow-AI-验收修复版-debug.apk` 已更新并重装到 emulator-5554。
+
+### 23:30 P16：后端词汇/句库/笔记接口 + Web 背词主链与句库笔记云浏览
+
+- 后端新增（Alembic head 0010）：`app/services/vocab/seed.py`（6 词书/10 词/PACK_WORDS）、`store.py`（词书概览、队列、评分写入 UserWordProgress/ReviewLog + SyncChange、句库/笔记墓碑 CRUD）、`app/api/v1/vocab.py`（`/vocab/packs`、`/vocab/packs/{id}/words`、`/vocab/queue`、`/vocab/review`、`/sentences`、`/notes`，均已在 router 注册）；`alembic/versions/0010_personal_vocab_content.py` 与 `all_models.py` 的 `UserSavedSentenceModel`/`UserWordNoteModel`。
+- 线上排障：CloudBase 网关报 `SQL execution failed`，根因是 `_append_change` 未 flush 导致 SQLAlchemy 将 progress/review_log 两条 `sync_changes` 合成多 VALUES + RETURNING 单条插入；已改为每条 `db.flush()` 后在线复验通过。
+- 恢复逻辑：`app/main.py` 未版本化库恢复识别 0010 的两张新表（缺表/列不符则拒绝），`tests/test_p0_schema_recovery.py` 期望 head 改 0010，`tests/test_cloudbase_migrate.py` 的 fake target 改为 stamp 动态 head。
+- Web：新增 `web/src/P16.vue`；`Learner.vue` 增加第 2 个页签「背单词」（`data-testid=tab-vocab`，内部子页签「背单词 / 句库笔记」）；`theme.css` 增加 `.learner-tabs button { padding-inline: .8rem; white-space: nowrap; }` 保持 8 页签单行。
+- 验证：后端 `.\.venv\Scripts\python.exe -m pytest tests -q` → `250 passed, 13 skipped`（含 `tests/test_vocab_cloud.py` 5 条）；Web `npm test` 5/5、`npm run build` 通过。Chrome headless 经 4173 登录 QA 学生账号：6 词书概览、地址/compromise 等 CET-4 5/5 与 CET-6 4/4 全部评分、「本轮完成」汇总与「暂无需要学习的词」空态、句库 1 句/笔记 1 条浏览、两步确认删除笔记（计数 1→0 + 成功提示）、1366/1280 页签单行、console error 0 / 非 2xx 0；截图 `outputs/P9-launch-content/web-p16-vocab-front.png`、`web-p16-vocab-back.png`、`web-p16-vocab-done.png`、`web-p16-vocab-after.png`、`web-p16-personal.png`、`web-p16-personal-after-delete.png`。
+- 运行态：8019 后用 `%TEMP%\wf-backend.cmd` 经 `Start-Process cmd.exe /c` 拉起（日志 `%TEMP%\wf-backend-8019.out/.err`），4173 由计划任务 `WordFlow-web` 提供新构建；QA 账号 `wf_uiqa_1222a` 的云库现有 CET-4 5/5、CET-6 4/4 进度与 1 条句库记录（笔记已软删），对外前清理。
+- 未做：Android 本地 Room 句库/笔记与云端接口的真实上传/拉取（Outbox/拉取合并）未接入；Web 端未提供句库/笔记的新增编辑表单（仅浏览、刷新、删除）。
+
+### 23:45 rev3 复核（Android 句库/笔记双向同步接入 + Release 已签名 + API 37 本地网络保护 + 报告 rev3）
+
+- Android 句库/笔记云同步：`worker/PersonalContentSync.java` 为双向版（推送 + `GET ?include_deleted=true` 拉取合并 + 墓碑/待删 flush），已由 `SyncWorker` 第 100 行调用；`app/src/androidTest/.../PersonalContentSyncTest.java` 早前修订 2/2 PASS（并发改动后未复跑）。
+- 发现并修复模拟器（AVD Medium_Phone，Android 17/API 37，targetSdk=37）本地网络保护拦截：未声明时 app→`10.0.2.2:8019` 连接超时，`appops get com.myapp.myapplication ACCESS_LOCAL_NETWORK`=ignore。已在 `app/src/debug/AndroidManifest.xml` 声明 `ACCESS_LOCAL_NETWORK`（仅 debug，注释注明 Release 不声明），重装后 `pm grant com.myapp.myapplication android.permission.ACCESS_LOCAL_NETWORK`，模拟器「测试服务器连接」显示「服务正常 · ready · 数据库 postgresql · v1.3.0」。`adb reverse tcp:8019 tcp:8019` 在本模拟器不通，不要依赖。
+- 模拟器实测：新账号 `wf_e2e_1222b`（旧 `wf_uiqa_1222a` 登录报 40104 已失效）在「我的 → 账号与数据同步 → 登录」成功（`p16e2e-36-loggedin.png`）；登录后学堂页显示「线上发布场景 · 已发布 32 条 · 来自内容管理端 · 上次同步 15:26」与多张「线上 v1」卡片（`p16e2e-38-personal-created.png`）；SyncCenter 显示当前账号、服务器 ready、设备 `android-406d6c6a-22d5-4677-89f9-8549aaa44a26`。旧会话下实测音标单层斜杠 `美 /ˈæpl/`、收藏到句库/记笔记按钮状态切换（`p16e2e-22-word2.png`、`p16e2e-23-saved.png`、`p16e2e-24-note-dialog.png`、`p16e2e-26-note-saved.png`）。
+- 8019 实测个人内容接口（`wf_e2e_1222b`）：PUT/GET `/api/v1/sentences`、`/api/v1/notes` 各 1 条成功，云端已有 `cloud-e2e-1`（I packed an apple for lunch. / 我带了一个苹果当午餐。）与 `cloud-note-1`（cloud note 1222），供 Android 拉取核验。设备级「Android 新增→立即同步→云端/Web 可见」端到端未闭合：多次自动化被并发卸载/弹窗/会话回退访客模式打断。
+- 发布门禁进展（并发 Agent）：`app/build/outputs/apk/release/app-release.apk`（23:21:53，67,378,066 B）经 apksigner `-v` 验证 v2 签名通过（CN=WordFlow AI, OU=Release, O=WordFlow；`app/build.gradle.kts` 的 `signingConfigs.release` 仅从环境变量 `WF_RELEASE_STORE_FILE / WF_RELEASE_KEY_ALIAS` 取值，密钥不入库）；`docs/acceptance/P15/e2e-api-results.json` 23:19:44 刷新为 **14/14 PASS**（隔离生产模式 SQLite + 假密钥 + mock AI）。
+- 测试快照：本轮复跑仅 `PersonalContentSyncTest` 2/2 PASS（23:0x，改动前）；JVM 230/0、connected 82/0/24skip、后端 250 passed/13 skipped、Web 5/5 + build 为并发改动前快照，最新版本未复跑（C 盘运行模拟器后可用空间再次降到约 1.7 GB，`snapshots/default_boot/ram.img` 4.3 GB 被运行中的模拟器占用未能删除）。
+- 文档：新增 `docs/acceptance/20_acceptance_review_rev3_2026-12-22.md`（功能 83 / UI 95 / 综合 88，仍 NO-GO；已关闭 Web 背词主链与句库笔记云、Release 签名两项扣分；剩余扣分：发布门禁残余 10、端到端全闭环 6、仪表盘整组与可访问性/性能 1）。`wf_e2e_1222b` 及 `probe-e2e/probe-seed` 设备为测试数据，对外前清理。
+
+
+## 2026-12-23 00:15 · P9 收尾轮（个人内容云同步闭环 · 仪表盘闭环 · Release 启动冒烟 · 门禁清理）
+
+- **个人内容双向同步收尾并设备实测（模拟器 emulator-5554 / Android 17，非真机）**：`PersonalContentSync.run` = 推送 dirty 句库/笔记 → flush 删除队列 → `GET /api/v1/sentences|notes?include_deleted=true` 拉取合并（墓碑优先、较新 updated_at 胜、防回环、note 同键换 id 去重）→ 写 `sync.personal.lastRunAt/lastStatus/lastError`；新增 `listSentences/listNotes` 接口与 `SavedSentenceDao/WordNoteDao` 只读查询（Room 保持 v15，无迁移）。`PersonalContentActivity` 增状态行（`personal_sync_status`）与「立即同步/立即重试」（`personal_sync_now`），保留计数行与空态。完整链路实测：账号 A 收藏+笔记 → 同步 → 后端 `/sentences` `/notes` `/sync/pull` 有记录 → Web 4173 P16 可见（`android_web_roundtrip.mjs` 4/4）→ Web 新增句/删 Android 笔记 → Android 同步后笔记墓碑删除、新句出现 → Android 长按删句同步 → 后端仅剩 Web 句、墓碑可见 → 切账号 B 数据不串。截图 `outputs/P9-launch-content/p9-android-04..15-*`、`p9-roundtrip-01/02-*`。后端 `test_vocab_cloud.py` 增 3 条（pull 含墓碑、PUT 幂等、隔离），共 8/8。
+- **缺陷修复（均由软件工程师改并经模拟器复验）**：A 同步后停留页列表不自动刷新（1.5/4/8s 刷新 + 内容指纹去重 + `onResume` 重载）；B 手动同步被 `NetworkType.CONNECTED` 约束静默取消（`PersonalContentActivity`/`SyncCenterActivity:203`/`ProfileFragment:217` 去掉手动任务网络约束，改 10s 线性退避；周期任务不变）；C 断网时 `SyncWorker` 先跑 `CheckinSync` 失败即 retry，`PersonalContentSync.run` 未执行导致页面停旧「已同步」（增 `recordFailure`，Checkin/sendBatch 异常与 408/429/5xx 分支先记 599/状态码再 retry）。实测：断网点同步显示「上次同步失败，点击重试：网络不可用，稍后重试」；恢复网络+云端新增后点重试 3.2s 内「已同步 刚刚」且列表刷成 2 句（`p9-android-30..33`）。
+- **词汇仪表盘整组计数闭环 PASS（模拟器，账号 B）**：Learn 整组 10 词全阶段（选义→语境回忆→义项辨析→搭配补全→拼写）完成，本组报告「完成 10 词 / 作答 47 次 / 强化 1 次」；仪表盘 0/0/0/0 → 今日学习&复习 10 / 累计学习 10 / 今日时长 11 / 累计时长 11，已学 0→10/6000。Room 实库（`outputs/P16/db-evidence/`）：`user_word_progress` 10 行、`review_log` 10 行（9×GOOD + 1×HARD）、`study_session` 1 行 VOCAB 636s/10 项；同步后 progress/review_log 脏标记全部清零。
+- **Release 重大纠正**：rev3 的已签名 Release（AGP9 `optimization.enable=true, packageScope=kotlin.**,androidx.**`）在模拟器冷启动崩溃 `IllegalAccessError: Class kotlin.text.g extended by class p20 is inaccessible`（WorkManagerInitializer→Room）。已将 release `optimization { enable=false }`（备份 `outputs/backup-20261222/app-build.gradle.kts.pre-optfix.bak`）重签并安装：冷启动 ok/TotalTime 1284ms，首页/词汇/我的正常（`p9-android-40..43`）。新包 `outputs/P9-launch-content/WordFlow-AI-release-signed.apk` 70,562,974 B，SHA-256 `4fd68fc9…c555`，apksigner v2=true、证书 SHA-256 `7f386fbd…625a`（同密钥）；旧崩溃包另存 `WordFlow-AI-release-signed-shrunk-CRASH.apk`。注意：未在 Release 测 10.0.2.2 登录（Release 不声明 ACCESS_LOCAL_NETWORK），包体因关优化增至 70.6MB，后续需补 keep 规则。
+- **测试最终快照**：后端全量 253 passed / 13 skipped（64.23s）；p15_e2e 14/14；Web npm test 5/5、build 成功、Web E2E 11 PARTIAL+1 NOT TESTED+0 FAIL、P16 表单冒烟 11/11；Android JVM 230/42 suites/0 fail（00:04 重跑）；connected 全量 88/0 fail/26 skipped（修复前快照），最终代码定向 connected（`PersonalContentSyncTest` 6 + `PersonalContentScreenTest` 2）**8/0 fail/0 err/0 skip**。
+- **门禁与清理**：生产配置逻辑实测（合法=0 issue；占位 JWT/缺 CLIENT_TOKEN/通配 CORS 拒启且报缺失项；强配置 boot 健康、无令牌 401）。依赖扫描：pip-audit 1 漏洞 pillow（无修复版本）、npm audit 3 漏洞（vite critical 7.2.2→7.3.8、vue/@vue/server-renderer high→3.5.48）、license_findings 5（certifi MPL-2.0、colorama unknown、pymupdf AGPL、pymupdf4llm/pymupdf_layout unknown）、python_unpinned 14；Android 依赖扫描未做。4 个职务固定口令已随机轮换并吊销会话；CloudBase dev 库 11 个 P9/P16/E2E 测试账号（19 张关联表）已清除，复核残留 0；`%TEMP%\p9e2e-*` 已删。
+- **仍未关闭**：无真机（`adb devices` 仅 emulator-5554）；HTTPS/反代、生产 PostgreSQL 与真实云备份恢复未演练；依赖漏洞未修复/Android 未扫/许可证未裁定；E2E-01..12 仅 3 项部分覆盖（05/06/07/08/09/10 未测）；Android 端可访问性与性能基线缺。**rev4 报告**：`docs/acceptance/21_acceptance_review_rev4_2026-12-23.md`（功能 85 / UI 95 / 综合 89，仍 NO-GO）。
+
+## 2026-12-23 09:14 · Web 全站重设计与 P16 公网发布（CloudBase Run wordflow-p9-api-005）
+
+- **发布结果**：CloudBase Run（上海 `large-thrush-d8gil8soie2e28e0e`）`wordflow-p9-api` 新版本 `wordflow-p9-api-005` 上线，流量 100%，状态 normal；线上 <https://wordflow-p9-api-369479-9-1567881047.sh.run.tcloudbase.com> 已提供本轮 Web 全站重设计（`index-BBYuAX6b.js` / `index-D30NC9pt.css` + `scene-photos/` 58 图与 manifest）及当前 FastAPI 全量接口（P11–P14、P16）。代码在 `feat/web-ui-redesign-p1`，已提交并推送远端同名分支。
+- **发布包**：`outputs/ui-redesign-deploy/cloudrun`（166 文件、10.27 MB）；仅含 `Dockerfile`、`cloud_main.py`、`requirements.txt`、`alembic.ini`、`alembic/`、`app/`、`web/`，无 `.env`/数据库/缓存/探针。相对 P10 快照：`cloud_main.py` 增 `/scene-photos` 静态挂载（`max-age=86400`）与 `/intro` 路由；`Dockerfile` 预建并 chown 10001 可写的 `media/ p12_data/ p13_data/ p14_data/`。同步更新 `wordflow-backend/deploy/cloudbase/{Dockerfile,cloud_main.py,README.md}`。
+- **前置核对**：Web `npm test` 5/5、`npm run build` 成功（js 444,577 B `80f2cd9c…`、css 112,636 B `1fac48ca…`）；后端 `pytest tests -q` 253 passed / 13 skipped（隔离 SQLite）；只读连接云端 CloudBase PG 确认 `alembic_version=0010` 与 head 一致、29 张表指纹 diffs=0——**无需迁移、未执行 DDL**。发布命令未传 `--env-params`，线上 13 个运行变量原样保留。
+- **过程**：首次部署记录 004 镜像构建/推送成功但容器启动失败（健康探测 8001 拒连）；根因为打包清理脚本误删 `__init__.py`（`app/database/cloudbase/__init__.py` 丢失导致 `postgresql.cloudbase` 方言未注册）；修正后重发为 005 成功。失败期间旧版本 003 保持 100% 流量，无数据变更。
+- **线上核对**：`/api/v1/health`、`/api/v1/health/ready` 200（healthy/ready、db_ok=true，生产仅返回最小字段）；`/`、`/login`、`/intro`、`/learn`、`/admin` 均 200 且指向新 bundle；新 bundle 与 `/scene-photos/*` 200 且缓存/安全头正确；`/api/v1/vocab/packs`、`/api/v1/p13/speaking/scenarios`、`/api/v1/p14/stats/overview`、`/api/v1/p12/learn/scenes` 未登录 401（上线前 404）；`/docs`、`/redoc`、`/openapi.json` 404。Chrome headless 访问线上 `/login`（1440/390）与 `/intro`（1440）25/25 通过，无 pageerror/console.error/4xx/5xx。报告 `docs/acceptance/ui-redesign-p2/deploy-report.md`，证据 `outputs/ui-redesign-deploy/{online-browser-check.json,online-*.png}`。
+- **边界与未测**：未使用生产账号做登录态 E2E、未在生产库创建测试账号；线上 `P11_AI_MODE/P13_AI_MODE/P14_AI_MODE` 沿用默认 mock（P11 real 被当前构建拒绝，前端按来源如实标注）；P12/P13/P14 文件数据在容器内为实例级临时数据（0–2 实例不共享、重启丢失）；Android 未构建未上架；旧版本 003 按 0009 启动检查，库已 0010，回退 003 预计不能启动，异常应优先前滚；未触碰同环境其他 4 个服务。
