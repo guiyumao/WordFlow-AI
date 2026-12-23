@@ -4,11 +4,11 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginBottom="8dp"
-    android:background="@drawable/bg_glass_card"
+    android:background="@drawable/bg_card_modern"
+    android:elevation="1dp"
     android:gravity="center_vertical"
     android:orientation="horizontal"
-    android:padding="12dp"
-    android:tag="wf_glass">
+    android:padding="12dp">
 
     <FrameLayout
         android:id="@+id/preview_swatch"

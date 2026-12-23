@@ -5,5 +5,125 @@
         <item name="android:minHeight">48dp</item>
         <item name="android:textColor">?attr/wfAccent</item>
         <item name="android:textAllCaps">false</item>
+        <item name="cornerRadius">16dp</item>
+    </style>
+
+    <!-- 首页/学习页通用：主色胶囊按钮（MaterialButton，避免 MaterialButton 替换自定义背景） -->
+    <style name="WfPrimaryPill" parent="Widget.Material3.Button">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:textColor">?attr/wfOnPrimary</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textStyle">bold</item>
+        <item name="backgroundTint">?attr/wfPrimary</item>
+        <item name="cornerRadius">999dp</item>
+        <item name="android:paddingStart">20dp</item>
+        <item name="android:paddingEnd">20dp</item>
+    </style>
+
+    <!-- 渐变主卡内的白色主按钮：在绿色渐变上保持最高视觉权重 -->
+    <style name="WfOnHeroPill" parent="Widget.Material3.Button">
+        <item name="android:layout_width">match_parent</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">50dp</item>
+        <item name="android:textColor">?attr/wfPrimary</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">16sp</item>
+        <item name="backgroundTint">?attr/wfSurface</item>
+        <item name="cornerRadius">999dp</item>
+    </style>
+
+    <!-- 小号浅色胶囊按钮（横幅右侧等） -->
+    <style name="WfMiniPill" parent="Widget.Material3.Button">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">38dp</item>
+        <item name="android:minWidth">0dp</item>
+        <item name="android:insetTop">0dp</item>
+        <item name="android:insetBottom">0dp</item>
+        <item name="android:paddingStart">14dp</item>
+        <item name="android:paddingEnd">14dp</item>
+        <item name="android:textColor">?attr/wfOnPrimary</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">13sp</item>
+        <item name="backgroundTint">?attr/wfPrimary</item>
+        <item name="cornerRadius">999dp</item>
+    </style>
+
+    <!-- 首页/学习页通用：柔和底色胶囊按钮 -->
+    <style name="WfSoftPill" parent="Widget.Material3.Button">
+        <item name="android:layout_width">wrap_content</item>
+        <item name="android:layout_height">wrap_content</item>
+        <item name="android:minHeight">44dp</item>
+        <item name="android:textColor">?attr/wfAccent</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textStyle">bold</item>
+        <item name="backgroundTint">?attr/wfAccentSoft</item>
+        <item name="cornerRadius">999dp</item>
+        <item name="android:paddingStart">16dp</item>
+        <item name="android:paddingEnd">16dp</item>
+    </style>
+
+    <!-- 真题页练习方式：柔和底圆角大按钮 -->
+    <style name="WfModeTile" parent="Widget.Material3.Button">
+        <item name="android:minHeight">58dp</item>
+        <item name="android:textColor">?attr/wfTextPrimary</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">13sp</item>
+        <item name="backgroundTint">?attr/wfAccentSoft</item>
+        <item name="cornerRadius">18dp</item>
+    </style>
+
+    <!-- 页面顶部主行动大卡（如场景记忆入口） -->
+    <style name="WfHeroButton" parent="Widget.Material3.Button">
+        <item name="android:minHeight">84dp</item>
+        <item name="android:textColor">?attr/wfOnPrimary</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textSize">16sp</item>
+        <item name="backgroundTint">?attr/wfPrimary</item>
+        <item name="cornerRadius">22dp</item>
+    </style>
+
+    <!-- FSRS 四档评分按钮：圆角描边、双行文字 -->
+    <style name="WfRateButton" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:minHeight">56dp</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:textSize">11sp</item>
+        <item name="cornerRadius">14dp</item>
+    </style>
+
+    <style name="WfCardTitle">
+        <item name="android:textColor">?attr/wfTextPrimary</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <style name="WfCardCopy">
+        <item name="android:textColor">?attr/wfTextSecondary</item>
+        <item name="android:textSize">12sp</item>
+    </style>
+
+    <style name="WfBigNumber">
+        <item name="android:textColor">?attr/wfTextPrimary</item>
+        <item name="android:textSize">26sp</item>
+        <item name="android:textStyle">bold</item>
+    </style>
+
+    <!-- 底部导航选中胶囊指示器 -->
+    <style name="WfNavIndicator" parent="Widget.Material3.BottomNavigationView.ActiveIndicator">
+        <item name="android:width">56dp</item>
+        <item name="android:height">30dp</item>
+        <item name="android:color">?attr/wfAccentSoft</item>
+        <item name="shapeAppearance">@style/WfNavIndicatorShape</item>
+    </style>
+
+    <style name="WfNavIndicatorShape" parent="">
+        <item name="cornerFamily">rounded</item>
+        <item name="cornerSize">50%</item>
     </style>
 </resources>

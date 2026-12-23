@@ -85,13 +85,16 @@ public class ExamFragment extends Fragment {
             public PaperVH onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
                 LinearLayout card = new LinearLayout(parent.getContext());
                 card.setOrientation(LinearLayout.VERTICAL);
-                card.setBackgroundColor(themeColor(R.attr.wfSurfaceGlass));
-                int pad = getResources().getDimensionPixelSize(R.dimen.wf_space_md);
-                card.setPadding(pad, pad+pad/3, pad, pad+pad/3);
+                card.setBackgroundResource(com.myapp.myapplication.R.drawable.bg_card_modern);
+                card.setElevation(com.myapp.myapplication.core.theme.ThemeManager.dp(requireContext(), 1));
+                int pad = getResources().getDimensionPixelSize(R.dimen.wf_space_lg);
+                card.setPadding(pad, pad - pad/4, pad, pad - pad/4);
+                card.setClickable(true);
+                card.setFocusable(true);
                 RecyclerView.LayoutParams lp = new RecyclerView.LayoutParams(
                         ViewGroup.LayoutParams.MATCH_PARENT, ViewGroup.LayoutParams.WRAP_CONTENT
                 );
-                lp.bottomMargin = 1;
+                lp.bottomMargin = com.myapp.myapplication.core.theme.ThemeManager.dp(requireContext(), 10);
                 card.setLayoutParams(lp);
                 return new PaperVH(card);
             }
@@ -290,15 +293,16 @@ public class ExamFragment extends Fragment {
             super(root);
             tvBadge = new TextView(root.getContext());
             tvBadge.setTextColor(themeColor(R.attr.wfAccent));
-            tvBadge.setTextSize(13f);
+            tvBadge.setTextSize(12f);
+            tvBadge.setTypeface(android.graphics.Typeface.DEFAULT_BOLD);
             root.addView(tvBadge);
 
             tvTitle = new TextView(root.getContext());
             tvTitle.setTextColor(themeColor(R.attr.wfTextPrimary));
             tvTitle.setTextSize(17f);
             tvTitle.setTypeface(android.graphics.Typeface.create("sans-serif-medium",android.graphics.Typeface.NORMAL));
-            int gap=getResources().getDimensionPixelSize(R.dimen.wf_space_sm);
-            tvTitle.setPadding(0,gap,0,gap);
+            int gap=getResources().getDimensionPixelSize(R.dimen.wf_space_xs);
+            tvTitle.setPadding(0,gap+2,gap+2,gap);
             root.addView(tvTitle);
 
             tvMeta = new TextView(root.getContext());

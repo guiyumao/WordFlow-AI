@@ -67,10 +67,10 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/wf_space_md"
-                android:background="@drawable/bg_glass_card"
+                android:background="@drawable/bg_card_modern"
+                android:elevation="2dp"
                 android:orientation="vertical"
-                android:padding="@dimen/wf_space_md"
-                android:tag="wf_glass">
+                android:padding="@dimen/wf_space_md">
 
                 <TextView
                     android:layout_width="wrap_content"
@@ -165,12 +165,11 @@
 
                 <Button
                     android:id="@+id/btn_apply_theme"
+                    style="@style/WfPrimaryPill"
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
                     android:layout_marginTop="10dp"
-                    android:background="@drawable/bg_gradient_primary"
-                    android:text="@string/theme_apply"
-                    android:textColor="?attr/wfOnPrimary" />
+                    android:text="@string/theme_apply" />
             </LinearLayout>
 
             <TextView
@@ -194,11 +193,11 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/wf_space_md"
-                android:background="@drawable/bg_glass_card"
+                android:background="@drawable/bg_card_modern"
+                android:elevation="1dp"
                 android:gravity="center_vertical"
                 android:orientation="horizontal"
-                android:padding="@dimen/wf_space_lg"
-                android:tag="wf_glass">
+                android:padding="@dimen/wf_space_lg">
 
                 <LinearLayout
                     android:layout_width="0dp"
@@ -233,10 +232,10 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="@dimen/wf_space_md"
-                android:background="@drawable/bg_glass_card"
+                android:background="@drawable/bg_card_modern"
+                android:elevation="1dp"
                 android:orientation="vertical"
-                android:padding="@dimen/wf_space_lg"
-                android:tag="wf_glass">
+                android:padding="@dimen/wf_space_lg">
 
                 <TextView
                     android:layout_width="wrap_content"

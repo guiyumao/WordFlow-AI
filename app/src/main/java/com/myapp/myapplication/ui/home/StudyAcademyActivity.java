@@ -51,6 +51,11 @@ import java.util.concurrent.Executors;
 public final class StudyAcademyActivity extends AppCompatActivity {
     private static final String EXTRA_PACK = "study_pack";
     private static final String EXTRA_SEARCH = "study_search_on_open";
+    private static final String SEARCH_PREFS = "study_search_history";
+    private static final String KEY_HISTORY = "history";
+    private static final int MAX_HISTORY = 8;
+    private final List<String> searchHistory = new ArrayList<>();
+    private android.content.SharedPreferences searchPrefs;
     private final ExecutorService imageLoader = Executors.newSingleThreadExecutor();
     private final HashMap<String, Bitmap> images = new HashMap<>();
     private final java.util.HashSet<String> loadingPhotos = new java.util.HashSet<>();
@@ -109,8 +114,13 @@ public final class StudyAcademyActivity extends AppCompatActivity {
             @Override public void onTextChanged(CharSequence s, int start, int before, int count) {}
             @Override public void afterTextChanged(Editable text) { render(text.toString()); }
         });
+        searchPrefs = getSharedPreferences(SEARCH_PREFS, MODE_PRIVATE);
+        loadHistory();
+        renderHistory();
+        binding.academyHistoryClear.setOnClickListener(v -> clearHistory());
         binding.academyQuery.setOnEditorActionListener((v, action, event) -> {
             if (action != android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH) return false;
+            recordSearch(binding.academyQuery.getText().toString());
             getSystemService(InputMethodManager.class).hideSoftInputFromWindow(v.getWindowToken(), 0);
             return true;
         });
@@ -215,8 +225,10 @@ public final class StudyAcademyActivity extends AppCompatActivity {
             row.scenePhrase.setText(lesson.phrase + " · " + safe(lesson.meaning));
             row.sceneDescription.setText(safe(lesson.first));
             row.sceneCredit.setText("线上 v" + lesson.version);
-            row.getRoot().setOnClickListener(v ->
-                    startActivity(MemoryActivity.openLesson(this, gson.toJson(lesson), pack)));
+            row.getRoot().setOnClickListener(v -> {
+                recordSearch(query);
+                startActivity(MemoryActivity.openLesson(this, gson.toJson(lesson), pack));
+            });
             row.sceneCredit.setOnClickListener(v -> new AlertDialog.Builder(this)
                     .setTitle("线上发布场景")
                     .setMessage("场景：" + safe(lesson.scene) + "\n固定搭配：" + lesson.phrase
@@ -232,6 +244,9 @@ public final class StudyAcademyActivity extends AppCompatActivity {
     private void render(String query) {
         var scenes = StudySceneCatalog.search(query);
         List<MemoryLesson> onlineVisible = filterOnline(query);
+        binding.academyHistoryPanel.setVisibility(
+                (query == null || query.trim().isEmpty()) && !searchHistory.isEmpty()
+                        ? View.VISIBLE : View.GONE);
         binding.academyCards.removeAllViews();
         binding.academyOnlineCards.removeAllViews();
         renderOnline(online, onlineVisible, query);
@@ -241,7 +256,10 @@ public final class StudyAcademyActivity extends AppCompatActivity {
             row.sceneName.setText(scene.label());
             row.scenePhrase.setText(scene.phrase());
             row.sceneDescription.setText(scene.description());
-            row.getRoot().setOnClickListener(v -> startActivity(MemoryActivity.open(this, scene.phrase(), pack)));
+            row.getRoot().setOnClickListener(v -> {
+                recordSearch(query);
+                startActivity(MemoryActivity.open(this, scene.phrase(), pack));
+            });
             row.sceneCredit.setOnClickListener(v -> new AlertDialog.Builder(this)
                     .setTitle("配图来源")
                     .setMessage(scene.credit() + "\n" + scene.license() + "\n缩略图已为卡片裁切")
@@ -281,6 +299,75 @@ public final class StudyAcademyActivity extends AppCompatActivity {
                 row.scenePhoto.setImageBitmap(bitmap);
             }
         }
+    }
+
+    /* ---------- 搜索记录：本地保存最近 8 条，清空后不再展示 ---------- */
+    private void loadHistory() {
+        searchHistory.clear();
+        try {
+            String json = searchPrefs.getString(KEY_HISTORY, "[]");
+            String[] items = gson.fromJson(json, String[].class);
+            if (items != null) {
+                for (String item : items) {
+                    String term = item == null ? "" : item.trim();
+                    if (!term.isEmpty() && !searchHistory.contains(term)) {
+                        searchHistory.add(term);
+                        if (searchHistory.size() >= MAX_HISTORY) break;
+                    }
+                }
+            }
+        } catch (RuntimeException ignored) {
+            // 损坏的历史记录直接忽略，不影响搜索
+        }
+    }
+
+    private void recordSearch(String raw) {
+        if (searchPrefs == null) return;
+        String term = raw == null ? "" : raw.trim();
+        if (term.isEmpty()) return;
+        searchHistory.remove(term);
+        searchHistory.add(0, term);
+        while (searchHistory.size() > MAX_HISTORY) {
+            searchHistory.remove(searchHistory.size() - 1);
+        }
+        searchPrefs.edit().putString(KEY_HISTORY, gson.toJson(searchHistory)).apply();
+        renderHistory();
+    }
+
+    private void clearHistory() {
+        searchHistory.clear();
+        if (searchPrefs != null) searchPrefs.edit().remove(KEY_HISTORY).apply();
+        renderHistory();
+    }
+
+    private void renderHistory() {
+        if (binding == null) return;
+        binding.academyHistoryChips.removeAllViews();
+        int accent = ThemeManager.color(this, R.attr.wfAccent);
+        for (String term : searchHistory) {
+            android.widget.TextView chip = new android.widget.TextView(this);
+            chip.setText(term);
+            chip.setTextSize(13);
+            chip.setTextColor(accent);
+            chip.setSingleLine(true);
+            chip.setBackgroundResource(R.drawable.bg_chip_wf);
+            chip.setPadding(ThemeManager.dp(this, 12), ThemeManager.dp(this, 6),
+                    ThemeManager.dp(this, 12), ThemeManager.dp(this, 6));
+            android.widget.LinearLayout.LayoutParams lp = new android.widget.LinearLayout.LayoutParams(
+                    android.view.ViewGroup.LayoutParams.WRAP_CONTENT,
+                    android.view.ViewGroup.LayoutParams.WRAP_CONTENT);
+            lp.rightMargin = ThemeManager.dp(this, 8);
+            chip.setOnClickListener(v -> {
+                binding.academyQuery.setText(term);
+                binding.academyQuery.setSelection(term.length());
+                recordSearch(term);
+            });
+            binding.academyHistoryChips.addView(chip, lp);
+        }
+        String current = binding.academyQuery.getText() == null
+                ? "" : binding.academyQuery.getText().toString().trim();
+        binding.academyHistoryPanel.setVisibility(
+                !searchHistory.isEmpty() && current.isEmpty() ? View.VISIBLE : View.GONE);
     }
 
     @Override protected void onStart() {

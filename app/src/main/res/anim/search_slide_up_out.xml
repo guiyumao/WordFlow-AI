@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 关闭下拉搜索页：向顶部滑出 -->
+<translate xmlns:android="http://schemas.android.com/apk/res/android"
+    android:duration="200"
+    android:fromYDelta="0"
+    android:toYDelta="-12%p"
+    android:interpolator="@android:anim/accelerate_interpolator" />

@@ -33,7 +33,7 @@
         <TextView android:id="@+id/status" style="@style/MemoryText" android:textColor="?attr/wfWarning"
             android:accessibilityLiveRegion="polite" android:visibility="gone"/>
         <LinearLayout android:id="@+id/panel" android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:orientation="vertical" android:background="@drawable/bg_glass_card" android:padding="14dp">
+            android:orientation="vertical" android:background="@drawable/bg_card_modern" android:elevation="2dp" android:padding="16dp">
             <TextView android:id="@+id/phase" style="@style/MemoryText" android:textSize="13sp"
                 android:textStyle="bold" android:textColor="?attr/wfAccent"/>
             <TextView android:id="@+id/title" style="@style/MemoryText" android:textSize="23sp" android:textStyle="bold"/>
@@ -78,7 +78,7 @@
             <TextView android:id="@+id/feedback" style="@style/MemoryText" android:accessibilityLiveRegion="polite"
                 android:textColor="?attr/wfAccent" android:textSize="15sp"/>
         </LinearLayout>
-        <Button android:id="@+id/next" android:layout_width="match_parent" android:layout_height="wrap_content"
+        <Button android:id="@+id/next" style="@style/WfPrimaryPill" android:layout_width="match_parent" android:layout_height="wrap_content"
             android:layout_marginTop="16dp" android:minHeight="56dp" android:textAllCaps="false"/>
         <Button android:id="@+id/keep" style="@style/WfTonalButton" android:text="＋ 将整条短语加入单词本"/>
         <TextView android:id="@+id/retry" style="@style/MemoryAction" android:text="再练一次"/>

@@ -78,7 +78,7 @@ public class ThemeBackgroundView extends View {
             case TECH -> 26;
             case DREAM -> 20;
             case SAKURA -> 16;
-            case FOREST -> 12;
+            case FOREST -> 0;
             case INK -> 10;
             case LIGHT -> 6;
             default -> 0;
@@ -96,12 +96,12 @@ public class ThemeBackgroundView extends View {
     protected void onSizeChanged(int w, int h, int oldw, int oldh) {
         super.onSizeChanged(w, h, oldw, oldh);
         if (w <= 0 || h <= 0) return;
-        int top = blend(palette.bg, palette.primary, 0.22f);
-        int bottom = blend(palette.bg, Color.BLACK, type.dark ? 0.35f : 0.04f);
+        int top = blend(palette.bg, palette.primary, 0.06f);
+        int bottom = blend(palette.bg, Color.BLACK, type.dark ? 0.35f : 0.02f);
         gradient = new LinearGradient(0, 0, w * 0.35f, h, new int[]{top, palette.bg, bottom},
                 new float[]{0f, 0.45f, 1f}, Shader.TileMode.CLAMP);
         glow = new RadialGradient(w * 0.82f, h * 0.12f, Math.max(w, h) * 0.55f,
-                new int[]{ThemeManager.withAlpha(palette.accent, type.dark ? 58 : 34),
+                new int[]{ThemeManager.withAlpha(palette.accent, type.dark ? 44 : 16),
                         Color.TRANSPARENT},
                 new float[]{0f, 1f}, Shader.TileMode.CLAMP);
     }
@@ -179,32 +179,9 @@ public class ThemeBackgroundView extends View {
     }
 
     private void drawForest(Canvas canvas, int w, int h) {
-        paint.setColor(blend(palette.bg, palette.primary, 0.18f));
-        path.reset();
-        path.moveTo(0, h * 0.86f);
-        float step = w / 4f;
-        path.cubicTo(step * 0.7f, h * 0.76f, step * 1.3f, h * 0.95f, step * 2f, h * 0.86f);
-        path.cubicTo(step * 2.8f, h * 0.74f, step * 3.3f, h * 0.94f, w, h * 0.83f);
-        path.lineTo(w, h);
-        path.lineTo(0, h);
-        path.close();
-        canvas.drawPath(path, paint);
-
-        paint.setColor(ThemeManager.withAlpha(palette.primary, 22));
-        path.reset();
-        path.moveTo(0, h * 0.92f);
-        path.cubicTo(w * 0.25f, h * 0.86f, w * 0.55f, h * 0.97f, w, h * 0.9f);
-        path.lineTo(w, h);
-        path.lineTo(0, h);
-        path.close();
-        canvas.drawPath(path, paint);
-
-        for (int i = 0; i < particleCount; i++) {
-            float t = (py[i] + progress * pspeed[i] * 0.4f) % 1f;
-            float x = (px[i] + 0.015f * (float) Math.sin(6.283f * (t + pphase[i]))) * w;
-            paint.setColor(ThemeManager.withAlpha(palette.accent, 80));
-            canvas.drawCircle(x, (1f - t) * h * 0.72f, pr[i] * density() * 0.9f, paint);
-        }
+        // 森林主题保持干净的浅色画布，避免装饰性地形干扰卡片层级。
+        paint.setColor(ThemeManager.withAlpha(palette.primary, 10));
+        canvas.drawCircle(w * 0.92f, h * 0.04f, w * 0.55f, paint);
     }
 
     private void drawClouds(Canvas canvas, int w, int h) {

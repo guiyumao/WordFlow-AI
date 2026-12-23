@@ -2,7 +2,7 @@
 <ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="?android:attr/colorBackground"
+    android:background="?attr/wfBg"
     android:fillViewport="true">
 
     <LinearLayout
@@ -11,14 +11,26 @@
         android:layout_height="wrap_content"
         android:orientation="vertical"
         android:layoutAnimation="@anim/wf_layout_fade_up"
-        android:padding="24dp">
+        android:padding="22dp">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:letterSpacing="0.08"
+            android:text="WORDFLOW  /  账号"
+            android:textColor="?attr/wfAccent"
+            android:textSize="12sp"
+            android:textStyle="bold" />
 
         <TextView
             android:id="@+id/tvLoginTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
             android:text="@string/account_login_title"
             android:textAppearance="?attr/textAppearanceHeadline5"
+            android:textColor="?attr/wfTextPrimary"
+            android:textSize="28sp"
             android:textStyle="bold" />
 
         <TextView
@@ -68,6 +80,7 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnLogin"
+            style="@style/WfPrimaryPill"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
@@ -75,17 +88,19 @@
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnTestServer"
-            style="@style/Widget.MaterialComponents.Button.TextButton"
+            style="@style/Widget.Material3.Button.TextButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/account_test_server" />
+            android:text="@string/account_test_server"
+            android:textColor="?attr/wfAccent" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/btnGoRegister"
-            style="@style/Widget.MaterialComponents.Button.TextButton"
+            style="@style/Widget.Material3.Button.TextButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="@string/account_create" />
+            android:text="@string/account_create"
+            android:textColor="?attr/wfAccent" />
 
         <TextView
             android:layout_width="match_parent"

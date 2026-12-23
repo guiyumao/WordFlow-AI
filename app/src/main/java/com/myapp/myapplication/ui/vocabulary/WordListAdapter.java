@@ -76,6 +76,8 @@ public class WordListAdapter extends RecyclerView.Adapter<WordListAdapter.ViewHo
             binding.btnItemSpeak.setVisibility(visibility);
             binding.btnItemWordbook.setVisibility(visibility);
             binding.tvItemWord.setText(item.word);
+            String initial = TextUtils.isEmpty(item.word) ? "?" : item.word.substring(0, 1).toUpperCase();
+            binding.tvItemBadge.setText(initial);
             binding.tvItemPhonetic.setText(item.usPhonetic != null ? item.usPhonetic : "");
             binding.tvItemCefr.setText(item.cefrLevel);
             binding.tvItemCefr.setVisibility(!details || TextUtils.isEmpty(item.cefrLevel) ? android.view.View.GONE : android.view.View.VISIBLE);

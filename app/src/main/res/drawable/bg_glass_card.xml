@@ -2,7 +2,7 @@
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="rectangle">
     <solid android:color="?attr/wfSurfaceGlass" />
-    <corners android:radius="@dimen/wf_radius_card" />
+    <corners android:radius="20dp" />
     <stroke
         android:width="@dimen/wf_glass_stroke_width"
         android:color="?attr/wfStroke" />

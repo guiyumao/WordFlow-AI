@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 数据小卡：柔和主色底，突出大数字 -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android"
+    android:shape="rectangle">
+    <solid android:color="?attr/wfAccentSoft" />
+    <corners android:radius="18dp" />
+</shape>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- 下拉搜索词条：单词 + 词性释义（单行省略）+ 收藏星标 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="?attr/selectableItemBackground"
+    android:clickable="true"
+    android:focusable="true"
+    android:gravity="center_vertical"
+    android:minHeight="52dp"
+    android:orientation="horizontal"
+    android:paddingStart="18dp"
+    android:paddingEnd="8dp"
+    android:paddingVertical="10dp">
+
+    <TextView
+        android:id="@+id/tv_search_word"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:fontFamily="sans-serif-medium"
+        android:maxWidth="148dp"
+        android:maxLines="1"
+        android:textColor="?attr/wfTextPrimary"
+        android:textSize="17sp" />
+
+    <TextView
+        android:id="@+id/tv_search_meaning"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_weight="1"
+        android:ellipsize="end"
+        android:maxLines="1"
+        android:textColor="?attr/wfTextSecondary"
+        android:textSize="13sp" />
+
+    <TextView
+        android:id="@+id/btn_search_favorite"
+        android:layout_width="42dp"
+        android:layout_height="42dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:clickable="true"
+        android:contentDescription="收藏"
+        android:focusable="true"
+        android:gravity="center"
+        android:text="☆"
+        android:textColor="?attr/wfTextHint"
+        android:textSize="21sp" />
+</LinearLayout>

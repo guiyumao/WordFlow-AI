@@ -48,29 +48,29 @@
     <color name="t_light_bubble_user">#334085FF</color>
     <color name="t_light_chart_bar">#4085FF</color>
     <color name="t_light_chart_track">#1F4085FF</color>
-    <!-- 森林绿意 -->
-    <color name="t_forest_bg">#EDF5EC</color>
+    <!-- 森林绿意（默认，2026-12 提亮为背词 App 主色绿） -->
+    <color name="t_forest_bg">#F4F8F3</color>
     <color name="t_forest_surface">#FFFFFF</color>
     <color name="t_forest_card">#FFFFFF</color>
-    <color name="t_forest_glass">#E8FFFFFF</color>
-    <color name="t_forest_stroke">#CFE3D2</color>
-    <color name="t_forest_primary">#3A8461</color>
-    <color name="t_forest_primary_end">#5CA37B</color>
+    <color name="t_forest_glass">#F2FFFFFF</color>
+    <color name="t_forest_stroke">#E4ECE1</color>
+    <color name="t_forest_primary">#247F5C</color>
+    <color name="t_forest_primary_end">#3D9C70</color>
     <color name="t_forest_on_primary">#FFFFFF</color>
-    <color name="t_forest_accent">#437A5E</color>
-    <color name="t_forest_accent_soft">#1F3C8A65</color>
-    <color name="t_forest_text_primary">#253D31</color>
-    <color name="t_forest_text_secondary">#5C7466</color>
-    <color name="t_forest_text_hint">#5D7468</color>
+    <color name="t_forest_accent">#1B7A55</color>
+    <color name="t_forest_accent_soft">#1F2A9E6E</color>
+    <color name="t_forest_text_primary">#1B2B21</color>
+    <color name="t_forest_text_secondary">#566B5D</color>
+    <color name="t_forest_text_hint">#5B7064</color>
     <color name="t_forest_success">#2F855A</color>
     <color name="t_forest_warning">#9E6C24</color>
     <color name="t_forest_error">#C0392B</color>
-    <color name="t_forest_nav">#F2FFFFFF</color>
-    <color name="t_forest_divider">#DCE8DD</color>
+    <color name="t_forest_nav">#FFFFFF</color>
+    <color name="t_forest_divider">#E7EEE4</color>
     <color name="t_forest_bubble_ai">#F2F7F2</color>
-    <color name="t_forest_bubble_user">#2E3C8A65</color>
-    <color name="t_forest_chart_bar">#3C8A65</color>
-    <color name="t_forest_chart_track">#1F3C8A65</color>
+    <color name="t_forest_bubble_user">#33247F5C</color>
+    <color name="t_forest_chart_bar">#2A9E6E</color>
+    <color name="t_forest_chart_track">#1F2A9E6E</color>
     <!-- 樱花粉暖 -->
     <color name="t_sakura_bg">#FFF1F4</color>
     <color name="t_sakura_surface">#FFFAFC</color>

@@ -154,7 +154,10 @@ const syncCells = computed(() => {
         <h1 class="wf-h1">{{ greeting }}，{{ store.who || '同学' }}</h1>
         <p class="wf-muted">今天也来练一个场景。进度和记录都跟着你的账号走。</p>
       </div>
-      <span class="wf-date">{{ dateText }}</span>
+      <div class="wf-hero-meta">
+        <span v-if="store.checkin" class="wf-hero-pill" data-testid="home-hero-streak">连续 {{ streak }} 天</span>
+        <span class="wf-date">{{ dateText }}</span>
+      </div>
     </header>
 
     <div class="wf-stack-lg">

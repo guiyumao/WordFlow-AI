@@ -1,8 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- 底部导航：上方大圆角悬浮底板，阴影由布局 elevation 提供 -->
 <shape xmlns:android="http://schemas.android.com/apk/res/android"
     android:shape="rectangle">
     <solid android:color="?attr/wfNavBg" />
-    <stroke
-        android:width="1dp"
-        android:color="?attr/wfDivider" />
+    <corners
+        android:topLeftRadius="24dp"
+        android:topRightRadius="24dp" />
 </shape>

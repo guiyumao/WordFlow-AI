@@ -165,7 +165,7 @@ public class HomeFragment extends Fragment {
     private void wireStudyLanding() {
         var study = binding.studyLanding;
         study.studyLearn.setOnClickListener(v -> openStudyAcademy(false));
-        study.studySearch.setOnClickListener(v -> openStudyAcademy(true));
+        setupPullSearch();
         study.studyAssistant.setOnClickListener(v -> openTab(R.id.aiLearningFragment));
         study.studyReview.setOnClickListener(v -> binding.btnStartReviewOnly.performClick());
         study.studyCheckin.setOnClickListener(v -> binding.btnCheckin.performClick());
@@ -173,6 +173,9 @@ public class HomeFragment extends Fragment {
         study.studyContent.setOnClickListener(v -> openTab(R.id.profileFragment));
         study.studyDashboard.setOnClickListener(v -> binding.btnHomeStatsMore.performClick());
         study.studyMore.setOnClickListener(v -> options());
+        study.studySceneCard.setOnClickListener(v -> startActivity(
+                com.myapp.myapplication.ui.ai.MemoryActivity.open(requireContext(), "", activePackId)));
+        loadScenePhoto();
         binding.backToStudyLanding.setOnClickListener(v -> {
             deskOpen = false;
             prefs.edit().putBoolean("focusLayout", false).apply();
@@ -180,8 +183,66 @@ public class HomeFragment extends Fragment {
         });
     }
 
+    private long lastSearchOpenAt;
+
+    /** 首页顶部下滑直接进入搜索页（参考不背单词：搜索不占常驻布局）。 */
+    private void setupPullSearch() {
+        var study = binding.studyLanding;
+        float[] downY = {-1f};
+        int threshold = ThemeManager.dp(requireContext(), 16);
+        study.studyScroll.setOnTouchListener((v, event) -> {
+            switch (event.getActionMasked()) {
+                case android.view.MotionEvent.ACTION_DOWN:
+                    downY[0] = event.getY();
+                    break;
+                case android.view.MotionEvent.ACTION_MOVE:
+                    if (downY[0] >= 0 && study.studyScroll.getScrollY() == 0
+                            && event.getY() - downY[0] > threshold) {
+                        long now = android.os.SystemClock.elapsedRealtime();
+                        if (now - lastSearchOpenAt > 600) {
+                            lastSearchOpenAt = now;
+                            downY[0] = -1f;
+                            openWordSearch();
+                        }
+                    }
+                    break;
+                case android.view.MotionEvent.ACTION_UP:
+                case android.view.MotionEvent.ACTION_CANCEL:
+                    downY[0] = -1f;
+                    break;
+            }
+            return false;
+        });
+    }
+
+    private void openWordSearch() {
+        if (binding == null || getActivity() == null) return;
+        startActivity(com.myapp.myapplication.ui.vocabulary.WordSearchActivity.open(requireContext()));
+        getActivity().overridePendingTransition(R.anim.search_slide_down_in, R.anim.search_stay);
+    }
+
     private void openStudyAcademy(boolean search) {
         startActivity(StudyAcademyActivity.open(requireContext(), activePackId, search));
+    }
+
+    private void loadScenePhoto() {
+        var context = requireContext().getApplicationContext();
+        var app = (WordFlowApp) requireActivity().getApplication();
+        app.getAppExecutors().diskIO().execute(() -> {
+            android.graphics.Bitmap bitmap = null;
+            try (var input = context.getAssets().open("scene_photos/coffee_served.jpg")) {
+                var options = new android.graphics.BitmapFactory.Options();
+                options.inSampleSize = 2;
+                bitmap = android.graphics.BitmapFactory.decodeStream(input, null, options);
+            } catch (Exception ignored) {
+                // 资源缺失时保留渐变占位底图
+            }
+            if (bitmap == null) return;
+            var photo = bitmap;
+            app.getAppExecutors().mainThread().execute(() -> {
+                if (binding != null) binding.studyLanding.studySceneImage.setImageBitmap(photo);
+            });
+        });
     }
 
     private void openTab(int destination) {
@@ -598,6 +659,8 @@ public class HomeFragment extends Fragment {
             binding.tvHomeDueCount.setText(String.valueOf(counts.remainingDue));
             binding.studyLanding.studyReviewCount.setText(remainingDue == 0 ? "今日到期词卡已完成"
                     : remainingDue + " 个到期词卡");
+            binding.studyLanding.studyTodayCount.setText(
+                    String.valueOf(Math.max(0, remainingNew) + Math.max(0, remainingDue)));
             binding.tvHomeTodayDone.setText("全部词书评分 " + counts.ratedToday + " 次 ›");
             renderGoalProgress();
         });
@@ -643,10 +706,11 @@ public class HomeFragment extends Fragment {
         binding.checkDate.setText(DayKeys.today().format(java.time.format.DateTimeFormatter.ofPattern("MM/dd EEE'.'", java.util.Locale.US)));
         binding.checkSymbol.setImageResource(summary.checkedToday ? R.drawable.ic_check_circle : R.drawable.ic_focus_date);
         binding.focusCheck.setEnabled(!checkInRunning);
-        binding.studyLanding.studyCheckin.setEnabled(!checkInRunning);
-        binding.studyLanding.studyCheckin.setText(summary.checkedToday ? "已签到 · 看日历" : "今日签到");
+        binding.studyLanding.studyCheckin.setEnabled(!checkInRunning && !summary.checkedToday);
+        binding.studyLanding.studyCheckin.setText(summary.checkedToday ? "已签到" : "立即签到");
         binding.studyLanding.studyCheckinMeta.setText("连续学习 " + summary.streak + " 天 · 本月 "
                 + summary.monthCount + " 天");
+        updateCheckInCardVisibility(summary.checkedToday);
         if (summary.checkedToday) {
             binding.tvCheckinTitle.setText(R.string.checkin_done);
             binding.btnCheckin.setText("已签到");
@@ -667,6 +731,33 @@ public class HomeFragment extends Fragment {
             }
         }
         renderWeekStrip();
+    }
+
+    /** 今日未签到时常驻首页顶部醒目展示；签到完成后卡片淡出消失。 */
+    private void updateCheckInCardVisibility(boolean checkedToday) {
+        var card = binding.studyLanding.studyCheckinCard;
+        if (checkedToday) {
+            if (card.getVisibility() != View.VISIBLE) return;
+            card.animate().cancel();
+            if (!ThemeManager.motionEnabled(requireContext())) {
+                card.setVisibility(View.GONE);
+                return;
+            }
+            card.animate().alpha(0f).scaleX(0.98f).scaleY(0.98f).setDuration(180)
+                    .withEndAction(() -> {
+                        if (binding == null) return;
+                        card.setVisibility(View.GONE);
+                        card.setAlpha(1f);
+                        card.setScaleX(1f);
+                        card.setScaleY(1f);
+                    }).start();
+        } else {
+            card.animate().cancel();
+            card.setAlpha(1f);
+            card.setScaleX(1f);
+            card.setScaleY(1f);
+            card.setVisibility(View.VISIBLE);
+        }
     }
 
     /** Starts one pulse cycle; package-private so lifecycle tests can drive the real callback. */
@@ -727,6 +818,11 @@ public class HomeFragment extends Fragment {
         int percent = goal.percent();
         binding.goalRing.setPercent(percent);
         binding.progressText.setText("今日目标  " + done + " / " + target + "    ·    " + percent + "%  ›");
+        binding.studyLanding.studyProgress.setProgress(percent);
+        binding.studyLanding.studyGoalText.setText("新词 " + goal.newDone + " / " + goal.newTarget
+                + (goal.reviewTarget > 0 ? " · 复习 " + goal.reviewDone + " / " + goal.reviewTarget : "")
+                + " · 今日完成 " + percent + "%"
+                + (!goal.empty() && percent >= 100 ? " · 已达成目标" : ""));
         binding.focusProgress.setProgress(percent);
         binding.pbCheckinGoal.setProgress(percent);
         String suffix;

@@ -1,22 +1,68 @@
 <?xml version="1.0" encoding="utf-8"?>
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:id="@+id/scene_row" android:layout_width="match_parent" android:layout_height="wrap_content"
-    android:layout_marginBottom="9dp" android:orientation="horizontal" android:gravity="center_vertical"
-    android:padding="10dp" android:background="@drawable/bg_study_paper"
-    android:clickable="true" android:focusable="true" android:foreground="?attr/selectableItemBackground">
-    <ImageView android:id="@+id/scene_photo" android:layout_width="76dp" android:layout_height="72dp"
-        android:background="@drawable/bg_study_hero" android:clipToOutline="true" android:scaleType="centerCrop"
-        android:importantForAccessibility="no"/>
-    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1"
-        android:layout_marginStart="11dp" android:orientation="vertical">
-        <TextView android:id="@+id/scene_name" android:layout_width="match_parent" android:layout_height="wrap_content"
-            android:textColor="?attr/wfTextPrimary" android:textSize="17sp" android:textStyle="bold"/>
-        <TextView android:id="@+id/scene_phrase" style="@style/WfStudyKicker" android:layout_width="match_parent"
-            android:layout_height="wrap_content" android:layout_marginTop="3dp" android:letterSpacing="0"/>
-        <TextView android:id="@+id/scene_description" style="@style/WfStudyCopy" android:layout_width="match_parent"
-            android:layout_height="wrap_content" android:layout_marginTop="3dp" android:textSize="12sp"/>
+    android:id="@+id/scene_row"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="10dp"
+    android:background="@drawable/bg_card_modern"
+    android:clickable="true"
+    android:clipToOutline="true"
+    android:elevation="1dp"
+    android:focusable="true"
+    android:foreground="?attr/selectableItemBackground"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:padding="10dp">
+
+    <ImageView
+        android:id="@+id/scene_photo"
+        android:layout_width="84dp"
+        android:layout_height="78dp"
+        android:background="@drawable/bg_study_hero"
+        android:clipToOutline="true"
+        android:importantForAccessibility="no"
+        android:scaleType="centerCrop" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/scene_name"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textColor="?attr/wfTextPrimary"
+            android:textSize="17sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/scene_phrase"
+            style="@style/WfStudyKicker"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="3dp"
+            android:letterSpacing="0" />
+
+        <TextView
+            android:id="@+id/scene_description"
+            style="@style/WfStudyCopy"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="3dp"
+            android:textSize="12sp" />
     </LinearLayout>
-    <Button android:id="@+id/scene_credit" style="@style/WfStudyLink" android:layout_width="wrap_content"
-        android:layout_height="wrap_content" android:minWidth="48dp" android:paddingHorizontal="6dp"
-        android:textSize="11sp" android:text="来源" android:contentDescription="查看配图来源"/>
+
+    <Button
+        android:id="@+id/scene_credit"
+        style="@style/WfStudyLink"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:contentDescription="查看配图来源"
+        android:minWidth="48dp"
+        android:paddingHorizontal="6dp"
+        android:text="来源"
+        android:textSize="11sp" />
 </LinearLayout>

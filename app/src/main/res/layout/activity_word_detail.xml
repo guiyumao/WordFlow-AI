@@ -10,7 +10,7 @@
   <ScrollView android:layout_width="0dp" android:layout_height="0dp" android:fillViewport="true" app:layout_constraintBottom_toTopOf="@id/bottom_actions" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent" app:layout_constraintTop_toBottomOf="@id/top_bar">
     <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:padding="@dimen/wf_space_lg">
       <!-- Header Card: Word + Phonetics + Root/Affix -->
-      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/bg_glass_card" android:tag="wf_glass" android:orientation="vertical" android:padding="@dimen/wf_space_lg">
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/bg_card_modern" android:elevation="2dp" android:orientation="vertical" android:padding="@dimen/wf_space_lg">
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
           <TextView android:id="@+id/tv_word" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:textColor="?attr/wfTextPrimary" android:textSize="30sp" android:textStyle="bold"/>
           <TextView android:id="@+id/tv_cefr" android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/bg_badge_cyan" android:paddingHorizontal="8dp" android:paddingVertical="4dp" android:text="B2" android:textColor="?attr/wfAccent" android:textSize="12sp" android:textStyle="bold"/>
@@ -30,7 +30,7 @@
       <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="@dimen/wf_space_lg" android:text="真实例句" android:textColor="?attr/wfTextPrimary" android:textSize="16sp" android:textStyle="bold"/>
       <LinearLayout android:id="@+id/container_examples" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/wf_space_sm" android:orientation="vertical"/>
       <!-- Mastery & Collection Card -->
-      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/wf_space_lg" android:background="@drawable/bg_glass_card" android:tag="wf_glass" android:orientation="vertical" android:padding="@dimen/wf_space_lg">
+      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/wf_space_lg" android:background="@drawable/bg_card_modern" android:elevation="2dp" android:orientation="vertical" android:padding="@dimen/wf_space_lg">
         <TextView android:id="@+id/tv_mastery_label" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="掌握程度：0 / 5" android:textColor="?attr/wfTextPrimary" android:textSize="15sp" android:textStyle="bold"/>
         <SeekBar android:id="@+id/seek_mastery" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/wf_space_sm" android:max="5"/>
         <Button android:id="@+id/btn_manage_collections" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/wf_space_md" android:text="加入自定义词汇分类" android:textColor="?attr/wfAccent"/>
@@ -38,7 +38,7 @@
     </LinearLayout>
   </ScrollView>
   <!-- Bottom Action Bar -->
-  <LinearLayout android:id="@+id/bottom_actions" android:layout_width="0dp" android:layout_height="wrap_content" android:background="@drawable/bg_bottom_nav" android:orientation="horizontal" android:padding="@dimen/wf_space_md" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent">
-    <Button android:id="@+id/btn_toggle_wordbook" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/bg_gradient_primary" android:text="+ 加入生词本" android:textColor="?attr/wfOnPrimary"/>
+  <LinearLayout android:id="@+id/bottom_actions" android:layout_width="0dp" android:layout_height="wrap_content" android:background="@drawable/bg_bottom_nav" android:elevation="10dp" android:orientation="horizontal" android:padding="@dimen/wf_space_md" app:layout_constraintBottom_toBottomOf="parent" app:layout_constraintEnd_toEndOf="parent" app:layout_constraintStart_toStartOf="parent">
+    <Button android:id="@+id/btn_toggle_wordbook" style="@style/WfPrimaryPill" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="+ 加入生词本"/>
   </LinearLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

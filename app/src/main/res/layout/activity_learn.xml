@@ -1,27 +1,93 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Learn 学习页：胶囊顶栏 + 粗圆角进度条 + 卡片选项 + 底部渐变胶囊操作 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent" android:layout_height="match_parent"
-    android:background="?attr/wfBg" android:orientation="vertical">
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:gravity="center_vertical" android:paddingHorizontal="12dp">
-        <TextView android:id="@+id/closeLearn" android:layout_width="52dp" android:layout_height="48dp"
-            android:gravity="center" android:text="退出" android:textColor="?attr/wfTextSecondary" />
-        <TextView android:id="@+id/count" android:layout_width="0dp" android:layout_weight="1"
-            android:layout_height="wrap_content" android:text="Learn" android:gravity="center"
-            android:textStyle="bold" android:textColor="?attr/wfTextPrimary" />
-        <TextView android:id="@+id/lookup" android:layout_width="52dp" android:layout_height="48dp"
-            android:gravity="center" android:text="词典" android:textColor="?attr/wfAccent" />
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/wfBg"
+    android:orientation="vertical">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="14dp"
+        android:paddingTop="6dp">
+
+        <TextView
+            android:id="@+id/closeLearn"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@drawable/bg_round_icon"
+            android:clickable="true"
+            android:contentDescription="退出学习"
+            android:focusable="true"
+            android:gravity="center"
+            android:text="✕"
+            android:textColor="?attr/wfAccent"
+            android:textSize="15sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/count"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:text="Learn"
+            android:textColor="?attr/wfTextPrimary"
+            android:textSize="14sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:id="@+id/lookup"
+            android:layout_width="wrap_content"
+            android:layout_height="38dp"
+            android:background="@drawable/bg_chip_wf"
+            android:gravity="center"
+            android:minWidth="56dp"
+            android:paddingHorizontal="14dp"
+            android:text="词典"
+            android:textColor="?attr/wfAccent"
+            android:textSize="13sp"
+            android:textStyle="bold" />
     </LinearLayout>
-    <ProgressBar android:id="@+id/progress" style="?android:attr/progressBarStyleHorizontal"
-        android:layout_width="match_parent" android:layout_height="5dp"
-        android:layout_marginHorizontal="22dp" android:progressTint="?attr/wfAccent" />
-    <ScrollView android:id="@+id/scroll" android:layout_width="match_parent"
-        android:layout_height="0dp" android:layout_weight="1" android:fillViewport="true">
-        <LinearLayout android:id="@+id/body" android:layout_width="match_parent"
-            android:layout_height="wrap_content" android:orientation="vertical"
-            android:paddingHorizontal="24dp" android:paddingVertical="14dp"
-            android:gravity="center_horizontal"/>
+
+    <ProgressBar
+        android:id="@+id/progress"
+        style="?android:attr/progressBarStyleHorizontal"
+        android:layout_width="match_parent"
+        android:layout_height="8dp"
+        android:layout_marginHorizontal="20dp"
+        android:layout_marginTop="10dp"
+        android:max="100"
+        android:progressDrawable="@drawable/bg_progress_wf" />
+
+    <ScrollView
+        android:id="@+id/scroll"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:fillViewport="true"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:id="@+id/body"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_horizontal"
+            android:orientation="vertical"
+            android:paddingHorizontal="20dp"
+            android:paddingVertical="16dp" />
     </ScrollView>
-    <LinearLayout android:id="@+id/actions" android:orientation="horizontal" android:layout_width="match_parent"
-        android:layout_height="wrap_content" android:gravity="center_vertical"
-        android:paddingHorizontal="16dp" android:paddingVertical="8dp"/>
+
+    <LinearLayout
+        android:id="@+id/actions"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingHorizontal="11dp"
+        android:paddingVertical="10dp" />
 </LinearLayout>

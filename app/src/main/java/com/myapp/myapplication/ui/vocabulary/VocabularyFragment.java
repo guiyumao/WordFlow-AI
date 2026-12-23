@@ -84,6 +84,8 @@ public class VocabularyFragment extends Fragment {
         });
         binding.rvWords.setLayoutManager(new LinearLayoutManager(requireContext()));
         binding.rvWords.setAdapter(adapter);
+        binding.detailToggle.setSelected(true);
+        adapter.showDetails(true);
     }
 
     private void setupListeners() {

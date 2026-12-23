@@ -69,9 +69,13 @@ public final class LearnActivity extends AppCompatActivity {
         t.setTextSize(size);
         t.setTextColor(color);
         t.setGravity(Gravity.CENTER);
-        t.setLineSpacing(dp(3),1);
-        t.setPadding(dp(6),dp(7),dp(6),dp(7));
-        if(size>=24) t.setTypeface(Typeface.DEFAULT_BOLD);
+        t.setLineSpacing(dp(4),1);
+        t.setPadding(dp(6),dp(size>=30?14:7),dp(6),dp(size>=30?14:7));
+        if(size>=30){
+            t.setTypeface(Typeface.create(Typeface.SERIF,Typeface.BOLD));
+            t.setLetterSpacing(0.01f);
+        }else if(size>=24) t.setTypeface(Typeface.DEFAULT_BOLD);
+        else if(size>=17) t.setTypeface(Typeface.create("sans-serif-medium",Typeface.NORMAL));
         b.body.addView(t,new LinearLayout.LayoutParams(-1,-2));
         return t;
     }
@@ -80,11 +84,25 @@ public final class LearnActivity extends AppCompatActivity {
         t.setAllCaps(false);
         t.setText(title);
         t.setTextSize(16);
-        t.setMinHeight(dp(52));
+        t.setTypeface(Typeface.DEFAULT_BOLD);
+        t.setMinHeight(dp(54));
         t.setTextColor(primary?color(R.attr.wfOnPrimary):ink);
-        t.setBackgroundTintList(android.content.res.ColorStateList.valueOf(color(primary?R.attr.wfPrimary:R.attr.wfCard)));
+        android.graphics.drawable.GradientDrawable bg=new android.graphics.drawable.GradientDrawable();
+        bg.setCornerRadius(dp(primary?27:20));
+        if(primary){
+            bg.setColors(new int[]{color(R.attr.wfPrimary),color(R.attr.wfPrimaryEnd)});
+            bg.setOrientation(android.graphics.drawable.GradientDrawable.Orientation.LEFT_RIGHT);
+        }else{
+            bg.setColor(color(R.attr.wfSurface));
+            bg.setStroke(dp(1),color(R.attr.wfStroke));
+        }
+        t.setBackground(bg);
+        t.setElevation(dp(primary?3:1));
+        t.setStateListAnimator(null);
         t.setOnClickListener(v->run.run());
-        b.actions.addView(t,new LinearLayout.LayoutParams(0,-2,1));
+        LinearLayout.LayoutParams lp=new LinearLayout.LayoutParams(0,-2,1);
+        lp.setMargins(dp(5),0,dp(5),0);
+        b.actions.addView(t,lp);
     }
     private void clear(){
         audioHandler.removeCallbacksAndMessages(null);
@@ -133,11 +151,11 @@ public final class LearnActivity extends AppCompatActivity {
             case WRONG -> c.parked?"已暂存  ·  下组再练":"再记一次";
             case HELP -> c.parked?"已暂存  ·  下组再练":"辅助回忆  ·  稍后独立再试";
         };
-        line(group.confirming&&!feedback?"核对刚才想起的意思":stage,15,accent);
+        line(group.confirming&&!feedback?"核对刚才想起的意思":stage,13,accent);
         if(!c.typing() || reveal){
-            line(c.word,c.word.length()>14?28:39,ink);
+            line(c.word,c.word.length()>14?30:39,ink);
             audioLabel="▶  发音  "+c.phonetic;
-            TextView sound=audioButton=line(audioLabel,15,muted);
+            TextView sound=audioButton=line(audioLabel,15,accent);
             sound.setMinHeight(dp(48));
             sound.setOnClickListener(v->speak(c.word));
         }
@@ -149,11 +167,16 @@ public final class LearnActivity extends AppCompatActivity {
             if(c.senseTask()) line(c.sentence(),19,ink).setOnClickListener(v->speak(c.sentence()));
             int i=0;
             for(String choice:c.senseTask()?c.sense.choices:c.options){
-                TextView option=line((char)('A'+i++)+"     "+choice,17,ink);
+                String full=(char)('A'+i++)+"     "+choice;
+                SpannableString label=new SpannableString(full);
+                label.setSpan(new ForegroundColorSpan(accent),0,1,Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                label.setSpan(new android.text.style.StyleSpan(Typeface.BOLD),0,1,Spanned.SPAN_EXCLUSIVE_EXCLUSIVE);
+                TextView option=line(label,17,ink);
                 option.setGravity(Gravity.CENTER_VERTICAL);
-                option.setPadding(dp(18),dp(12),dp(18),dp(12));
-                option.setMinHeight(dp(56));
-                option.setBackgroundResource(R.drawable.bg_glass_card);
+                option.setPadding(dp(18),dp(14),dp(18),dp(14));
+                option.setMinHeight(dp(60));
+                option.setBackgroundResource(R.drawable.bg_option_card);
+                option.setElevation(dp(2));
                 ((LinearLayout.LayoutParams)option.getLayoutParams()).topMargin=dp(10);
                 option.setOnClickListener(v->answer(choice.equals(c.target()),choice));
             }
@@ -271,7 +294,8 @@ public final class LearnActivity extends AppCompatActivity {
                 if(c.phraseErrors>0) notes.add("搭配 "+c.phraseErrors);
                 String meaning=c.senseErrors>0 && c.sense!=null?c.sense.meaning:c.focus();
                 TextView item=line(c.word+"  ·  "+meaning+"\n"+(c.parked?"暂存难词":"已安排复习")+"    "+String.join("  ·  ",notes),16,ink);
-                item.setBackgroundResource(R.drawable.bg_glass_card);
+                item.setBackgroundResource(R.drawable.bg_card_modern);
+                item.setElevation(dp(2));
                 item.setPadding(dp(16),dp(14),dp(16),dp(14));
                 ((LinearLayout.LayoutParams)item.getLayoutParams()).topMargin=dp(10);
                 item.setOnClickListener(v->startActivity(WordDetailActivity.newIntent(this,c.id,pack)));

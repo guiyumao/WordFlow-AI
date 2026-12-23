@@ -1,34 +1,195 @@
 <?xml version='1.0' encoding='utf-8'?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:padding="@dimen/wf_page">
-  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal">
-    <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
-      <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="@string/exam_title" android:textColor="?attr/wfTextPrimary" android:textAppearance="@style/WfHeading" android:textStyle="bold"/>
+<!-- 真题演练（主流背词 App 风格）：大标题 + 恢复横幅 + 体系胶囊 + 三格练习方式 + 试卷列表 -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    android:paddingHorizontal="18dp"
+    android:paddingTop="16dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/exam_title"
+                android:textColor="?attr/wfTextPrimary"
+                android:textSize="28sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:text="按考试体系练习，错题自动归档"
+                android:textColor="?attr/wfTextSecondary"
+                android:textSize="13sp" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/btn_import_paper"
+            style="@style/WfSoftPill"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="导入试卷" />
     </LinearLayout>
-    <Button android:id="@+id/btn_import_paper" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginStart="4dp" android:layout_weight="0" android:text="导入试卷" android:textColor="?attr/wfAccent" android:textSize="12sp" style="@style/Widget.Material3.Button.TextButton"/>
-  </LinearLayout>
-  <!-- Resume Unfinished Attempt Banner -->
-  <LinearLayout android:id="@+id/banner_resume_exam" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/wf_space_sm" android:background="@drawable/bg_badge_cyan" android:gravity="center_vertical" android:orientation="horizontal" android:padding="@dimen/wf_space_md" android:visibility="gone">
-    <TextView android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:text="检测到未完成的考试作答记录，点击恢复" android:textColor="?attr/wfAccent" android:textSize="13sp" android:textStyle="bold"/>
-    <Button android:id="@+id/btn_resume_exam" android:layout_width="wrap_content" android:layout_height="wrap_content" android:background="@drawable/bg_gradient_primary" android:text="恢复作答" android:textColor="?attr/wfOnPrimary" android:textSize="12sp"/>
-  </LinearLayout>
-  <!-- System Selector -->
-  <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/wf_space_sm" android:scrollbars="none">
-    <com.google.android.material.chip.ChipGroup android:id="@+id/cg_exam_systems" android:layout_width="wrap_content" android:layout_height="wrap_content" app:selectionRequired="true" app:singleLine="true" app:singleSelection="true">
-      <com.google.android.material.chip.Chip android:id="@+id/chip_sys_all" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:checked="true" android:text="全部体系"/>
-      <com.google.android.material.chip.Chip android:id="@+id/chip_sys_ky1" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="考研英语一"/>
-      <com.google.android.material.chip.Chip android:id="@+id/chip_sys_ky2" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="考研英语二"/>
-      <com.google.android.material.chip.Chip android:id="@+id/chip_sys_cet4" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="CET-4"/>
-      <com.google.android.material.chip.Chip android:id="@+id/chip_sys_cet6" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="CET-6"/>
-    </com.google.android.material.chip.ChipGroup>
-  </HorizontalScrollView>
-  <!-- Quick Modes Row -->
-  <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="练习方式" android:textColor="?attr/wfAccent" android:textSize="12sp" android:textStyle="bold" android:layout_marginTop="10dp"/>
-  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/wf_space_sm" android:orientation="horizontal">
-    <Button android:id="@+id/btn_mode_section" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginEnd="4dp" android:layout_weight="1" android:text="专项训练" android:textColor="?attr/wfTextPrimary" android:textSize="12sp"/>
-    <Button android:id="@+id/btn_mode_random" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_marginHorizontal="2dp" android:layout_weight="1" android:text="随机刷题" android:textColor="?attr/wfTextPrimary" android:textSize="12sp"/>
-    <Button android:id="@+id/btn_wrong_book" style="@style/Widget.Material3.Button.OutlinedButton" android:layout_width="0dp" android:layout_height="wrap_content" android:text="错题本 0" android:textColor="?attr/wfAccent" android:textSize="12sp" android:layout_weight="1" android:layout_marginStart="4dp"/>
-  </LinearLayout>
-  <!-- Papers List -->
-  <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="试卷列表" android:textColor="?attr/wfAccent" android:textSize="12sp" android:textStyle="bold" android:layout_marginTop="10dp"/>
-  <androidx.recyclerview.widget.RecyclerView android:id="@+id/rv_exam_papers" android:layout_width="match_parent" android:layout_height="0dp" android:layout_marginTop="@dimen/wf_space_md" android:layout_weight="1"/>
+
+    <!-- Resume Unfinished Attempt Banner -->
+    <LinearLayout
+        android:id="@+id/banner_resume_exam"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:background="@drawable/bg_card_modern"
+        android:elevation="2dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="14dp"
+        android:visibility="gone">
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:text="检测到未完成的考试作答记录，点击恢复"
+            android:textColor="?attr/wfTextPrimary"
+            android:textSize="13sp"
+            android:textStyle="bold" />
+
+        <Button
+            android:id="@+id/btn_resume_exam"
+            style="@style/WfPrimaryPill"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="8dp"
+            android:minHeight="40dp"
+            android:text="恢复作答"
+            android:textSize="12sp" />
+    </LinearLayout>
+
+    <!-- System Selector -->
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:fadingEdgeLength="20dp"
+        android:requiresFadingEdge="horizontal"
+        android:scrollbars="none">
+
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/cg_exam_systems"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:selectionRequired="true"
+            app:singleLine="true"
+            app:singleSelection="true">
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_sys_all"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                android:text="全部体系" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_sys_ky1"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="考研英语一" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_sys_ky2"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="考研英语二" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_sys_cet4"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="CET-4" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_sys_cet6"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="CET-6" />
+        </com.google.android.material.chip.ChipGroup>
+    </HorizontalScrollView>
+
+    <!-- Quick Modes Row -->
+    <TextView
+        style="@style/WfCardTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:text="练习方式" />
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:baselineAligned="false"
+        android:orientation="horizontal">
+
+        <Button
+            android:id="@+id/btn_mode_section"
+            style="@style/WfModeTile"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="4dp"
+            android:layout_weight="1"
+            android:text="专项训练" />
+
+        <Button
+            android:id="@+id/btn_mode_random"
+            style="@style/WfModeTile"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginHorizontal="4dp"
+            android:layout_weight="1"
+            android:text="随机刷题" />
+
+        <Button
+            android:id="@+id/btn_wrong_book"
+            style="@style/WfModeTile"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:layout_weight="1"
+            android:text="错题本 0" />
+    </LinearLayout>
+
+    <!-- Papers List -->
+    <TextView
+        style="@style/WfCardTitle"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="16dp"
+        android:text="试卷列表" />
+
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rv_exam_papers"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="8dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingBottom="8dp" />
 </LinearLayout>

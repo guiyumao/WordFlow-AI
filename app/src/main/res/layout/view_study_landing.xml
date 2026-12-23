@@ -1,51 +1,537 @@
 <?xml version="1.0" encoding="utf-8"?>
-<ScrollView xmlns:app="http://schemas.android.com/apk/res-auto" xmlns:android="http://schemas.android.com/apk/res/android"
-    android:layout_width="match_parent" android:layout_height="match_parent"
-    android:background="?attr/wfBg" android:fillViewport="true" android:scrollbars="none">
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content"
-        android:orientation="vertical" android:paddingHorizontal="22dp" android:paddingTop="18dp" android:paddingBottom="24dp">
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
-            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:orientation="vertical">
-                <TextView style="@style/WfStudyKicker" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="WORDFLOW  /  场景英语"/>
-                <TextView style="@style/WfStudyTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="今天的学习"/>
+<!--
+  学习首页：日期标题 → 搜索 → 今日任务主卡（真实待学/待复习数据 + 进度 + 主 CTA）
+  → 学新词/复习双入口 → 场景实拍卡 → 每日签到横幅 → 学习与记录分组。
+  保留全部既有 id、类型与 HomeFragment 的文本更新路径。
+-->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/study_scroll"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/wfBg"
+    android:clipToPadding="false"
+    android:fillViewport="true"
+    android:scrollbars="none">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="18dp"
+        android:paddingTop="14dp"
+        android:paddingBottom="32dp">
+
+        <!-- 顶部：日期 + 大标题 + AI 入口 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/study_date"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:letterSpacing="0.02"
+                    android:text="12 月 23 日 · 周三"
+                    android:textColor="?attr/wfTextSecondary"
+                    android:textSize="13sp" />
+
+                <TextView
+                    style="@style/WfStudyTitle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="今天的学习"
+                    android:textSize="28sp" />
             </LinearLayout>
-            <Button android:id="@+id/study_assistant" style="@style/WfStudyLink" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="AI 学习"/>
+
+            <Button
+                android:id="@+id/study_assistant"
+                style="@style/WfSoftPill"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:minHeight="40dp"
+                android:paddingStart="14dp"
+                android:paddingEnd="14dp"
+                android:text="✦ AI 学习"
+                android:textSize="13sp" />
         </LinearLayout>
-        <TextView android:id="@+id/study_search" android:clickable="true" android:focusable="true" android:foreground="?attr/selectableItemBackground" android:textSize="15sp" android:layout_width="match_parent" android:layout_height="50dp"
-            android:layout_marginTop="12dp" android:background="@drawable/bg_study_paper" android:gravity="start|center_vertical"
-            android:paddingHorizontal="16dp" android:text="搜索场景、搭配 · 词库入口" android:textAllCaps="false" android:textColor="?attr/wfTextSecondary"/>
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="15dp"
-            android:background="@drawable/bg_study_hero" android:orientation="vertical" android:padding="14dp">
-            <TextView android:id="@+id/study_date" style="@style/WfStudyKicker" android:layout_width="match_parent"
-                android:layout_height="wrap_content" android:gravity="center" android:text="今日打卡"/>
-            <ImageView android:layout_width="48dp" android:layout_height="48dp" android:layout_gravity="center"
-                android:layout_marginTop="10dp" android:src="@drawable/ic_focus_date" app:tint="?attr/wfAccent" android:importantForAccessibility="no"/>
-            <TextView android:id="@+id/study_checkin" android:clickable="true" android:focusable="true" android:foreground="?attr/selectableItemBackground" android:textSize="15sp" android:layout_width="150dp" android:layout_height="52dp" android:layout_gravity="center"
-                android:layout_marginTop="5dp" android:background="@drawable/bg_study_paper" android:gravity="center" android:text="今日签到" android:textColor="?attr/wfTextPrimary" android:textAllCaps="false"/>
-            <TextView android:id="@+id/study_checkin_meta" style="@style/WfStudyCopy" android:layout_width="match_parent"
-                android:layout_height="wrap_content" android:layout_marginTop="7dp" android:gravity="center" android:text="每次学习都值得记下来"/>
-            <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="14dp">
-                <LinearLayout android:id="@+id/study_learn" android:layout_width="0dp" android:layout_height="wrap_content" android:minHeight="84dp"
-                    android:layout_weight="1" android:layout_marginEnd="5dp" android:background="@drawable/bg_study_paper" android:padding="11dp"
-                    android:orientation="vertical" android:gravity="center_vertical" android:clickable="true" android:focusable="true" android:foreground="?attr/selectableItemBackground">
-                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Learn · 学新场景" android:textSize="15sp" android:textStyle="bold" android:textColor="?attr/wfTextPrimary"/>
-                    <TextView style="@style/WfStudyCopy" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="12sp" android:layout_marginTop="4dp" android:text="去学堂挑一个场景"/>
+
+        <!-- 每日签到卡：置顶醒目展示，今日签到成功后由 HomeFragment 隐藏 -->
+        <LinearLayout
+            android:id="@+id/study_checkin_card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_checkin_promo"
+            android:elevation="2dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="13dp"
+            android:visibility="gone">
+
+            <FrameLayout
+                android:layout_width="44dp"
+                android:layout_height="44dp"
+                android:background="@drawable/bg_checkin_promo_icon">
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:layout_gravity="center"
+                    android:importantForAccessibility="no"
+                    android:src="@drawable/ic_flame"
+                    app:tint="#D97A16" />
+            </FrameLayout>
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="12dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="每日签到"
+                    android:textColor="#5B3810"
+                    android:textSize="16sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:id="@+id/study_checkin_meta"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="连续学习 0 天 · 本月 0 天"
+                    android:textColor="#87601F"
+                    android:textSize="12sp" />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/study_checkin"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:background="@drawable/bg_checkin_action"
+                android:clickable="true"
+                android:elevation="2dp"
+                android:focusable="true"
+                android:gravity="center"
+                android:minHeight="40dp"
+                android:paddingHorizontal="16dp"
+                android:paddingVertical="8dp"
+                android:text="立即签到"
+                android:textColor="?attr/wfOnPrimary"
+                android:textSize="14sp"
+                android:textStyle="bold" />
+        </LinearLayout>
+
+        <!-- 今日任务主卡 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:background="@drawable/bg_hero_modern"
+            android:elevation="4dp"
+            android:orientation="vertical"
+            android:padding="20dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:letterSpacing="0.04"
+                    android:text="今日待学"
+                    android:textColor="?attr/wfOnPrimary"
+                    android:textSize="13sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:background="@drawable/bg_pill_surface"
+                    android:paddingHorizontal="10dp"
+                    android:paddingVertical="4dp"
+                    android:text="按计划推进"
+                    android:textColor="?attr/wfTextSecondary"
+                    android:textSize="11sp" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="2dp"
+                android:gravity="bottom"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/study_today_count"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:fontFamily="sans-serif-medium"
+                    android:includeFontPadding="false"
+                    android:text="0"
+                    android:textColor="?attr/wfOnPrimary"
+                    android:textSize="46sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="8dp"
+                    android:layout_marginBottom="6dp"
+                    android:text="个单词待完成"
+                    android:textColor="?attr/wfOnPrimary"
+                    android:textSize="14sp" />
+            </LinearLayout>
+
+            <ProgressBar
+                android:id="@+id/study_progress"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="8dp"
+                android:layout_marginTop="10dp"
+                android:max="100"
+                android:progress="0"
+                android:progressDrawable="@drawable/bg_progress_hero" />
+
+            <TextView
+                android:id="@+id/study_goal_text"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="8dp"
+                android:text="新词 0 · 复习 0 · 今日已完成 0%"
+                android:textColor="?attr/wfOnPrimary"
+                android:textSize="12sp" />
+
+            <Button
+                android:id="@+id/study_wordcards"
+                style="@style/WfOnHeroPill"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="开始学习" />
+        </LinearLayout>
+
+        <!-- 学新词 / 复习 双入口 -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="12dp"
+            android:baselineAligned="false"
+            android:orientation="horizontal">
+
+            <LinearLayout
+                android:id="@+id/study_learn"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_card_modern"
+                android:clickable="true"
+                android:elevation="2dp"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
+                android:orientation="vertical"
+                android:padding="15dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <FrameLayout
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:background="@drawable/bg_round_icon">
+
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:layout_gravity="center"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_nav_vocab"
+                            app:tint="?attr/wfAccent" />
+                    </FrameLayout>
+
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:layout_weight="1" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="›"
+                        android:textColor="?attr/wfTextHint"
+                        android:textSize="22sp" />
                 </LinearLayout>
-                <LinearLayout android:id="@+id/study_review" android:layout_width="0dp" android:layout_height="wrap_content" android:minHeight="84dp"
-                    android:layout_weight="1" android:layout_marginStart="5dp" android:background="@drawable/bg_study_review" android:padding="11dp"
-                    android:orientation="vertical" android:gravity="center_vertical" android:clickable="true" android:focusable="true" android:foreground="?attr/selectableItemBackground">
-                    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="Review · 今日复习" android:textSize="15sp" android:textStyle="bold" android:textColor="?attr/wfTextPrimary"/>
-                    <TextView android:id="@+id/study_review_count" style="@style/WfStudyCopy" android:layout_width="match_parent" android:layout_height="wrap_content" android:textSize="12sp" android:layout_marginTop="4dp" android:text="查看到期词卡"/>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="学新词"
+                    android:textColor="?attr/wfTextPrimary"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="场景 · 配图 · 例句"
+                    android:textColor="?attr/wfTextSecondary"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="去学堂挑场景"
+                    android:textColor="?attr/wfAccent"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/study_review"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="6dp"
+                android:layout_weight="1"
+                android:background="@drawable/bg_card_modern"
+                android:clickable="true"
+                android:elevation="2dp"
+                android:focusable="true"
+                android:foreground="?attr/selectableItemBackground"
+                android:orientation="vertical"
+                android:padding="15dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <FrameLayout
+                        android:layout_width="38dp"
+                        android:layout_height="38dp"
+                        android:background="@drawable/bg_round_icon">
+
+                        <ImageView
+                            android:layout_width="20dp"
+                            android:layout_height="20dp"
+                            android:layout_gravity="center"
+                            android:importantForAccessibility="no"
+                            android:src="@drawable/ic_calendar"
+                            app:tint="?attr/wfWarning" />
+                    </FrameLayout>
+
+                    <View
+                        android:layout_width="0dp"
+                        android:layout_height="0dp"
+                        android:layout_weight="1" />
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="›"
+                        android:textColor="?attr/wfTextHint"
+                        android:textSize="22sp" />
                 </LinearLayout>
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:text="复习"
+                    android:textColor="?attr/wfTextPrimary"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:text="到期词卡 · 间隔重复"
+                    android:textColor="?attr/wfTextSecondary"
+                    android:textSize="12sp" />
+
+                <TextView
+                    android:id="@+id/study_review_count"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="查看到期词卡"
+                    android:textColor="?attr/wfAccent"
+                    android:textSize="12sp"
+                    android:textStyle="bold" />
             </LinearLayout>
         </LinearLayout>
-        <TextView style="@style/WfStudyKicker" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="20dp" android:text="继续学习"/>
-        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="8dp"
-            android:orientation="vertical" android:background="@drawable/bg_study_paper" android:paddingHorizontal="12dp">
-            <Button android:id="@+id/study_wordcards" style="@style/WfStudyLink" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="start|center_vertical" android:text="词书背词  ›"/>
-            <Button android:id="@+id/study_content" style="@style/WfStudyLink" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="start|center_vertical" android:text="我的内容与学习记录  ›"/>
-            <Button android:id="@+id/study_dashboard" style="@style/WfStudyLink" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="start|center_vertical" android:text="学习仪表盘  ›"/>
+
+        <!-- 场景实拍卡 -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/study_scene_card"
+            android:layout_width="match_parent"
+            android:layout_height="156dp"
+            android:layout_marginTop="14dp"
+            android:clickable="true"
+            android:focusable="true"
+            app:cardBackgroundColor="?attr/wfCard"
+            app:cardCornerRadius="22dp"
+            app:cardElevation="2dp"
+            app:strokeWidth="0dp">
+
+            <FrameLayout
+                android:layout_width="match_parent"
+                android:layout_height="match_parent">
+
+                <ImageView
+                    android:id="@+id/study_scene_image"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:importantForAccessibility="no"
+                    android:scaleType="centerCrop"
+                    android:src="@drawable/bg_study_hero" />
+
+                <View
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:background="@drawable/bg_scrim_bottom" />
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="bottom"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal"
+                    android:paddingHorizontal="16dp"
+                    android:paddingBottom="14dp">
+
+                    <LinearLayout
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:orientation="vertical">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="场景记词"
+                            android:textColor="#FFFFFFFF"
+                            android:textSize="19sp"
+                            android:textStyle="bold" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="2dp"
+                            android:text="实拍配图 · 双语例句 · 短语回忆"
+                            android:textColor="#E6FFFFFF"
+                            android:textSize="12sp" />
+                    </LinearLayout>
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_pill_surface"
+                        android:paddingHorizontal="12dp"
+                        android:paddingVertical="6dp"
+                        android:text="去练习 ›"
+                        android:textColor="?attr/wfTextPrimary"
+                        android:textSize="12sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </FrameLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- 学习与记录 -->
+        <TextView
+            style="@style/WfStudyKicker"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="学习与记录" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:background="@drawable/bg_card_modern"
+            android:elevation="1dp"
+            android:orientation="vertical"
+            android:paddingVertical="4dp">
+
+            <Button
+                android:id="@+id/study_content"
+                style="@style/WfStudyLink"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="start|center_vertical"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:text="我的内容与学习记录   ›"
+                android:textColor="?attr/wfTextPrimary"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp"
+                android:background="?attr/wfDivider" />
+
+            <Button
+                android:id="@+id/study_dashboard"
+                style="@style/WfStudyLink"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="start|center_vertical"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:text="学习仪表盘   ›"
+                android:textColor="?attr/wfTextPrimary"
+                android:textSize="15sp"
+                android:textStyle="bold" />
+
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:layout_marginStart="16dp"
+                android:layout_marginEnd="16dp"
+                android:background="?attr/wfDivider" />
+
+            <Button
+                android:id="@+id/study_more"
+                style="@style/WfStudyLink"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="start|center_vertical"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:text="更多学习工具   ›"
+                android:textColor="?attr/wfTextPrimary"
+                android:textSize="15sp"
+                android:textStyle="bold" />
         </LinearLayout>
-        <Button android:id="@+id/study_more" style="@style/WfStudyLink" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:text="更多学习工具"/>
     </LinearLayout>
 </ScrollView>

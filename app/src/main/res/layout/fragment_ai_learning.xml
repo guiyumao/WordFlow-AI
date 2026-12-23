@@ -1,45 +1,322 @@
 <?xml version='1.0' encoding='utf-8'?>
-<ScrollView xmlns:android="http://schemas.android.com/apk/res/android" android:layout_width="match_parent" android:layout_height="match_parent" android:fillViewport="true">
-  <LinearLayout android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content" android:padding="@dimen/wf_page">
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:textAppearance="@style/WfHeading" android:text="@string/ai_title"/>
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="按学习目标选择训练。离线场景和在线生成分开。" android:textColor="?attr/wfTextSecondary" android:textSize="13sp" android:textStyle="normal" android:layout_marginTop="4dp"/>
-    <Button android:id="@+id/memory" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="72dp" android:paddingHorizontal="18dp" android:gravity="center_vertical|start" android:layout_marginTop="16dp" android:background="@drawable/bg_gradient_primary" android:textColor="?attr/wfOnPrimary" android:textSize="17sp" android:text="场景记忆 · 配图、双语例句与短语回忆"/>
-    <TextView style="@style/WfGroupLabel" android:text="读懂与记住"/>
-    <LinearLayout android:id="@+id/card_ai_story" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingHorizontal="16dp" android:paddingVertical="14dp" android:layout_marginBottom="8dp" android:background="@drawable/bg_glass_card" android:foreground="?attr/selectableItemBackground" android:focusable="true" android:minHeight="66dp">
-      <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/link_story" android:textSize="17sp" android:textColor="?attr/wfTextPrimary"/>
-      <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="@string/link_story_note" android:textSize="@dimen/wf_note" android:textColor="?attr/wfTextSecondary"/>
+<!-- AI 学习（主流背词 App 风格）：大标题 + 主色行动大卡 + 分组圆角功能卡 -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipToPadding="false"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingHorizontal="18dp"
+        android:paddingTop="18dp"
+        android:paddingBottom="36dp">
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="@string/ai_title"
+            android:textColor="?attr/wfTextPrimary"
+            android:textSize="28sp"
+            android:textStyle="bold" />
+
+        <TextView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="3dp"
+            android:text="按学习目标选择训练，离线场景与在线生成分开"
+            android:textColor="?attr/wfTextSecondary"
+            android:textSize="13sp" />
+
+        <Button
+            android:id="@+id/memory"
+            style="@style/WfHeroButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:gravity="center_vertical|start"
+            android:paddingHorizontal="18dp"
+            android:text="场景记忆 · 配图、双语例句与短语回忆" />
+
+        <TextView
+            style="@style/WfGroupLabel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:text="读懂与记住" />
+
+        <LinearLayout
+            android:id="@+id/card_ai_story"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:background="@drawable/bg_card_modern"
+            android:elevation="1dp"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackground"
+            android:minHeight="66dp"
+            android:orientation="vertical"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="14dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/link_story"
+                android:textColor="?attr/wfTextPrimary"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:text="@string/link_story_note"
+                android:textColor="?attr/wfTextSecondary"
+                android:textSize="@dimen/wf_note" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/card_ai_reading"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:background="@drawable/bg_card_modern"
+            android:elevation="1dp"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackground"
+            android:minHeight="66dp"
+            android:orientation="vertical"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="14dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/link_reading"
+                android:textColor="?attr/wfTextPrimary"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:text="@string/link_reading_note"
+                android:textColor="?attr/wfTextSecondary"
+                android:textSize="@dimen/wf_note" />
+        </LinearLayout>
+
+        <Button
+            android:id="@+id/openStudyClips"
+            style="@style/WfSoftPill"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:minHeight="48dp"
+            android:text="英文影视片段 · 双语字幕与收词"
+            android:textSize="13sp" />
+
+        <TextView
+            style="@style/WfGroupLabel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="开口与表达" />
+
+        <LinearLayout
+            android:id="@+id/card_ai_speaking_coach"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:background="@drawable/bg_card_modern"
+            android:elevation="1dp"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackground"
+            android:minHeight="66dp"
+            android:orientation="vertical"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="14dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="AI 口语陪练   ›"
+                android:textColor="?attr/wfTextPrimary"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:text="多轮场景对话：先打分纠错，点继续后再听 AI 接话"
+                android:textColor="?attr/wfTextSecondary"
+                android:textSize="@dimen/wf_note" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/card_ai_dialogue"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:background="@drawable/bg_card_modern"
+            android:elevation="1dp"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackground"
+            android:minHeight="66dp"
+            android:orientation="vertical"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="14dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/link_dialogue"
+                android:textColor="?attr/wfTextPrimary"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:text="@string/link_dialogue_note"
+                android:textColor="?attr/wfTextSecondary"
+                android:textSize="@dimen/wf_note" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/card_ai_speaking"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:background="@drawable/bg_card_modern"
+            android:elevation="1dp"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackground"
+            android:minHeight="66dp"
+            android:orientation="vertical"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="14dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/link_speaking"
+                android:textColor="?attr/wfTextPrimary"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:text="@string/link_speaking_note"
+                android:textColor="?attr/wfTextSecondary"
+                android:textSize="@dimen/wf_note" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:id="@+id/card_ai_writing"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:background="@drawable/bg_card_modern"
+            android:elevation="1dp"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackground"
+            android:minHeight="66dp"
+            android:orientation="vertical"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="14dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/link_writing"
+                android:textColor="?attr/wfTextPrimary"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:text="@string/link_writing_note"
+                android:textColor="?attr/wfTextSecondary"
+                android:textSize="@dimen/wf_note" />
+        </LinearLayout>
+
+        <TextView
+            style="@style/WfGroupLabel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="拍照识词" />
+
+        <LinearLayout
+            android:id="@+id/card_ai_ocr"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="10dp"
+            android:background="@drawable/bg_card_modern"
+            android:elevation="1dp"
+            android:focusable="true"
+            android:foreground="?attr/selectableItemBackground"
+            android:minHeight="66dp"
+            android:orientation="vertical"
+            android:paddingHorizontal="16dp"
+            android:paddingVertical="14dp">
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:text="@string/link_ocr"
+                android:textColor="?attr/wfTextPrimary"
+                android:textSize="16sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:text="@string/link_ocr_note"
+                android:textColor="?attr/wfTextSecondary"
+                android:textSize="@dimen/wf_note" />
+        </LinearLayout>
+
+        <TextView
+            style="@style/WfGroupLabel"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:text="学习管理" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:baselineAligned="false"
+            android:orientation="horizontal">
+
+            <Button
+                android:id="@+id/planLink"
+                style="@style/WfSoftPill"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="5dp"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="@string/plan_link" />
+
+            <Button
+                android:id="@+id/diagnosisLink"
+                style="@style/WfSoftPill"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="5dp"
+                android:layout_weight="1"
+                android:gravity="center"
+                android:text="@string/diagnosis_link" />
+        </LinearLayout>
     </LinearLayout>
-    <LinearLayout android:id="@+id/card_ai_reading" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingHorizontal="16dp" android:paddingVertical="14dp" android:layout_marginBottom="8dp" android:background="@drawable/bg_glass_card" android:foreground="?attr/selectableItemBackground" android:focusable="true" android:minHeight="66dp">
-      <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/link_reading" android:textSize="17sp" android:textColor="?attr/wfTextPrimary"/>
-      <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="@string/link_reading_note" android:textSize="@dimen/wf_note" android:textColor="?attr/wfTextSecondary"/>
-    </LinearLayout>
-    <Button android:id="@+id/openStudyClips" android:layout_width="match_parent" android:layout_height="wrap_content" android:minHeight="48dp" android:text="英文影视片段 · 双语字幕与收词" android:textAllCaps="false" android:textSize="13sp" style="@style/WfTonalButton"/>
-    <TextView style="@style/WfGroupLabel" android:text="开口与表达"/>
-    <LinearLayout android:id="@+id/card_ai_speaking_coach" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingHorizontal="16dp" android:paddingVertical="14dp" android:layout_marginBottom="8dp" android:background="@drawable/bg_glass_card" android:foreground="?attr/selectableItemBackground" android:focusable="true" android:minHeight="66dp">
-      <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="AI 口语陪练   ›" android:textSize="17sp" android:textStyle="bold" android:textColor="?attr/wfTextPrimary"/>
-      <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="多轮场景对话：先打分纠错，点继续后再听 AI 接话" android:textSize="@dimen/wf_note" android:textColor="?attr/wfTextSecondary"/>
-    </LinearLayout>
-    <LinearLayout android:id="@+id/card_ai_dialogue" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingHorizontal="16dp" android:paddingVertical="14dp" android:layout_marginBottom="8dp" android:background="@drawable/bg_glass_card" android:foreground="?attr/selectableItemBackground" android:focusable="true" android:minHeight="66dp">
-      <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/link_dialogue" android:textSize="17sp" android:textColor="?attr/wfTextPrimary"/>
-      <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="@string/link_dialogue_note" android:textSize="@dimen/wf_note" android:textColor="?attr/wfTextSecondary"/>
-    </LinearLayout>
-    <LinearLayout android:id="@+id/card_ai_speaking" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingHorizontal="16dp" android:paddingVertical="14dp" android:layout_marginBottom="8dp" android:background="@drawable/bg_glass_card" android:foreground="?attr/selectableItemBackground" android:focusable="true" android:minHeight="66dp">
-      <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/link_speaking" android:textSize="17sp" android:textColor="?attr/wfTextPrimary"/>
-      <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="@string/link_speaking_note" android:textSize="@dimen/wf_note" android:textColor="?attr/wfTextSecondary"/>
-    </LinearLayout>
-    <LinearLayout android:id="@+id/card_ai_writing" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingHorizontal="16dp" android:paddingVertical="14dp" android:layout_marginBottom="8dp" android:background="@drawable/bg_glass_card" android:foreground="?attr/selectableItemBackground" android:focusable="true" android:minHeight="66dp">
-      <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/link_writing" android:textSize="17sp" android:textColor="?attr/wfTextPrimary"/>
-      <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="@string/link_writing_note" android:textSize="@dimen/wf_note" android:textColor="?attr/wfTextSecondary"/>
-    </LinearLayout>
-    <TextView style="@style/WfGroupLabel" android:text="拍照识词"/>
-    <LinearLayout android:id="@+id/card_ai_ocr" android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="vertical" android:paddingHorizontal="16dp" android:paddingVertical="14dp" android:layout_marginBottom="8dp" android:background="@drawable/bg_glass_card" android:foreground="?attr/selectableItemBackground" android:focusable="true" android:minHeight="66dp">
-      <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="@string/link_ocr" android:textSize="17sp" android:textColor="?attr/wfTextPrimary"/>
-      <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="5dp" android:text="@string/link_ocr_note" android:textSize="@dimen/wf_note" android:textColor="?attr/wfTextSecondary"/>
-    </LinearLayout>
-    <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="学习管理" android:textColor="?attr/wfAccent" android:textSize="12sp" android:textStyle="bold" android:layout_marginTop="10dp"/>
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
-      <Button android:id="@+id/planLink" style="@style/WfListLink" android:layout_width="0dp" android:layout_weight="1" android:gravity="center" android:text="@string/plan_link"/>
-      <Button android:id="@+id/diagnosisLink" style="@style/WfListLink" android:layout_width="0dp" android:layout_weight="1" android:gravity="center" android:text="@string/diagnosis_link"/>
-    </LinearLayout>
-  </LinearLayout>
 </ScrollView>

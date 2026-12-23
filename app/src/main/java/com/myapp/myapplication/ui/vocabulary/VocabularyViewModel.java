@@ -127,6 +127,11 @@ public class VocabularyViewModel extends AndroidViewModel {
         repository.toggleWordbook(item.wordId, resolvedPack);
     }
 
+    public void toggleFavorite(WordListItem item) {
+        String resolvedPack = (item.packId == null || item.packId.isEmpty()) ? "CET4" : item.packId;
+        repository.toggleFavorite(item.wordId, resolvedPack);
+    }
+
     public void movePage(int direction) {
         FilterState cur = getCurrentFilter();
         int offset = Math.max(0, cur.offset + direction * VocabularyRepository.PAGE_SIZE);

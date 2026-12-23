@@ -98,12 +98,12 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnStart"
+                style="@style/WfPrimaryPill"
                 android:layout_width="0dp"
                 android:layout_height="wrap_content"
                 android:layout_weight="1"
                 android:minHeight="@dimen/wf_touch"
-                android:text="@string/intro_start"
-                android:textAllCaps="false" />
+                android:text="@string/intro_start" />
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnFeature"
@@ -165,7 +165,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="20dp"
-            android:background="@drawable/bg_glass_card"
+            android:background="@drawable/bg_card_modern"
+            android:elevation="2dp"
             android:orientation="vertical"
             android:padding="18dp">
 
@@ -253,7 +254,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
-            android:background="@drawable/bg_glass_card"
+            android:background="@drawable/bg_card_modern"
+            android:elevation="1dp"
             android:orientation="vertical"
             android:padding="16dp">
 
@@ -289,7 +291,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
-            android:background="@drawable/bg_glass_card"
+            android:background="@drawable/bg_card_modern"
+            android:elevation="1dp"
             android:orientation="vertical"
             android:padding="16dp">
 
@@ -325,7 +328,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
-            android:background="@drawable/bg_glass_card"
+            android:background="@drawable/bg_card_modern"
+            android:elevation="1dp"
             android:orientation="vertical"
             android:padding="16dp">
 
@@ -361,7 +365,8 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_marginTop="10dp"
-            android:background="@drawable/bg_glass_card"
+            android:background="@drawable/bg_card_modern"
+            android:elevation="1dp"
             android:orientation="vertical"
             android:padding="16dp">
 
@@ -420,12 +425,12 @@
 
             <com.google.android.material.button.MaterialButton
                 android:id="@+id/btnClose"
+                style="@style/WfPrimaryPill"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="14dp"
                 android:minHeight="@dimen/wf_touch"
-                android:text="@string/intro_close_action"
-                android:textAllCaps="false" />
+                android:text="@string/intro_close_action" />
         </LinearLayout>
 
         <TextView

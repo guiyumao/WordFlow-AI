@@ -1,17 +1,34 @@
 <?xml version="1.0" encoding="utf-8"?>
+<!-- 单词列表卡片：首字母软底板 + 单词/音标/释义 + 发音与收藏按钮 -->
 <LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
-    android:layout_marginBottom="1dp"
-    android:background="?attr/wfSurfaceGlass" android:foreground="?attr/selectableItemBackground"
-    android:minHeight="52dp"
+    android:layout_marginBottom="8dp"
+    android:background="@drawable/bg_card_modern"
+    android:clipToOutline="true"
+    android:elevation="1dp"
+    android:foreground="?attr/selectableItemBackground"
     android:gravity="center_vertical"
+    android:minHeight="64dp"
     android:orientation="horizontal"
-    android:paddingHorizontal="14dp" android:paddingVertical="6dp">
+    android:paddingHorizontal="12dp"
+    android:paddingVertical="10dp">
+
+    <TextView
+        android:id="@+id/tv_item_badge"
+        android:layout_width="42dp"
+        android:layout_height="42dp"
+        android:background="@drawable/bg_icon_tile"
+        android:gravity="center"
+        android:importantForAccessibility="no"
+        android:textColor="?attr/wfAccent"
+        android:textSize="17sp"
+        android:textStyle="bold" />
 
     <LinearLayout
         android:layout_width="0dp"
         android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
         android:layout_weight="1"
         android:orientation="vertical">
 
@@ -26,58 +43,62 @@
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:textColor="?attr/wfTextPrimary"
-                android:textSize="17sp" />
+                android:textSize="18sp"
+                android:textStyle="bold" />
 
             <TextView
                 android:id="@+id/tv_item_cefr"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginStart="@dimen/wf_space_sm"
+                android:layout_marginStart="8dp"
                 android:background="@drawable/bg_badge_cyan"
-                android:paddingHorizontal="6dp"
+                android:paddingHorizontal="8dp"
                 android:paddingVertical="2dp"
                 android:textColor="?attr/wfAccent"
-                android:textSize="11sp" />
+                android:textSize="11sp"
+                android:textStyle="bold" />
         </LinearLayout>
-            <TextView
-                android:id="@+id/tv_item_phonetic"
-                android:layout_width="wrap_content"
-                android:layout_height="wrap_content"
-                android:layout_marginTop="3dp"
-                android:textColor="?attr/wfTextSecondary"
-                android:textSize="12sp" />
 
-
+        <TextView
+            android:id="@+id/tv_item_phonetic"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="2dp"
+            android:textColor="?attr/wfTextSecondary"
+            android:textSize="12sp" />
 
         <TextView
             android:id="@+id/tv_item_meaning"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="4dp"
+            android:layout_marginTop="3dp"
             android:ellipsize="end"
             android:maxLines="2"
             android:textColor="?attr/wfTextSecondary"
-            android:textSize="14sp" />
+            android:textSize="13sp" />
     </LinearLayout>
 
     <Button
         android:id="@+id/btn_item_speak"
         style="@style/Widget.Material3.Button.TextButton"
-        android:layout_width="@dimen/wf_touch"
-        android:layout_height="@dimen/wf_touch"
+        android:layout_width="40dp"
+        android:layout_height="40dp"
+        android:contentDescription="@string/word_detail_on"
         android:minWidth="0dp"
         android:padding="0dp"
-        android:text="🔊"
-        android:textSize="16sp" />
+        android:text="▶"
+        android:textColor="?attr/wfAccent"
+        android:textSize="13sp" />
 
     <Button
         android:id="@+id/btn_item_wordbook"
         style="@style/Widget.Material3.Button.TextButton"
-        android:layout_width="@dimen/wf_touch"
-        android:layout_height="@dimen/wf_touch"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
         android:minWidth="0dp"
         android:padding="0dp"
         android:text="+"
         android:textColor="?attr/wfAccent"
-        android:textSize="18sp" />
+        android:textSize="19sp"
+        android:textStyle="bold" />
 </LinearLayout>

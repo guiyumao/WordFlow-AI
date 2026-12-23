@@ -1,103 +1,650 @@
 <?xml version='1.0' encoding='utf-8'?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android" xmlns:app="http://schemas.android.com/apk/res-auto" android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:paddingHorizontal="14dp">
-  <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
-    <ImageButton android:id="@+id/closeLibrary" style="@style/WfLibraryIcon" android:src="@drawable/ic_back" android:contentDescription="@string/nav_home"/>
-    <ImageButton android:id="@+id/filters" style="@style/WfLibraryIcon" android:src="@drawable/ic_customize" android:contentDescription="@string/filter_open"/>
-    <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:gravity="center" android:text="@string/library_title" android:textColor="?attr/wfTextPrimary" android:textSize="17sp"/>
-    <ImageButton android:id="@+id/searchToggle" style="@style/WfLibraryIcon" android:src="@drawable/ic_word_search" android:contentDescription="@string/search_words_toggle"/>
-    <ImageButton android:id="@+id/detailToggle" style="@style/WfLibraryIcon" android:src="@drawable/ic_word_eye" android:contentDescription="@string/word_detail_on"/>
-  </LinearLayout>
-  <EditText android:id="@+id/et_word_search" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:background="@drawable/bg_glass_card" android:tag="wf_glass" android:hint="搜索中英文、词形、词根或搭配" android:imeOptions="actionSearch" android:inputType="text" android:paddingHorizontal="@dimen/wf_space_md" android:paddingVertical="10dp" android:textColor="?attr/wfTextPrimary" android:textColorHint="?attr/wfTextHint" android:textSize="14sp" android:minHeight="48dp"/>
-  <LinearLayout android:id="@+id/currentBook" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/bg_glass_card" android:padding="12dp" android:layout_marginVertical="8dp" android:gravity="center_vertical" android:orientation="horizontal" android:visibility="gone">
-    <TextView android:id="@+id/cover" android:layout_width="52dp" android:layout_height="68dp" android:gravity="center" android:background="@drawable/wf_book" android:textSize="12sp" android:paddingHorizontal="4dp" android:textColor="?attr/wfOnPrimary" android:textStyle="bold" android:maxLines="3" android:ellipsize="end"/>
-    <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:layout_marginStart="12dp" android:orientation="vertical">
-      <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical">
-        <TextView android:id="@+id/bookName" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:textSize="16sp" android:textColor="?attr/wfTextPrimary" android:maxLines="1" android:ellipsize="end"/>
-        <TextView android:id="@+id/bookScope" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="全部单元" android:textSize="12sp" android:textColor="?attr/wfTextSecondary"/>
-      </LinearLayout>
-      <ProgressBar android:id="@+id/bookProgress" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="6dp" android:layout_marginTop="8dp" android:max="100" android:progressTint="?attr/wfAccent" android:progressBackgroundTint="#44547691"/>
-      <TextView android:id="@+id/bookInfo" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="6dp" android:textSize="12sp" android:textColor="?attr/wfTextSecondary" android:maxLines="1" android:ellipsize="end"/>
-      <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:scrollbars="none">
-        <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
-          <TextView android:id="@+id/wordbookEntry" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="12sp" android:textColor="?attr/wfAccent" android:paddingHorizontal="4dp" android:background="?attr/selectableItemBackgroundBorderless"/>
-          <TextView android:id="@+id/sentenceEntry" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="12sp" android:textColor="?attr/wfAccent" android:paddingHorizontal="4dp" android:background="?attr/selectableItemBackgroundBorderless"/>
-          <TextView android:id="@+id/noteEntry" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textSize="12sp" android:textColor="?attr/wfAccent" android:paddingHorizontal="4dp" android:background="?attr/selectableItemBackgroundBorderless"/>
+<!--
+  我的词库：极简标题栏 → 搜索 → 词书进度卡 → 一行四季数据卡 → 横滑工具胶囊
+  → 来源筛选 → 圆角词卡列表。保留全部既有 id、类型与文本更新路径。
+-->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="?attr/wfBg"
+    android:orientation="vertical"
+    android:paddingHorizontal="18dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal">
+
+        <ImageButton
+            android:id="@+id/closeLibrary"
+            style="@style/WfLibraryIcon"
+            android:layout_marginStart="-10dp"
+            android:contentDescription="@string/nav_home"
+            android:src="@drawable/ic_back" />
+
+        <TextView
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="start|center_vertical"
+            android:paddingStart="2dp"
+            android:text="@string/library_title"
+            android:textColor="?attr/wfTextPrimary"
+            android:textSize="26sp"
+            android:textStyle="bold" />
+
+        <ImageButton
+            android:id="@+id/filters"
+            style="@style/WfLibraryIcon"
+            android:contentDescription="@string/filter_open"
+            android:src="@drawable/ic_customize" />
+
+        <ImageButton
+            android:id="@+id/searchToggle"
+            style="@style/WfLibraryIcon"
+            android:contentDescription="@string/search_words_toggle"
+            android:src="@drawable/ic_word_search" />
+
+        <ImageButton
+            android:id="@+id/detailToggle"
+            style="@style/WfLibraryIcon"
+            android:layout_marginEnd="-8dp"
+            android:contentDescription="@string/word_detail_on"
+            android:src="@drawable/ic_word_eye" />
+    </LinearLayout>
+
+    <EditText
+        android:id="@+id/et_word_search"
+        android:layout_width="match_parent"
+        android:layout_height="46dp"
+        android:layout_marginTop="4dp"
+        android:background="@drawable/bg_input_modern"
+        android:drawableStart="@drawable/ic_word_search"
+        android:drawablePadding="8dp"
+        android:drawableTint="?attr/wfTextHint"
+        android:hint="搜索单词、词形、词根或搭配"
+        android:imeOptions="actionSearch"
+        android:inputType="text"
+        android:paddingHorizontal="14dp"
+        android:paddingVertical="8dp"
+        android:textColor="?attr/wfTextPrimary"
+        android:textColorHint="?attr/wfTextHint"
+        android:textSize="14sp" />
+
+    <!-- 词书进度卡 -->
+    <LinearLayout
+        android:id="@+id/currentBook"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:layout_marginBottom="10dp"
+        android:background="@drawable/bg_card_modern"
+        android:elevation="2dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:padding="14dp"
+        android:visibility="gone">
+
+        <TextView
+            android:id="@+id/cover"
+            android:layout_width="52dp"
+            android:layout_height="70dp"
+            android:background="@drawable/wf_book"
+            android:ellipsize="end"
+            android:gravity="center"
+            android:maxLines="3"
+            android:paddingHorizontal="4dp"
+            android:textColor="?attr/wfOnPrimary"
+            android:textSize="12sp"
+            android:textStyle="bold" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="13dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/bookName"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:ellipsize="end"
+                    android:maxLines="1"
+                    android:textColor="?attr/wfTextPrimary"
+                    android:textSize="17sp"
+                    android:textStyle="bold" />
+            </LinearLayout>
+
+            <ProgressBar
+                android:id="@+id/bookProgress"
+                style="?android:attr/progressBarStyleHorizontal"
+                android:layout_width="match_parent"
+                android:layout_height="8dp"
+                android:layout_marginTop="9dp"
+                android:max="100"
+                android:progressDrawable="@drawable/bg_progress_wf" />
+
+            <TextView
+                android:id="@+id/bookInfo"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="7dp"
+                android:ellipsize="end"
+                android:maxLines="1"
+                android:textColor="?attr/wfTextSecondary"
+                android:textSize="12sp" />
+
+            <HorizontalScrollView
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="5dp"
+                android:scrollbars="none">
+
+                <LinearLayout
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/bookScope"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="6dp"
+                        android:background="@drawable/bg_chip_wf"
+                        android:paddingHorizontal="9dp"
+                        android:paddingVertical="4dp"
+                        android:text="全部单元"
+                        android:textColor="?attr/wfAccent"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/wordbookEntry"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="6dp"
+                        android:background="@drawable/bg_chip_wf"
+                        android:paddingHorizontal="9dp"
+                        android:paddingVertical="4dp"
+                        android:textColor="?attr/wfAccent"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/sentenceEntry"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginEnd="6dp"
+                        android:background="@drawable/bg_chip_wf"
+                        android:paddingHorizontal="9dp"
+                        android:paddingVertical="4dp"
+                        android:textColor="?attr/wfAccent"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+
+                    <TextView
+                        android:id="@+id/noteEntry"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:background="@drawable/bg_chip_wf"
+                        android:paddingHorizontal="9dp"
+                        android:paddingVertical="4dp"
+                        android:textColor="?attr/wfAccent"
+                        android:textSize="11sp"
+                        android:textStyle="bold" />
+                </LinearLayout>
+            </HorizontalScrollView>
         </LinearLayout>
-      </HorizontalScrollView>
+
+        <Button
+            android:id="@+id/continueBook"
+            style="@style/WfSoftPill"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="4dp"
+            android:minHeight="38dp"
+            android:paddingStart="12dp"
+            android:paddingEnd="12dp"
+            android:text="@string/continue_book"
+            android:textSize="12sp" />
     </LinearLayout>
-    <Button android:id="@+id/continueBook" style="@style/Widget.Material3.Button.TextButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:textColor="?attr/wfAccent" android:text="@string/continue_book"/>
-  </LinearLayout>
-  <LinearLayout android:id="@+id/statsCard" android:layout_width="match_parent" android:layout_height="wrap_content" android:background="@drawable/bg_glass_card" android:orientation="vertical" android:padding="12dp" android:layout_marginBottom="8dp">
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal">
-      <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="center">
-        <TextView android:id="@+id/statsTodayWords" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" android:textColor="?attr/wfAccent" android:textSize="24sp" android:textStyle="bold"/>
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="今日学习&amp;复习" android:textColor="?attr/wfTextSecondary" android:textSize="12sp"/>
-      </LinearLayout>
-      <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="center">
-        <TextView android:id="@+id/statsLearnedWords" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" android:textColor="?attr/wfTextPrimary" android:textSize="24sp" android:textStyle="bold"/>
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="累计学习" android:textColor="?attr/wfTextSecondary" android:textSize="12sp"/>
-      </LinearLayout>
+
+    <!-- 四格数据条 -->
+    <LinearLayout
+        android:id="@+id/statsCard"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="10dp"
+        android:background="@drawable/bg_card_modern"
+        android:baselineAligned="false"
+        android:elevation="1dp"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingVertical="12dp">
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/statsTodayWords"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
+                android:text="0"
+                android:textColor="?attr/wfPrimary"
+                android:textSize="22sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:text="今日学练"
+                android:textColor="?attr/wfTextSecondary"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="1dp"
+            android:layout_height="28dp"
+            android:background="?attr/wfDivider" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/statsLearnedWords"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
+                android:text="0"
+                android:textColor="?attr/wfTextPrimary"
+                android:textSize="22sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:text="累计学习"
+                android:textColor="?attr/wfTextSecondary"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="1dp"
+            android:layout_height="28dp"
+            android:background="?attr/wfDivider" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/statsTodayMin"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
+                android:text="0"
+                android:textColor="?attr/wfTextPrimary"
+                android:textSize="22sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:text="今日分钟"
+                android:textColor="?attr/wfTextSecondary"
+                android:textSize="11sp" />
+        </LinearLayout>
+
+        <View
+            android:layout_width="1dp"
+            android:layout_height="28dp"
+            android:background="?attr/wfDivider" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/statsTotalMin"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif-medium"
+                android:text="0"
+                android:textColor="?attr/wfTextPrimary"
+                android:textSize="22sp"
+                android:textStyle="bold" />
+
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="1dp"
+                android:text="累计分钟"
+                android:textColor="?attr/wfTextSecondary"
+                android:textSize="11sp" />
+        </LinearLayout>
     </LinearLayout>
-    <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:layout_marginTop="10dp">
-      <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="center">
-        <TextView android:id="@+id/statsTodayMin" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" android:textColor="?attr/wfTextPrimary" android:textSize="24sp" android:textStyle="bold"/>
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="今日时长（分钟）" android:textColor="?attr/wfTextSecondary" android:textSize="12sp"/>
-      </LinearLayout>
-      <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="center">
-        <TextView android:id="@+id/statsTotalMin" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="0" android:textColor="?attr/wfTextPrimary" android:textSize="24sp" android:textStyle="bold"/>
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="累计时长（分钟）" android:textColor="?attr/wfTextSecondary" android:textSize="12sp"/>
-      </LinearLayout>
-    </LinearLayout>
-  </LinearLayout>
-  <HorizontalScrollView android:id="@+id/topicStrip" android:layout_width="match_parent" android:layout_height="wrap_content" android:scrollbars="none" android:requiresFadingEdge="horizontal" android:fadingEdgeLength="28dp">
-    <LinearLayout android:layout_width="wrap_content" android:layout_height="wrap_content" android:orientation="horizontal">
-      <Button android:id="@+id/insights" style="@style/WfStripButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="学习分析"/>
-      <Button android:id="@+id/dictation" style="@style/WfStripButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="听写训练"/>
-      <Button android:id="@+id/storyShelf" style="@style/WfStripButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="图文精读"/>
-      <Button android:id="@+id/campusWords" style="@style/WfStripButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="校园图词"/>
-      <Button android:id="@+id/familyWords" style="@style/WfStripButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="词根词族"/>
-      <Button android:id="@+id/phraseBook" style="@style/WfStripButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="固定搭配"/>
-      <Button android:id="@+id/weakWords" style="@style/WfStripButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="难词强化"/>
-      <Button android:id="@+id/audioReview" style="@style/WfStripButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="随身听·回顾"/>
-      <Button android:id="@+id/audioPreview" style="@style/WfStripButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="随身听·预习"/>
-    </LinearLayout>
-  </HorizontalScrollView>
-  <!-- Search Box -->
-  <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:scrollbars="none" android:requiresFadingEdge="horizontal" android:fadingEdgeLength="20dp">
-    <com.google.android.material.chip.ChipGroup android:id="@+id/cg_list_mode" app:singleLine="true" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_marginTop="@dimen/wf_space_sm" app:selectionRequired="true" app:singleSelection="true">
-      <com.google.android.material.chip.Chip android:id="@+id/chip_mode_all" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:checked="true" android:text="全部词库"/>
-      <com.google.android.material.chip.Chip android:id="@+id/chip_mode_wordbook" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="生词本"/>
-      <com.google.android.material.chip.Chip android:id="@+id/chip_mode_favorite" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="收藏夹"/>
-      <com.google.android.material.chip.Chip android:id="@+id/chip_mode_learned" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="最近已学"/>
-      <com.google.android.material.chip.Chip android:id="@+id/chip_mode_due" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="待复习"/>
-      <com.google.android.material.chip.Chip android:id="@+id/chip_mode_weak" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="曾遗忘"/>
-    </com.google.android.material.chip.ChipGroup>
-  </HorizontalScrollView>
-  <LinearLayout android:id="@+id/filterPanel" android:visibility="gone" android:orientation="vertical" android:layout_width="match_parent" android:layout_height="wrap_content">
-    <Button android:id="@+id/dailyEntry" style="@style/Widget.Material3.Button.TextButton" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="start|center_vertical" android:text="@string/daily_entry" android:textColor="?attr/wfAccent"/>
-    <Button android:id="@+id/btn_import_words" style="@style/Widget.Material3.Button.TextButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="导入"/>
-    <!-- Exam Pack Selector (Horizontal Scroll) -->
-    <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:scrollbars="none">
-      <com.google.android.material.chip.ChipGroup android:id="@+id/cg_packs" android:layout_width="wrap_content" android:layout_height="wrap_content" app:selectionRequired="true" app:singleLine="true" app:singleSelection="true"/>
+
+    <!-- 横滑功能胶囊 -->
+    <HorizontalScrollView
+        android:id="@+id/topicStrip"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:fadingEdgeLength="28dp"
+        android:requiresFadingEdge="horizontal"
+        android:scrollbars="none">
+
+        <LinearLayout
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:orientation="horizontal"
+            android:paddingEnd="10dp">
+
+            <Button
+                android:id="@+id/insights"
+                style="@style/WfStripButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:text="学习分析" />
+
+            <Button
+                android:id="@+id/dictation"
+                style="@style/WfStripButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:text="听写训练" />
+
+            <Button
+                android:id="@+id/storyShelf"
+                style="@style/WfStripButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:text="图文精读" />
+
+            <Button
+                android:id="@+id/campusWords"
+                style="@style/WfStripButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:text="校园图词" />
+
+            <Button
+                android:id="@+id/familyWords"
+                style="@style/WfStripButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:text="词根词族" />
+
+            <Button
+                android:id="@+id/phraseBook"
+                style="@style/WfStripButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:text="固定搭配" />
+
+            <Button
+                android:id="@+id/weakWords"
+                style="@style/WfStripButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:text="难词强化" />
+
+            <Button
+                android:id="@+id/audioReview"
+                style="@style/WfStripButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginEnd="6dp"
+                android:text="随身听·回顾" />
+
+            <Button
+                android:id="@+id/audioPreview"
+                style="@style/WfStripButton"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="随身听·预习" />
+        </LinearLayout>
     </HorizontalScrollView>
-    <!-- POS & CEFR Quick Filter Row -->
-    <HorizontalScrollView android:layout_width="match_parent" android:layout_height="wrap_content" android:scrollbars="none">
-      <com.google.android.material.chip.ChipGroup android:id="@+id/cg_pos" android:layout_width="wrap_content" android:layout_height="wrap_content" app:selectionRequired="true" app:singleLine="true" app:singleSelection="true">
-        <com.google.android.material.chip.Chip android:id="@+id/chip_pos_all" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:checked="true" android:text="不限词性"/>
-        <com.google.android.material.chip.Chip android:id="@+id/chip_pos_n" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="n. 名词"/>
-        <com.google.android.material.chip.Chip android:id="@+id/chip_pos_v" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="v. 动词"/>
-        <com.google.android.material.chip.Chip android:id="@+id/chip_pos_adj" style="@style/Widget.Material3.Chip.Filter" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="adj. 形容词"/>
-      </com.google.android.material.chip.ChipGroup>
+
+    <!-- 词库来源筛选胶囊 -->
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:fadingEdgeLength="20dp"
+        android:requiresFadingEdge="horizontal"
+        android:scrollbars="none">
+
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/cg_list_mode"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            app:selectionRequired="true"
+            app:singleLine="true"
+            app:singleSelection="true">
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_mode_all"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                android:text="全部词库" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_mode_wordbook"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="生词本" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_mode_favorite"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="收藏夹" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_mode_learned"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="最近已学" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_mode_due"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="待复习" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chip_mode_weak"
+                style="@style/Widget.Material3.Chip.Filter"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="曾遗忘" />
+        </com.google.android.material.chip.ChipGroup>
     </HorizontalScrollView>
-    <Button android:id="@+id/btn_cefr" style="@style/Widget.Material3.Button.TextButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:minHeight="40dp" android:text="难度不限"/>
-  </LinearLayout>
-  <!-- Word List -->
-  <androidx.recyclerview.widget.RecyclerView android:id="@+id/rv_words" android:layout_width="match_parent" android:layout_height="0dp" android:layout_marginTop="@dimen/wf_space_sm" android:layout_weight="1"/>
-  <!-- Empty State -->
-  <TextView android:id="@+id/tv_empty_words" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:gravity="center" android:text="暂无匹配的单词，试试切换词库或搜索关键词" android:textColor="?attr/wfTextSecondary" android:textSize="14sp" android:visibility="gone"/>
-  <LinearLayout android:id="@+id/layout_word_pages" android:layout_width="match_parent" android:layout_height="wrap_content" android:gravity="center_vertical" android:orientation="horizontal" android:visibility="gone">
-    <Button android:id="@+id/btn_previous_words" style="@style/Widget.Material3.Button.TextButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="上一页"/>
-    <TextView android:id="@+id/tv_word_page" android:layout_width="0dp" android:layout_height="wrap_content" android:layout_weight="1" android:gravity="center" android:textColor="?attr/wfTextSecondary"/>
-    <Button android:id="@+id/btn_next_words" style="@style/Widget.Material3.Button.TextButton" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="下一页"/>
-  </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/filterPanel"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:visibility="gone">
+
+        <Button
+            android:id="@+id/dailyEntry"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="start|center_vertical"
+            android:text="@string/daily_entry"
+            android:textColor="?attr/wfAccent" />
+
+        <Button
+            android:id="@+id/btn_import_words"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="导入" />
+
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:scrollbars="none">
+
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/cg_packs"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:selectionRequired="true"
+                app:singleLine="true"
+                app:singleSelection="true" />
+        </HorizontalScrollView>
+
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:scrollbars="none">
+
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/cg_pos"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:selectionRequired="true"
+                app:singleLine="true"
+                app:singleSelection="true">
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chip_pos_all"
+                    style="@style/Widget.Material3.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:checked="true"
+                    android:text="不限词性" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chip_pos_n"
+                    style="@style/Widget.Material3.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="n. 名词" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chip_pos_v"
+                    style="@style/Widget.Material3.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="v. 动词" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chip_pos_adj"
+                    style="@style/Widget.Material3.Chip.Filter"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="adj. 形容词" />
+            </com.google.android.material.chip.ChipGroup>
+        </HorizontalScrollView>
+
+        <Button
+            android:id="@+id/btn_cefr"
+            style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minHeight="40dp"
+            android:text="难度不限" />
+    </LinearLayout>
+
+    <!-- 单词卡列表 -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/rv_words"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_marginTop="10dp"
+        android:layout_weight="1"
+        android:clipToPadding="false"
+        android:paddingBottom="8dp" />
+
+    <TextView
+        android:id="@+id/tv_empty_words"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:gravity="center"
+        android:text="暂无匹配的单词，试试切换词库或搜索关键词"
+        android:textColor="?attr/wfTextSecondary"
+        android:textSize="14sp"
+        android:visibility="gone" />
+
+    <LinearLayout
+        android:id="@+id/layout_word_pages"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingVertical="4dp"
+        android:visibility="gone">
+
+        <Button
+            android:id="@+id/btn_previous_words"
+            style="@style/WfSoftPill"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minHeight="38dp"
+            android:text="上一页" />
+
+        <TextView
+            android:id="@+id/tv_word_page"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:gravity="center"
+            android:textColor="?attr/wfTextSecondary" />
+
+        <Button
+            android:id="@+id/btn_next_words"
+            style="@style/WfSoftPill"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:minHeight="38dp"
+            android:text="下一页" />
+    </LinearLayout>
 </LinearLayout>
