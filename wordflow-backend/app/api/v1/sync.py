@@ -26,7 +26,12 @@ def push(
         if recorded is not None:
             if recorded.user_id != user.id:
                 raise AppBusinessError(40921, "同步操作编号已被其他账号占用。", 409)
-            return {"code": 0, "message": "ok", "data": {**json.loads(recorded.result_json), "replayed": True}}
+            recorded_result = json.loads(recorded.result_json)
+            # An operation_id replay skips apply_batch, so a first attempt whose P14 bridge
+            # failed could never backfill. Idempotent compensation from the committed rows;
+            # the response below stays exactly what was recorded.
+            sync_service.rebridge_recorded(db, user.id, recorded_result)
+            return {"code": 0, "message": "ok", "data": {**recorded_result, "replayed": True}}
 
     result = sync_service.apply_batch(db, user.id, device_id, req)
     if req.operation_id:

@@ -3,6 +3,8 @@ import {computed,onMounted,ref} from 'vue';
 import {api,why} from './api';
 
 const props=defineProps<{tz:string;initialSub?:'study'|'personal'}>();
+/** Host notification: a successful mutation happened, so shared learner state is stale. */
+const emit=defineEmits<{(event:'changed',payload:{reason:'review'|'content'}):void}>();
 type Sub='study'|'personal';
 /** Optional initialSub lets the phase-1 shell open 句库与笔记 directly; default stays 'study'. */
 const sub=ref<Sub>(props.initialSub==='personal'?'personal':'study');
@@ -80,6 +82,7 @@ async function rate(rating:1|2|3|4){
     index.value++;revealed.value=false;shownAt=Date.now();
     if(index.value>=queue.value.length)done.value=true;
     void loadPacks();
+    emit('changed',{reason:'review'});
   }catch(e){actionError.value=why(e)}
   finally{submitting.value=false}
 }
@@ -102,6 +105,7 @@ async function removeSentence(id:string){
     await api(`/sentences/${encodeURIComponent(id)}`,'DELETE');
     pendingDelete.value='';personalNotice.value='已删除该例句。';
     await loadPersonal();
+    emit('changed',{reason:'content'});
   }catch(e){personalError.value=why(e)}
 }
 async function removeNote(id:string){
@@ -110,6 +114,7 @@ async function removeNote(id:string){
     await api(`/notes/${encodeURIComponent(id)}`,'DELETE');
     pendingDelete.value='';personalNotice.value='已删除该笔记。';
     await loadPersonal();
+    emit('changed',{reason:'content'});
   }catch(e){personalError.value=why(e)}
 }
 function openPersonal(){
@@ -173,6 +178,7 @@ async function saveSentence(){
     sentenceOpen.value=false;sentenceEdit.value=false;
     await loadPersonal();
     personalNotice.value=editing?'例句已更新。':'例句已保存到云端句库。';
+    emit('changed',{reason:'content'});
   }catch(e){formError.value=why(e)}
   finally{sentenceSaving.value=false}
 }
@@ -208,6 +214,7 @@ async function saveNote(){
     personalNotice.value=editing?'笔记已更新。'
       :r.item.id===submittedId?'笔记已保存到云端。'
       :'同词同词书只保留一条笔记，已覆盖更新原笔记。';
+    emit('changed',{reason:'content'});
   }catch(e){formError.value=why(e)}
   finally{noteSaving.value=false}
 }

@@ -816,10 +816,14 @@ try {
     summaryVisible: !!document.querySelector('[data-testid="p14-summary"]') && document.querySelector('[data-testid="p14-summary"]').getBoundingClientRect().height > 0,
     emptyVisible: !!document.querySelector('[data-testid="p14-empty"]') && document.querySelector('[data-testid="p14-empty"]').getBoundingClientRect().height > 0,
     filters: !!document.querySelector('[data-testid="p14-range"]'),
+    calendarHas: document.querySelectorAll('[data-testid="p14-calendar"] .calday.has').length,
     alerts: [...document.querySelectorAll('.p14 [role="alert"], .p14 .alert')].filter(e => e.getBoundingClientRect().height > 0).length,
   }));
-  chk('QA-G-p14-loaded', !p14Before.errorVisible && p14Before.summaryVisible && p14Before.emptyVisible && p14Before.filters && p14Before.alerts === 0,
-    `error=${p14Before.errorVisible} summary=${p14Before.summaryVisible} empty=${p14Before.emptyVisible} filters=${p14Before.filters} alerts=${p14Before.alerts}`);
+  // Once the P14 bridge is live, seeded student_wf may already have real events;
+  // accept either the honest empty state or real calendar data (never fake metrics).
+  chk('QA-G-p14-loaded', !p14Before.errorVisible && p14Before.summaryVisible && p14Before.filters && p14Before.alerts === 0 &&
+    (p14Before.emptyVisible || p14Before.calendarHas > 0),
+    `error=${p14Before.errorVisible} summary=${p14Before.summaryVisible} empty=${p14Before.emptyVisible} calendarHas=${p14Before.calendarHas} filters=${p14Before.filters} alerts=${p14Before.alerts}`);
   const rangeWait = page.waitForResponse(r => r.url().includes('/p14/stats/overview') && r.url().includes('range=30d'), {timeout: 15000}).catch(() => null);
   await page.selectOption('[data-testid="p14-range"]', '30d');
   const rangeResp = await rangeWait;

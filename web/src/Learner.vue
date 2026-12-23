@@ -6,6 +6,7 @@
  */
 import {computed, onMounted, provide} from 'vue';
 import {STORE_KEY, createLearnerStore, type MainView} from './store';
+import {navItems} from './modules';
 import HomeView from './views/HomeView.vue';
 import ScenesView from './views/ScenesView.vue';
 import WordStudyView from './views/WordStudyView.vue';
@@ -20,18 +21,21 @@ interface NavItem {
   view: Exclude<MainView, 'legacy'>;
   label: string;
   icon: string;
+  testid: string;
+  bottomTestid: string;
 }
 
 const props = withDefaults(defineProps<{who?: string}>(), {who: ''});
 const emit = defineEmits<{(event: 'signout'): void}>();
 
-const NAV: NavItem[] = [
-  {view: 'home', label: '首页', icon: 'home'},
-  {view: 'scenes', label: '场景', icon: 'scenes'},
-  {view: 'vocab', label: '背词', icon: 'vocab'},
-  {view: 'speaking', label: '口语', icon: 'speaking'},
-  {view: 'me', label: '我的', icon: 'me'},
-];
+// Derived from the module registry: adding or hiding a main view is a one-line registry edit.
+const NAV: NavItem[] = navItems().map(item => ({
+  view: item.view as Exclude<MainView, 'legacy'>,
+  label: item.label,
+  icon: item.icon,
+  testid: item.testid,
+  bottomTestid: item.bottomTestid,
+}));
 
 /** Device IANA time zone, used for every date / check-in call. */
 const tz = ((): string => {
@@ -79,7 +83,7 @@ onMounted(() => {
           type="button"
           class="wf-nav-item"
           :aria-current="isCurrent(item.view) ? 'page' : undefined"
-          :data-testid="'nav-' + item.view"
+          :data-testid="item.testid"
           @click="store.go(item.view)"
         >
           <AppIcon :name="item.icon" :size="19" />
@@ -126,7 +130,7 @@ onMounted(() => {
         type="button"
         class="wf-bottom-item"
         :aria-current="isCurrent(item.view) ? 'page' : undefined"
-        :data-testid="'bottom-nav-' + item.view"
+        :data-testid="item.bottomTestid"
         @click="store.go(item.view)"
       >
         <AppIcon :name="item.icon" :size="22" />

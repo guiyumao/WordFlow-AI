@@ -12,6 +12,7 @@ from app.database.session import get_db
 from app.models.all_models import CheckinRecordModel, UserModel
 from app.schemas.sync_schemas import CheckinSyncItem, SyncBatchRequest
 from app.services import sync_service
+from app.services.p14 import bridge
 
 router = APIRouter(prefix="/checkins", tags=["Check-ins"])
 
@@ -49,4 +50,7 @@ def check_in(tz: str = Query("UTC", min_length=1, max_length=80),
     if db.get(CheckinRecordModel, (user.id, key)) is None:
         sync_service.apply_batch(db, user.id, device,
                                  SyncBatchRequest(checkins=[CheckinSyncItem(checkin_date=key)]))
+    # Cross-module bridge (P14 analytics): same deterministic event_id as the sync path, so
+    # the first check-in of a day produces exactly one event and a replay can backfill it.
+    bridge.record_checkin(user.id, day=key, tz=tz)
     return _summary(db, user.id, day)

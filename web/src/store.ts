@@ -7,9 +7,21 @@ import {api, why} from './api';
 import type {CheckinSummary, Dashboard, PracticeEvent, PublishedScene, SyncChange, SyncStatus} from './types';
 import type {VocabPack} from './wfTypes';
 import {loadManifest, type PhotoCredit} from './sceneCatalog';
+import {DEFAULT_LEGACY_TOOL, legacyToolKeys, navItems} from './modules';
+import {runRefreshPlan} from './refresh-policy.mjs';
 
 export type MainView = 'home' | 'scenes' | 'vocab' | 'speaking' | 'me' | 'legacy';
 export type LegacyTool = 'p11' | 'p12' | 'p13' | 'p14' | 'p16-personal' | 'records';
+
+/** Which downstream state must be reloaded after a successful study mutation. */
+export type RefreshKind = 'review' | 'checkin' | 'p16-review' | 'p16-content';
+
+export interface RefreshOutcome {
+  kind: RefreshKind;
+  called: string[];
+  failed: string[];
+  skipped: boolean;
+}
 
 export interface ProgressRow {
   id: string;
@@ -45,6 +57,8 @@ export interface LearnerStore {
   loading: boolean;
   loadError: string;
   refreshAll(): void;
+  /** Cross-module state sync: reload what a successful study mutation just made stale. */
+  refreshAfterStudy(kind: RefreshKind): Promise<RefreshOutcome>;
 
   scenes: PublishedScene[];
   scenesLoaded: boolean;
@@ -111,8 +125,10 @@ const STORE_KEY: InjectionKey<LearnerStore> = Symbol('wordflow-learner-store');
 const VIEW_KEY = 'wf.learn.view';
 const TOOL_KEY = 'wf.learn.tool';
 const PACK_KEY = 'wf.web.vocab.pack';
-const VIEWS: MainView[] = ['home', 'scenes', 'vocab', 'speaking', 'me', 'legacy'];
-const TOOLS: LegacyTool[] = ['p11', 'p12', 'p13', 'p14', 'p16-personal', 'records'];
+// Both lists are derived from the module registry (single source of truth): the five main
+// views come from the `nav` blocks, the hosted legacy tools from the `legacy` blocks.
+const VIEWS: MainView[] = [...navItems().map(item => item.view as MainView), 'legacy'];
+const TOOLS: LegacyTool[] = legacyToolKeys();
 
 function initialView(): MainView {
   try {
@@ -127,7 +143,7 @@ function initialTool(): LegacyTool {
     const saved = sessionStorage.getItem(TOOL_KEY) as LegacyTool | null;
     if (saved && TOOLS.includes(saved)) return saved;
   } catch {/* storage may be blocked */}
-  return 'p11';
+  return DEFAULT_LEGACY_TOOL;
 }
 
 function initialPack(): string {
@@ -223,6 +239,12 @@ export function createLearnerStore(opts: {who: string; tz: string; signout: () =
       store.loadError = '';
       void loadAllImpl();
     },
+    async refreshAfterStudy(kind: RefreshKind): Promise<RefreshOutcome> {
+      // Always resolves: each loader keeps its own error state, and allSettled swallows
+      // individual rejections so one failing refresh never clears what the UI already shows.
+      const outcome = await runRefreshPlan(store, kind);
+      return {kind, called: outcome.called, failed: outcome.failed, skipped: outcome.skipped};
+    },
 
     scenes: [],
     scenesLoaded: false,
@@ -265,6 +287,8 @@ export function createLearnerStore(opts: {who: string; tz: string; signout: () =
       try {
         store.checkin = await api<CheckinSummary>('/checkins/today?tz=' + encodeURIComponent(store.tz), 'POST');
         store.toast(already ? '今日已签到：重复签到不会重复计数。' : '签到成功，已记录今天的学习。');
+        // Cross-module sync: only a successful check-in refreshes stats + sync progress.
+        void store.refreshAfterStudy('checkin');
       } catch (error) {
         store.checkinError = why(error);
       } finally {

@@ -13,6 +13,7 @@ from app.core.exceptions import AppBusinessError
 from app.database.session import get_db
 from app.models.all_models import UserDeviceModel, UserModel
 from app.models.scene_practice import ScenePracticeModel as Event
+from app.services.p14 import bridge
 
 router = APIRouter(prefix="/scene-practice", tags=["Scene Practice History"])
 Label = Annotated[str, StringConstraints(strip_whitespace=True, min_length=1, max_length=128)]
@@ -61,6 +62,15 @@ def save_practice(
     data = serialize(row)
     if any(data[k] != v for k, v in values.items()):
         raise AppBusinessError(40991, "同一练习编号不能覆盖已保存记录。", 409)
+    # Cross-module bridge (P14 analytics): only reached once the row is committed and
+    # consistent. Deterministic event ids make a replayed practice a duplicate, not a double count.
+    bridge.record_scene_practice(
+        user.id, practice_id=str(values["id"]), scene_key=str(values["scene_key"]),
+        target=str(values["target"]), phrase=str(values["phrase"]),
+        first_independent=bool(values["first_independent"]),
+        second_independent=bool(values["second_independent"]),
+        completed_at_ms=int(values["completed_at"]),
+    )
     return {"code": 0, "message": "ok", "data": data}
 
 

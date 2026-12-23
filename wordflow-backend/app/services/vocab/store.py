@@ -17,7 +17,7 @@ from app.models.all_models import (
     UserWordNoteModel,
     UserWordProgressModel,
 )
-from app.services.p14 import fsrs
+from app.services.p14 import bridge, fsrs
 from app.services.vocab import seed
 
 MAX_TEXT = 4000
@@ -270,6 +270,15 @@ def submit_review(db: Session, user: UserModel, body: dict[str, Any]) -> dict[st
         "reviewed_at": log.reviewed_at, "scheduled_days": log.scheduled_days,
     })
     db.commit()
+
+    # Cross-module bridge (P14 analytics): runs after the business commit so a broken
+    # analytics store can never fail or roll back the review. The return value below is
+    # untouched, so the response contract stays byte-identical.
+    bridge.record_vocab_review(
+        user.id, log_id=log.id, word=(detail["word"] if detail else existing.word_text) or "",
+        pack_id=pack_id, rating=rating, duration_ms=duration_ms, reviewed_at_ms=now,
+        tz=body.get("tz") if isinstance(body, dict) else None,
+    )
 
     return {
         "progress": _progress_view(existing, now),

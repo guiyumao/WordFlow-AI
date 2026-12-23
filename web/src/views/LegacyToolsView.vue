@@ -6,6 +6,7 @@
  */
 import {computed, watchEffect} from 'vue';
 import {useLearnerStore, type LegacyTool} from '../store';
+import {legacyMeta, toolSwitchItems} from '../modules';
 import {formatTime, independentCount, platformName} from '../format';
 import P11 from '../P11.vue';
 import P12 from '../P12.vue';
@@ -17,53 +18,9 @@ import AssistantTrigger from '../ui/AssistantTrigger.vue';
 
 const store = useLearnerStore();
 
-const META: Record<LegacyTool, {title: string; eyebrow: string; subtitle: string; icon: string}> = {
-  p11: {
-    title: '智能计划 P11',
-    eyebrow: 'P11 · SMART PLAN',
-    subtitle: '今日计划、薄弱项专项训练、AI 学习教练与学习统计，按真实记忆状态安排每天学什么。',
-    icon: 'sparkle',
-  },
-  p12: {
-    title: '语境媒体 P12',
-    eyebrow: 'P12 · CONTEXT MEDIA',
-    subtitle: '图片、音频、视频绑定已审核场景与句子的四阶段语境练习，支持离线缓存与本地跟读录音。',
-    icon: 'image',
-  },
-  p13: {
-    title: '考试读写 P13',
-    eyebrow: 'P13 · EXAM & SKILLS',
-    subtitle: '考试训练、阅读点词、错题本、写作批改反馈与 AI 候选题；旧版口语训练入口仍保留。',
-    icon: 'chart',
-  },
-  p14: {
-    title: '学习分析 P14',
-    eyebrow: 'P14 · LEARNING ANALYTICS',
-    subtitle: '记忆曲线与到期预测、学习报告、每日挑战、成就与目标偏好；数字全部来自真实学习事件。',
-    icon: 'chart',
-  },
-  'p16-personal': {
-    title: '句库与笔记',
-    eyebrow: 'P16 · PERSONAL CLOUD',
-    subtitle: '云端收藏的例句与学习笔记，可直接新增、编辑与删除（复用 P16 个人内容）。',
-    icon: 'book',
-  },
-  records: {
-    title: '学习记录',
-    eyebrow: 'RECORDS & SYNC',
-    subtitle: '场景练习历史与多端同步的单词进度。',
-    icon: 'list',
-  },
-};
-
-const TOOL_SWITCH: {id: LegacyTool; label: string; icon: string}[] = [
-  {id: 'p11', label: '智能计划', icon: 'sparkle'},
-  {id: 'p12', label: '语境媒体', icon: 'image'},
-  {id: 'p13', label: '考试读写', icon: 'chart'},
-  {id: 'p14', label: '学习分析', icon: 'chart'},
-  {id: 'p16-personal', label: '句库笔记', icon: 'book'},
-  {id: 'records', label: '学习记录', icon: 'list'},
-];
+// Both the header copy and the capsule switch are derived from the module registry.
+const META = legacyMeta();
+const TOOL_SWITCH: {id: LegacyTool; label: string; icon: string}[] = toolSwitchItems();
 
 const meta = computed(() => META[store.legacyTool]);
 
@@ -79,6 +36,14 @@ function switchTool(tool: LegacyTool): void {
 
 function onOpenP12(word: string): void {
   store.openLegacy('p12', {p12Word: word});
+}
+
+/**
+ * P16 owns no store: it reports successful mutations and this host refreshes the shared
+ * learner state (rating -> stats/sync/packs, content edits -> sync cursor).
+ */
+function onP16Changed(payload: {reason: 'review' | 'content'}): void {
+  void store.refreshAfterStudy(payload.reason === 'review' ? 'p16-review' : 'p16-content');
 }
 </script>
 
@@ -119,7 +84,7 @@ function onOpenP12(word: string): void {
 
     <!-- P16 personal content -->
     <template v-if="store.legacyTool === 'p16-personal'">
-      <P16 :tz="store.tz" initial-sub="personal" />
+      <P16 :tz="store.tz" initial-sub="personal" @changed="onP16Changed" />
     </template>
 
     <!-- Records -->

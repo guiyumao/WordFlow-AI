@@ -16,6 +16,11 @@ if _pg_url:
 else:
     _workspace = TemporaryDirectory(prefix="wordflow-tests-")
     os.environ["DATABASE_URL"] = "sqlite:///" + (Path(_workspace.name) / "acceptance.db").as_posix()
+# P14 analytics keeps its own SQLite store (events.sqlite). Point it at a throw-away
+# directory so no test run touches the workspace p14_data/ folder; tests/test_p14.py still
+# monkeypatches settings.p14_data_dir per test, which takes precedence over this default.
+_p14_workspace = TemporaryDirectory(prefix="wordflow-p14-tests-")
+os.environ["P14_DATA_DIR"] = str(Path(_p14_workspace.name) / "p14_data")
 os.environ["LLM_WINDOWS_KEY"] = "false"
 os.environ["LLM_API_KEY"] = ""
 os.environ["CLIENT_TOKEN"] = ""
@@ -62,3 +67,4 @@ def pytest_sessionfinish():
     engine.dispose()
     if _workspace is not None:
         _workspace.cleanup()
+    _p14_workspace.cleanup()

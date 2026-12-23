@@ -1,7 +1,8 @@
 <script setup lang="ts">
 /** "Me": account, real overview, check-in, recent practice, sync and legacy tool entries. */
 import {computed} from 'vue';
-import {useLearnerStore, type LegacyTool} from '../store';
+import {useLearnerStore} from '../store';
+import {toolEntries, type ToolEntry} from '../modules';
 import {formatTime, independentCount} from '../format';
 import AppIcon from '../ui/AppIcon.vue';
 import AssistantTrigger from '../ui/AssistantTrigger.vue';
@@ -10,22 +11,8 @@ import SpotlightCard from '../ui/SpotlightCard.vue';
 
 const store = useLearnerStore();
 
-interface ToolEntry {
-  id: LegacyTool;
-  icon: string;
-  title: string;
-  desc: string;
-  testid: string;
-}
-
-const TOOLS: ToolEntry[] = [
-  {id: 'p16-personal', icon: 'book', title: '句库与笔记', desc: '云端收藏的例句与学习笔记（复用 P16 个人内容）', testid: 'tool-personal'},
-  {id: 'records', icon: 'list', title: '学习记录', desc: '场景练习历史与多端同步的单词进度', testid: 'tool-records'},
-  {id: 'p11', icon: 'sparkle', title: '智能计划 P11', desc: '今日计划、薄弱项训练、AI 学习教练与学习统计', testid: 'tool-p11'},
-  {id: 'p12', icon: 'image', title: '语境媒体 P12', desc: '图片 / 音频 / 视频与语境记忆', testid: 'tool-p12'},
-  {id: 'p13', icon: 'chart', title: '考试读写 P13', desc: '考试训练、阅读、写作、错题本、AI 候选题；旧版口语训练入口保留', testid: 'tool-p13'},
-  {id: 'p14', icon: 'chart', title: '学习分析 P14', desc: '记忆曲线、报告、成就与学习统计', testid: 'tool-p14'},
-];
+// Derived from the module registry: order, copy and testids live in modules.mjs.
+const TOOLS: ToolEntry[] = toolEntries();
 
 const initial = computed(() => (store.who || '学').slice(0, 1).toUpperCase());
 const recentHistory = computed(() => store.history.slice(0, 3));

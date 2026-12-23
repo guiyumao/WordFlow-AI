@@ -385,8 +385,8 @@ async function submitReview(): Promise<void> {
     else if (state.rating === 2) session.hard += 1;
     else session.again += 1;
     if (state.r1FirstTry && (!state.r2Available || state.r2FirstTryCorrect)) session.firstTry += 1;
-    void store.loadPacks();
-    void store.loadStats();
+    // Cross-module sync: a saved rating refreshes stats, sync progress and pack progress.
+    void store.refreshAfterStudy('review');
   } catch (error) {
     state.submitError = why(error);
   } finally {

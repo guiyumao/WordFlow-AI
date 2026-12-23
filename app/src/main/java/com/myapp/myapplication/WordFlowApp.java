@@ -42,22 +42,7 @@ public class WordFlowApp extends Application {
         super.onCreate();
         com.myapp.myapplication.core.network.RetrofitClient.AppContextHolder.install(this);
         appExecutors = new AppExecutors();
-        database = AppDatabase.getInstance(this);
-        // Server URL / client token are cached off the main thread so no UI ever queries Room.
-        var settingsDao = database.userSettingDao();
-        appExecutors.diskIO().execute(() ->
-                com.myapp.myapplication.core.network.RetrofitClient.warm(settingsDao));
-        settingsRepository = new SettingsRepository(database.userSettingDao(), appExecutors);
-        vocabularyRepository = new VocabularyRepository(database, appExecutors);
-        studyPlanRepository = new StudyPlanRepository(database, appExecutors);
-        reviewRepository = new ReviewRepository(database, appExecutors, studyPlanRepository);
-        aiRepository = new AIRepository(database, appExecutors, studyPlanRepository);
-        examRepository = new ExamRepository(database, appExecutors);
-        checkInRepository = new CheckInRepository(database, appExecutors);
-        sceneImageRepository = new SceneImageRepository(this, database, appExecutors);
-        sceneImageWarmup = new SceneImageWarmup(this, database, appExecutors, sceneImageRepository);
-        publishedSceneRepository = new PublishedSceneRepository(this, database, appExecutors);
-        publishedSceneRepository.warm();
+        attachDatabase(AppDatabase.getInstance(this));
 
         ThemeManager.install(this);
         ThemePreferences preferences = ThemeManager.preferences(this);
@@ -97,15 +82,48 @@ public class WordFlowApp extends Application {
             public void onActivityDestroyed(Activity activity) {
             }
         });
-        vocabularyRepository.ensureSeeded();
-        var seedDb = database;
-        ensureVocabulary(seedDb);
-        examRepository.ensureSeeded();
+        startSeeding();
         try {
             com.myapp.myapplication.worker.CheckInReminder.reschedule(this);
         } catch (IllegalStateException ignored) {
             // WorkManager not ready in some test environments; settings page re-arms it.
         }
+    }
+
+    /**
+     * Sole repository assembly point, used by {@link #onCreate()} and
+     * {@link #rebuildForAccount(String)}. {@code database} is assigned first so the
+     * cross-account guard in {@link #ensureVocabulary(AppDatabase)} (seedDb != database)
+     * keeps working; every repository below is then built from the same instance.
+     */
+    private void attachDatabase(AppDatabase db) {
+        database = db;
+        // Server URL / client token are cached off the main thread so no UI ever queries Room.
+        var settingsDao = db.userSettingDao();
+        appExecutors.diskIO().execute(() ->
+                com.myapp.myapplication.core.network.RetrofitClient.warm(settingsDao));
+        settingsRepository = new SettingsRepository(db.userSettingDao(), appExecutors);
+        vocabularyRepository = new VocabularyRepository(db, appExecutors);
+        studyPlanRepository = new StudyPlanRepository(db, appExecutors);
+        reviewRepository = new ReviewRepository(db, appExecutors, studyPlanRepository);
+        aiRepository = new AIRepository(db, appExecutors, studyPlanRepository);
+        examRepository = new ExamRepository(db, appExecutors);
+        checkInRepository = new CheckInRepository(db, appExecutors);
+        sceneImageRepository = new SceneImageRepository(this, db, appExecutors);
+        sceneImageWarmup = new SceneImageWarmup(this, db, appExecutors, sceneImageRepository);
+        publishedSceneRepository = new PublishedSceneRepository(this, db, appExecutors);
+        publishedSceneRepository.warm();
+    }
+
+    /**
+     * Sole seeding entry point: same three calls, same order and same threading semantics
+     * as before (vocabulary on the caller thread, vocabulary install on diskIO, exam after).
+     */
+    private void startSeeding() {
+        vocabularyRepository.ensureSeeded();
+        var seedDb = database;
+        ensureVocabulary(seedDb);
+        examRepository.ensureSeeded();
     }
 
     private void ensureVocabulary(AppDatabase seedDb) {
@@ -176,24 +194,7 @@ public class WordFlowApp extends Application {
      * no fragment keeps a reference to the previous account's data.
      */
     public void rebuildForAccount(String userId) {
-        database = AppDatabase.switchToAccount(this, userId, appExecutors.diskIO());
-        var settingsDao = database.userSettingDao();
-        appExecutors.diskIO().execute(() ->
-                com.myapp.myapplication.core.network.RetrofitClient.warm(settingsDao));
-        settingsRepository = new SettingsRepository(database.userSettingDao(), appExecutors);
-        vocabularyRepository = new VocabularyRepository(database, appExecutors);
-        studyPlanRepository = new StudyPlanRepository(database, appExecutors);
-        reviewRepository = new ReviewRepository(database, appExecutors, studyPlanRepository);
-        aiRepository = new AIRepository(database, appExecutors, studyPlanRepository);
-        examRepository = new ExamRepository(database, appExecutors);
-        checkInRepository = new CheckInRepository(database, appExecutors);
-        sceneImageRepository = new SceneImageRepository(this, database, appExecutors);
-        sceneImageWarmup = new SceneImageWarmup(this, database, appExecutors, sceneImageRepository);
-        publishedSceneRepository = new PublishedSceneRepository(this, database, appExecutors);
-        publishedSceneRepository.warm();
-        vocabularyRepository.ensureSeeded();
-        var seedDb = database;
-        ensureVocabulary(seedDb);
-        examRepository.ensureSeeded();
+        attachDatabase(AppDatabase.switchToAccount(this, userId, appExecutors.diskIO()));
+        startSeeding();
     }
 }

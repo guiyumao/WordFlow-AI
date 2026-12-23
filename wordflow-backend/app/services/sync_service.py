@@ -18,6 +18,7 @@ from app.models.all_models import (
     WrongQuestionModel,
 )
 from app.schemas.sync_schemas import SyncBatchRequest
+from app.services.p14 import bridge
 
 PROGRESS_FIELDS = (
     "word_id", "word_text", "pack_id", "is_in_wordbook", "is_favorite", "mastery_level",
@@ -90,6 +91,9 @@ def apply_batch(db: Session, user_id: str, device_id: str, batch: SyncBatchReque
     synced_wrong: list[str] = []
     synced_checkins: list[str] = []
     last_seq = 0
+    # P14 bridge payload, resolved while the transaction is still open and written after
+    # db.commit() below (see app/services/p14/bridge.py).
+    bridge_reviews: list[dict[str, Any]] = []
 
     for item in batch.progress_items:
         existing = db.get(UserWordProgressModel, item.id)
@@ -132,6 +136,18 @@ def apply_batch(db: Session, user_id: str, device_id: str, batch: SyncBatchReque
         db.flush()
         synced_logs.append(log.id)
         last_seq = max(last_seq, _append_change(db, user_id, "review_log", log.id, _snapshot(existing)))
+        # Accepted (not voided) logs are bridged to P14; replayed batches collide on the
+        # deterministic event_id, which is what lets a previously failed bridge backfill.
+        if int(getattr(existing, "voided_at", 0) or 0) == 0:
+            bridge_reviews.append({
+                "log_id": str(log.id),
+                "progress_id": str(log.progress_id or ""),
+                "rating": int(log.rating or 0),
+                "duration_ms": int(log.review_duration_ms or 0),
+                "reviewed_at_ms": int(log.reviewed_at or 0),
+                "word": "",
+                "pack_id": "",
+            })
 
     for attempt in batch.exam_attempts:
         existing = db.get(ExamAttemptModel, attempt.id)
@@ -176,7 +192,33 @@ def apply_batch(db: Session, user_id: str, device_id: str, batch: SyncBatchReque
             row = db.get(CheckinRecordModel, (user_id, checkin.checkin_date))
             last_seq = max(last_seq, _append_change(db, user_id, "checkin", checkin.checkin_date, _snapshot(row)))
 
+    # Resolve word/pack for the bridged reviews from the progress rows the device owns.
+    if bridge_reviews:
+        progress_ids = sorted({item["progress_id"] for item in bridge_reviews if item["progress_id"]})
+        by_id: dict[str, UserWordProgressModel] = {}
+        if progress_ids:
+            rows = (
+                db.query(UserWordProgressModel)
+                .filter(UserWordProgressModel.user_id == user_id,
+                        UserWordProgressModel.id.in_(progress_ids))
+                .all()
+            )
+            by_id = {str(row.id): row for row in rows}
+        for item in bridge_reviews:
+            row = by_id.get(item["progress_id"])
+            if row is not None:
+                item["word"] = str(row.word_text or "")
+                item["pack_id"] = str(row.pack_id or "")
+
     db.commit()
+
+    # Cross-module bridge (P14 analytics): after commit, never raises, never alters the
+    # return payload below.
+    if bridge_reviews:
+        bridge.record_vocab_reviews(user_id, bridge_reviews)
+    if synced_checkins:
+        bridge.record_checkins(user_id, synced_checkins)
+
     return {
         "synced_progress_ids": synced_progress,
         "synced_log_ids": synced_logs,
@@ -186,6 +228,65 @@ def apply_batch(db: Session, user_id: str, device_id: str, batch: SyncBatchReque
         "conflicts": conflicts,
         "cursor": last_seq or current_cursor(db, user_id),
     }
+
+
+def rebridge_recorded(db: Session, user_id: str, recorded_result: dict[str, Any] | None) -> None:
+    """Idempotent P14 backfill for an idempotent ``/sync/push`` replay.
+
+    ``operation_id`` replays return the stored result without entering :func:`apply_batch`,
+    so a first attempt whose bridge failed could never be repaired. This re-derives the same
+    events from the *committed main-database rows*: the deterministic event ids make a
+    healthy replay a pure duplicate (no double counting), and only rows owned by
+    ``user_id`` are touched. Never raises — the caller's response must stay untouched.
+    """
+    if not isinstance(recorded_result, dict):
+        return
+    try:
+        log_ids = [str(item) for item in (recorded_result.get("synced_log_ids") or []) if str(item)]
+        checkin_days = [str(item) for item in (recorded_result.get("synced_checkin_dates") or []) if str(item)]
+        if not log_ids and not checkin_days:
+            return
+        reviews: list[dict[str, Any]] = []
+        if log_ids:
+            logs = (
+                db.query(ReviewLogModel)
+                .filter(ReviewLogModel.user_id == user_id, ReviewLogModel.id.in_(log_ids))
+                .all()
+            )
+            progress_ids = sorted({str(log.progress_id) for log in logs if log.progress_id})
+            progress_by_id: dict[str, UserWordProgressModel] = {}
+            if progress_ids:
+                rows = (
+                    db.query(UserWordProgressModel)
+                    .filter(UserWordProgressModel.user_id == user_id,
+                            UserWordProgressModel.id.in_(progress_ids))
+                    .all()
+                )
+                progress_by_id = {str(row.id): row for row in rows}
+            for log in logs:
+                if int(getattr(log, "voided_at", 0) or 0) != 0:
+                    continue
+                progress = progress_by_id.get(str(log.progress_id))
+                reviews.append({
+                    "log_id": str(log.id),
+                    "rating": int(log.rating or 0),
+                    "duration_ms": int(log.review_duration_ms or 0),
+                    "reviewed_at_ms": int(log.reviewed_at or 0),
+                    # Unknown progress (other account / already deleted) -> empty word/book.
+                    "word": str(progress.word_text or "") if progress is not None else "",
+                    "pack_id": str(progress.pack_id or "") if progress is not None else "",
+                })
+        if reviews:
+            bridge.record_vocab_reviews(user_id, reviews)
+        if checkin_days:
+            bridge.record_checkins(user_id, checkin_days)
+    except Exception as exc:  # never let a compensation turn a 200 replay into a 500
+        bridge.logger.warning(
+            "%s rebridge_failed user_id=%s source_type=sync_replay source_id=%s error_type=%s error=%s",
+            bridge.BRIDGE_LOG_PREFIX, user_id,
+            str((recorded_result or {}).get("cursor", "")) if isinstance(recorded_result, dict) else "",
+            type(exc).__name__, exc,
+        )
 
 
 def current_cursor(db: Session, user_id: str) -> int:
