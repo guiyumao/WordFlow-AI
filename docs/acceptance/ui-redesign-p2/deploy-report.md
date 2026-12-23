@@ -4,7 +4,7 @@
 
 - **部署成功**：CloudBase Run（上海区 `large-thrush-d8gil8soie2e28e0e`）服务 `wordflow-p9-api` 新版本 **`wordflow-p9-api-005`** 已上线，流量 100%，服务状态 `normal`，更新时刻 `2026-12-23 09:14:42`（北京时间）。
 - **线上地址**：<https://wordflow-p9-api-369479-9-1567881047.sh.run.tcloudbase.com>
-- **代码分支**：`feat/web-ui-redesign-p1`（基线 `a5cc316`；本次提交见 `git log`），已推送远端同名分支。
+- **代码分支**：`feat/web-ui-redesign-p1`（基线 `a5cc316`；发布提交 `d49e8550113ea08dc743c93f88217d34e1bb64c8`，529 文件），已推送远端同名分支 `origin/feat/web-ui-redesign-p1`（核对远端 SHA 与本地一致）。
 - **线上实际运行**：本轮 Web 全站重设计（`index-BBYuAX6b.js` / `index-D30NC9pt.css` + 58 张授权场景图）+ 当前 FastAPI 全量接口（含 P11/P12/P13/P14 与 P16 词汇/句库/笔记）；自研 Web 与 FastAPI 同容器同源发布。
 
 ## 打包与发布过程
