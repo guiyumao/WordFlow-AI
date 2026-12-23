@@ -542,3 +542,9 @@ outputs/WordFlow-AI-场景图文跟读-debug.apk 包含首页、词库与统计�
 - **布局**：删除首页底部轻量签到横幅，在 `view_study_landing` 顶部（标题下方、今日任务主卡上方）新增 `study_checkin_card`：暖金渐变圆角卡（新增 `bg_checkin_promo`/`bg_checkin_promo_icon`，与暖白+绿色主题协调的琥珀强调色）+ 火焰图标 + 「每日签到 / 连续学习 X 天 · 本月 Y 天」+ 主色「立即签到」按钮；默认 `gone`，由数据决定是否显示。
 - **行为**：`HomeFragment.renderCheckIn` 新增 `updateCheckInCardVisibility(checkedToday)`：未签到展示；今日已签到（含进入页面时已签、签到成功或重复签到）则淡出并 `GONE`，之后不再出现（日历入口仍在「我的」与签到成功弹层）；签到中禁用按钮，未签到按钮文案「立即签到」。成功后的签到结果弹层与连签/本月统计保持不变。
 - **验证**：`:app:testDebugUnitTest`、`:app:compileDebugAndroidTestJavaWithJavac`、`:app:assembleDebug` 通过，正式 `app-debug.apk` 已重建。模拟器 QA 包实测：`outputs/ui-refresh/android-home-r5-checkin.png`（顶部暖金签到卡）、`android-home-r5-checked.png`（签到成功弹层，背景签到卡已消失）、`android-home-r5-after.png`（返回后首页无签到卡、英雄卡上移自然）。模拟器已关闭；未提交、未推送。
+
+## 2026-12-23 20:50 · 云端重新部署（含最新 UI 的 Web 与后端）
+
+- **部署**：CloudBase Run `wordflow-p9-api`（环境 `large-thrush-d8gil8soie2e28e0e`）发布 **wordflow-p9-api-009**，100% 流量在线，状态 `normal`；保留原有 13 个环境变量与 `OA/PUBLIC/MINIAPP` 访问类型，配置 Port=8001、0.5C/1G、MinNum=0/MaxNum=2。
+- **过程**：首次源码包因 PowerShell 压缩产生反斜杠路径导致云端镜像构建失败（007）；改用 Python zipfile 正斜杠打包后 008 上线但 Web 仍为旧产物，重新 `npm run build` 并将最新 `web/dist`（`index-Cu3wXH6A.css` / `index-DQxiU0ou.js`）重新打包为 v3 发布 009。
+- **验证**：`https://wordflow-p9-api-369479-9-1567881047.sh.run.tcloudbase.com/` 带缓存绕过参数返回的静态资源与本地 `web/dist` 完全一致；`/api/v1/health` 返回 `status=healthy, db_ok=true, app_version=1.3.0`；后端 pytest 262 通过，Web npm test 28/28 + build 通过。Android 安装包不上传云端，仅 Web 与 API 在云端更新；未提交/推送代码（本轮无代码改动）。
