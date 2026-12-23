@@ -554,3 +554,8 @@ outputs/WordFlow-AI-场景图文跟读-debug.apk 包含首页、词库与统计�
 - **范围**：仅 `web/`。新增 `web/src/motion.css`（200–300ms 动效令牌、按压 110ms、hover/press/busy/focus 状态、列表错峰入场、玻璃层、三级阴影、页头小标题细线、Toast 倒计时细线、响应式与 `prefers-reduced-motion`/`@supports not` 降级）；`main.ts` 引入并全局注册 `ripple`（修复各视图 `v-ripple` 之前未解析）；10 个视图/入口补 `is-busy`/`wf-spin` 真实加载态与底部导航水波；单词 `h2` 以词条为 key 触发 280ms 模糊入场。未改 `design.css` / `theme.css` / `legacy-skin.css` / `package.json` / 接口 / Android。
 - **验证**：`npm test` 28/28、`npm run build` 通过（最终产物 `index-C3Jvv2F8.css` / `index-Ds4Ipr7t.js`）；新增 `web/tests/ui-polish-p3.e2e.mjs` 48/48 PASS；Phase 1 全量回归 284 项（280 PASS / 0 FAIL / 2 PARTIAL / 2 NOT TESTED，与基线一致）；Phase 2 Legacy QA 118/119（仅旧 `QA-A3` design.css mtime 门槛因既有提交 `6257211` 失败，本轮未改该文件）；`integration-e2e` 19/19。报告与 18 张 1440/768/390 实测截图见 `docs/acceptance/ui-polish-p3/report.md`、`outputs/ui-polish-p3/`。参考组件库核对与选型见报告 §3。
 - **注意**：本阶段改动已提交到本地分支 `feat/web-ui-redesign-p1`，未推送、未部署；工作区并行任务（v1.8 考试/AI）改动与本阶段无关，未触碰。并行任务 20:50 的云端重部署使用了本地新构建的 `web/dist`（`index-Cu3wXH6A.css`，与 20:40 构建一致），因此线上 009 已包含本阶段 Web 动效功能；其后仅收紧两处过渡时长生成最终产物 `index-C3Jvv2F8.css`，未主动部署。Android 本轮未改未测，报告 §2.4 给出可同步配色/圆角/阴影/动效规范。
+
+## 2026-12-23 21:00 · 云端升级至 010（Web 与后端与当前工作区一致）
+
+- 发现工作区在本轮同时出现 v1.8（AI 状态/内容溯源等）未提交改动；为避免 009 版本 Web 与后端版本不一致（Web 已含 motion.css，后端未含 `ai/status`），重新执行后端 pytest（285 passed, 13 skipped）与 Web `npm test`（28/28）+ `npm run build`，按当前工作区重新打包发布 **wordflow-p9-api-010**。
+- 线上验证：静态资源 `index-Ds4Ipr7t.js` / `index-C3Jvv2F8.css` 与本地 `web/dist` 一致；`/api/v1/health` 返回 `healthy/db_ok=true`；新增 `/api/v1/ai/status` 返回 `mode=live, model=deepseek-flash`。环境变量、访问类型未变；v1.8 未提交改动仍保留在工作区，未由本轮提交。
