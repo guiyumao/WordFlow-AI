@@ -393,7 +393,7 @@ onUnmounted(() => {
           <div class="wf-skeleton wf-skel-line" style="width: 72%"></div>
           <div class="wf-skeleton wf-skel-line" style="width: 60%"></div>
           <div class="wf-actions">
-            <button type="button" class="wf-btn wf-btn-sm" data-testid="assistant-cancel" :disabled="cancelBusy" @click="cancelRequest">
+            <button type="button" class="wf-btn wf-btn-sm" :class="{'is-busy': cancelBusy}" data-testid="assistant-cancel" :disabled="cancelBusy" @click="cancelRequest">
               {{ cancelBusy ? '正在取消…' : '取消本次请求' }}
             </button>
           </div>
@@ -470,11 +470,11 @@ onUnmounted(() => {
           <div class="wf-row wf-between">
             <b style="font-size: 13.5px">历史建议</b>
             <span class="wf-row">
-              <button type="button" class="wf-btn wf-btn-ghost wf-btn-sm" :disabled="historyLoading" @click="loadHistory()">刷新</button>
+              <button type="button" class="wf-btn wf-btn-ghost wf-btn-sm" :class="{'is-busy': historyLoading}" :disabled="historyLoading" @click="loadHistory()">刷新</button>
               <template v-if="history.length">
                 <button v-if="!confirmClear" type="button" class="wf-btn wf-btn-ghost wf-btn-sm" data-testid="assistant-clear-history" @click="confirmClear = true">清空历史</button>
                 <template v-else>
-                  <button type="button" class="wf-btn wf-btn-danger wf-btn-sm" data-testid="assistant-confirm-clear" :disabled="clearBusy" @click="clearHistory">{{ clearBusy ? '正在清空…' : '确认清空' }}</button>
+                  <button type="button" class="wf-btn wf-btn-danger wf-btn-sm" :class="{'is-busy': clearBusy}" data-testid="assistant-confirm-clear" :disabled="clearBusy" @click="clearHistory">{{ clearBusy ? '正在清空…' : '确认清空' }}</button>
                   <button type="button" class="wf-btn wf-btn-ghost wf-btn-sm" :disabled="clearBusy" @click="confirmClear = false">取消</button>
                 </template>
               </template>

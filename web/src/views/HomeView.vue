@@ -173,6 +173,7 @@ const syncCells = computed(() => {
           <button
             type="button"
             class="wf-btn wf-btn-primary"
+            :class="{'is-busy': store.checkinBusy}"
             data-testid="home-checkin-btn"
             v-ripple
             :disabled="store.checkinBusy || !store.checkin || store.checkin.checked_today"
@@ -325,8 +326,8 @@ const syncCells = computed(() => {
             <p class="wf-eyebrow">LEARNING SNAPSHOT</p>
             <h2 class="wf-h2">学习概览</h2>
           </div>
-          <button type="button" class="wf-btn wf-btn-sm" :disabled="store.loading" @click="store.refreshAll()">
-            <AppIcon name="refresh" :size="16" />
+          <button type="button" class="wf-btn wf-btn-sm" :class="{'is-busy': store.loading}" :disabled="store.loading" @click="store.refreshAll()">
+            <AppIcon name="refresh" :size="16" :class="{'wf-spin': store.loading}" />
             <span>{{ store.loading ? '刷新中…' : '刷新数据' }}</span>
           </button>
         </div>

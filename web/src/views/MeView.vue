@@ -65,8 +65,8 @@ const syncCells = computed(() => {
               <p class="wf-eyebrow">OVERVIEW</p>
               <h2 class="wf-h2">学习概览</h2>
             </div>
-            <button type="button" class="wf-btn wf-btn-ghost wf-btn-sm" :disabled="store.loading" @click="store.refreshAll()">
-              <AppIcon name="refresh" :size="16" />
+            <button type="button" class="wf-btn wf-btn-ghost wf-btn-sm" :class="{'is-busy': store.loading}" :disabled="store.loading" @click="store.refreshAll()">
+              <AppIcon name="refresh" :size="16" :class="{'wf-spin': store.loading}" />
               <span>刷新</span>
             </button>
           </div>
@@ -157,8 +157,8 @@ const syncCells = computed(() => {
               <p class="wf-eyebrow">SYNC</p>
               <h2 class="wf-h2">多端同步计数</h2>
             </div>
-            <button type="button" class="wf-btn wf-btn-ghost wf-btn-sm" :disabled="store.loading" @click="store.loadSync()">
-              <AppIcon name="refresh" :size="16" />
+            <button type="button" class="wf-btn wf-btn-ghost wf-btn-sm" :class="{'is-busy': store.loading}" :disabled="store.loading" @click="store.loadSync()">
+              <AppIcon name="refresh" :size="16" :class="{'wf-spin': store.loading}" />
               <span>刷新</span>
             </button>
           </div>

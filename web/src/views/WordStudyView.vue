@@ -466,8 +466,8 @@ onUnmounted(() => {
               <h2 class="wf-h2">选择词书</h2>
               <p class="wf-muted">已学、词数与待复习来自 /vocab/packs 的真实进度。</p>
             </div>
-            <button type="button" class="wf-btn wf-btn-ghost wf-btn-sm" :disabled="store.packsLoading" @click="store.loadPacks()">
-              <AppIcon name="refresh" :size="16" />
+            <button type="button" class="wf-btn wf-btn-ghost wf-btn-sm" :class="{'is-busy': store.packsLoading}" :disabled="store.packsLoading" @click="store.loadPacks()">
+              <AppIcon name="refresh" :size="16" :class="{'wf-spin': store.packsLoading}" />
               <span>刷新词书</span>
             </button>
           </div>
@@ -521,6 +521,7 @@ onUnmounted(() => {
               <button
                 type="button"
                 class="wf-btn wf-btn-primary wf-btn-lg"
+                :class="{'is-busy': queueLoading}"
                 data-testid="vocab-start"
                 v-ripple
                 :disabled="!store.packs.length || queueLoading"
@@ -573,8 +574,8 @@ onUnmounted(() => {
             </div>
           </div>
           <div class="wf-actions">
-            <button type="button" class="wf-btn wf-btn-sm" data-testid="vocab-restart" :disabled="run.submitting || queueLoading" @click="restartRound">
-              <AppIcon name="refresh" :size="15" />
+            <button type="button" class="wf-btn wf-btn-sm" :class="{'is-busy': queueLoading}" data-testid="vocab-restart" :disabled="run.submitting || queueLoading" @click="restartRound">
+              <AppIcon name="refresh" :size="15" :class="{'wf-spin': queueLoading}" />
               <span>重来</span>
             </button>
             <button type="button" class="wf-btn wf-btn-ghost wf-btn-sm" data-testid="vocab-exit" :disabled="run.submitting" @click="backToIntro">退出本轮</button>
@@ -591,7 +592,7 @@ onUnmounted(() => {
         <div class="wf-card wf-card-lg">
           <div class="wf-word-hero">
             <span class="wf-chip wf-chip-plain">{{ current.state === 'due' ? '到期复习' : '新词' }} · {{ current.pack_id }}</span>
-            <h2 class="wf-word-big" data-testid="vocab-word">{{ current.word }}</h2>
+            <h2 :key="current.word" class="wf-word-big" data-testid="vocab-word">{{ current.word }}</h2>
             <div class="wf-phon">
               <span v-if="phoneticText" data-testid="vocab-phonetic">{{ phoneticText }}</span>
               <span v-if="hasUsPhonetic && hasUkPhonetic" class="wf-phon-toggle" role="group" aria-label="音标口音">
@@ -789,6 +790,7 @@ onUnmounted(() => {
               <button
                 type="button"
                 class="wf-btn wf-btn-primary wf-btn-lg"
+                :class="{'is-busy': run.submitting}"
                 data-testid="vocab-next"
                 v-ripple
                 :disabled="run.submitting || !run.submitted"

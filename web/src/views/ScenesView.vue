@@ -481,7 +481,7 @@ onUnmounted(() => {
                 <span class="wf-chip" :class="independent[1] ? '' : 'wf-chip-warn'">迁移：{{ independent[1] ? '独立答对' : '借助提示' }}</span>
               </div>
 
-              <p v-if="saving" class="wf-practice-feedback" role="status">正在保存到云端…</p>
+              <p v-if="saving" class="wf-practice-feedback wf-saving" role="status">正在保存到云端…</p>
               <p v-else-if="saved" class="wf-practice-feedback" role="status" data-testid="practice-saved">已保存，这次练习记在你的账号里。</p>
               <div v-else-if="saveError" class="wf-alert" role="alert">
                 <AppIcon name="alert" :size="18" />

@@ -127,6 +127,7 @@ onMounted(() => {
       <button
         v-for="item in NAV"
         :key="'bottom-' + item.view"
+        v-ripple
         type="button"
         class="wf-bottom-item"
         :aria-current="isCurrent(item.view) ? 'page' : undefined"

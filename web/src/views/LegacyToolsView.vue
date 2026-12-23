@@ -96,8 +96,8 @@ function onP16Changed(payload: {reason: 'review' | 'content'}): void {
               <p class="wf-eyebrow">SCENE HISTORY</p>
               <h2 class="wf-h2">场景练习记录</h2>
             </div>
-            <button type="button" class="wf-btn wf-btn-ghost wf-btn-sm" :disabled="store.historyBusy" @click="store.loadHistory(true)">
-              <AppIcon name="refresh" :size="16" />
+            <button type="button" class="wf-btn wf-btn-ghost wf-btn-sm" :class="{'is-busy': store.historyBusy}" :disabled="store.historyBusy" @click="store.loadHistory(true)">
+              <AppIcon name="refresh" :size="16" :class="{'wf-spin': store.historyBusy}" />
               <span>刷新</span>
             </button>
           </div>

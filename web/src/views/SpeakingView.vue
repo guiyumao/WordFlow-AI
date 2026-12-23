@@ -621,8 +621,8 @@ onUnmounted(() => {
         </div>
         <div class="wf-row">
           <AssistantTrigger />
-          <button type="button" class="wf-btn wf-btn-ghost" :disabled="scenariosLoading" @click="loadScenarios(); loadSessions()">
-            <AppIcon name="refresh" :size="16" />
+          <button type="button" class="wf-btn wf-btn-ghost" :class="{'is-busy': scenariosLoading || sessionsLoading}" :disabled="scenariosLoading || sessionsLoading" @click="loadScenarios(); loadSessions()">
+            <AppIcon name="refresh" :size="16" :class="{'wf-spin': scenariosLoading || sessionsLoading}" />
             <span>刷新</span>
           </button>
         </div>
@@ -671,6 +671,7 @@ onUnmounted(() => {
                 <button
                   type="button"
                   class="wf-btn wf-btn-primary"
+                  :class="{'is-busy': startingId === scenario.id}"
                   :data-testid="'speaking-start-' + scenario.id"
                   v-ripple
                   :disabled="startingId !== ''"
@@ -691,8 +692,8 @@ onUnmounted(() => {
               <h2 class="wf-h2">历史会话</h2>
               <p class="wf-muted">历史记录来自 GET /p13/speaking/sessions，可点击恢复。</p>
             </div>
-            <button type="button" class="wf-btn wf-btn-ghost wf-btn-sm" :disabled="sessionsLoading" @click="loadSessions()">
-              <AppIcon name="refresh" :size="16" />
+            <button type="button" class="wf-btn wf-btn-ghost wf-btn-sm" :class="{'is-busy': sessionsLoading}" :disabled="sessionsLoading" @click="loadSessions()">
+              <AppIcon name="refresh" :size="16" :class="{'wf-spin': sessionsLoading}" />
               <span>刷新历史</span>
             </button>
           </div>
@@ -890,7 +891,7 @@ onUnmounted(() => {
               <button
                 type="button"
                 class="wf-btn"
-                :class="recording ? 'wf-btn-accent' : 'wf-btn-soft'"
+                :class="[recording ? 'wf-btn-accent' : 'wf-btn-soft', {'is-recording': recording}]"
                 data-testid="speaking-mic"
                 :disabled="submitting"
                 :aria-pressed="recording"
@@ -902,6 +903,7 @@ onUnmounted(() => {
               <button
                 type="button"
                 class="wf-btn wf-btn-primary"
+                :class="{'is-busy': submitting}"
                 data-testid="speaking-send"
                 v-ripple
                 :disabled="submitting || !editor.trim()"

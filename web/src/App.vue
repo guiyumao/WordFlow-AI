@@ -43,7 +43,7 @@ async function out(){error.value='';username.value='';password.value='';nav('/lo
     <label>用户名<input v-model="username" name="username" required autocomplete="username" maxlength="64"></label>
     <label>密码<input v-model="password" name="password" type="password" required autocomplete="current-password" maxlength="128"></label>
     <p v-if="error||expired" class="alert" role="alert">{{error||'会话已到期，请重新登录。'}}</p>
-    <button class="primary full anim-press btn-sheen" :disabled="busy">{{busy?'正在连接…':'登录 WordFlow'}}</button>
+    <button class="primary full anim-press btn-sheen" :class="{'is-busy': busy}" :disabled="busy">{{busy?'正在连接…':'登录 WordFlow'}}</button>
     <button type="button" class="link" @click="nav('/intro')">第一次来？看产品介绍</button>
   </form>
 </main>
