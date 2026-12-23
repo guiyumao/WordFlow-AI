@@ -2,7 +2,7 @@
  * Licensed scene-photo catalogue + browse-category mapping for the learner portal.
  *
  * The ONLY image source is `/scene-photos/manifest.json`, a verbatim copy of
- * `app/src/main/assets/scene_photos/manifest.json` (58 Wikimedia Commons photos with
+ * `app/src/main/assets/scene_photos/manifest.json` (93 Wikimedia Commons photos with
  * author, licence, licence URL, source URL and change notes).
  *
  * Matching rule (deliberately strict, so no scene ever borrows an unrelated picture):
@@ -113,13 +113,20 @@ export function matchScenePhoto(content: SceneContentLike, manifest: PhotoCredit
   if (!phrase) return {photo: null, reason: 'no_phrase'};
   const entries = manifest.filter(entry => normalize(entry.phrase) === phrase);
   if (!entries.length) return {photo: null, reason: 'no_phrase'};
-  const sentences = [normalize(content.first), normalize(content.second)];
-  const exact = entries.find(entry => sentences.includes(normalize(entry.sentence)));
+  const exact = matchRoundPhoto(content, manifest, 'first').photo ?? matchRoundPhoto(content, manifest, 'second').photo;
   if (exact) return {photo: exact, reason: 'matched_sentence'};
-  if (entries.length === 1) return {photo: entries[0], reason: 'matched_unique_phrase'};
   // Several licensed photos exist for one phrase but none matches either sentence:
   // refuse to guess which stage the scene means.
   return {photo: null, reason: 'ambiguous_phrase'};
+}
+
+/** Exact phrase, stage and sentence. No cross-round image fallback. */
+export function matchRoundPhoto(content: SceneContentLike, manifest: PhotoCredit[], stage: 'first' | 'second'): PhotoMatch {
+  const phrase = normalize(content.phrase);
+  const sentence = normalize(content[stage]);
+  if (!phrase || !sentence) return {photo: null, reason: 'no_phrase'};
+  const exact = manifest.find(entry => entry.stage === stage && normalize(entry.phrase) === phrase && normalize(entry.sentence) === sentence);
+  return exact ? {photo: exact, reason: 'matched_sentence'} : {photo: null, reason: 'no_phrase'};
 }
 
 export const SCENE_CATEGORIES = ['全部', '日常', '旅行', '校园', '职场', '自然', '文化', '其他'] as const;

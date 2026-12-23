@@ -5,7 +5,7 @@ import {api, why} from '../api';
 import {useLearnerStore} from '../store';
 import type {PracticeEvent, PublishedScene} from '../types';
 import {
-  SCENE_CATEGORIES, classifyScene, matchScenePhoto, photoReasonText, photoUrl,
+  SCENE_CATEGORIES, classifyScene, matchScenePhoto, matchRoundPhoto, photoReasonText, photoUrl,
   type PhotoCredit, type PhotoMatch, type SceneCategory,
 } from '../sceneCatalog';
 import {formatTime, independentCount, normalizeAnswer, sceneKey} from '../format';
@@ -336,7 +336,7 @@ function startFromDetail(): void {
   startPractice(scene);
 }
 
-const activeMatch = computed<PhotoMatch>(() => (active.value ? matchOf(active.value) : {photo: null, reason: 'no_phrase'}));
+const activeRounds = computed(() => (['first', 'second'] as const).map((round) => ({round, ... (active.value ? matchRoundPhoto(active.value.content, store.manifest, round) : {photo: null, reason: 'no_phrase' as const})})));
 const activeEvents = computed<PracticeEvent[]>(() => (active.value ? eventsFor(active.value) : []));
 
 /* ---------- pending practice from home / assistant context ---------- */
@@ -491,26 +491,29 @@ onUnmounted(() => {
 
               <div class="wf-detail-block">
                 <h3>场景配图（完成练习后揭晓）</h3>
-                <template v-if="activeMatch.photo">
-                  <div v-if="!isBroken('practice-' + active.id)" class="wf-photo wf-photo-16-10">
+                <div v-for="match in activeRounds" :key="match.round" class="wf-stack" :data-round="match.round">
+                  <h4>{{ match.round === 'first' ? '例句一' : '例句二' }}</h4>
+                  <template v-if="match.photo">
+                  <div v-if="!isBroken('practice-' + active.id + '-' + match.round)" class="wf-photo wf-photo-16-10">
                     <img
-                      :src="photoUrl(activeMatch.photo.file)"
-                      :alt="activeMatch.photo.caption"
-                      data-testid="practice-photo"
-                      @error="markBroken('practice-' + active.id)"
+                      :src="photoUrl(match.photo.file)"
+                      :alt="match.photo.caption"
+                      :data-testid="match.round === 'first' || !activeRounds[0]?.photo ? 'practice-photo' : 'practice-photo-second'"
+                      @error="markBroken('practice-' + active.id + '-' + match.round)"
                     >
                   </div>
                   <div v-else class="wf-photo-placeholder"><span class="wf-photo-letter">{{ active.content.phrase.slice(0, 1).toUpperCase() }}</span><small>图片加载失败</small></div>
                   <div class="wf-credit">
-                    <span class="wf-credit-title">{{ activeMatch.photo.caption }}</span>
-                    <span>作者：{{ activeMatch.photo.author }} · 许可证：<a :href="activeMatch.photo.licenseUrl" target="_blank" rel="noopener noreferrer">{{ activeMatch.photo.license }}</a></span>
-                    <span>来源：<a :href="activeMatch.photo.source" target="_blank" rel="noopener noreferrer">{{ activeMatch.photo.title }}（Wikimedia Commons）</a></span>
-                    <span>修改说明：{{ activeMatch.photo.changes }}</span>
+                    <span class="wf-credit-title">{{ match.photo.caption }}</span>
+                    <span>作者：{{ match.photo.author }} · 许可证：<a :href="match.photo.licenseUrl" target="_blank" rel="noopener noreferrer">{{ match.photo.license }}</a></span>
+                    <span>来源：<a :href="match.photo.source" target="_blank" rel="noopener noreferrer">{{ match.photo.title }}（Wikimedia Commons）</a></span>
+                    <span>修改说明：{{ match.photo.changes }}</span>
                   </div>
                 </template>
-                <div v-else class="wf-photo-placeholder" data-testid="practice-photo-placeholder">
+                <div v-else class="wf-photo-placeholder" :data-testid="match.round === 'first' ? 'practice-photo-placeholder' : 'practice-photo-placeholder-second'">
                   <span class="wf-photo-letter">{{ active.content.phrase.slice(0, 1).toUpperCase() }}</span>
-                  <small>{{ placeholderText(active, activeMatch, false) }}</small>
+                  <small>{{ placeholderText(active, match, false) }}</small>
+                </div>
                 </div>
               </div>
 
